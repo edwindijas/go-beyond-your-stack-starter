@@ -43,38 +43,19 @@ The first command should list the commits for that decision. The second should s
 
 ## Decisions
 
-Copy the block below once per decision.
+### D1. Project initialisation and first status check endpoint
 
-### D1. Title of the decision
-
-- **When:** day 1, 2, 3, 4 or 5
-- **Area:** for example architecture, data, testing, tooling, interface, agent setup
-- **Context:** what problem or question you faced
-- **Options considered:** the alternatives you weighed, at least two
-- **Choice:** what you went with
-- **Why:** the reasons, including trade-offs you accepted
-- **Agent's role:** what you asked your coding agent to do here, and where you steered, corrected or overruled it
+- **When:** day 1
+- **Area:** Add go and it's barebones dependencies
+- **Context:** How to setup a structure that would be modular and easy to work with.
+- **Options considered:** Feature based design | simple routes | Testing
+- **Choice:** Feature based design, ignore testing. Won't allow
+- **Why:** Modular setup allows me to read smaller chunks of code, allow me to absorb a new language quickly
+- **Agent's role:** I asked it to generate a spec, design and run tasks. It didn't run first time. So I worked with it, to make it work
 - **Commits:** short hashes of the commits tagged `Decision: D1`, filled in as you go
-- **Looking back:** would you decide the same way? What would you change with more time?
+- **Looking back:** Ignoring test is a huge shortcoming as dependency changes. 
 
 ---
 
-### Example
-
-*Delete this example before you submit.*
-
-### D1. Use one shared formatter config instead of editor defaults
-
-- **When:** day 1
-- **Area:** tooling
-- **Context:** files written by the agent and by me were formatted differently, which made diffs noisy.
-- **Options considered:** rely on editor defaults; add a formatter with a config file in the repo.
-- **Choice:** a formatter with a config file, run before every commit.
-- **Why:** clean diffs make the agent's changes easier to review. Trade-off: one extra setup step.
-- **Agent's role:** I asked the agent to add the config and reformat the repo, then checked that only whitespace changed.
-- **Commits:** `a1b2c3d`, `e4f5a6b`
-- **Looking back:** same choice. I'd set it up before the first commit next time.
-
-## Anything else
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
