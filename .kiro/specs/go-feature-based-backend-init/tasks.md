@@ -8,7 +8,7 @@ Implement the Go backend at `apps/server/` bottom-up: project scaffold, then sha
 
 - [x] 1. Set up project scaffold
   - Create the directory layout under `apps/server/` as in the design
-  - Create `go.mod` (module `github.com/example/go-beyond-your-stack/apps/server`, Go 1.22+) and add `pgregory.net/rapid` so `go.sum` exists
+  - Create `go.mod` (module `github.com/edwindijas/go-beyond-your-stack/apps/server`, Go 1.22+) and add `pgregory.net/rapid` so `go.sum` exists
   - Create `.gitignore` excluding `.env` files other than `.env.example`, compiled binaries and `bin/`
   - Create `.env.example` listing `PORT=8080`
   - Create `Makefile` with `run`, `build` (output to `bin/`), `test` (`go test ./...`) and `lint` (fails if `gofmt -l .` lists files, plus `go vet ./...`)

@@ -6,8 +6,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/example/go-beyond-your-stack/apps/server/app/middleware"
-	"github.com/example/go-beyond-your-stack/apps/server/app/routes"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/routes"
 )
 
 type testEnvelope struct {

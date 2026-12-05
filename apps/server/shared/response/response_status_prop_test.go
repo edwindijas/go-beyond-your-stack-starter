@@ -6,7 +6,7 @@ import (
 
 	"pgregory.net/rapid"
 
-	"github.com/example/go-beyond-your-stack/apps/server/shared/response"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/shared/response"
 )
 
 // Feature: go-feature-based-backend-init, Property 4: Response_Helper writes the exact status code it is given

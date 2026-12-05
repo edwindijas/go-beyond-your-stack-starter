@@ -7,7 +7,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/example/go-beyond-your-stack/apps/server/shared/response"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/shared/response"
 )
 
 // AppError carries an HTTP status code and a client-safe message. Err holds

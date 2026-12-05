@@ -7,7 +7,7 @@ This feature initialises a Go backend with a feature-based architecture. The bac
 **Assumptions**
 
 - The Go project root is `apps/server/` in the repository at `/Users/edwin/go-beyond-your-stack-starter`. The folder structure in this document is relative to that root. The root `README.md` and `STACK_TIERS.md` define no backend layout, and `apps/server/` is empty, so this location was chosen.
-- The Go module path is `github.com/example/go-beyond-your-stack/apps/server`. It is a placeholder that the user can change in `go.mod`.
+- The Go module path is `github.com/edwindijas/go-beyond-your-stack/apps/server`. It is a placeholder that the user can change in `go.mod`.
 - Go 1.22 or later is used, so the standard `net/http` ServeMux supports method and path patterns such as `GET /api/status`. No third-party router is needed.
 - The repository's rule "never keep a secret" applies. `.env.example` holds only non-secret placeholder values, and `.env` is git-ignored.
 - The status feature's repository is an interface plus a minimal in-memory implementation with no external dependencies. This is the smallest implementation that keeps the repository layer present, as the request asks.

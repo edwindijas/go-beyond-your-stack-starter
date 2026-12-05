@@ -7,10 +7,10 @@ import (
 
 	"net/http"
 
-	"github.com/example/go-beyond-your-stack/apps/server/app/config"
-	"github.com/example/go-beyond-your-stack/apps/server/app/middleware"
-	"github.com/example/go-beyond-your-stack/apps/server/app/routes"
-	"github.com/example/go-beyond-your-stack/apps/server/features/status"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/config"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/routes"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status"
 )
 
 // App holds the loaded configuration and the fully built request handler.

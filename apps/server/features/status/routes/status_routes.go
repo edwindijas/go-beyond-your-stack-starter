@@ -4,9 +4,9 @@ package routes
 import (
 	"net/http"
 
-	apperrors "github.com/example/go-beyond-your-stack/apps/server/app/errors"
-	"github.com/example/go-beyond-your-stack/apps/server/app/middleware"
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/controllers"
+	apperrors "github.com/edwindijas/go-beyond-your-stack/apps/server/app/errors"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/controllers"
 )
 
 // statusPath is the path served by the status feature.

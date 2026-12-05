@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/example/go-beyond-your-stack/apps/server/shared/response"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/shared/response"
 )
 
 // Middleware wraps an http.Handler with additional behavior.

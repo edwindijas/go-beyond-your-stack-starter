@@ -4,7 +4,7 @@ package routes
 import (
 	"net/http"
 
-	"github.com/example/go-beyond-your-stack/apps/server/shared/response"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/shared/response"
 )
 
 // RouteRegistrar registers a feature's endpoints on mux. Implementations may

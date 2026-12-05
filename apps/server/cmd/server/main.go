@@ -8,7 +8,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/example/go-beyond-your-stack/apps/server/app"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/app"
 )
 
 func main() {

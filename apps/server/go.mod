@@ -1,4 +1,4 @@
-module github.com/example/go-beyond-your-stack/apps/server
+module github.com/edwindijas/go-beyond-your-stack/apps/server
 
 go 1.23
 

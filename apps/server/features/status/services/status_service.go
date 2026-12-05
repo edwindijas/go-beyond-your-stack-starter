@@ -4,7 +4,7 @@ package services
 import (
 	"context"
 
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/repositories"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/repositories"
 )
 
 // StatusService holds the status business logic. It depends on no net/http type.

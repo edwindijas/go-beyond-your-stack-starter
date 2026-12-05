@@ -5,8 +5,8 @@ import (
 	"context"
 	"net/http"
 
-	apperrors "github.com/example/go-beyond-your-stack/apps/server/app/errors"
-	"github.com/example/go-beyond-your-stack/apps/server/shared/response"
+	apperrors "github.com/edwindijas/go-beyond-your-stack/apps/server/app/errors"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/shared/response"
 )
 
 // StatusGetter is the service behavior the controller depends on.

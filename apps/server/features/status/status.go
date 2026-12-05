@@ -5,10 +5,10 @@ package status
 import (
 	"net/http"
 
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/controllers"
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/repositories"
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/routes"
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/services"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/controllers"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/repositories"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/routes"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/services"
 )
 
 // RegisterRoutes builds the status repository, service and controller, then

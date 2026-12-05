@@ -9,8 +9,8 @@ import (
 
 	"pgregory.net/rapid"
 
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/controllers"
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/routes"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/controllers"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/routes"
 )
 
 type methodPropStub struct{}

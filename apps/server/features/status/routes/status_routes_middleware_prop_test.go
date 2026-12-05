@@ -7,10 +7,10 @@ import (
 
 	"pgregory.net/rapid"
 
-	"github.com/example/go-beyond-your-stack/apps/server/app/middleware"
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/controllers"
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/repositories"
-	"github.com/example/go-beyond-your-stack/apps/server/features/status/services"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/controllers"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/repositories"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status/services"
 )
 
 // Feature: go-feature-based-backend-init, Property 12: Route-specific middleware applies only to its own route group
