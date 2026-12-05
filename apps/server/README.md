@@ -41,6 +41,42 @@ Run these from `apps/server/`.
 
 Stop the server with `Ctrl+C` (`SIGINT`) or `SIGTERM`. It stops accepting connections and waits up to 10 seconds for in-flight requests.
 
+## Database setup (skills feature)
+
+The `skills` feature stores data in PostgreSQL. It is not wired into `app` yet and registers no routes. Run these from `apps/server/`.
+
+1. Install the tools (both need Go; make sure `$(go env GOPATH)/bin` is on your `PATH`):
+
+   ```sh
+   go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest
+   go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
+   ```
+
+   Docker is also required for the dev database.
+
+2. Set `DATABASE_URL`. `.env.example` has a value for the local dev database. The Makefile reads `.env` and keeps a `DATABASE_URL` already set in your shell.
+
+   ```sh
+   cp .env.example .env
+   ```
+
+3. Start the dev database: `make db-up` (stop it with `make db-down`).
+4. Apply migrations: `make migrate-up` (`make migrate-down` reverts the last one; `make migrate-create name=<name>` adds a new one).
+5. Generate the query code: `make sqlc`. Run it again after editing `features/skills/queries/*.sql` or a migration.
+
+### Recovering from a dirty migration
+
+If a migration fails partway, `migrate` marks the database as dirty and refuses to run. Fix the cause (by hand in the database or in the migration file), then set the version to the last migration that fully applied and retry:
+
+```sh
+migrate -path features/skills/migrations -database "$DATABASE_URL" force <version>
+make migrate-up
+```
+
+### Limitation: migrations are per feature
+
+`make migrate-*` points at `features/skills/migrations` only. Migrations from another feature that adds a database would not run with these targets. Adding a second feature with migrations means either extending the Makefile with a path per feature or merging the directories. Each feature would also need its own `migrate` version table, because feature directories share one database.
+
 ## Calling the status endpoint
 
 Start the server with `make run`, then in another terminal:

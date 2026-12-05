@@ -1,0 +1,20 @@
+-- name: CreateSkill :one
+INSERT INTO skills (name, parent_id) VALUES ($1, $2) RETURNING *;
+
+-- name: GetSkill :one
+SELECT * FROM skills WHERE id = $1;
+
+-- name: ListRootSkills :many
+SELECT * FROM skills WHERE parent_id IS NULL ORDER BY name;
+
+-- name: ListAllSkills :many
+SELECT * FROM skills ORDER BY name, id;
+
+-- name: ListChildSkills :many
+SELECT * FROM skills WHERE parent_id = $1 ORDER BY name;
+
+-- name: UpdateSkill :one
+UPDATE skills SET name = $2, parent_id = $3 WHERE id = $1 RETURNING *;
+
+-- name: DeleteSkill :execrows
+DELETE FROM skills WHERE id = $1;

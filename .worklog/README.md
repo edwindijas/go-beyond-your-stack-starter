@@ -52,10 +52,24 @@ The first command should list the commits for that decision. The second should s
 - **Choice:** Feature based design, ignore testing. Won't allow
 - **Why:** Modular setup allows me to read smaller chunks of code, allow me to absorb a new language quickly
 - **Agent's role:** I asked it to generate a spec, design and run tasks. It didn't run first time. So I worked with it, to make it work
-- **Commits:** short hashes of the commits tagged `Decision: D1`, filled in as you go
 - **Looking back:** Ignoring test is a huge shortcoming as dependency changes. 
 
 ---
+
+### D2. Add Postgres and skills table
+
+- **When:** day 2
+- **Area:** Architecture, Data, Tooling
+- **Context:** Needed a reliable and maintainable way to manage application data in the Go backend, including database connections, schema changes, query execution and initial data. The solution needed to fit the feature-based architecture while keeping database operations organised and testable.
+Options considered:
+
+- **Choice:** GORM ORM for managing database models, relationships and queries. Raw SQL with pgx for database operations.
+- **Options considered:** Feature based design | simple routes | Testing
+- **Choice:** Feature based design, ignore testing. Won't allow
+- **Why:** PostgreSQL as the database, pgx/pgxpool for connections, sqlc for generating type-safe Go query code, and golang-migrate for version-controlled schema migrations. Seeds are organised within their respective feature folders, with a central seeder responsible for executing them.
+- **Agent's role:** Asked the coding agent to initialise the PostgreSQL integration, configure database connectivity, migrations and seeding. Reviewed the proposed database tooling, chose sqlc over GORM, and directed the agent to organise seeds within individual feature folders rather than maintaining a central seed-data directory.
+- **Looking back:** I would keep the same approach. It provides a good balance between explicit database control and maintainable Go code.
+
 
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

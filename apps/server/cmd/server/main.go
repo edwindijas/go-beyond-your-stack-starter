@@ -21,7 +21,7 @@ func run() int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	a, err := app.New()
+	a, err := app.New(ctx)
 	if err != nil {
 		log.Printf("failed to initialise app: %v", err)
 		return 1
