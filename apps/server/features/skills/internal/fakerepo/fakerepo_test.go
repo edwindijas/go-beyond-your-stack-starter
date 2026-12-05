@@ -15,7 +15,7 @@ func TestFakeRepoRules(t *testing.T) {
 
 	b, _ := r.Create(ctx, "b", nil)
 	a, _ := r.Create(ctx, "a", nil)
-	child, err := r.Create(ctx, "a", &b.ID)
+	child, err := r.Create(ctx, "c", &b.ID)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -38,7 +38,7 @@ func TestFakeRepoRules(t *testing.T) {
 	}
 
 	all, _ := r.ListAll(ctx)
-	if len(all) != 3 || all[0].ID != a.ID || all[1].ID != child.ID || all[2].ID != b.ID {
+	if len(all) != 3 || all[0].ID != a.ID || all[1].ID != b.ID || all[2].ID != child.ID {
 		t.Fatalf("unexpected order: %+v", all)
 	}
 	if empty, _ := fakerepo.New().ListAll(ctx); empty == nil {

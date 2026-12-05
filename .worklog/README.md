@@ -72,4 +72,17 @@ Options considered:
 
 
 
+### D3. Seed skills from skills.json with globally unique names
+
+- **When:** day 2
+- **Area:** Data, Tooling
+- **Context:** Needed initial skills data from the root `skills.json` (100 entries, children sometimes listed before parents) without running the SQL generated ids into conflict.
+- **Options considered:** Insert the file ids | let SQL generate ids and resolve parents by name | per-parent unique names with a lookup by name and parent
+- **Choice:** SQL-generated ids, parent resolved by name through the repository, skill names globally unique (migration 000002), inserts use `ON CONFLICT (name) DO NOTHING`, one transaction, run by `make seed` (`cmd/seed`) which calls each feature's seeder.
+- **Why:** A global unique name makes the parent lookup unambiguous and the seed safe to re-run.
+- **Agent's role:** Proposed the plan and wrote the spec (`.kiro/specs/skills-seeds`); I chose the command location, the unique-name rule and the file path constant.
+- **Looking back:** Making names global changes API behavior (same name under two parents is now a 409).
+
+---
+
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

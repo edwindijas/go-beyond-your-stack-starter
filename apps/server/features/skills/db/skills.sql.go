@@ -33,6 +33,30 @@ func (q *Queries) CreateSkill(ctx context.Context, arg CreateSkillParams) (Skill
 	return i, err
 }
 
+const createSkillIfNotExists = `-- name: CreateSkillIfNotExists :one
+INSERT INTO skills (name, parent_id) VALUES ($1, $2)
+ON CONFLICT (name) DO NOTHING
+RETURNING id, name, parent_id, created_at, updated_at
+`
+
+type CreateSkillIfNotExistsParams struct {
+	Name     string      `json:"name"`
+	ParentID pgtype.Int8 `json:"parent_id"`
+}
+
+func (q *Queries) CreateSkillIfNotExists(ctx context.Context, arg CreateSkillIfNotExistsParams) (Skill, error) {
+	row := q.db.QueryRow(ctx, createSkillIfNotExists, arg.Name, arg.ParentID)
+	var i Skill
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.ParentID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const deleteSkill = `-- name: DeleteSkill :execrows
 DELETE FROM skills WHERE id = $1
 `
@@ -51,6 +75,23 @@ SELECT id, name, parent_id, created_at, updated_at FROM skills WHERE id = $1
 
 func (q *Queries) GetSkill(ctx context.Context, id int64) (Skill, error) {
 	row := q.db.QueryRow(ctx, getSkill, id)
+	var i Skill
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.ParentID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
+const getSkillByName = `-- name: GetSkillByName :one
+SELECT id, name, parent_id, created_at, updated_at FROM skills WHERE name = $1
+`
+
+func (q *Queries) GetSkillByName(ctx context.Context, name string) (Skill, error) {
+	row := q.db.QueryRow(ctx, getSkillByName, name)
 	var i Skill
 	err := row.Scan(
 		&i.ID,

@@ -1,6 +1,6 @@
 // Package fakerepo provides an in-memory repositories.SkillsRepository for
 // tests that must run without Postgres. It enforces the same rules as the
-// database (unique sibling names, parent existence, no self-parent, no delete
+// database (globally unique names, parent existence, no self-parent, no delete
 // with children), lets tests script an error per method, and records calls.
 // It depends only on the skills repositories package.
 package fakerepo
@@ -18,6 +18,8 @@ import (
 const (
 	MethodCreate       = "Create"
 	MethodGetByID      = "GetByID"
+	MethodGetByName    = "GetByName"
+	MethodCreateIfNew  = "CreateIfNotExists"
 	MethodListAll      = "ListAll"
 	MethodListRoots    = "ListRoots"
 	MethodListChildren = "ListChildren"
@@ -105,6 +107,41 @@ func (r *Repo) Create(_ context.Context, name string, parentID *int64) (reposito
 	r.nextID++
 	r.skills[s.ID] = s
 	return clone(s), nil
+}
+
+func (r *Repo) GetByName(_ context.Context, name string) (repositories.Skill, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if err := r.begin(Call{Method: MethodGetByName, Name: name}); err != nil {
+		return repositories.Skill{}, err
+	}
+	for _, s := range r.skills {
+		if s.Name == name {
+			return clone(s), nil
+		}
+	}
+	return repositories.Skill{}, repositories.ErrNotFound
+}
+
+func (r *Repo) CreateIfNotExists(_ context.Context, name string, parentID *int64) (repositories.Skill, bool, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if err := r.begin(Call{Method: MethodCreateIfNew, Name: name, ParentID: copyID(parentID)}); err != nil {
+		return repositories.Skill{}, false, err
+	}
+	for _, s := range r.skills {
+		if s.Name == name {
+			return clone(s), false, nil
+		}
+	}
+	if err := r.validate(0, name, parentID); err != nil {
+		return repositories.Skill{}, false, err
+	}
+	now := time.Now().UTC()
+	s := repositories.Skill{ID: r.nextID, Name: name, ParentID: copyID(parentID), CreatedAt: now, UpdatedAt: now}
+	r.nextID++
+	r.skills[s.ID] = s
+	return clone(s), true, nil
 }
 
 func (r *Repo) GetByID(_ context.Context, id int64) (repositories.Skill, error) {
@@ -200,9 +237,7 @@ func (r *Repo) validate(id int64, name string, parentID *int64) error {
 		if s.ID == id || s.Name != name {
 			continue
 		}
-		if sameParent(s.ParentID, parentID) {
-			return repositories.ErrDuplicateName
-		}
+		return repositories.ErrDuplicateName
 	}
 	return nil
 }
@@ -222,13 +257,6 @@ func (r *Repo) list(keep func(repositories.Skill) bool) []repositories.Skill {
 		return out[i].ID < out[j].ID
 	})
 	return out
-}
-
-func sameParent(a, b *int64) bool {
-	if a == nil || b == nil {
-		return a == nil && b == nil
-	}
-	return *a == *b
 }
 
 func copyID(p *int64) *int64 {

@@ -35,6 +35,7 @@ Run these from `apps/server/`.
 | Target       | What it does |
 |--------------|--------------|
 | `make run`   | Runs the server with `go run ./cmd/server`. |
+| `make seed`  | Seeds initial data (`go run ./cmd/seed`): loads the repository-root `skills.json` into `skills`. Safe to re-run; existing names are skipped. Run it from `apps/server` after `make migrate-up`. |
 | `make build` | Compiles the binary to `bin/server`. |
 | `make test`  | Runs all tests with `go test ./...`. |
 | `make lint`  | Fails if `gofmt -l .` lists any file, then runs `go vet ./...`. |

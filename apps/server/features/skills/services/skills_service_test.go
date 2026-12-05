@@ -39,7 +39,7 @@ func TestServiceMapsRepositoryErrors(t *testing.T) {
 		sentinel error
 	}{
 		{"not found", repositories.ErrNotFound, http.StatusNotFound, "Skill not found", repositories.ErrNotFound},
-		{"duplicate name", repositories.ErrDuplicateName, http.StatusConflict, "A skill with this name already exists under this parent", repositories.ErrDuplicateName},
+		{"duplicate name", repositories.ErrDuplicateName, http.StatusConflict, "A skill with this name already exists", repositories.ErrDuplicateName},
 		{"has children", repositories.ErrHasChildren, http.StatusConflict, "Skill has child skills", repositories.ErrHasChildren},
 		{"parent not found", repositories.ErrParentNotFound, http.StatusUnprocessableEntity, "Parent skill not found", repositories.ErrParentNotFound},
 		{"invalid hierarchy", repositories.ErrInvalidHierarchy, http.StatusUnprocessableEntity, "A skill cannot be its own parent", repositories.ErrInvalidHierarchy},

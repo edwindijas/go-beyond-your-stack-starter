@@ -24,7 +24,7 @@ type Skill struct {
 
 var (
 	ErrNotFound         = errors.New("skill not found")
-	ErrDuplicateName    = errors.New("skill name already exists under this parent")
+	ErrDuplicateName    = errors.New("skill name already exists")
 	ErrParentNotFound   = errors.New("parent skill not found")
 	ErrHasChildren      = errors.New("skill has child skills")
 	ErrInvalidHierarchy = errors.New("skill cannot be its own parent")
@@ -33,7 +33,12 @@ var (
 // SkillsRepository provides persistence operations for skills.
 type SkillsRepository interface {
 	Create(ctx context.Context, name string, parentID *int64) (Skill, error)
+	// CreateIfNotExists inserts a skill unless one with the same name exists.
+	// created reports whether a row was inserted; when false, the returned
+	// Skill is the existing row with that name.
+	CreateIfNotExists(ctx context.Context, name string, parentID *int64) (skill Skill, created bool, err error)
 	GetByID(ctx context.Context, id int64) (Skill, error)
+	GetByName(ctx context.Context, name string) (Skill, error)
 	ListAll(ctx context.Context) ([]Skill, error)
 	ListRoots(ctx context.Context) ([]Skill, error)
 	ListChildren(ctx context.Context, parentID int64) ([]Skill, error)
@@ -53,6 +58,8 @@ func NewSkillsRepository(conn skillsdb.DBTX) SkillsRepository {
 const (
 	opCreate       = "create skill"
 	opGet          = "get skill"
+	opGetByName    = "get skill by name"
+	opCreateIfNew  = "create skill if not exists"
 	opListAll      = "list all skills"
 	opListRoots    = "list root skills"
 	opListChildren = "list child skills"
@@ -64,6 +71,30 @@ func (r *skillsRepository) Create(ctx context.Context, name string, parentID *in
 	row, err := r.q.CreateSkill(ctx, skillsdb.CreateSkillParams{Name: name, ParentID: toPgInt8(parentID)})
 	if err != nil {
 		return Skill{}, mapError(opCreate, err)
+	}
+	return toSkill(row), nil
+}
+
+func (r *skillsRepository) CreateIfNotExists(ctx context.Context, name string, parentID *int64) (Skill, bool, error) {
+	row, err := r.q.CreateSkillIfNotExists(ctx, skillsdb.CreateSkillIfNotExistsParams{Name: name, ParentID: toPgInt8(parentID)})
+	if err == nil {
+		return toSkill(row), true, nil
+	}
+	if !errors.Is(err, pgx.ErrNoRows) {
+		return Skill{}, false, mapError(opCreateIfNew, err)
+	}
+	// ON CONFLICT DO NOTHING returned no row: the name already exists.
+	existing, err := r.q.GetSkillByName(ctx, name)
+	if err != nil {
+		return Skill{}, false, mapError(opCreateIfNew, err)
+	}
+	return toSkill(existing), false, nil
+}
+
+func (r *skillsRepository) GetByName(ctx context.Context, name string) (Skill, error) {
+	row, err := r.q.GetSkillByName(ctx, name)
+	if err != nil {
+		return Skill{}, mapError(opGetByName, err)
 	}
 	return toSkill(row), nil
 }
@@ -125,10 +156,9 @@ const (
 	pgRestrictViolation = "23001"
 	pgCheckViolation    = "23514"
 
-	constraintNameParentUnique = "skills_name_parent_uidx"
-	constraintNameRootUnique   = "skills_name_root_uidx"
-	constraintParentFK         = "skills_parent_id_fkey"
-	constraintNoSelfParent     = "skills_no_self_parent"
+	constraintNameUnique   = "skills_name_key"
+	constraintParentFK     = "skills_parent_id_fkey"
+	constraintNoSelfParent = "skills_no_self_parent"
 )
 
 // mapError converts pgx/Postgres errors into repository sentinel errors.
@@ -146,7 +176,7 @@ func mapError(op string, err error) error {
 	if errors.As(err, &pgErr) {
 		switch pgErr.Code {
 		case pgUniqueViolation:
-			if pgErr.ConstraintName == constraintNameParentUnique || pgErr.ConstraintName == constraintNameRootUnique {
+			if pgErr.ConstraintName == constraintNameUnique {
 				return ErrDuplicateName
 			}
 		case pgFKViolation:

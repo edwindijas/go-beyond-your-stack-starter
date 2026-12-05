@@ -6,12 +6,14 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"sort"
 	"testing"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-const migrationFile = "000001_create_skills_table.up.sql"
+// migrationsGlob matches the up migrations, applied in lexical (version) order.
+const migrationsGlob = "*.up.sql"
 
 // New returns a pool connected to TEST_DATABASE_URL (falling back to
 // DATABASE_URL) with the skills schema freshly applied. The test is skipped
@@ -31,12 +33,14 @@ func New(t *testing.T) *pgxpool.Pool {
 	if !ok {
 		t.Fatal("testdb: cannot determine source file location")
 	}
-	// testdb.go lives in features/skills/internal/testdb.
-	path := filepath.Join(filepath.Dir(thisFile), "..", "..", "migrations", migrationFile)
-	upSQL, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatalf("testdb: read migration: %v", err)
+	// testdb.go lives in features/skills/internal/testdb; migrations live in
+	// apps/server/migrations.
+	dir := filepath.Join(filepath.Dir(thisFile), "..", "..", "..", "..", "migrations")
+	files, err := filepath.Glob(filepath.Join(dir, migrationsGlob))
+	if err != nil || len(files) == 0 {
+		t.Fatalf("testdb: no migrations found in %s: %v", dir, err)
 	}
+	sort.Strings(files)
 
 	ctx := context.Background()
 	pool, err := pgxpool.New(ctx, url)
@@ -56,9 +60,16 @@ func New(t *testing.T) *pgxpool.Pool {
 		pool.Close()
 		t.Fatalf("testdb: reset schema: %v", err)
 	}
-	if _, err := pool.Exec(ctx, string(upSQL)); err != nil {
-		pool.Close()
-		t.Fatalf("testdb: apply migration: %v", err)
+	for _, f := range files {
+		upSQL, err := os.ReadFile(f)
+		if err != nil {
+			pool.Close()
+			t.Fatalf("testdb: read migration: %v", err)
+		}
+		if _, err := pool.Exec(ctx, string(upSQL)); err != nil {
+			pool.Close()
+			t.Fatalf("testdb: apply migration %s: %v", filepath.Base(f), err)
+		}
 	}
 
 	t.Cleanup(func() {

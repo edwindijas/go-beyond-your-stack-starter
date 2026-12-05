@@ -203,22 +203,68 @@ func TestSkillsRepository_ErrDuplicateName(t *testing.T) {
 
 	p := mustCreate(t, r, "Parent", nil)
 	mustCreate(t, r, "Dup", nil)
-	mustCreate(t, r, "Dup", &p.ID)
 
 	if _, err := r.Create(ctx, "Dup", nil); !errors.Is(err, repositories.ErrDuplicateName) {
 		t.Errorf("create duplicate root = %v, want ErrDuplicateName", err)
 	}
 	if _, err := r.Create(ctx, "Dup", &p.ID); !errors.Is(err, repositories.ErrDuplicateName) {
-		t.Errorf("create duplicate sibling = %v, want ErrDuplicateName", err)
+		t.Errorf("create duplicate under other parent = %v, want ErrDuplicateName", err)
 	}
 
-	otherRoot := mustCreate(t, r, "Other", nil)
-	if _, err := r.Update(ctx, otherRoot.ID, "Dup", nil); !errors.Is(err, repositories.ErrDuplicateName) {
-		t.Errorf("update to duplicate root name = %v, want ErrDuplicateName", err)
+	child := mustCreate(t, r, "Child", &p.ID)
+	if _, err := r.Update(ctx, child.ID, "Dup", &p.ID); !errors.Is(err, repositories.ErrDuplicateName) {
+		t.Errorf("update to duplicate name = %v, want ErrDuplicateName", err)
 	}
-	sibling := mustCreate(t, r, "Sibling", &p.ID)
-	if _, err := r.Update(ctx, sibling.ID, "Dup", &p.ID); !errors.Is(err, repositories.ErrDuplicateName) {
-		t.Errorf("update to duplicate sibling name = %v, want ErrDuplicateName", err)
+}
+
+func TestSkillsRepository_GetByName(t *testing.T) {
+	r := newRepo(t)
+	ctx := context.Background()
+
+	created := mustCreate(t, r, "Programming", nil)
+	got, err := r.GetByName(ctx, "Programming")
+	if err != nil {
+		t.Fatalf("get by name: %v", err)
+	}
+	if got.ID != created.ID {
+		t.Fatalf("got %+v, want %+v", got, created)
+	}
+	if _, err := r.GetByName(ctx, "Missing"); !errors.Is(err, repositories.ErrNotFound) {
+		t.Fatalf("get missing = %v, want ErrNotFound", err)
+	}
+}
+
+func TestSkillsRepository_CreateIfNotExists(t *testing.T) {
+	r := newRepo(t)
+	ctx := context.Background()
+
+	first, created, err := r.CreateIfNotExists(ctx, "Go", nil)
+	if err != nil || !created {
+		t.Fatalf("first call = %+v, created=%v, err=%v; want created", first, created, err)
+	}
+	parent := mustCreate(t, r, "Other", nil)
+
+	// Same name again (even with a different parent) is skipped and the
+	// existing row is returned unchanged.
+	second, created, err := r.CreateIfNotExists(ctx, "Go", &parent.ID)
+	if err != nil || created {
+		t.Fatalf("second call created=%v, err=%v; want skipped", created, err)
+	}
+	if second.ID != first.ID || second.ParentID != nil {
+		t.Fatalf("second = %+v, want existing %+v", second, first)
+	}
+
+	all, err := r.ListAll(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(all) != 2 {
+		t.Fatalf("rows = %v, want 2", names(all))
+	}
+
+	missing := int64(999999)
+	if _, _, err := r.CreateIfNotExists(ctx, "Orphan", &missing); !errors.Is(err, repositories.ErrParentNotFound) {
+		t.Fatalf("missing parent = %v, want ErrParentNotFound", err)
 	}
 }
 
@@ -268,22 +314,20 @@ func TestSkillsRepository_ErrInvalidHierarchy(t *testing.T) {
 	}
 }
 
-func TestSkillsRepository_ListAllOrderedByNameThenID(t *testing.T) {
+func TestSkillsRepository_ListAllOrderedByName(t *testing.T) {
 	r := newRepo(t)
 	ctx := context.Background()
 
 	zeta := mustCreate(t, r, "Zeta", nil)
 	alpha := mustCreate(t, r, "Alpha", nil)
-	dup1 := mustCreate(t, r, "Dup", &zeta.ID)  // same name under different parents:
-	dup2 := mustCreate(t, r, "Dup", &alpha.ID) // ordered by id
-	leaf := mustCreate(t, r, "Leaf", &dup1.ID)
+	mid := mustCreate(t, r, "Mid", &zeta.ID)
+	leaf := mustCreate(t, r, "Leaf", &mid.ID)
 
 	all, err := r.ListAll(ctx)
 	if err != nil {
 		t.Fatalf("list all: %v", err)
 	}
-
-	want := []int64{alpha.ID, dup1.ID, dup2.ID, leaf.ID, zeta.ID}
+	want := []int64{alpha.ID, leaf.ID, mid.ID, zeta.ID}
 	if len(all) != len(want) {
 		t.Fatalf("got %d skills %v, want %d", len(all), names(all), len(want))
 	}
@@ -291,9 +335,6 @@ func TestSkillsRepository_ListAllOrderedByNameThenID(t *testing.T) {
 		if all[i].ID != id {
 			t.Fatalf("position %d: got id %d (%s), want id %d; full result %v", i, all[i].ID, all[i].Name, id, names(all))
 		}
-	}
-	if dup1.ID >= dup2.ID {
-		t.Fatalf("test setup: expected dup1.ID < dup2.ID, got %d, %d", dup1.ID, dup2.ID)
 	}
 }
 

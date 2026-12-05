@@ -12,7 +12,7 @@ DATABASE_URL := $(ENV_DATABASE_URL)
 endif
 export
 
-.PHONY: run build test lint db-up db-down migrate-up migrate-down migrate-create sqlc
+.PHONY: run build test lint db-up db-down migrate-up migrate-down migrate-create sqlc seed
 
 db-up:
 	docker compose up -d postgres
@@ -22,6 +22,9 @@ db-down:
 
 run:
 	go run ./cmd/server
+
+seed:
+	go run ./cmd/seed
 
 build:
 	mkdir -p $(BIN_DIR)

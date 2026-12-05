@@ -18,3 +18,11 @@ UPDATE skills SET name = $2, parent_id = $3 WHERE id = $1 RETURNING *;
 
 -- name: DeleteSkill :execrows
 DELETE FROM skills WHERE id = $1;
+
+-- name: GetSkillByName :one
+SELECT * FROM skills WHERE name = $1;
+
+-- name: CreateSkillIfNotExists :one
+INSERT INTO skills (name, parent_id) VALUES ($1, $2)
+ON CONFLICT (name) DO NOTHING
+RETURNING *;

@@ -31,6 +31,23 @@ func (f *fakeSkillsRepo) Create(_ context.Context, name string, parentID *int64)
 	return s, nil
 }
 
+func (f *fakeSkillsRepo) CreateIfNotExists(ctx context.Context, name string, parentID *int64) (skillsrepo.Skill, bool, error) {
+	if s, err := f.GetByName(ctx, name); err == nil {
+		return s, false, nil
+	}
+	s, err := f.Create(ctx, name, parentID)
+	return s, err == nil, err
+}
+
+func (f *fakeSkillsRepo) GetByName(_ context.Context, name string) (skillsrepo.Skill, error) {
+	for _, s := range f.skills {
+		if s.Name == name {
+			return s, nil
+		}
+	}
+	return skillsrepo.Skill{}, skillsrepo.ErrNotFound
+}
+
 func (f *fakeSkillsRepo) GetByID(_ context.Context, id int64) (skillsrepo.Skill, error) {
 	for _, s := range f.skills {
 		if s.ID == id {

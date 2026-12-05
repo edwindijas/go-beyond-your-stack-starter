@@ -23,16 +23,14 @@ func TestMapError(t *testing.T) {
 		{"no rows on get", opGet, pgx.ErrNoRows, ErrNotFound},
 		{"no rows on update", opUpdate, pgx.ErrNoRows, ErrNotFound},
 		{"wrapped no rows", opGet, fmt.Errorf("scan: %w", pgx.ErrNoRows), ErrNotFound},
-		{"unique parent constraint on create", opCreate, pg(pgUniqueViolation, constraintNameParentUnique), ErrDuplicateName},
-		{"unique root constraint on create", opCreate, pg(pgUniqueViolation, constraintNameRootUnique), ErrDuplicateName},
-		{"unique parent constraint on update", opUpdate, pg(pgUniqueViolation, constraintNameParentUnique), ErrDuplicateName},
-		{"unique root constraint on update", opUpdate, pg(pgUniqueViolation, constraintNameRootUnique), ErrDuplicateName},
+		{"unique name constraint on create", opCreate, pg(pgUniqueViolation, constraintNameUnique), ErrDuplicateName},
+		{"unique name constraint on update", opUpdate, pg(pgUniqueViolation, constraintNameUnique), ErrDuplicateName},
 		{"fk violation on create", opCreate, pg(pgFKViolation, constraintParentFK), ErrParentNotFound},
 		{"fk violation on update", opUpdate, pg(pgFKViolation, constraintParentFK), ErrParentNotFound},
 		{"fk violation on delete", opDelete, pg(pgFKViolation, constraintParentFK), ErrHasChildren},
 		{"restrict violation on delete", opDelete, pg(pgRestrictViolation, constraintParentFK), ErrHasChildren},
 		{"check violation no self parent", opUpdate, pg(pgCheckViolation, constraintNoSelfParent), ErrInvalidHierarchy},
-		{"wrapped pg error", opCreate, fmt.Errorf("exec: %w", pg(pgUniqueViolation, constraintNameRootUnique)), ErrDuplicateName},
+		{"wrapped pg error", opCreate, fmt.Errorf("exec: %w", pg(pgUniqueViolation, constraintNameUnique)), ErrDuplicateName},
 	}
 
 	for _, tt := range tests {

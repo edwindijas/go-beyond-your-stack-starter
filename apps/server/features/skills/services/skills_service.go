@@ -108,7 +108,7 @@ func mapRepoErr(op string, err error) error {
 	case errors.Is(err, repositories.ErrNotFound):
 		return apperrors.New(http.StatusNotFound, "Skill not found", err)
 	case errors.Is(err, repositories.ErrDuplicateName):
-		return apperrors.New(http.StatusConflict, "A skill with this name already exists under this parent", err)
+		return apperrors.New(http.StatusConflict, "A skill with this name already exists", err)
 	case errors.Is(err, repositories.ErrHasChildren):
 		return apperrors.New(http.StatusConflict, "Skill has child skills", err)
 	case errors.Is(err, repositories.ErrParentNotFound):

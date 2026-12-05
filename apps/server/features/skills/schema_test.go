@@ -15,7 +15,7 @@ import (
 
 func readMigration(t *testing.T, name string) string {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("migrations", name))
+	b, err := os.ReadFile(filepath.Join("..", "..", "migrations", name))
 	if err != nil {
 		t.Fatalf("read %s: %v", name, err)
 	}
@@ -51,8 +51,8 @@ func tableExists(ctx context.Context, t *testing.T, pool *pgxpool.Pool) bool {
 func TestMigrationUpDownUp(t *testing.T) {
 	pool := testdb.New(t)
 	ctx := context.Background()
-	up := readMigration(t, "000001_create_skills_table.up.sql")
-	down := readMigration(t, "000001_create_skills_table.down.sql")
+	up := readMigration(t, "000001_create_skills_table.up.sql") + readMigration(t, "000002_skills_unique_name.up.sql")
+	down := readMigration(t, "000002_skills_unique_name.down.sql") + readMigration(t, "000001_create_skills_table.down.sql")
 
 	if !tableExists(ctx, t, pool) {
 		t.Fatal("skills table missing after up")
@@ -122,7 +122,7 @@ func TestConstraints(t *testing.T) {
 		_, err := pool.Exec(ctx, "UPDATE skills SET parent_id=id WHERE id=$1", child)
 		requireCode(t, err, "23514")
 	})
-	t.Run("duplicate sibling rejected", func(t *testing.T) {
+	t.Run("duplicate name under same parent rejected", func(t *testing.T) {
 		_, err := insert(ctx, pool, "Go", root)
 		requireCode(t, err, "23505")
 	})
@@ -134,17 +134,15 @@ func TestConstraints(t *testing.T) {
 		_, err := pool.Exec(ctx, "DELETE FROM skills WHERE id=$1", root)
 		requireCode(t, err, "23001") // restrict_violation
 	})
-	t.Run("same name under different parents allowed", func(t *testing.T) {
+	t.Run("same name under different parents rejected", func(t *testing.T) {
 		other, err := insert(ctx, pool, "Tools", nil)
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := insert(ctx, pool, "Go", other); err != nil {
-			t.Fatalf("same name under different parent rejected: %v", err)
-		}
-		// Same name as a root is also fine under a parent.
-		if _, err := insert(ctx, pool, "Languages", other); err != nil {
-			t.Fatalf("root name under parent rejected: %v", err)
-		}
+		_, err = insert(ctx, pool, "Go", other)
+		requireCode(t, err, "23505")
+		// A root name is also taken when used under a parent.
+		_, err = insert(ctx, pool, "Languages", other)
+		requireCode(t, err, "23505")
 	})
 }
