@@ -1,0 +1,12 @@
+{
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <memory>\n\nint main() {\n    auto first = std::make_unique<int>(7);       // first owns the integer\n    auto second = std::move(first);              // ownership moves to second\n    std::cout << (first == nullptr) << \" \" << *second << \"\\n\";   // 1 7\n}   // second goes out of scope and frees the integer exactly once",
+    "description": "A unique_ptr has exactly one owner and moving it transfers ownership, so the memory is freed exactly once. The compiler does not stop use after a move, unlike Rust."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc consume(ch chan []int) {\n\tdata := <-ch                    // receiver now owns the slice by convention\n\tfmt.Println(len(data))\n}\n\nfunc main() {\n\tch := make(chan []int)\n\tgo consume(ch)\n\tch <- []int{1, 2, 3}            // by convention the sender stops using it after the send\n\tselect {}\n}",
+    "description": "Go has no ownership rules in the type system. Handing a value over a channel and agreeing not to use it afterwards is a convention only."
+  }
+}

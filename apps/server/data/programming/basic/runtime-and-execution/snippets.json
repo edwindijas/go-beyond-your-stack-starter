@@ -1,0 +1,52 @@
+{
+  "nodejs": {
+    "language": "nodejs",
+    "code": "console.log(\"finishing\");\nprocess.exit(3);",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it. In a browser JavaScript has no process to end, so this uses the Node.js process object."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sys\n\nprint(\"finishing\")\nsys.exit(3)",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it. sys.exit raises SystemExit, which can be caught, and the interpreter then exits with the status."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"finishing\");\n        System.exit(3);\n    }\n}",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it. System.exit stops the whole JVM, including every other thread."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(\"finishing\");\nEnvironment.Exit(3);",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <cstdlib>\n#include <iostream>\n\nint main() {\n    std::cout << \"finishing\\n\";\n    std::exit(3);\n    return 0;\n}",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tfmt.Println(\"finishing\")\n\tos.Exit(3)\n}",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it. Deferred functions do not run after os.Exit."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlin.system.exitProcess\n\nfun main() {\n    println(\"finishing\")\n    exitProcess(3)\n}",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  print('finishing');\n  exit(3);\n}",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho \"finishing\\n\";\nexit(3);",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho \"finishing\"\nexit 3",
+    "description": "Prints a message and then ends the running program with exit status 3, which the operating system hands back to whatever started it. The status of the last command is available to the caller and in $?."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let score = 10;\nscore = 15;\nconsole.log(score);",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let score: number = 10;\nscore = 15;\nconsole.log(score);",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it."
+  },
+  "python": {
+    "language": "python",
+    "code": "score = 10\nscore = 15\nprint(score)",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it. Python has no declaration keyword; assigning to a name creates the variable."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int score = 10;\n        score = 15;\n        System.out.println(score);\n    }\n}",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint score = 10;\nscore = 15;\nConsole.WriteLine(score);",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int score = 10;\n    score = 15;\n    std::cout << score << '\\n';\n    return 0;\n}",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tscore := 10\n\tscore = 15\n\tfmt.Println(score)\n}",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it. The := form declares and infers the type, and the later = only assigns."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var score = 10\n    score = 15\n    println(score)\n}",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var score = 10;\n  score = 15;\n  print(score);\n}",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$score = 10;\n$score = 15;\necho $score, \"\\n\";",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it. PHP variable names start with a dollar sign."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nscore=10\nscore=15\necho \"$score\"",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it. Bash variables hold strings, and assignment has no spaces around the equals sign."
+  },
+  "css": {
+    "language": "css",
+    "code": ":root {\n  --score: \"10\";\n}\n\n.result {\n  --score: \"15\";\n}\n\n.result::after {\n  content: var(--score);\n}",
+    "description": "Stores the value 10 in a variable named score, replaces it with 15 and prints it. A custom property is the nearest counterpart; the .result rule overrides the value through the cascade instead of reassigning it."
+  }
+}

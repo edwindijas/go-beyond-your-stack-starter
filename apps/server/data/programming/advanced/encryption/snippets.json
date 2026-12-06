@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "# Requires: pip install cryptography\nfrom cryptography.fernet import Fernet\n\nkey = Fernet.generate_key()\nf = Fernet(key)\ntoken = f.encrypt(b\"meet at noon\")\nprint(f.decrypt(token))",
+    "description": "Symmetric encryption turns plaintext into an unreadable token that only the same key can decrypt."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { randomBytes, createCipheriv, createDecipheriv } = require(\"node:crypto\");\n\nconst key = randomBytes(32);\nconst iv = randomBytes(12);\nconst cipher = createCipheriv(\"aes-256-gcm\", key, iv);\nconst data = Buffer.concat([cipher.update(\"meet at noon\", \"utf8\"), cipher.final()]);\nconst tag = cipher.getAuthTag();\n\nconst decipher = createDecipheriv(\"aes-256-gcm\", key, iv);\ndecipher.setAuthTag(tag);\nconsole.log(Buffer.concat([decipher.update(data), decipher.final()]).toString());",
+    "description": "AES-GCM encrypts with a random key and nonce and the auth tag detects tampering on decryption."
+  },
+  "java": {
+    "language": "java",
+    "code": "import javax.crypto.Cipher;\nimport javax.crypto.KeyGenerator;\nimport javax.crypto.SecretKey;\nimport javax.crypto.spec.GCMParameterSpec;\nimport java.security.SecureRandom;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        KeyGenerator kg = KeyGenerator.getInstance(\"AES\");\n        kg.init(256);\n        SecretKey key = kg.generateKey();\n        byte[] iv = new byte[12];\n        new SecureRandom().nextBytes(iv);\n\n        Cipher enc = Cipher.getInstance(\"AES/GCM/NoPadding\");\n        enc.init(Cipher.ENCRYPT_MODE, key, new GCMParameterSpec(128, iv));\n        byte[] sealed = enc.doFinal(\"meet at noon\".getBytes());\n\n        Cipher dec = Cipher.getInstance(\"AES/GCM/NoPadding\");\n        dec.init(Cipher.DECRYPT_MODE, key, new GCMParameterSpec(128, iv));\n        System.out.println(new String(dec.doFinal(sealed)));\n    }\n}",
+    "description": "AES-GCM encrypts with a random key and nonce and decryption fails if the data was altered."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/aes\"\n\t\"crypto/cipher\"\n\t\"crypto/rand\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tkey := make([]byte, 32)\n\trand.Read(key)\n\tblock, _ := aes.NewCipher(key)\n\tgcm, _ := cipher.NewGCM(block)\n\tnonce := make([]byte, gcm.NonceSize())\n\trand.Read(nonce)\n\n\tsealed := gcm.Seal(nil, nonce, []byte(\"meet at noon\"), nil)\n\tplain, _ := gcm.Open(nil, nonce, sealed, nil)\n\tfmt.Println(string(plain))\n}",
+    "description": "AES-GCM encrypts with a random key and nonce and Open fails if the data was altered."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"meet at noon\" | openssl enc -aes-256-cbc -pbkdf2 -pass pass:demo-only -out /tmp/msg.enc\nopenssl enc -d -aes-256-cbc -pbkdf2 -pass pass:demo-only -in /tmp/msg.enc\nrm /tmp/msg.enc",
+    "description": "The openssl tool encrypts and decrypts with a passphrase. The demo passphrase is a placeholder, never hard-code real ones."
+  }
+}

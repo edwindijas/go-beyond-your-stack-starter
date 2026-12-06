@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import logging\n\nlogging.basicConfig(level=logging.INFO, format=\"%(asctime)s %(levelname)s %(message)s\")\nlog = logging.getLogger(\"orders\")\n\nlog.debug(\"not shown at INFO level\")\nlog.info(\"order %s placed\", 42)\nlog.error(\"payment failed for order %s\", 42)",
+    "description": "Named loggers write leveled messages and the configured level filters out debug output."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "console.debug(\"shown only if the console shows debug\");\nconsole.info(\"order 42 placed\");\nconsole.error(\"payment failed for order 42\");   // goes to stderr",
+    "description": "console methods write to stdout or stderr. Real services usually add a logging library for levels and structure."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.logging.Level;\nimport java.util.logging.Logger;\n\npublic class Main {\n    private static final Logger log = Logger.getLogger(\"orders\");\n\n    public static void main(String[] args) {\n        log.fine(\"not shown at INFO level\");\n        log.info(\"order 42 placed\");\n        log.log(Level.SEVERE, \"payment failed for order {0}\", 42);\n    }\n}",
+    "description": "A named logger writes leveled messages and the default level filters out fine-grained output."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"log/slog\"\n\t\"os\"\n)\n\nfunc main() {\n\tlog := slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{Level: slog.LevelInfo}))\n\tlog.Debug(\"not shown at info level\")\n\tlog.Info(\"order placed\", \"order\", 42)\n\tlog.Error(\"payment failed\", \"order\", 42)\n}",
+    "description": "slog writes leveled, structured key-value messages and the handler level filters out debug output."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nlog() { printf '%s %s %s\\n' \"$(date +%H:%M:%S)\" \"$1\" \"$2\" >&2; }\n\nlog INFO \"order 42 placed\"\nlog ERROR \"payment failed for order 42\"",
+    "description": "A small function prefixes each message with a time and level and writes to stderr so stdout stays clean for data."
+  }
+}

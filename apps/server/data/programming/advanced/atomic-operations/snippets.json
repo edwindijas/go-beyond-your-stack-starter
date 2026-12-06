@@ -1,0 +1,32 @@
+{
+  "python": {
+    "language": "python",
+    "code": "# CPython has no public atomic integer; a Lock makes the update indivisible.\nimport threading\n\ncounter = 0\nlock = threading.Lock()\n\ndef work():\n    global counter\n    for _ in range(1000):\n        with lock:\n            counter += 1\n\nthreads = [threading.Thread(target=work) for _ in range(4)]\nfor t in threads: t.start()\nfor t in threads: t.join()\nprint(counter)  # 4000",
+    "description": "Python has no atomic integer type, so a lock guards the read-modify-write. The GIL does not make counter += 1 atomic."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.atomic.AtomicInteger;\n\npublic class Main {\n    public static void main(String[] args) throws InterruptedException {\n        AtomicInteger counter = new AtomicInteger();\n        Thread[] workers = new Thread[4];\n        for (int i = 0; i < workers.length; i++) {\n            workers[i] = new Thread(() -> { for (int j = 0; j < 1000; j++) counter.incrementAndGet(); });\n            workers[i].start();\n        }\n        for (Thread w : workers) w.join();\n        System.out.println(counter.get()); // 4000\n    }\n}",
+    "description": "AtomicInteger.incrementAndGet is an indivisible read-modify-write, so threads need no lock."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nclass Program {\n    static void Main() {\n        int counter = 0;\n        Parallel.For(0, 4, _ => {\n            for (int j = 0; j < 1000; j++) Interlocked.Increment(ref counter);\n        });\n        Console.WriteLine(counter); // 4000\n    }\n}",
+    "description": "Interlocked.Increment performs an atomic read-modify-write on a shared integer."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <atomic>\n#include <iostream>\n#include <thread>\n#include <vector>\n\nint main() {\n    std::atomic<int> counter{0};\n    std::vector<std::thread> workers;\n    for (int i = 0; i < 4; ++i)\n        workers.emplace_back([&] { for (int j = 0; j < 1000; ++j) counter.fetch_add(1); });\n    for (auto& w : workers) w.join();\n    std::cout << counter.load() << \"\\n\";  // 4000\n}",
+    "description": "std::atomic makes each increment indivisible, so no updates are lost without a lock."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar counter atomic.Int64\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 4; i++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor j := 0; j < 1000; j++ {\n\t\t\t\tcounter.Add(1)\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n\tfmt.Println(counter.Load()) // 4000\n}",
+    "description": "sync/atomic provides lock-free counters whose Add is a single indivisible step."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.util.concurrent.atomic.AtomicInteger\nimport kotlin.concurrent.thread\n\nfun main() {\n    val counter = AtomicInteger()\n    val workers = List(4) { thread { repeat(1000) { counter.incrementAndGet() } } }\n    workers.forEach { it.join() }\n    println(counter.get()) // 4000\n}",
+    "description": "Kotlin uses the JVM AtomicInteger for lock-free counting."
+  }
+}

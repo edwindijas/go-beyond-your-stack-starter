@@ -1,0 +1,37 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE people (\n  name TEXT NOT NULL,\n  age  INTEGER NOT NULL CHECK (age BETWEEN 0 AND 150)\n);\nINSERT INTO people VALUES ('Ada', 36);   -- accepted\nINSERT INTO people VALUES ('Bob', -5);   -- rejected by the CHECK constraint",
+    "description": "A CHECK constraint makes the database reject invalid values regardless of which application wrote them."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "function parseAge(raw) {\n  if (!/^\\d+$/.test(raw)) throw new Error(\"age must be digits\");\n  const age = Number(raw);\n  if (age < 0 || age > 150) throw new Error(\"age out of range\");\n  return age;\n}\nconsole.log(parseAge(\"42\"));\ntry { parseAge(\"-5\"); } catch (e) { console.log(\"rejected:\", e.message); }",
+    "description": "Untrusted text is checked for shape and range before use and bad input is rejected with an error."
+  },
+  "python": {
+    "language": "python",
+    "code": "def parse_age(raw):\n    if not raw.isdigit():\n        raise ValueError(\"age must be digits\")\n    age = int(raw)\n    if not 0 <= age <= 150:\n        raise ValueError(\"age out of range\")\n    return age\n\nprint(parse_age(\"42\"))\ntry:\n    parse_age(\"-5\")\nexcept ValueError as e:\n    print(\"rejected:\", e)",
+    "description": "Untrusted text is checked for shape and range before use and bad input is rejected with an error."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function isAge(value: unknown): value is number {\n  return typeof value === \"number\" && Number.isInteger(value) && value >= 0 && value <= 150;\n}\n\nconst input: unknown = JSON.parse(\"42\");\nif (isAge(input)) console.log(\"valid age\", input);\nelse console.log(\"rejected\");",
+    "description": "A type guard checks unknown input at runtime and narrows its type only when validation passes."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int parseAge(String raw) {\n        if (!raw.matches(\"\\\\d+\")) throw new IllegalArgumentException(\"age must be digits\");\n        int age = Integer.parseInt(raw);\n        if (age > 150) throw new IllegalArgumentException(\"age out of range\");\n        return age;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(parseAge(\"42\"));\n        try { parseAge(\"-5\"); } catch (IllegalArgumentException e) { System.out.println(\"rejected: \" + e.getMessage()); }\n    }\n}",
+    "description": "Untrusted text is checked for shape and range before use and bad input is rejected with an exception."
+  },
+  "html": {
+    "language": "html",
+    "code": "<form>\n  <label>Age <input type=\"number\" name=\"age\" min=\"0\" max=\"150\" required></label>\n  <button>Send</button>\n</form>\n<!-- Browser checks are a convenience only. The server must validate again. -->",
+    "description": "HTML constraint attributes give early feedback in the browser but cannot be trusted, so the server still validates."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc parseAge(raw string) (int, error) {\n\tage, err := strconv.Atoi(raw)\n\tif err != nil {\n\t\treturn 0, errors.New(\"age must be digits\")\n\t}\n\tif age < 0 || age > 150 {\n\t\treturn 0, errors.New(\"age out of range\")\n\t}\n\treturn age, nil\n}\n\nfunc main() {\n\tfmt.Println(parseAge(\"42\"))\n\tfmt.Println(parseAge(\"-5\"))\n}",
+    "description": "Untrusted text is checked for shape and range and bad input is reported through an error return value."
+  }
+}

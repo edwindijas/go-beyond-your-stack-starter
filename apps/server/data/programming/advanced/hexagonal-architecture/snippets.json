@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from typing import Protocol\n\nclass UserRepository(Protocol):          # port\n    def find(self, id: int) -> str | None: ...\n\nclass InMemoryUsers:                     # adapter\n    def find(self, id): return \"Ada\" if id == 1 else None\n\nclass Greeter:                           # domain\n    def __init__(self, users: UserRepository):\n        self.users = users\n    def greet(self, id):\n        return f\"Hello, {self.users.find(id) or 'stranger'}\"\n\nprint(Greeter(InMemoryUsers()).greet(1))",
+    "description": "The domain class depends on a Protocol port and the adapter satisfies it structurally."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface UserRepository {                    // port owned by the domain\n  find(id: number): string | undefined;\n}\n\nclass InMemoryUsers implements UserRepository {  // adapter on the outside\n  find(id: number) { return id === 1 ? \"Ada\" : undefined; }\n}\n\nclass Greeter {                                // domain depends on the port only\n  constructor(private users: UserRepository) {}\n  greet(id: number) { return `Hello, ${this.users.find(id) ?? \"stranger\"}`; }\n}\n\nconsole.log(new Greeter(new InMemoryUsers()).greet(1));",
+    "description": "The domain class depends on a port interface and the infrastructure adapter plugs in from outside, so storage can change without touching the domain."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Optional;\n\ninterface UserRepository { Optional<String> find(int id); }   // port\n\nclass InMemoryUsers implements UserRepository {               // adapter\n    public Optional<String> find(int id) { return id == 1 ? Optional.of(\"Ada\") : Optional.empty(); }\n}\n\nclass Greeter {                                               // domain\n    private final UserRepository users;\n    Greeter(UserRepository users) { this.users = users; }\n    String greet(int id) { return \"Hello, \" + users.find(id).orElse(\"stranger\"); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Greeter(new InMemoryUsers()).greet(1));\n    }\n}",
+    "description": "The domain class depends on a port interface and the infrastructure adapter plugs in from outside."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ninterface IUserRepository { string? Find(int id); }            // port\nclass InMemoryUsers : IUserRepository {                        // adapter\n    public string? Find(int id) => id == 1 ? \"Ada\" : null;\n}\nclass Greeter(IUserRepository users) {                         // domain\n    public string Greet(int id) => $\"Hello, {users.Find(id) ?? \"stranger\"}\";\n}\n\nConsole.WriteLine(new Greeter(new InMemoryUsers()).Greet(1));",
+    "description": "The domain class depends on a port interface and the infrastructure adapter plugs in from outside."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype UserRepository interface{ Find(id int) (string, bool) } // port\n\ntype InMemoryUsers struct{} // adapter\n\nfunc (InMemoryUsers) Find(id int) (string, bool) { return \"Ada\", id == 1 }\n\ntype Greeter struct{ users UserRepository } // domain\n\nfunc (g Greeter) Greet(id int) string {\n\tif name, ok := g.users.Find(id); ok {\n\t\treturn \"Hello, \" + name\n\t}\n\treturn \"Hello, stranger\"\n}\n\nfunc main() {\n\tfmt.Println(Greeter{InMemoryUsers{}}.Greet(1))\n}",
+    "description": "The domain struct depends on a port interface satisfied implicitly by the adapter."
+  }
+}

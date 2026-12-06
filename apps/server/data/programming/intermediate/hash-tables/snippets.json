@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const table = new Map();\ntable.set(\"key\", 1);\nconsole.log(table.has(\"key\"), table.get(\"key\"));",
+    "description": "Map and plain objects are backed by hash tables in the engine."
+  },
+  "python": {
+    "language": "python",
+    "code": "table = {}\ntable[\"key\"] = 1\nprint(\"key\" in table, table[\"key\"])",
+    "description": "dict is a hash table, so keys must be hashable."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const table = new Map<string, number>();\ntable.set(\"key\", 1);\nconsole.log(table.has(\"key\"), table.get(\"key\"));",
+    "description": "A typed Map backed by a hash table."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const table = new Map();\ntable.set(\"key\", 1);\nconsole.log(table.has(\"key\"), table.get(\"key\"));",
+    "description": "Node uses the JavaScript Map."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> table = new HashMap<>();\n        table.put(\"key\", 1);\n        System.out.println(table.containsKey(\"key\") + \" \" + table.get(\"key\"));\n    }\n}",
+    "description": "HashMap uses hashCode and equals to place keys in buckets."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$table = [];\n$table[\"key\"] = 1;\nvar_dump(isset($table[\"key\"]), $table[\"key\"]);",
+    "description": "PHP arrays are ordered hash tables."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar table = new Dictionary<string, int>();\ntable[\"key\"] = 1;\nConsole.WriteLine($\"{table.ContainsKey(\"key\")} {table[\"key\"]}\");",
+    "description": "Dictionary uses GetHashCode and Equals for key lookup."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <unordered_map>\n\nint main() {\n    std::unordered_map<std::string, int> table;\n    table[\"key\"] = 1;\n    std::cout << table.count(\"key\") << \" \" << table[\"key\"] << \"\\n\";\n}",
+    "description": "std::unordered_map is a hash table with average O(1) lookup."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final table = <String, int>{};\n  table['key'] = 1;\n  print('${table.containsKey('key')} ${table['key']}');\n}",
+    "description": "The default Map implementation is a hash table."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttable := map[string]int{}\n\ttable[\"key\"] = 1\n\t_, ok := table[\"key\"]\n\tfmt.Println(ok, table[\"key\"])\n}",
+    "description": "Go maps are hash tables whose iteration order is deliberately randomised."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "declare -A table\ntable[key]=1\n[[ -v table[key] ]] && echo \"${table[key]}\"",
+    "description": "Bash associative arrays are hash tables keyed by strings."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val table = HashMap<String, Int>()\n    table[\"key\"] = 1\n    println(\"${\"key\" in table} ${table[\"key\"]}\")\n}",
+    "description": "HashMap is the hash table, and mutableMapOf uses a linked hash map."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const routes = {\n  \"GET /orders\": () => [200, [{ id: 1 }]],\n  \"POST /orders\": () => [201, { id: 2 }],\n};\n\nfunction dispatch(method, path) {\n  const handler = routes[`${method} ${path}`];\n  return handler ? handler() : [404, { error: \"not found\" }];\n}\n\nconsole.log(dispatch(\"GET\", \"/orders\"));\nconsole.log(dispatch(\"DELETE\", \"/orders\"));",
+    "description": "The API surface is a table of resources and methods that a dispatcher resolves."
+  },
+  "python": {
+    "language": "python",
+    "code": "# Resource-oriented route table: \"METHOD path\" -> handler returning (status, body).\nROUTES = {\n    \"GET /orders\": lambda req: (200, [{\"id\": 1}]),\n    \"POST /orders\": lambda req: (201, {\"id\": 2}),\n}\n\ndef dispatch(method, path, req=None):\n    handler = ROUTES.get(f\"{method} {path}\")\n    return handler(req) if handler else (404, {\"error\": \"not found\"})\n\nprint(dispatch(\"GET\", \"/orders\"))\nprint(dispatch(\"DELETE\", \"/orders\"))",
+    "description": "The API surface is a table of resources and methods that a dispatcher resolves, independent of any web framework."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Handler func() (int, any)\n\nvar routes = map[string]Handler{\n\t\"GET /orders\":  func() (int, any) { return 200, []map[string]int{{\"id\": 1}} },\n\t\"POST /orders\": func() (int, any) { return 201, map[string]int{\"id\": 2} },\n}\n\nfunc dispatch(method, path string) (int, any) {\n\tif h, ok := routes[method+\" \"+path]; ok {\n\t\treturn h()\n\t}\n\treturn 404, map[string]string{\"error\": \"not found\"}\n}\n\nfunc main() {\n\tfmt.Println(dispatch(\"GET\", \"/orders\"))\n\tfmt.Println(dispatch(\"DELETE\", \"/orders\"))\n}",
+    "description": "The API surface is a map of resources and methods to handler functions that a dispatcher resolves."
+  }
+}

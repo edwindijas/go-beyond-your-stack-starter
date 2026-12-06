@@ -1,0 +1,32 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const numbers = [1, 2, 3, 4, 5, 6];\nconst result = numbers\n  .filter((n) => n % 2 === 0)\n  .map((n) => n * n)\n  .reduce((a, b) => a + b, 0);\nconsole.log(result); // 56",
+    "description": "Pure functions are chained with filter, map and reduce without mutating the source array."
+  },
+  "python": {
+    "language": "python",
+    "code": "numbers = [1, 2, 3, 4, 5, 6]\nresult = sum(map(lambda n: n * n, filter(lambda n: n % 2 == 0, numbers)))\nprint(result)  # 56",
+    "description": "Pure functions are composed with filter and map and no data is mutated: square the even numbers and add them."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        int result = List.of(1, 2, 3, 4, 5, 6).stream()\n            .filter(n -> n % 2 == 0)\n            .mapToInt(n -> n * n)\n            .sum();\n        System.out.println(result); // 56\n    }\n}",
+    "description": "A stream pipeline applies pure functions to the elements without mutating the list."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nvar result = new[] { 1, 2, 3, 4, 5, 6 }\n    .Where(n => n % 2 == 0)\n    .Select(n => n * n)\n    .Sum();\nConsole.WriteLine(result); // 56",
+    "description": "LINQ chains pure lambdas over the sequence without mutating it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc filter(xs []int, keep func(int) bool) []int {\n\tvar out []int\n\tfor _, x := range xs {\n\t\tif keep(x) {\n\t\t\tout = append(out, x)\n\t\t}\n\t}\n\treturn out\n}\n\nfunc main() {\n\tsum := 0\n\tfor _, n := range filter([]int{1, 2, 3, 4, 5, 6}, func(n int) bool { return n%2 == 0 }) {\n\t\tsum += n * n\n\t}\n\tfmt.Println(sum) // 56\n}",
+    "description": "Go has first-class functions but no built-in map/filter, so a small generic-free helper takes a predicate function."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val result = listOf(1, 2, 3, 4, 5, 6)\n        .filter { it % 2 == 0 }\n        .map { it * it }\n        .sum()\n    println(result) // 56\n}",
+    "description": "Collection operations take lambdas and return new collections, so nothing is mutated."
+  }
+}

@@ -71,7 +71,7 @@ func TestPropRefsReferenceIntegrity(t *testing.T) {
 
 		wantField := fmt.Sprintf("%q", tg.field)
 		wantID := fmt.Sprintf("%q", id)
-		for _, is := range Validate(entries) {
+		for _, is := range ValidateEntries(entries) {
 			if is.Path == e.Path && strings.Contains(is.Message, wantField) && strings.Contains(is.Message, wantID) {
 				return
 			}

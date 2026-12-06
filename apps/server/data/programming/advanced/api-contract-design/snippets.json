@@ -1,0 +1,32 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from dataclasses import dataclass\nfrom typing import Protocol\n\n@dataclass(frozen=True)\nclass CreateOrderRequest:\n    sku: str\n    quantity: int\n\n@dataclass(frozen=True)\nclass OrderResponse:\n    id: str\n    status: str\n\nclass OrdersApi(Protocol):\n    def create_order(self, request: CreateOrderRequest) -> OrderResponse: ...",
+    "description": "Frozen dataclasses define the message shapes and a Protocol defines the operation. Type checkers enforce it, the interpreter does not."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface CreateOrderRequest { sku: string; quantity: number; }\ninterface OrderResponse { id: string; status: \"pending\" | \"paid\"; }\n\ninterface OrdersApi {\n  createOrder(req: CreateOrderRequest): Promise<OrderResponse>;\n}",
+    "description": "Request and response shapes plus the operation are declared before any implementation, and the compiler enforces them on both sides."
+  },
+  "java": {
+    "language": "java",
+    "code": "public record CreateOrderRequest(String sku, int quantity) {}\npublic record OrderResponse(String id, String status) {}\n\npublic interface OrdersApi {\n    OrderResponse createOrder(CreateOrderRequest request);\n}",
+    "description": "Records define immutable data shapes and the interface defines the operation of the contract."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "public record CreateOrderRequest(string Sku, int Quantity);\npublic record OrderResponse(string Id, string Status);\n\npublic interface IOrdersApi {\n    OrderResponse CreateOrder(CreateOrderRequest request);\n}",
+    "description": "Records define immutable data shapes and the interface defines the operation."
+  },
+  "go": {
+    "language": "go",
+    "code": "package orders\n\ntype CreateOrderRequest struct {\n\tSKU      string `json:\"sku\"`\n\tQuantity int    `json:\"quantity\"`\n}\n\ntype OrderResponse struct {\n\tID     string `json:\"id\"`\n\tStatus string `json:\"status\"`\n}\n\ntype OrdersAPI interface {\n\tCreateOrder(req CreateOrderRequest) (OrderResponse, error)\n}",
+    "description": "Struct tags fix the wire names of the JSON fields and the interface defines the operation."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "data class CreateOrderRequest(val sku: String, val quantity: Int)\ndata class OrderResponse(val id: String, val status: String)\n\ninterface OrdersApi {\n    fun createOrder(request: CreateOrderRequest): OrderResponse\n}",
+    "description": "Data classes define the message shapes and the interface defines the operation."
+  }
+}

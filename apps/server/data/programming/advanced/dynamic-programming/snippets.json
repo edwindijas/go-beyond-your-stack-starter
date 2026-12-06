@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const memo = new Map();\nfunction fib(n) {\n  if (n < 2) return n;\n  if (memo.has(n)) return memo.get(n);\n  const value = fib(n - 1) + fib(n - 2);\n  memo.set(n, value);\n  return value;\n}\nconsole.log(fib(40));",
+    "description": "A Map caches each subproblem result so the recursion runs once per n."
+  },
+  "python": {
+    "language": "python",
+    "code": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(40))",
+    "description": "Memoisation stores each subproblem result so fib(n) is computed once per n instead of exponentially often."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    static Map<Integer, Long> memo = new HashMap<>();\n\n    static long fib(int n) {\n        if (n < 2) return n;\n        Long cached = memo.get(n);\n        if (cached != null) return cached;\n        long value = fib(n - 1) + fib(n - 2);\n        memo.put(n, value);\n        return value;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(fib(40));\n    }\n}",
+    "description": "A HashMap caches each subproblem result so the recursion runs once per n."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <unordered_map>\n\nstd::unordered_map<int, long long> memo;\n\nlong long fib(int n) {\n    if (n < 2) return n;\n    auto it = memo.find(n);\n    if (it != memo.end()) return it->second;\n    return memo[n] = fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    std::cout << fib(40) << \"\\n\";\n}",
+    "description": "An unordered_map caches each subproblem result so the recursion runs once per n."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nvar memo = map[int]int{}\n\nfunc fib(n int) int {\n\tif n < 2 {\n\t\treturn n\n\t}\n\tif v, ok := memo[n]; ok {\n\t\treturn v\n\t}\n\tmemo[n] = fib(n-1) + fib(n-2)\n\treturn memo[n]\n}\n\nfunc main() {\n\tfmt.Println(fib(40))\n}",
+    "description": "A map caches each subproblem result so the recursion runs once per n."
+  }
+}

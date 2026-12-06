@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import sys\n\ndata = [0] * 1024          # the interpreter allocates the list object and its storage\nprint(len(data), sys.getsizeof(data))",
+    "description": "The interpreter allocates memory for every object and frees it through reference counting. sys.getsizeof shows the list size."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] buffer = new int[1024];      // allocated on the heap\n        Integer boxed = Integer.valueOf(7);\n        System.out.println(buffer.length + \" \" + boxed);\n        // no explicit free: the garbage collector reclaims unreachable objects\n    }\n}",
+    "description": "new allocates objects on the heap and the garbage collector reclaims them once unreachable."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar buffer = new int[1024];               // heap allocation\nSpan<int> onStack = stackalloc int[16];   // stack allocation\nConsole.WriteLine($\"{buffer.Length} {onStack.Length}\");",
+    "description": "new allocates on the managed heap and stackalloc allocates on the stack. The garbage collector reclaims heap memory."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <memory>\n\nint main() {\n    int* raw = new int(7);              // manual heap allocation\n    std::cout << *raw << \"\\n\";\n    delete raw;                          // must be freed by hand\n\n    auto owned = std::make_unique<int>(7);   // freed automatically\n    std::cout << *owned << \"\\n\";\n}",
+    "description": "new allocates on the heap and delete frees it. A unique_ptr frees the memory automatically when it goes out of scope."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tp := new(int)           // heap or stack decided by the compiler\n\t*p = 7\n\tbuf := make([]byte, 0, 1024) // slice with reserved capacity\n\tbuf = append(buf, 'x')\n\tfmt.Println(*p, len(buf), cap(buf))\n}",
+    "description": "new and make allocate memory and the compiler decides between stack and heap. The garbage collector frees it."
+  }
+}

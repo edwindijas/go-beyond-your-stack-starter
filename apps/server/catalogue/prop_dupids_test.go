@@ -27,7 +27,7 @@ func TestPropDupIDsAreReported(t *testing.T) {
 		entries[j].Concept.ID = dupID
 		fileA, fileB := entries[i].Path, entries[j].Path
 
-		issues := Validate(entries)
+		issues := ValidateEntries(entries)
 
 		if !propDupIDsNames(issues, fileA, dupID, fileB) {
 			t.Fatalf("no issue on %s names id %q and %s; issues: %v", fileA, dupID, fileB, issues)

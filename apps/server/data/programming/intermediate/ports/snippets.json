@@ -1,0 +1,42 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import socket\n\nwith socket.socket() as s:\n    s.bind((\"127.0.0.1\", 0))\n    print(s.getsockname()[1])",
+    "description": "Binding to port 0 lets the OS assign one."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const net = require(\"node:net\");\nconst server = net.createServer().listen(0, \"127.0.0.1\", () => {\n  console.log(server.address().port);\n  server.close();\n});",
+    "description": "Listening on port 0 asks the operating system to choose a free port."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.ServerSocket;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (ServerSocket s = new ServerSocket(0)) { System.out.println(s.getLocalPort()); }\n    }\n}",
+    "description": "ServerSocket(0) binds to a free port."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$s = stream_socket_server(\"tcp://127.0.0.1:0\");\necho explode(\":\", stream_socket_get_name($s, false))[1];",
+    "description": "stream_socket_server with port 0 selects a free port."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net;\nusing System.Net.Sockets;\n\nvar l = new TcpListener(IPAddress.Loopback, 0);\nl.Start();\nConsole.WriteLine(((IPEndPoint)l.LocalEndpoint).Port);\nl.Stop();",
+    "description": "TcpListener on port 0 gets an ephemeral port."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nFuture<void> main() async {\n  final s = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);\n  print(s.port);\n  await s.close();\n}",
+    "description": "ServerSocket.bind with port 0 picks a free port."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net\"\n)\n\nfunc main() {\n\tl, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tdefer l.Close()\n\tfmt.Println(l.Addr().(*net.TCPAddr).Port)\n}",
+    "description": "Listening on :0 returns an address with the chosen port."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.ServerSocket\n\nfun main() = ServerSocket(0).use { println(it.localPort) }",
+    "description": "ServerSocket(0) binds to a free port."
+  }
+}

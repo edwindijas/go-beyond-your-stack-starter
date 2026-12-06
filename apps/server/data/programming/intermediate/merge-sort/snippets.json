@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function mergeSort(a) {\n  if (a.length < 2) return a;\n  const mid = a.length >> 1, l = mergeSort(a.slice(0, mid)), r = mergeSort(a.slice(mid));\n  const out = [];\n  while (l.length && r.length) out.push(l[0] <= r[0] ? l.shift() : r.shift());\n  return [...out, ...l, ...r];\n}\nconsole.log(mergeSort([5, 2, 9, 1]));",
+    "description": "The array is split in half, each half is sorted recursively, and the halves are merged."
+  },
+  "python": {
+    "language": "python",
+    "code": "def merge_sort(a):\n    if len(a) < 2:\n        return a\n    mid = len(a) // 2\n    l, r = merge_sort(a[:mid]), merge_sort(a[mid:])\n    out = []\n    while l and r:\n        out.append(l.pop(0) if l[0] <= r[0] else r.pop(0))\n    return out + l + r\n\nprint(merge_sort([5, 2, 9, 1]))",
+    "description": "A recursive split followed by a two-pointer merge."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function mergeSort(a: number[]): number[] {\n  if (a.length < 2) return a;\n  const mid = a.length >> 1, l = mergeSort(a.slice(0, mid)), r = mergeSort(a.slice(mid));\n  const out: number[] = [];\n  while (l.length && r.length) out.push(l[0] <= r[0] ? l.shift()! : r.shift()!);\n  return [...out, ...l, ...r];\n}\nconsole.log(mergeSort([5, 2, 9, 1]));",
+    "description": "The same algorithm with typed arrays."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function mergeSort(a) {\n  if (a.length < 2) return a;\n  const mid = a.length >> 1, l = mergeSort(a.slice(0, mid)), r = mergeSort(a.slice(mid));\n  const out = [];\n  while (l.length && r.length) out.push(l[0] <= r[0] ? l.shift() : r.shift());\n  return [...out, ...l, ...r];\n}\nconsole.log(mergeSort([5, 2, 9, 1]));",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Arrays;\n\npublic class Main {\n    static int[] mergeSort(int[] a) {\n        if (a.length < 2) return a;\n        int mid = a.length / 2;\n        int[] l = mergeSort(Arrays.copyOfRange(a, 0, mid)), r = mergeSort(Arrays.copyOfRange(a, mid, a.length));\n        int[] out = new int[a.length];\n        for (int i = 0, j = 0, k = 0; k < out.length; k++)\n            out[k] = (j >= r.length || (i < l.length && l[i] <= r[j])) ? l[i++] : r[j++];\n        return out;\n    }\n    public static void main(String[] args) {\n        System.out.println(Arrays.toString(mergeSort(new int[] {5, 2, 9, 1})));\n    }\n}",
+    "description": "Arrays.copyOfRange splits the array and a merge loop combines the halves."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction mergeSort(array $a): array {\n    if (count($a) < 2) return $a;\n    $mid = intdiv(count($a), 2);\n    $l = mergeSort(array_slice($a, 0, $mid));\n    $r = mergeSort(array_slice($a, $mid));\n    $out = [];\n    while ($l && $r) $out[] = $l[0] <= $r[0] ? array_shift($l) : array_shift($r);\n    return [...$out, ...$l, ...$r];\n}\necho implode(\",\", mergeSort([5, 2, 9, 1]));",
+    "description": "Recursive halves merged with array_shift."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\",\", MergeSort([5, 2, 9, 1])));\n\nstatic int[] MergeSort(int[] a)\n{\n    if (a.Length < 2) return a;\n    var l = MergeSort(a[..(a.Length / 2)]);\n    var r = MergeSort(a[(a.Length / 2)..]);\n    var o = new int[a.Length];\n    for (int i = 0, j = 0, k = 0; k < o.Length; k++)\n        o[k] = (j >= r.Length || (i < l.Length && l[i] <= r[j])) ? l[i++] : r[j++];\n    return o;\n}",
+    "description": "Recursive halves with a merge loop."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nvoid mergeSort(std::vector<int>& a, size_t lo, size_t hi) {\n    if (hi - lo < 2) return;\n    size_t mid = (lo + hi) / 2;\n    mergeSort(a, lo, mid);\n    mergeSort(a, mid, hi);\n    std::inplace_merge(a.begin() + lo, a.begin() + mid, a.begin() + hi);\n}\n\nint main() {\n    std::vector<int> a{5, 2, 9, 1};\n    mergeSort(a, 0, a.size());\n    for (int n : a) std::cout << n << \" \";\n}",
+    "description": "std::inplace_merge combines two sorted halves of one range."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "List<int> mergeSort(List<int> a) {\n  if (a.length < 2) return a;\n  final mid = a.length ~/ 2;\n  final l = mergeSort(a.sublist(0, mid)), r = mergeSort(a.sublist(mid));\n  final out = <int>[];\n  var i = 0, j = 0;\n  while (i < l.length && j < r.length) { out.add(l[i] <= r[j] ? l[i++] : r[j++]); }\n  return [...out, ...l.sublist(i), ...r.sublist(j)];\n}\n\nvoid main() => print(mergeSort([5, 2, 9, 1]));",
+    "description": "Split recursively and merge into a new list."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc mergeSort(a []int) []int {\n\tif len(a) < 2 {\n\t\treturn a\n\t}\n\tmid := len(a) / 2\n\tl, r := mergeSort(a[:mid]), mergeSort(a[mid:])\n\tout := make([]int, 0, len(a))\n\ti, j := 0, 0\n\tfor i < len(l) && j < len(r) {\n\t\tif l[i] <= r[j] {\n\t\t\tout = append(out, l[i])\n\t\t\ti++\n\t\t} else {\n\t\t\tout = append(out, r[j])\n\t\t\tj++\n\t\t}\n\t}\n\treturn append(append(out, l[i:]...), r[j:]...)\n}\n\nfunc main() { fmt.Println(mergeSort([]int{5, 2, 9, 1})) }",
+    "description": "Recursive sorts of slice halves and a merge into a new slice."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun mergeSort(a: List<Int>): List<Int> {\n    if (a.size < 2) return a\n    val l = mergeSort(a.take(a.size / 2)); val r = mergeSort(a.drop(a.size / 2))\n    val out = mutableListOf<Int>()\n    var i = 0; var j = 0\n    while (i < l.size && j < r.size) out += if (l[i] <= r[j]) l[i++] else r[j++]\n    return out + l.drop(i) + r.drop(j)\n}\n\nfun main() = println(mergeSort(listOf(5, 2, 9, 1)))",
+    "description": "Recursive halves merged with an index loop."
+  }
+}

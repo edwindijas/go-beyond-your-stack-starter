@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "// set total to 0\n// for each price in the list, add it to total\n// show total\nconst prices = [4, 6, 10];\nlet total = 0;\nfor (const price of prices) {\n  total += price;\n}\nconsole.log(total);",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "// set total to 0\n// for each price in the list, add it to total\n// show total\nconst prices: number[] = [4, 6, 10];\nlet total = 0;\nfor (const price of prices) {\n  total += price;\n}\nconsole.log(total);",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "python": {
+    "language": "python",
+    "code": "# set total to 0\n# for each price in the list, add it to total\n# show total\nprices = [4, 6, 10]\ntotal = 0\nfor price in prices:\n    total += price\nprint(total)",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20. Pseudocode is not part of any language, so the comments are only the plan; the code below them does the work."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        // set total to 0\n        // for each price in the list, add it to total\n        // show total\n        int[] prices = {4, 6, 10};\n        int total = 0;\n        for (int price : prices) {\n            total += price;\n        }\n        System.out.println(total);\n    }\n}",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\n// set total to 0\n// for each price in the list, add it to total\n// show total\nint[] prices = { 4, 6, 10 };\nint total = 0;\nforeach (int price in prices)\n{\n    total += price;\n}\nConsole.WriteLine(total);",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    // set total to 0\n    // for each price in the list, add it to total\n    // show total\n    std::vector<int> prices{4, 6, 10};\n    int total = 0;\n    for (int price : prices) {\n        total += price;\n    }\n    std::cout << total << '\\n';\n    return 0;\n}",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\t// set total to 0\n\t// for each price in the list, add it to total\n\t// show total\n\tprices := []int{4, 6, 10}\n\ttotal := 0\n\tfor _, price := range prices {\n\t\ttotal += price\n\t}\n\tfmt.Println(total)\n}",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    // set total to 0\n    // for each price in the list, add it to total\n    // show total\n    val prices = intArrayOf(4, 6, 10)\n    var total = 0\n    for (price in prices) {\n        total += price\n    }\n    println(total)\n}",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  // set total to 0\n  // for each price in the list, add it to total\n  // show total\n  var prices = [4, 6, 10];\n  var total = 0;\n  for (var price in prices) {\n    total += price;\n  }\n  print(total);\n}",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n// set total to 0\n// for each price in the list, add it to total\n// show total\n$prices = [4, 6, 10];\n$total = 0;\nforeach ($prices as $price) {\n    $total += $price;\n}\necho $total, \"\\n\";",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# set total to 0\n# for each price in the list, add it to total\n# show total\nprices=(4 6 10)\ntotal=0\nfor price in \"${prices[@]}\"; do\n  (( total += price ))\ndone\necho \"$total\"",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "-- set total to 0\n-- for each price in the list, add it to total\n-- show total\nSELECT SUM(price) FROM (SELECT 4 AS price UNION ALL SELECT 6 UNION ALL SELECT 10);",
+    "description": "Writes the plan in plain-language steps as comments first, then translates each step into code, printing 20. The plan describes a loop, but SQL expresses the same idea as one aggregate over all rows."
+  }
+}

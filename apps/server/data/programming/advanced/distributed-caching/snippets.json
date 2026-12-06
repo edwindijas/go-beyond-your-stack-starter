@@ -1,0 +1,12 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import hashlib\n\nnodes = {\"cache-a\": {}, \"cache-b\": {}, \"cache-c\": {}}   # stand-ins for separate cache servers\n\ndef node_for(key):\n    names = sorted(nodes)\n    return names[int(hashlib.sha256(key.encode()).hexdigest(), 16) % len(names)]\n\ndef put(key, value): nodes[node_for(key)][key] = value\ndef get(key): return nodes[node_for(key)].get(key)\n\nput(\"user:1\", \"Ada\")\nprint(node_for(\"user:1\"), get(\"user:1\"))",
+    "description": "A hash of the key picks which cache node holds it, so every client finds the same entry. Production systems use consistent hashing to limit reshuffling when nodes change."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"hash/fnv\"\n\t\"sort\"\n)\n\nvar nodes = map[string]map[string]string{\"cache-a\": {}, \"cache-b\": {}, \"cache-c\": {}}\n\nfunc nodeFor(key string) string {\n\tnames := make([]string, 0, len(nodes))\n\tfor n := range nodes {\n\t\tnames = append(names, n)\n\t}\n\tsort.Strings(names)\n\th := fnv.New32a()\n\th.Write([]byte(key))\n\treturn names[int(h.Sum32())%len(names)]\n}\n\nfunc main() {\n\tn := nodeFor(\"user:1\")\n\tnodes[n][\"user:1\"] = \"Ada\"\n\tfmt.Println(n, nodes[nodeFor(\"user:1\")][\"user:1\"])\n}",
+    "description": "A hash of the key picks which cache node holds it, so every client finds the same entry."
+  }
+}

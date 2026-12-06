@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const letter = \"A\";\nconsole.log(letter, letter.charCodeAt(0));",
+    "description": "Stores the single character A and prints it together with its numeric code, 65. JavaScript has no character type; a character is a string of length one, and charCodeAt returns a UTF-16 code unit."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const letter: string = \"A\";\nconsole.log(letter, letter.charCodeAt(0));",
+    "description": "Stores the single character A and prints it together with its numeric code, 65."
+  },
+  "python": {
+    "language": "python",
+    "code": "letter = \"A\"\nprint(letter, ord(letter))",
+    "description": "Stores the single character A and prints it together with its numeric code, 65. Python has no character type; a character is a string of length one, and ord returns its Unicode code point."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        char letter = 'A';\n        System.out.println(letter + \" \" + (int) letter);\n    }\n}",
+    "description": "Stores the single character A and prints it together with its numeric code, 65. char is a 16-bit unsigned UTF-16 code unit."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nchar letter = 'A';\nConsole.WriteLine($\"{letter} {(int)letter}\");",
+    "description": "Stores the single character A and prints it together with its numeric code, 65."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    char letter = 'A';\n    std::cout << letter << ' ' << static_cast<int>(letter) << '\\n';\n    return 0;\n}",
+    "description": "Stores the single character A and prints it together with its numeric code, 65. char is one byte, so it cannot hold every Unicode character."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tletter := 'A'\n\tfmt.Println(string(letter), letter)\n}",
+    "description": "Stores the single character A and prints it together with its numeric code, 65. A rune literal is an int32 Unicode code point, so printing it directly shows the number."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val letter = 'A'\n    println(\"$letter ${letter.code}\")\n}",
+    "description": "Stores the single character A and prints it together with its numeric code, 65."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var letter = 'A';\n  print('$letter ${letter.codeUnitAt(0)}');\n}",
+    "description": "Stores the single character A and prints it together with its numeric code, 65."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$letter = \"A\";\necho $letter, ' ', ord($letter), \"\\n\";",
+    "description": "Stores the single character A and prints it together with its numeric code, 65. PHP has no character type, and ord reads the first byte of the string."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 'A' AS letter, ASCII('A') AS code;",
+    "description": "Stores the single character A and prints it together with its numeric code, 65. ASCII is available in PostgreSQL and MySQL; SQLite uses UNICODE instead."
+  }
+}

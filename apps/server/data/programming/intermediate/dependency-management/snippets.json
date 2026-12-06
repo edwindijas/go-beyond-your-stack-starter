@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "{ \"dependencies\": { \"lodash\": \"^4.17.21\" } }",
+    "description": "Dependencies and their version ranges are listed in package.json."
+  },
+  "python": {
+    "language": "python",
+    "code": "requests>=2.31,<3\nrich==13.7.1",
+    "description": "requirements.txt pins or bounds dependency versions."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "{ \"devDependencies\": { \"typescript\": \"^5.4.0\", \"@types/node\": \"^20.0.0\" } }",
+    "description": "Type packages are declared as dev dependencies."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "{\n  \"dependencies\": { \"lodash\": \"^4.17.21\" },\n  \"devDependencies\": { \"vitest\": \"~1.6.0\" }\n}",
+    "description": "package.json declares version ranges and a lock file pins the exact versions installed."
+  },
+  "java": {
+    "language": "java",
+    "code": "<dependency>\n  <groupId>org.slf4j</groupId>\n  <artifactId>slf4j-api</artifactId>\n  <version>2.0.13</version>\n</dependency>",
+    "description": "A Maven dependency names group, artifact and version."
+  },
+  "php": {
+    "language": "php",
+    "code": "{ \"require\": { \"monolog/monolog\": \"^3.5\" } }",
+    "description": "composer.json states version constraints and composer.lock fixes them."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "<ItemGroup>\n  <PackageReference Include=\"Newtonsoft.Json\" Version=\"13.0.3\" />\n</ItemGroup>",
+    "description": "A PackageReference in the project file declares a NuGet dependency."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "dependencies:\n  http: ^1.2.0\ndev_dependencies:\n  test: ^1.25.0",
+    "description": "pubspec.yaml lists dependencies with version constraints."
+  },
+  "go": {
+    "language": "go",
+    "code": "module example.com/app\n\ngo 1.23\n\nrequire github.com/google/uuid v1.6.0",
+    "description": "go.mod lists required modules with minimum versions, and go.sum records checksums."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "dependencies {\n    implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1\")\n    testImplementation(kotlin(\"test\"))\n}",
+    "description": "Gradle declares dependencies by configuration."
+  }
+}

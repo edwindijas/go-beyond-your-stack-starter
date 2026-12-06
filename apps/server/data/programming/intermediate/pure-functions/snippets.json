@@ -1,0 +1,62 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT price * 1.2 AS price_with_tax FROM products;",
+    "description": "A SELECT expression computes values from its inputs without modifying stored data."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "const addItem = (list, item) => [...list, item];\nconst a = [1];\nconsole.log(addItem(a, 2), a);",
+    "description": "The pure function depends only on its arguments and returns a new array."
+  },
+  "python": {
+    "language": "python",
+    "code": "def add_item(items, item):\n    return [*items, item]\n\na = [1]\nprint(add_item(a, 2), a)",
+    "description": "The function returns a new list and leaves its argument unchanged."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const addItem = (list: readonly number[], item: number): number[] => [...list, item];\nconsole.log(addItem([1], 2));",
+    "description": "readonly types help prevent accidental mutation inside a pure function."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const addItem = (list, item) => [...list, item];\nconsole.log(addItem([1], 2));",
+    "description": "Node code can keep logic pure and isolate I/O at the edges."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static List<Integer> addItem(List<Integer> list, int item) {\n        List<Integer> copy = new ArrayList<>(list);\n        copy.add(item);\n        return copy;\n    }\n    public static void main(String[] args) {\n        System.out.println(addItem(List.of(1), 2));\n    }\n}",
+    "description": "A static method builds a new immutable list rather than changing the input."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction addItem(array $list, int $item): array {\n    return [...$list, $item];\n}\nprint_r(addItem([1], 2));",
+    "description": "PHP arrays are copied on assignment, so the argument is not modified."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nstatic int[] AddItem(int[] list, int item) => list.Append(item).ToArray();\nConsole.WriteLine(string.Join(\",\", AddItem(new[] { 1 }, 2)));",
+    "description": "ImmutableList-style code returns a new sequence instead of mutating."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nstd::vector<int> addItem(const std::vector<int>& list, int item) {\n    auto copy = list;\n    copy.push_back(item);\n    return copy;\n}\nint main() {\n    std::cout << addItem({1}, 2).size() << \"\\n\";\n}",
+    "description": "Passing by const reference and returning a copy keeps the function pure."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "List<int> addItem(List<int> list, int item) => [...list, item];\n\nvoid main() {\n  print(addItem([1], 2));\n}",
+    "description": "The function returns a new list built with the spread operator."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc addItem(list []int, item int) []int {\n\tout := append([]int(nil), list...)\n\treturn append(out, item)\n}\n\nfunc main() {\n\tfmt.Println(addItem([]int{1}, 2))\n}",
+    "description": "The function copies the slice and returns the copy."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun addItem(list: List<Int>, item: Int): List<Int> = list + item\n\nfun main() {\n    println(addItem(listOf(1), 2))\n}",
+    "description": "plus returns a new list and leaves the original unchanged."
+  }
+}

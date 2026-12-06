@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import socket\n\nreceiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)    # SOCK_DGRAM selects UDP\nreceiver.bind((\"127.0.0.1\", 0))\n\nsender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nsender.sendto(b\"hello\", receiver.getsockname())                 # no connection, no handshake\ndata, addr = receiver.recvfrom(1024)\nprint(data)                                                      # b'hello': each datagram is separate\nsender.close(); receiver.close()",
+    "description": "UDP sends independent datagrams with no connection and no delivery guarantee. Everything stays on localhost."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const dgram = require(\"node:dgram\");\n\nconst receiver = dgram.createSocket(\"udp4\");\nreceiver.on(\"message\", (msg) => { console.log(msg.toString()); receiver.close(); sender.close(); });   // hello\nreceiver.bind(0, \"127.0.0.1\", () => {\n  sender.send(\"hello\", receiver.address().port, \"127.0.0.1\");   // no connection, no handshake\n});\nconst sender = dgram.createSocket(\"udp4\");",
+    "description": "UDP sends independent datagrams with no connection and no delivery guarantee. Everything stays on localhost."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (DatagramSocket receiver = new DatagramSocket(0, InetAddress.getLoopbackAddress());\n             DatagramSocket sender = new DatagramSocket()) {\n            byte[] out = \"hello\".getBytes();\n            sender.send(new DatagramPacket(out, out.length, InetAddress.getLoopbackAddress(), receiver.getLocalPort()));  // no handshake\n            DatagramPacket in = new DatagramPacket(new byte[1024], 1024);\n            receiver.receive(in);\n            System.out.println(new String(in.getData(), 0, in.getLength()));   // hello\n        }\n    }\n}",
+    "description": "UDP sends independent datagrams with no connection and no delivery guarantee. Everything stays on localhost."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net\"\n)\n\nfunc main() {\n\treceiver, _ := net.ListenPacket(\"udp\", \"127.0.0.1:0\")\n\tdefer receiver.Close()\n\n\tsender, _ := net.Dial(\"udp\", receiver.LocalAddr().String()) // no handshake\n\tsender.Write([]byte(\"hello\"))\n\n\tbuf := make([]byte, 1024)\n\tn, _, _ := receiver.ReadFrom(buf)\n\tfmt.Println(string(buf[:n])) // hello: each datagram is separate\n}",
+    "description": "UDP sends independent datagrams with no connection and no delivery guarantee. Everything stays on localhost."
+  }
+}

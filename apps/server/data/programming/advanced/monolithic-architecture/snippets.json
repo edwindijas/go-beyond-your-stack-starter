@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "# One deployable program: all modules call each other in-process.\nusers = {1: \"Ada\"}\n\ndef find_user(user_id):                  # user module\n    return users[user_id]\n\ndef place_order(user_id, item):          # order module calls the user module directly\n    return f\"{find_user(user_id)} ordered {item}\"\n\ndef checkout():                          # entry point of the single application\n    print(place_order(1, \"book\"))\n\ncheckout()",
+    "description": "Users and orders live in one program and call each other as plain function calls, and the whole thing is built and deployed together."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const users: Record<number, string> = { 1: \"Ada\" };\n\nconst findUser = (id: number) => users[id];                                  // user module\nconst placeOrder = (id: number, item: string) => `${findUser(id)} ordered ${item}`; // order module\n\nconsole.log(placeOrder(1, \"book\"));                                          // single application",
+    "description": "Users and orders live in one program and call each other as plain function calls, and the whole thing is built and deployed together."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Map;\n\npublic class Main {\n    static final Map<Integer, String> users = Map.of(1, \"Ada\");\n\n    static String findUser(int id) { return users.get(id); }                        // user module\n\n    static String placeOrder(int id, String item) { return findUser(id) + \" ordered \" + item; } // order module\n\n    public static void main(String[] args) {                                        // single entry point\n        System.out.println(placeOrder(1, \"book\"));\n    }\n}",
+    "description": "Users and orders live in one program and call each other as plain method calls, and the whole thing is built and deployed together."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nvar users = map[int]string{1: \"Ada\"}\n\nfunc findUser(id int) string { return users[id] } // user module\n\nfunc placeOrder(id int, item string) string { // order module calls the user module directly\n\treturn findUser(id) + \" ordered \" + item\n}\n\nfunc main() { fmt.Println(placeOrder(1, \"book\")) } // single binary",
+    "description": "Users and orders live in one program and call each other as plain function calls, and the whole thing is built and deployed together."
+  }
+}

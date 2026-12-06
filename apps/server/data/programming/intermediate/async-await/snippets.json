@@ -1,0 +1,47 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nasync function main() {\n  await wait(50);\n  console.log(\"done\");\n}\nmain();",
+    "description": "await pauses the async function without blocking the thread."
+  },
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def main():\n    await asyncio.sleep(0.05)\n    print(\"done\")\n\nasyncio.run(main())",
+    "description": "async def defines a coroutine, and asyncio.run drives it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));\nasync function main(): Promise<void> {\n  await wait(50);\n  console.log(\"done\");\n}\nmain();",
+    "description": "An async function's return type is Promise<T>."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "await new Promise((r) => setTimeout(r, 50));\nconsole.log(\"done\");",
+    "description": "Node supports top-level await in ES modules."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        Thread t = Thread.ofVirtual().start(() -> {\n            try { Thread.sleep(50); } catch (InterruptedException e) {}\n            System.out.println(\"done\");\n        });\n        t.join();\n    }\n}",
+    "description": "Java has no async and await keywords; virtual threads let blocking-style code scale."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading.Tasks;\n\nawait Task.Delay(50);\nConsole.WriteLine(\"done\");",
+    "description": "async and await let a Task-returning method read sequentially."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <chrono>\n#include <future>\n#include <iostream>\n#include <thread>\n\nint main() {\n    auto f = std::async(std::launch::async, [] {\n        std::this_thread::sleep_for(std::chrono::milliseconds(50));\n        std::cout << \"done\\n\";\n    });\n    f.wait();\n}",
+    "description": "C++20 coroutines provide co_await, though a library is needed to use it, so std::async is the simple route."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "Future<void> main() async {\n  await Future.delayed(const Duration(milliseconds: 50));\n  print('done');\n}",
+    "description": "async functions return a Future, and await unwraps it."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nsuspend fun work() { delay(50); println(\"done\") }\n\nfun main() = runBlocking { work() }",
+    "description": "suspend functions pause without blocking, and the compiler turns them into state machines."
+  }
+}

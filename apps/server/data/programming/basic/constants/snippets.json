@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const MAX_USERS = 100;\nconsole.log(MAX_USERS);",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const MAX_USERS = 100;\nconsole.log(MAX_USERS);",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign."
+  },
+  "python": {
+    "language": "python",
+    "code": "from typing import Final\n\nMAX_USERS: Final = 100\nprint(MAX_USERS)",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign. Final is only checked by type checkers; the interpreter allows reassignment."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        final int MAX_USERS = 100;\n        System.out.println(MAX_USERS);\n    }\n}",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign. final stops reassignment of the variable, not mutation of the object it points to."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nconst int MaxUsers = 100;\nConsole.WriteLine(MaxUsers);",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    constexpr int kMaxUsers = 100;\n    std::cout << kMaxUsers << '\\n';\n    return 0;\n}",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign. constexpr guarantees the value is available at compile time."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tconst maxUsers = 100\n\tfmt.Println(maxUsers)\n}",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign. Go constants are evaluated at compile time and can be untyped."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "const val MAX_USERS = 100\n\nfun main() {\n    println(MAX_USERS)\n}",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign. const val is limited to top-level or object properties of primitive or String type."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  const maxUsers = 100;\n  print(maxUsers);\n}",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nconst MAX_USERS = 100;\necho MAX_USERS, \"\\n\";",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nreadonly MAX_USERS=100\necho \"$MAX_USERS\"",
+    "description": "Defines a named value, MAX_USERS, that the program cannot reassign. readonly makes the shell reject later assignments to the variable."
+  }
+}

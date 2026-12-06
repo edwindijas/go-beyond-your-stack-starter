@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function twice(n) {\n  return n * 2;\n}\n\nconsole.log(twice(2), twice(5));",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function twice(n: number): number {\n  return n * 2;\n}\n\nconsole.log(twice(2), twice(5));",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "python": {
+    "language": "python",
+    "code": "def twice(n):\n    return n * 2\n\n\nprint(twice(2), twice(5))",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int twice(int n) {\n        return n * 2;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(twice(2) + \" \" + twice(5));\n    }\n}",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int Twice(int n) => n * 2;\n\n    static void Main() => Console.WriteLine($\"{Twice(2)} {Twice(5)}\");\n}",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint twice(int n) {\n    return n * 2;\n}\n\nint main() {\n    std::cout << twice(2) << ' ' << twice(5) << '\\n';\n}",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc twice(n int) int {\n\treturn n * 2\n}\n\nfunc main() {\n\tfmt.Println(twice(2), twice(5))\n}",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun twice(n: Int) = n * 2\n\nfun main() {\n    println(\"${twice(2)} ${twice(5)}\")\n}",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int twice(int n) => n * 2;\n\nvoid main() {\n  print('${twice(2)} ${twice(5)}');\n}",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction twice(int $n): int\n{\n    return $n * 2;\n}\n\necho twice(2), ' ', twice(5), \"\\n\";",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ntwice() {\n  echo $(( $1 * 2 ))\n}\n\necho \"$(twice 2) $(twice 5)\"",
+    "description": "Writes the doubling logic once and calls it twice with different inputs."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "// Browser code: one connection stays open and both sides can send at any time.\nconst socket = new WebSocket(\"ws://localhost:8080/chat\");\nsocket.addEventListener(\"open\", () => socket.send(\"hello\"));\nsocket.addEventListener(\"message\", (event) => console.log(\"server said:\", event.data));\nsocket.addEventListener(\"close\", () => console.log(\"closed\"));",
+    "description": "The connection stays open after the upgrade and either side can send a message at any time. It needs a WebSocket server on localhost:8080."
+  },
+  "python": {
+    "language": "python",
+    "code": "# Requires: pip install websockets\nimport asyncio\nimport websockets\n\nasync def echo(ws):\n    async for message in ws:\n        await ws.send(f\"echo: {message}\")     # the server can answer, or push, at any time\n\nasync def main():\n    async with websockets.serve(echo, \"127.0.0.1\", 0) as server:\n        port = server.sockets[0].getsockname()[1]\n        async with websockets.connect(f\"ws://127.0.0.1:{port}\") as client:\n            await client.send(\"hello\")\n            print(await client.recv())          # echo: hello\n\nasyncio.run(main())",
+    "description": "The connection stays open after the upgrade and either side can send a message at any time. Everything stays on localhost."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "// Requires: npm install ws\nconst { WebSocketServer, WebSocket } = require(\"ws\");\n\nconst server = new WebSocketServer({ port: 0, host: \"127.0.0.1\" }, () => {\n  const client = new WebSocket(`ws://127.0.0.1:${server.address().port}`);\n  client.on(\"open\", () => client.send(\"hello\"));\n  client.on(\"message\", (data) => { console.log(\"client got:\", data.toString()); client.close(); server.close(); });\n});\nserver.on(\"connection\", (socket) => {\n  socket.on(\"message\", (data) => socket.send(`echo: ${data}`));   // the server can answer, or push, at any time\n});",
+    "description": "The connection stays open after the upgrade and either side can send a message at any time. Everything stays on localhost."
+  },
+  "go": {
+    "language": "go",
+    "code": "// Requires: go get github.com/gorilla/websocket\npackage main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n\n\t\"github.com/gorilla/websocket\"\n)\n\nfunc main() {\n\tupgrader := websocket.Upgrader{}\n\tserver := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n\t\tconn, _ := upgrader.Upgrade(w, r, nil)\n\t\tdefer conn.Close()\n\t\t_, msg, _ := conn.ReadMessage()\n\t\tconn.WriteMessage(websocket.TextMessage, []byte(\"echo: \"+string(msg))) // the server can answer, or push, at any time\n\t}))\n\tdefer server.Close()\n\n\tconn, _, _ := websocket.DefaultDialer.Dial(\"ws\"+strings.TrimPrefix(server.URL, \"http\"), nil)\n\tconn.WriteMessage(websocket.TextMessage, []byte(\"hello\"))\n\t_, reply, _ := conn.ReadMessage()\n\tfmt.Println(string(reply)) // echo: hello\n}",
+    "description": "The connection stays open after the upgrade and either side can send a message at any time. Everything stays on localhost."
+  }
+}

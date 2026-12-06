@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(6 & 3, 6 | 3, 6 ^ 3, 6 << 1);",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12. Bitwise operators convert operands to 32-bit signed integers."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log(6 & 3, 6 | 3, 6 ^ 3, 6 << 1);",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(6 & 3, 6 | 3, 6 ^ 3, 6 << 1)",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12. Python integers have unlimited size, so shifts never overflow."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println((6 & 3) + \" \" + (6 | 3) + \" \" + (6 ^ 3) + \" \" + (6 << 1));\n    }\n}",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine($\"{6 & 3} {6 | 3} {6 ^ 3} {6 << 1}\");",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    std::cout << (6 & 3) << ' ' << (6 | 3) << ' ' << (6 ^ 3) << ' ' << (6 << 1) << '\\n';\n    return 0;\n}",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(6&3, 6|3, 6^3, 6<<1)\n}",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12. Go uses ^ for both XOR and, as a unary operator, bitwise NOT."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(\"${6 and 3} ${6 or 3} ${6 xor 3} ${6 shl 1}\")\n}",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12. Kotlin has no symbolic bitwise operators; infix functions such as and, or, xor and shl are used."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print('${6 & 3} ${6 | 3} ${6 ^ 3} ${6 << 1}');\n}",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho 6 & 3, ' ', 6 | 3, ' ', 6 ^ 3, ' ', 6 << 1, \"\\n\";",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho $(( 6 & 3 )) $(( 6 | 3 )) $(( 6 ^ 3 )) $(( 6 << 1 ))",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 6 & 3, 6 | 3, 6 << 1;",
+    "description": "Applies AND, OR, XOR and a left shift to the bits of 6 and 3, giving 2, 7, 5 and 12. Bitwise operators vary by dialect: PostgreSQL uses # for XOR, and SQLite has no XOR operator."
+  }
+}

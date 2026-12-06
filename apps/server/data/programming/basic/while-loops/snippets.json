@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let n = 3;\nwhile (n > 0) {\n  console.log(n);\n  n--;\n}",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let n: number = 3;\nwhile (n > 0) {\n  console.log(n);\n  n--;\n}",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true."
+  },
+  "python": {
+    "language": "python",
+    "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int n = 3;\n        while (n > 0) {\n            System.out.println(n);\n            n--;\n        }\n    }\n}",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint n = 3;\nwhile (n > 0)\n{\n    Console.WriteLine(n);\n    n--;\n}",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int n = 3;\n    while (n > 0) {\n        std::cout << n << '\\n';\n        n--;\n    }\n    return 0;\n}",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn := 3\n\tfor n > 0 {\n\t\tfmt.Println(n)\n\t\tn--\n\t}\n}",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true. Go has no while keyword; a for loop with only a condition does the same job."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var n = 3\n    while (n > 0) {\n        println(n)\n        n--\n    }\n}",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var n = 3;\n  while (n > 0) {\n    print(n);\n    n--;\n  }\n}",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$n = 3;\nwhile ($n > 0) {\n    echo $n, \"\\n\";\n    $n--;\n}",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nn=3\nwhile (( n > 0 )); do\n  echo \"$n\"\n  (( n-- ))\ndone",
+    "description": "Counts down from 3 to 1 by repeating while a condition stays true. The condition is a command, so (( )) is used for arithmetic tests."
+  }
+}

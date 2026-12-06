@@ -1,0 +1,7 @@
+{
+  "python": {
+    "language": "python",
+    "code": "class Participant:\n    def __init__(self, name, can_commit=True):\n        self.name, self.can_commit, self.state = name, can_commit, \"idle\"\n    def prepare(self): self.state = \"prepared\" if self.can_commit else \"aborted\"; return self.can_commit\n    def commit(self): self.state = \"committed\"\n    def rollback(self): self.state = \"rolled back\"\n\ndef two_phase_commit(participants):\n    if all([p.prepare() for p in participants]):    # phase 1: everyone votes\n        for p in participants: p.commit()           # phase 2: commit everywhere\n        return \"committed\"\n    for p in participants: p.rollback()             # any \"no\" vote aborts all\n    return \"aborted\"\n\nprint(two_phase_commit([Participant(\"orders\"), Participant(\"payments\")]))\nprint(two_phase_commit([Participant(\"orders\"), Participant(\"payments\", can_commit=False)]))",
+    "description": "Two-phase commit asks every service to prepare, then commits only if all agree. A single refusal rolls everything back."
+  }
+}

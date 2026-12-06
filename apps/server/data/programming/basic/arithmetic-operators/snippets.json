@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const a = 7;\nconst b = 2;\nconsole.log(a + b, a - b, a * b, a % b);",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2. The % operator keeps the sign of the dividend, so -7 % 2 is -1."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const a: number = 7;\nconst b: number = 2;\nconsole.log(a + b, a - b, a * b, a % b);",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2."
+  },
+  "python": {
+    "language": "python",
+    "code": "a = 7\nb = 2\nprint(a + b, a - b, a * b, a % b)",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2. Python also has ** for powers and // for floor division."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 7;\n        int b = 2;\n        System.out.println((a + b) + \" \" + (a - b) + \" \" + (a * b) + \" \" + (a % b));\n    }\n}",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint a = 7;\nint b = 2;\nConsole.WriteLine($\"{a + b} {a - b} {a * b} {a % b}\");",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int a = 7;\n    int b = 2;\n    std::cout << a + b << ' ' << a - b << ' ' << a * b << ' ' << a % b << '\\n';\n    return 0;\n}",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta, b := 7, 2\n\tfmt.Println(a+b, a-b, a*b, a%b)\n}",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val a = 7\n    val b = 2\n    println(\"${a + b} ${a - b} ${a * b} ${a % b}\")\n}",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var a = 7;\n  var b = 2;\n  print('${a + b} ${a - b} ${a * b} ${a % b}');\n}",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$a = 7;\n$b = 2;\necho $a + $b, ' ', $a - $b, ' ', $a * $b, ' ', $a % $b, \"\\n\";",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\na=7\nb=2\necho $(( a + b )) $(( a - b )) $(( a * b )) $(( a % b ))",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2. Arithmetic only works inside $(( )) or (( )) and is integer only."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 7 + 2, 7 - 2, 7 * 2, 7 % 2;",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2. % is the remainder operator in most dialects, while Oracle uses MOD."
+  },
+  "css": {
+    "language": "css",
+    "code": ".box {\n  width: calc(7px * 2);\n}",
+    "description": "Adds, subtracts, multiplies and takes the remainder of 7 and 2. calc supports +, -, * and /, but has no remainder operator in plain use; the mod function is separate."
+  }
+}

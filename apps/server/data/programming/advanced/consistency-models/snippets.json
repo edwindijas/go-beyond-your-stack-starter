@@ -1,0 +1,7 @@
+{
+  "python": {
+    "language": "python",
+    "code": "class Replica:\n    def __init__(self): self.data = {}\n\nprimary, follower = Replica(), Replica()\npending = []                                   # replication log, delivered later\n\ndef write(key, value):\n    primary.data[key] = value\n    pending.append((key, value))\n\ndef replicate():\n    for key, value in pending: follower.data[key] = value\n    pending.clear()\n\nwrite(\"x\", 1)\nprint(follower.data.get(\"x\"))  # None: a stale read, allowed under eventual consistency\nreplicate()\nprint(follower.data.get(\"x\"))  # 1: replicas converged",
+    "description": "A read from a lagging follower returns stale data until replication runs, illustrating a weaker model than strong consistency."
+  }
+}

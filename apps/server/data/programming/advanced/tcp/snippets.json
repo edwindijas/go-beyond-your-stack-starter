@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import socket\n\nserver = socket.socket(socket.AF_INET, socket.SOCK_STREAM)   # SOCK_STREAM selects TCP\nserver.bind((\"127.0.0.1\", 0))\nserver.listen(1)\n\nclient = socket.create_connection(server.getsockname())       # three-way handshake happens here\nconn, _ = server.accept()\nclient.sendall(b\"hello\")\nprint(conn.recv(1024))     # b'hello': delivered reliably and in order\nfor s in (client, conn, server): s.close()",
+    "description": "TCP sets up a connection and delivers a reliable, ordered byte stream. Everything stays on localhost."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const net = require(\"node:net\");\n\nconst server = net.createServer((conn) => {\n  conn.on(\"data\", (d) => { console.log(d.toString()); server.close(); conn.end(); });   // hello: reliable and in order\n});\nserver.listen(0, \"127.0.0.1\", () => {\n  net.connect(server.address().port, \"127.0.0.1\", function () { this.write(\"hello\"); }); // handshake happens here\n});",
+    "description": "TCP sets up a connection and delivers a reliable, ordered byte stream. Everything stays on localhost."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net\"\n)\n\nfunc main() {\n\tln, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tdefer ln.Close()\n\tgo func() {\n\t\tconn, _ := ln.Accept()\n\t\tbuf := make([]byte, 1024)\n\t\tn, _ := conn.Read(buf)\n\t\tfmt.Println(string(buf[:n])) // hello: delivered reliably and in order\n\t\tconn.Close()\n\t}()\n\tclient, _ := net.Dial(\"tcp\", ln.Addr().String()) // three-way handshake happens here\n\tclient.Write([]byte(\"hello\"))\n\tclient.Close()\n\tselect {}\n}",
+    "description": "TCP sets up a connection and delivers a reliable, ordered byte stream. Everything stays on localhost."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(0xFF, 0b1010, 0o17);",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log(0xFF, 0b1010, 0o17);",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(0xFF, 0b1010, 0o17)",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value. Python spells octal 0o17; a bare leading zero is a syntax error."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(0xFF + \" \" + 0b1010 + \" \" + 017);\n    }\n}",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value. A leading zero means octal, so 017 is 15 and not 17."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine($\"{0xFF} {0b1010}\");",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value. C# has hexadecimal and binary literals but no octal literal."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    std::cout << 0xFF << ' ' << 0b1010 << ' ' << 017 << '\\n';\n    return 0;\n}",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value. A leading zero also means octal in C++, and 0b literals need C++14."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(0xFF, 0b1010, 0o17)\n}",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(\"${0xFF} ${0b1010}\")\n}",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value. Kotlin has hexadecimal and binary literals but no octal literal."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print('${0xFF}');\n}",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value. Dart has hexadecimal literals only; other bases use int.parse with a radix."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho 0xFF, ' ', 0b1010, ' ', 0o17, \"\\n\";",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho $(( 16#FF )) $(( 2#1010 )) $(( 8#17 ))",
+    "description": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value. The base#number form handles bases 2 to 64 inside arithmetic expansion."
+  }
+}

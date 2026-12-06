@@ -69,7 +69,7 @@ func propSchemaMutations() []propSchemaMutation {
 // propSchemaIssuesFor loads and validates root and returns all issues.
 func propSchemaIssues(root string) []Issue {
 	entries, issues := Load(root)
-	return append(issues, Validate(entries)...)
+	return append(issues, ValidateEntries(entries)...)
 }
 
 // TestPropSchemaMutationsAreReported checks Property 4: any single schema

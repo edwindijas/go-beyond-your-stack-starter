@@ -1,0 +1,67 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "INSERT INTO audit_log (message) VALUES ('item added');",
+    "description": "An INSERT changes stored data, which is a persistent side effect."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "function addItem(list, item) {\n  list.push(item);\n  console.log(\"added\", item);\n}\nconst a = [1];\naddItem(a, 2);\nconsole.log(a);",
+    "description": "The function mutates its argument and prints, both observable effects beyond the return value."
+  },
+  "python": {
+    "language": "python",
+    "code": "def add_item(items, item):\n    items.append(item)\n    print(\"added\", item)\n\na = [1]\nadd_item(a, 2)\nprint(a)",
+    "description": "The function changes a list owned by the caller and prints."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function addItem(list: number[], item: number): void {\n  list.push(item);\n  console.log(\"added\", item);\n}\nconst a = [1];\naddItem(a, 2);",
+    "description": "Mutating a parameter and logging are side effects; the return type void signals no result."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "let total = 0;\nfunction add(n) {\n  total += n;\n  process.stdout.write(`total ${total}\\n`);\n}\nadd(2);",
+    "description": "Writing to stdout or changing global state are side effects."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static void addItem(List<Integer> list, int item) {\n        list.add(item);\n        System.out.println(\"added \" + item);\n    }\n    public static void main(String[] args) {\n        List<Integer> a = new ArrayList<>(List.of(1));\n        addItem(a, 2);\n        System.out.println(a);\n    }\n}",
+    "description": "The method mutates a list passed in and writes to standard output."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction addItem(array &$list, int $item): void {\n    $list[] = $item;\n    echo \"added $item\\n\";\n}\n$a = [1];\naddItem($a, 2);\nprint_r($a);",
+    "description": "Passing by reference lets the function modify the caller's array."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nstatic void AddItem(List<int> list, int item)\n{\n    list.Add(item);\n    Console.WriteLine($\"added {item}\");\n}\nvar a = new List<int> { 1 };\nAddItem(a, 2);",
+    "description": "The method modifies the list instance and writes to the console."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nvoid addItem(std::vector<int>& list, int item) {\n    list.push_back(item);\n    std::cout << \"added \" << item << \"\\n\";\n}\nint main() {\n    std::vector<int> a{1};\n    addItem(a, 2);\n}",
+    "description": "Taking a non-const reference lets a function change the caller's object."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void addItem(List<int> list, int item) {\n  list.add(item);\n  print('added $item');\n}\n\nvoid main() {\n  final a = [1];\n  addItem(a, 2);\n}",
+    "description": "Lists are mutable objects, so the function changes the caller's list."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc addItem(list *[]int, item int) {\n\t*list = append(*list, item)\n\tfmt.Println(\"added\", item)\n}\n\nfunc main() {\n\ta := []int{1}\n\taddItem(&a, 2)\n\tfmt.Println(a)\n}",
+    "description": "A slice passed through a pointer is modified in place and the function prints."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "total=0\nadd() {\n  total=$((total + $1))\n  echo \"total $total\"\n}\nadd 2",
+    "description": "Bash functions share global variables by default, so assignment inside is a side effect."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun addItem(list: MutableList<Int>, item: Int) {\n    list.add(item)\n    println(\"added $item\")\n}\n\nfun main() {\n    val a = mutableListOf(1)\n    addItem(a, 2)\n}",
+    "description": "A function that mutates a MutableList and prints has side effects."
+  }
+}

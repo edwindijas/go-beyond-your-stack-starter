@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function fail() { throw new TypeError(\"bad value\"); }\ntry { fail(); } catch (e) { console.log(e.name, e.message); }",
+    "description": "throw interrupts normal flow until a catch block handles the error."
+  },
+  "python": {
+    "language": "python",
+    "code": "def fail():\n    raise TypeError(\"bad value\")\n\ntry:\n    fail()\nexcept TypeError as e:\n    print(type(e).__name__, e)",
+    "description": "Exceptions are objects that unwind the call stack until an except clause matches."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function fail(): never { throw new TypeError(\"bad value\"); }\ntry { fail(); } catch (e) { if (e instanceof TypeError) console.log(e.message); }",
+    "description": "Exceptions are untyped, so a caught value is narrowed with instanceof."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "process.on(\"uncaughtException\", (e) => console.error(\"fatal:\", e.message));\nthrow new Error(\"boom\");",
+    "description": "An exception that is never caught ends the process unless an uncaughtException handler exists."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static void fail() { throw new IllegalStateException(\"bad value\"); }\n    public static void main(String[] args) {\n        try { fail(); } catch (IllegalStateException e) { System.out.println(e.getMessage()); }\n    }\n}",
+    "description": "An unchecked exception propagates without being declared."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction fail(): never { throw new TypeError(\"bad value\"); }\ntry { fail(); } catch (TypeError $e) { echo $e->getMessage(); }",
+    "description": "Throwable objects are thrown and caught by type."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic void Fail() => throw new InvalidOperationException(\"bad value\");\ntry { Fail(); } catch (InvalidOperationException e) { Console.WriteLine(e.Message); }",
+    "description": "throw raises an exception that unwinds until a matching catch."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <stdexcept>\n\nvoid fail() { throw std::logic_error(\"bad value\"); }\n\nint main() {\n    try { fail(); } catch (const std::exception& e) { std::cout << e.what() << \"\\n\"; }\n}",
+    "description": "Any type can be thrown, though standard exception types are preferred."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void fail() => throw StateError('bad value');\n\nvoid main() {\n  try { fail(); } on StateError catch (e) { print(e.message); }\n}",
+    "description": "Exception and Error are distinct: exceptions are expected failures, errors are program faults."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() { fmt.Println(\"recovered:\", recover()) }()\n\tpanic(\"bad value\")\n}",
+    "description": "A panic unwinds the stack like an exception but is reserved for unrecoverable faults; recover stops it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "trap 'echo \"command failed\" >&2' ERR\nfalse",
+    "description": "Bash has no exceptions; trap ERR runs a handler when a command fails."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun fail(): Nothing = throw IllegalStateException(\"bad value\")\n\nfun main() {\n    try { fail() } catch (e: IllegalStateException) { println(e.message) }\n}",
+    "description": "throw is an expression, and any Throwable can be thrown."
+  }
+}

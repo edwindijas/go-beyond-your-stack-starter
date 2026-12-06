@@ -1,0 +1,32 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import subprocess, sys\n\nout = subprocess.run([sys.executable, \"-c\", \"print('hello')\"], capture_output=True, text=True).stdout\nassert out.strip() == \"hello\"",
+    "description": "subprocess runs the whole program and the test inspects the output."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { execFileSync } = require(\"node:child_process\");\nconst out = execFileSync(process.execPath, [\"-e\", \"console.log('hello')\"]).toString();\nconsole.assert(out.trim() === \"hello\", \"unexpected output\");",
+    "description": "The test starts the real program as a separate process and checks its output."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.io.IOException;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Process p = new ProcessBuilder(\"java\", \"-version\").redirectErrorStream(true).start();\n        System.out.println(new String(p.getInputStream().readAllBytes()).contains(\"version\"));\n    }\n}",
+    "description": "ProcessBuilder runs the full program and the test reads its output."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$out = shell_exec(PHP_BINARY . \" -r \" . escapeshellarg(\"echo 'hello';\"));\nassert($out === \"hello\");\necho \"ok\";",
+    "description": "A test shells out to a fresh PHP process and checks what it prints."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"os/exec\"\n\t\"testing\"\n)\n\nfunc TestEcho(t *testing.T) {\n\tout, err := exec.Command(\"echo\", \"hello\").Output()\n\tif err != nil || string(out) != \"hello\\n\" {\n\t\tt.Fatalf(\"got %q, %v\", out, err)\n\t}\n}",
+    "description": "exec.Command runs a real program and the test checks its output."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "out=$(echo hello)\n[[ \"$out\" == \"hello\" ]] && echo pass || { echo fail; exit 1; }",
+    "description": "The shell runs the real command and compares its output."
+  }
+}

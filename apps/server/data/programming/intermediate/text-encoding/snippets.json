@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const bytes = new TextEncoder().encode(\"café\");\nconsole.log(bytes, new TextDecoder().decode(bytes));",
+    "description": "TextEncoder and TextDecoder convert between strings and UTF-8 bytes."
+  },
+  "python": {
+    "language": "python",
+    "code": "b = \"café\".encode(\"utf-8\")\nprint(b, b.decode(\"utf-8\"), len(\"café\"), len(b))",
+    "description": "encode turns a str into bytes and decode reverses it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const bytes: Uint8Array = new TextEncoder().encode(\"café\");\nconsole.log(bytes, new TextDecoder().decode(bytes));",
+    "description": "TextEncoder and TextDecoder work with typed arrays."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const bytes = Buffer.from(\"café\", \"utf8\");\nconsole.log(bytes, bytes.toString(\"utf8\"));",
+    "description": "Buffer.from encodes a string to UTF-8 bytes and toString decodes them."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.charset.StandardCharsets;\nimport java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        byte[] b = \"café\".getBytes(StandardCharsets.UTF_8);\n        System.out.println(Arrays.toString(b) + \" \" + new String(b, StandardCharsets.UTF_8));\n    }\n}",
+    "description": "getBytes encodes with a named charset."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$s = \"café\";\necho strlen($s), \" \", mb_strlen($s, \"UTF-8\");",
+    "description": "PHP strings are byte arrays, so strlen counts bytes and mb_strlen counts characters."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Text;\n\nvar b = Encoding.UTF8.GetBytes(\"café\");\nConsole.WriteLine($\"{b.Length} {Encoding.UTF8.GetString(b)}\");",
+    "description": "Encoding.UTF8 converts between strings and bytes."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string s = \"caf\\xC3\\xA9\";\n    std::cout << s.size() << \"\\n\";\n}",
+    "description": "std::string holds raw bytes, so a UTF-8 literal uses more bytes than characters."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\n\nvoid main() {\n  final b = utf8.encode('café');\n  print('$b ${utf8.decode(b)}');\n}",
+    "description": "utf8.encode converts text to bytes."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := \"café\"\n\tfmt.Println(len(s), len([]rune(s)), []byte(s))\n}",
+    "description": "len counts bytes while a rune conversion counts code points."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "printf 'café' | wc -c\nprintf 'café' | wc -m",
+    "description": "wc -c counts bytes and wc -m counts characters in the current locale."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val b = \"café\".toByteArray(Charsets.UTF_8)\n    println(\"${b.size} ${String(b, Charsets.UTF_8)}\")\n}",
+    "description": "toByteArray encodes with a charset."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const middleName = null;\nif (middleName === null) {\n  console.log(\"no middle name\");\n}",
+    "description": "Represents a missing middle name with a null value and checks for it before use. JavaScript also has undefined, so a missing value can take two forms; === null checks only one."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const middleName: string | null = null;\nif (middleName === null) {\n  console.log(\"no middle name\");\n}",
+    "description": "Represents a missing middle name with a null value and checks for it before use."
+  },
+  "python": {
+    "language": "python",
+    "code": "middle_name = None\nif middle_name is None:\n    print(\"no middle name\")",
+    "description": "Represents a missing middle name with a null value and checks for it before use. None is a singleton object, compared with is rather than ==."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String middleName = null;\n        if (middleName == null) {\n            System.out.println(\"no middle name\");\n        }\n    }\n}",
+    "description": "Represents a missing middle name with a null value and checks for it before use."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstring? middleName = null;\nif (middleName is null)\n{\n    Console.WriteLine(\"no middle name\");\n}",
+    "description": "Represents a missing middle name with a null value and checks for it before use."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    const char* middleName = nullptr;\n    if (middleName == nullptr) {\n        std::cout << \"no middle name\\n\";\n    }\n    return 0;\n}",
+    "description": "Represents a missing middle name with a null value and checks for it before use. Use nullptr rather than 0 or NULL for null pointers."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar middleName *string\n\tif middleName == nil {\n\t\tfmt.Println(\"no middle name\")\n\t}\n}",
+    "description": "Represents a missing middle name with a null value and checks for it before use. Only pointers, slices, maps, channels, functions and interfaces can be nil; a string cannot."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val middleName: String? = null\n    if (middleName == null) {\n        println(\"no middle name\")\n    }\n}",
+    "description": "Represents a missing middle name with a null value and checks for it before use. Only types marked with a question mark can hold null, and the compiler enforces the check."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  String? middleName;\n  if (middleName == null) {\n    print('no middle name');\n  }\n}",
+    "description": "Represents a missing middle name with a null value and checks for it before use. Only types marked with a question mark can hold null, and a nullable variable starts as null."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$middleName = null;\nif (is_null($middleName)) {\n    echo \"no middle name\\n\";\n}",
+    "description": "Represents a missing middle name with a null value and checks for it before use."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nmiddle_name=\"\"\nif [[ -z \"$middle_name\" ]]; then\n  echo \"no middle name\"\nfi",
+    "description": "Represents a missing middle name with a null value and checks for it before use. Bash has no null; an empty or unset variable plays that role."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT COALESCE(NULL, 'no middle name') AS middle_name;",
+    "description": "Represents a missing middle name with a null value and checks for it before use. NULL is not equal to anything, including NULL, so comparisons must use IS NULL or COALESCE."
+  }
+}

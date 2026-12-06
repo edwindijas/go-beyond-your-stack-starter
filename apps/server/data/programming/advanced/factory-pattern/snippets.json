@@ -1,0 +1,32 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Circle { area() { return \"circle area\"; } }\nclass Square { area() { return \"square area\"; } }\n\nfunction makeShape(kind) {\n  const kinds = { circle: Circle, square: Square };\n  return new kinds[kind]();\n}\nconsole.log(makeShape(\"circle\").area());",
+    "description": "The factory function picks the concrete class from a name so callers only rely on area()."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Circle:\n    def area(self): return \"circle area\"\n\nclass Square:\n    def area(self): return \"square area\"\n\ndef make_shape(kind):\n    return {\"circle\": Circle, \"square\": Square}[kind]()\n\nprint(make_shape(\"circle\").area())",
+    "description": "The factory function chooses the concrete class from a name so callers depend only on the shared area() behaviour."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Shape { area(): string; }\nclass Circle implements Shape { area() { return \"circle area\"; } }\nclass Square implements Shape { area() { return \"square area\"; } }\n\nfunction makeShape(kind: \"circle\" | \"square\"): Shape {\n  return kind === \"circle\" ? new Circle() : new Square();\n}\nconsole.log(makeShape(\"circle\").area());",
+    "description": "The Shape interface is the return type, so callers cannot depend on the concrete classes."
+  },
+  "java": {
+    "language": "java",
+    "code": "interface Shape { String area(); }\nclass Circle implements Shape { public String area() { return \"circle area\"; } }\nclass Square implements Shape { public String area() { return \"square area\"; } }\n\npublic class Main {\n    static Shape makeShape(String kind) {\n        return switch (kind) {\n            case \"circle\" -> new Circle();\n            case \"square\" -> new Square();\n            default -> throw new IllegalArgumentException(kind);\n        };\n    }\n\n    public static void main(String[] args) {\n        System.out.println(makeShape(\"circle\").area());\n    }\n}",
+    "description": "The static factory method returns the Shape interface and hides which concrete class is built."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ninterface IShape { string Area(); }\nclass Circle : IShape { public string Area() => \"circle area\"; }\nclass Square : IShape { public string Area() => \"square area\"; }\n\nstatic class ShapeFactory {\n    public static IShape Make(string kind) => kind switch {\n        \"circle\" => new Circle(),\n        \"square\" => new Square(),\n        _ => throw new ArgumentException(kind)\n    };\n}\n\nConsole.WriteLine(ShapeFactory.Make(\"circle\").Area());",
+    "description": "The static factory returns IShape through a switch expression so callers never construct the concrete types."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Shape interface{ Area() string }\ntype Circle struct{}\ntype Square struct{}\n\nfunc (Circle) Area() string { return \"circle area\" }\nfunc (Square) Area() string { return \"square area\" }\n\nfunc MakeShape(kind string) Shape {\n\tif kind == \"circle\" {\n\t\treturn Circle{}\n\t}\n\treturn Square{}\n}\n\nfunc main() {\n\tfmt.Println(MakeShape(\"circle\").Area())\n}",
+    "description": "The constructor function returns the Shape interface so callers do not name the concrete types."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class ValidationError extends Error {\n  constructor(field) { super(`invalid ${field}`); this.name = \"ValidationError\"; this.field = field; }\n}\ntry { throw new ValidationError(\"email\"); } catch (e) { console.log(e.name, e.field); }",
+    "description": "A subclass of Error adds a name and extra context."
+  },
+  "python": {
+    "language": "python",
+    "code": "class ValidationError(Exception):\n    def __init__(self, field):\n        super().__init__(f\"invalid {field}\")\n        self.field = field\n\ntry:\n    raise ValidationError(\"email\")\nexcept ValidationError as e:\n    print(e.field)",
+    "description": "A custom exception subclasses Exception."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class ValidationError extends Error {\n  constructor(public field: string) { super(`invalid ${field}`); this.name = \"ValidationError\"; }\n}\ntry { throw new ValidationError(\"email\"); } catch (e) { if (e instanceof ValidationError) console.log(e.field); }",
+    "description": "A typed custom error class that can be checked with instanceof."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class ValidationError extends Error {\n  constructor(field) { super(`invalid ${field}`); this.name = \"ValidationError\"; this.field = field; }\n}\ntry { throw new ValidationError(\"email\"); } catch (e) { console.log(e.name, e.field); }",
+    "description": "Node errors often carry a code property for programmatic checks."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class ValidationException extends Exception {\n        final String field;\n        ValidationException(String field) { super(\"invalid \" + field); this.field = field; }\n    }\n    public static void main(String[] args) {\n        try { throw new ValidationException(\"email\"); }\n        catch (ValidationException e) { System.out.println(e.field); }\n    }\n}",
+    "description": "A custom checked exception extends Exception."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass ValidationError extends Exception {\n    public function __construct(public readonly string $field) { parent::__construct(\"invalid $field\"); }\n}\ntry { throw new ValidationError(\"email\"); } catch (ValidationError $e) { echo $e->field; }",
+    "description": "A custom exception extends Exception."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ntry { throw new ValidationException(\"email\"); }\ncatch (ValidationException e) { Console.WriteLine(e.Field); }\n\nclass ValidationException(string field) : Exception($\"invalid {field}\")\n{\n    public string Field { get; } = field;\n}",
+    "description": "A custom exception derives from Exception."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <exception>\n#include <iostream>\n\nstruct ValidationError : std::exception {\n    const char* what() const noexcept override { return \"invalid email\"; }\n};\n\nint main() {\n    try { throw ValidationError(); } catch (const ValidationError& e) { std::cout << e.what() << \"\\n\"; }\n}",
+    "description": "A custom exception derives from std::exception and overrides what()."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class ValidationException implements Exception {\n  final String field;\n  ValidationException(this.field);\n}\n\nvoid main() {\n  try { throw ValidationException('email'); } on ValidationException catch (e) { print(e.field); }\n}",
+    "description": "A class implementing Exception becomes a custom error type."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype ValidationError struct{ Field string }\n\nfunc (e *ValidationError) Error() string { return \"invalid \" + e.Field }\n\nfunc main() {\n\tvar err error = &ValidationError{\"email\"}\n\tvar ve *ValidationError\n\tfmt.Println(errors.As(err, &ve), ve.Field)\n}",
+    "description": "Any type with an Error method is an error, and errors.As extracts it."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class ValidationException(val field: String) : Exception(\"invalid $field\")\n\nfun main() {\n    try { throw ValidationException(\"email\") } catch (e: ValidationException) { println(e.field) }\n}",
+    "description": "A custom exception extends Exception with its own properties."
+  }
+}

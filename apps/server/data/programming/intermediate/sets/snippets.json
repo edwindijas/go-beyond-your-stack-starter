@@ -1,0 +1,67 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT tag FROM post_tags\nUNION\nSELECT tag FROM draft_tags;",
+    "description": "UNION removes duplicates, which gives set semantics over rows."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "const tags = new Set([\"a\", \"b\", \"a\"]);\ntags.add(\"c\");\nconsole.log(tags.size, tags.has(\"b\"));",
+    "description": "A Set stores unique values and supports fast membership tests."
+  },
+  "python": {
+    "language": "python",
+    "code": "tags = {\"a\", \"b\", \"a\"}\ntags.add(\"c\")\nprint(len(tags), \"b\" in tags)",
+    "description": "Python sets are unordered collections of hashable items with set operators."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const tags = new Set<string>([\"a\", \"b\", \"a\"]);\ntags.add(\"c\");\nconsole.log(tags.size, tags.has(\"b\"));",
+    "description": "TypeScript uses the JavaScript Set with a generic element type."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const tags = new Set([\"a\", \"b\", \"a\"]);\ntags.add(\"c\");\nconsole.log(tags.size, tags.has(\"b\"));",
+    "description": "Node uses the built-in JavaScript Set."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.HashSet;\nimport java.util.Set;\n\npublic class Main {\n    public static void main(String[] args) {\n        Set<String> tags = new HashSet<>(Set.of(\"a\", \"b\"));\n        tags.add(\"c\");\n        System.out.println(tags.size() + \" \" + tags.contains(\"b\"));\n    }\n}",
+    "description": "HashSet is the standard hash-based set implementation."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$tags = array_unique([\"a\", \"b\", \"a\"]);\n$tags[] = \"c\";\necho count($tags), in_array(\"b\", $tags) ? \"yes\" : \"no\";",
+    "description": "PHP has no set type, so unique values are kept as array keys or with array_unique."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar tags = new HashSet<string> { \"a\", \"b\", \"a\" };\ntags.Add(\"c\");\nConsole.WriteLine($\"{tags.Count} {tags.Contains(\"b\")}\");",
+    "description": "HashSet<T> stores unique elements and offers set operations like UnionWith."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <unordered_set>\n\nint main() {\n    std::unordered_set<std::string> tags{\"a\", \"b\", \"a\"};\n    tags.insert(\"c\");\n    std::cout << tags.size() << \" \" << tags.count(\"b\") << \"\\n\";\n}",
+    "description": "std::unordered_set gives hashed membership tests; std::set keeps elements ordered."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final tags = {'a', 'b', 'a'};\n  tags.add('c');\n  print('${tags.length} ${tags.contains('b')}');\n}",
+    "description": "Dart has a built-in Set literal type."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttags := map[string]struct{}{\"a\": {}, \"b\": {}}\n\ttags[\"c\"] = struct{}{}\n\t_, ok := tags[\"b\"]\n\tfmt.Println(len(tags), ok)\n}",
+    "description": "Go has no set type, so map[T]struct{} is the idiom."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "declare -A tags=([a]=1 [b]=1)\ntags[c]=1\necho \"${#tags[@]}\"\n[[ -v tags[b] ]] && echo yes",
+    "description": "An associative array can emulate a set by using keys only."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val tags = mutableSetOf(\"a\", \"b\", \"a\")\n    tags.add(\"c\")\n    println(\"${tags.size} ${\"b\" in tags}\")\n}",
+    "description": "setOf and mutableSetOf create sets that drop duplicates."
+  }
+}

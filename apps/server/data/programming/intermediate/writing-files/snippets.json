@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import tempfile, pathlib\n\npath = pathlib.Path(tempfile.gettempdir()) / \"demo.txt\"\nwith open(path, \"w\", encoding=\"utf-8\") as f:\n    f.write(\"hello\\n\")\nprint(path.read_text())",
+    "description": "Mode \"w\" truncates an existing file, and with closes the file automatically."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\"), os = require(\"os\"), path = require(\"path\");\nconst file = path.join(os.tmpdir(), \"demo.txt\");\nfs.writeFileSync(file, \"hello\\n\");\nconsole.log(fs.readFileSync(file, \"utf8\"));",
+    "description": "writeFileSync creates the file or replaces its previous contents."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path file = Files.createTempFile(\"demo\", \".txt\");\n        Files.writeString(file, \"hello\\n\");\n        System.out.print(Files.readString(file));\n    }\n}",
+    "description": "Files.writeString creates or truncates the file by default."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$file = sys_get_temp_dir() . \"/demo.txt\";\nfile_put_contents($file, \"hello\\n\");\necho file_get_contents($file);",
+    "description": "file_put_contents replaces the file contents in one call."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar file = Path.Combine(Path.GetTempPath(), \"demo.txt\");\nFile.WriteAllText(file, \"hello\\n\");\nConsole.Write(File.ReadAllText(file));",
+    "description": "File.WriteAllText replaces the file contents."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <fstream>\n#include <iostream>\n\nint main() {\n    auto file = std::filesystem::temp_directory_path() / \"demo.txt\";\n    std::ofstream(file) << \"hello\\n\";\n    std::cout << std::ifstream(file).rdbuf();\n}",
+    "description": "std::ofstream truncates the file when opened with default flags."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final file = File('${Directory.systemTemp.path}/demo.txt');\n  file.writeAsStringSync('hello\\n');\n  print(file.readAsStringSync());\n}",
+    "description": "writeAsStringSync replaces the file contents."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tfile := filepath.Join(os.TempDir(), \"demo.txt\")\n\tif err := os.WriteFile(file, []byte(\"hello\\n\"), 0o644); err != nil {\n\t\tpanic(err)\n\t}\n\tdata, _ := os.ReadFile(file)\n\tfmt.Print(string(data))\n}",
+    "description": "os.WriteFile creates or truncates a file with the given permissions."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "file=$(mktemp)\necho \"hello\" > \"$file\"\ncat \"$file\"",
+    "description": "The > operator truncates the file and writes the output into it."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.io.File\n\nfun main() {\n    val file = File.createTempFile(\"demo\", \".txt\")\n    file.writeText(\"hello\\n\")\n    print(file.readText())\n}",
+    "description": "writeText replaces the file contents."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import unittest\n\ndef slugify(s): return \"-\".join(s.lower().split())\n\nclass SlugTest(unittest.TestCase):\n    def test_slugify(self):\n        self.assertEqual(slugify(\"  Hello World \"), \"hello-world\")\n\nif __name__ == \"__main__\":\n    unittest.main()",
+    "description": "The test is written before slugify and drives its implementation."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const test = require(\"node:test\");\nconst assert = require(\"node:assert\");\n\nconst slugify = (s) => s.trim().toLowerCase().replace(/\\s+/g, \"-\");\ntest(\"slugify\", () => assert.strictEqual(slugify(\"  Hello World \"), \"hello-world\"));",
+    "description": "The failing test is written first, and the function is then written to make it pass."
+  },
+  "java": {
+    "language": "java",
+    "code": "import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass SlugTest {\n    static String slugify(String s) { return s.trim().toLowerCase().replaceAll(\"\\\\s+\", \"-\"); }\n    @Test void slugify() { assertEquals(\"hello-world\", slugify(\"  Hello World \")); }\n}",
+    "description": "The JUnit test comes first and slugify is implemented until it passes."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction slugify(string $s): string { return implode(\"-\", preg_split(\"/\\s+/\", strtolower(trim($s)))); }\nassert(slugify(\"  Hello World \") === \"hello-world\");\necho \"ok\";",
+    "description": "The assertion is written first, then the function that satisfies it."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System.Text.RegularExpressions;\nusing Xunit;\n\npublic class SlugTests\n{\n    static string Slugify(string s) => Regex.Replace(s.Trim().ToLowerInvariant(), @\"\\s+\", \"-\");\n    [Fact] public void Slugifies() => Assert.Equal(\"hello-world\", Slugify(\"  Hello World \"));\n}",
+    "description": "The xUnit test describes the behaviour before the code exists."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"strings\"\n\t\"testing\"\n)\n\nfunc slugify(s string) string { return strings.Join(strings.Fields(strings.ToLower(s)), \"-\") }\n\nfunc TestSlugify(t *testing.T) {\n\tif got := slugify(\"  Hello World \"); got != \"hello-world\" {\n\t\tt.Errorf(\"got %q\", got)\n\t}\n}",
+    "description": "A failing test drives the first implementation of slugify."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlin.test.*\n\nfun slugify(s: String) = s.trim().lowercase().split(Regex(\"\\\\s+\")).joinToString(\"-\")\n\nclass SlugTest { @Test fun slugifies() = assertEquals(\"hello-world\", slugify(\"  Hello World \")) }",
+    "description": "The test fixes the expected behaviour before the implementation."
+  }
+}

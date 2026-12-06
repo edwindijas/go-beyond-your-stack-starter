@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const square = (n) => n * n;\nconsole.log(square(4));",
+    "description": "An arrow function is a compact expression with lexical this."
+  },
+  "python": {
+    "language": "python",
+    "code": "square = lambda n: n * n\nprint(square(4))",
+    "description": "lambda builds a small function from a single expression."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const square = (n: number): number => n * n;\nconsole.log(square(4));",
+    "description": "An arrow function with typed parameters."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "[1, 2, 3].forEach((n) => console.log(n * n));",
+    "description": "Arrow functions are the usual short form for Node callbacks."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.function.IntUnaryOperator;\n\npublic class Main {\n    public static void main(String[] args) {\n        IntUnaryOperator square = n -> n * n;\n        System.out.println(square.applyAsInt(4));\n    }\n}",
+    "description": "A lambda targets a functional interface such as IntUnaryOperator."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$square = fn(int $n): int => $n * $n;\necho $square(4);",
+    "description": "An arrow function with fn captures outer variables by value automatically."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nFunc<int, int> square = n => n * n;\nConsole.WriteLine(square(4));",
+    "description": "An expression lambda is assigned to a Func delegate."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    auto square = [](int n) { return n * n; };\n    std::cout << square(4) << \"\\n\";\n}",
+    "description": "A C++ lambda is stored with auto because its type is unnamed."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  int square(int n) => n * n;\n  print(square(4));\n}",
+    "description": "The => syntax gives a short single-expression function."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tsquare := func(n int) int { return n * n }\n\tfmt.Println(square(4))\n}",
+    "description": "Go has no short lambda syntax; a function literal is used instead."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val square = { n: Int -> n * n }\n    println(square(4))\n}",
+    "description": "A lambda expression has its type inferred from the declaration."
+  }
+}

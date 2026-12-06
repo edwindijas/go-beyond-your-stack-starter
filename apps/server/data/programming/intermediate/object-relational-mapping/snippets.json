@@ -1,0 +1,42 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "import { Sequelize, DataTypes } from \"sequelize\";\n\nconst db = new Sequelize(\"sqlite::memory:\");\nconst User = db.define(\"User\", { name: DataTypes.STRING });\nawait db.sync();\nawait User.create({ name: \"Ada\" });\nconsole.log((await User.findOne()).name);",
+    "description": "Sequelize defines a model for a table and queries it through methods."
+  },
+  "python": {
+    "language": "python",
+    "code": "from sqlalchemy import create_engine, select\nfrom sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column\n\nclass Base(DeclarativeBase): pass\n\nclass User(Base):\n    __tablename__ = \"users\"\n    id: Mapped[int] = mapped_column(primary_key=True)\n    name: Mapped[str]\n\nengine = create_engine(\"sqlite://\")\nBase.metadata.create_all(engine)\nwith Session(engine) as s:\n    s.add(User(name=\"Ada\")); s.commit()\n    print(s.scalars(select(User)).one().name)",
+    "description": "SQLAlchemy maps a class to a table and queries through the session."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "import { Entity, PrimaryGeneratedColumn, Column } from \"typeorm\";\n\n@Entity()\nexport class User {\n  @PrimaryGeneratedColumn() id!: number;\n  @Column() name!: string;\n}",
+    "description": "TypeORM entities use decorators to map classes to tables."
+  },
+  "java": {
+    "language": "java",
+    "code": "import jakarta.persistence.*;\n\n@Entity\n@Table(name = \"users\")\npublic class User {\n    @Id @GeneratedValue Long id;\n    String name;\n}",
+    "description": "A JPA entity maps a class to a table through annotations."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nuse Doctrine\\ORM\\Mapping as ORM;\n\n#[ORM\\Entity, ORM\\Table(name: \"users\")]\nclass User {\n    #[ORM\\Id, ORM\\GeneratedValue, ORM\\Column] private ?int $id = null;\n    #[ORM\\Column] private string $name = \"\";\n}",
+    "description": "Doctrine attributes map an entity class to a table."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using Microsoft.EntityFrameworkCore;\n\nusing var db = new AppDb();\ndb.Database.EnsureCreated();\ndb.Users.Add(new User { Name = \"Ada\" });\ndb.SaveChanges();\nConsole.WriteLine(db.Users.First().Name);\n\nclass User { public int Id { get; set; } public string Name { get; set; } = \"\"; }\nclass AppDb : DbContext\n{\n    public DbSet<User> Users => Set<User>();\n    protected override void OnConfiguring(DbContextOptionsBuilder o) => o.UseSqlite(\"Data Source=:memory:\");\n}",
+    "description": "Entity Framework Core maps a class to a table and queries it with LINQ."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\n\t\"gorm.io/driver/sqlite\"\n\t\"gorm.io/gorm\"\n)\n\ntype User struct {\n\tID   uint\n\tName string\n}\n\nfunc main() {\n\tdb, _ := gorm.Open(sqlite.Open(\":memory:\"), &gorm.Config{})\n\tdb.AutoMigrate(&User{})\n\tdb.Create(&User{Name: \"Ada\"})\n\tvar u User\n\tdb.First(&u)\n\tfmt.Println(u.Name)\n}",
+    "description": "GORM maps a struct to a table and queries without hand-written SQL."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import org.jetbrains.exposed.sql.*\nimport org.jetbrains.exposed.sql.transactions.transaction\n\nobject Users : Table() {\n    val id = integer(\"id\").autoIncrement()\n    val name = varchar(\"name\", 50)\n    override val primaryKey = PrimaryKey(id)\n}\n\nfun main() {\n    Database.connect(\"jdbc:sqlite::memory:\")\n    transaction {\n        SchemaUtils.create(Users)\n        Users.insert { it[name] = \"Ada\" }\n        println(Users.selectAll().first()[Users.name])\n    }\n}",
+    "description": "Exposed maps tables to Kotlin objects with a DSL."
+  }
+}

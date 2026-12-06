@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Cat { speak() { return \"meow\"; } }\nclass Dog { speak() { return \"woof\"; } }\nfor (const a of [new Cat(), new Dog()]) console.log(a.speak());",
+    "description": "Different classes respond to the same method call in their own way."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Cat:\n    def speak(self): return \"meow\"\nclass Dog:\n    def speak(self): return \"woof\"\n\nfor a in (Cat(), Dog()):\n    print(a.speak())",
+    "description": "Python dispatches on the object at run time, so any object with speak works."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Animal { speak(): string }\nconst animals: Animal[] = [{ speak: () => \"meow\" }, { speak: () => \"woof\" }];\nanimals.forEach((a) => console.log(a.speak()));",
+    "description": "A shared interface types the array so each element can be used the same way."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Cat { speak() { return \"meow\"; } }\nclass Dog { speak() { return \"woof\"; } }\nfor (const a of [new Cat(), new Dog()]) console.log(a.speak());",
+    "description": "Node uses JavaScript duck typing for polymorphism."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    interface Animal { String speak(); }\n    record Cat() implements Animal { public String speak() { return \"meow\"; } }\n    record Dog() implements Animal { public String speak() { return \"woof\"; } }\n    public static void main(String[] args) {\n        for (Animal a : List.of(new Cat(), new Dog())) System.out.println(a.speak());\n    }\n}",
+    "description": "A call through the interface type runs the implementation of the actual object."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\ninterface Animal { public function speak(): string; }\nclass Cat implements Animal { public function speak(): string { return \"meow\"; } }\nclass Dog implements Animal { public function speak(): string { return \"woof\"; } }\nforeach ([new Cat(), new Dog()] as $a) echo $a->speak();",
+    "description": "Objects implementing the same interface can be used interchangeably."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nforeach (IAnimal a in new IAnimal[] { new Cat(), new Dog() }) Console.WriteLine(a.Speak());\n\ninterface IAnimal { string Speak(); }\nclass Cat : IAnimal { public string Speak() => \"meow\"; }\nclass Dog : IAnimal { public string Speak() => \"woof\"; }",
+    "description": "Virtual dispatch picks the implementation based on the runtime type."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <memory>\n#include <vector>\n\nstruct Animal { virtual const char* speak() const = 0; virtual ~Animal() = default; };\nstruct Cat : Animal { const char* speak() const override { return \"meow\"; } };\nstruct Dog : Animal { const char* speak() const override { return \"woof\"; } };\n\nint main() {\n    std::vector<std::unique_ptr<Animal>> v;\n    v.push_back(std::make_unique<Cat>());\n    v.push_back(std::make_unique<Dog>());\n    for (auto& a : v) std::cout << a->speak() << \"\\n\";\n}",
+    "description": "A virtual function call through a base reference chooses the derived implementation."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "abstract class Animal { String speak(); }\nclass Cat extends Animal { @override String speak() => 'meow'; }\nclass Dog extends Animal { @override String speak() => 'woof'; }\n\nvoid main() {\n  for (final Animal a in [Cat(), Dog()]) print(a.speak());\n}",
+    "description": "Subtypes override a shared method and are called through the base type."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Animal interface{ Speak() string }\ntype Cat struct{}\ntype Dog struct{}\n\nfunc (Cat) Speak() string { return \"meow\" }\nfunc (Dog) Speak() string { return \"woof\" }\n\nfunc main() {\n\tfor _, a := range []Animal{Cat{}, Dog{}} {\n\t\tfmt.Println(a.Speak())\n\t}\n}",
+    "description": "Any type with a Speak method can be placed in a slice of the interface type."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "interface Animal { fun speak(): String }\nclass Cat : Animal { override fun speak() = \"meow\" }\nclass Dog : Animal { override fun speak() = \"woof\" }\n\nfun main() = listOf(Cat(), Dog()).forEach { println(it.speak()) }",
+    "description": "Calls through the interface type are dispatched dynamically."
+  }
+}

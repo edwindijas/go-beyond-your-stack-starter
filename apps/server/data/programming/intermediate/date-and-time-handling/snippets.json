@@ -1,0 +1,67 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT DATE '2024-05-17' + INTERVAL '30 days';",
+    "description": "DATE and TIMESTAMP columns support date arithmetic with intervals."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "const d = new Date(Date.UTC(2024, 4, 17, 12, 30));\nconsole.log(d.toISOString());\nd.setUTCDate(d.getUTCDate() + 30);\nconsole.log(d.toISOString().slice(0, 10));",
+    "description": "Date stores a moment as milliseconds since the Unix epoch, and toISOString prints it in UTC."
+  },
+  "python": {
+    "language": "python",
+    "code": "from datetime import datetime, timedelta, timezone\n\nd = datetime(2024, 5, 17, 12, 30, tzinfo=timezone.utc)\nprint(d.isoformat(), (d + timedelta(days=30)).date())",
+    "description": "datetime has timezone-aware values and timedelta for arithmetic."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const d: Date = new Date(Date.UTC(2024, 4, 17, 12, 30));\nd.setUTCDate(d.getUTCDate() + 30);\nconsole.log(d.toISOString().slice(0, 10));",
+    "description": "Typed use of Date."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const d = new Date(Date.UTC(2024, 4, 17, 12, 30));\nconsole.log(d.toISOString());\nd.setUTCDate(d.getUTCDate() + 30);\nconsole.log(d.toISOString().slice(0, 10));",
+    "description": "Node uses the JavaScript Date."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.time.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        ZonedDateTime d = ZonedDateTime.of(2024, 5, 17, 12, 30, 0, 0, ZoneOffset.UTC);\n        System.out.println(d + \" \" + d.plusDays(30).toLocalDate());\n    }\n}",
+    "description": "java.time types are immutable, and Instant and ZonedDateTime separate absolute and local time."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$d = new DateTimeImmutable(\"2024-05-17 12:30\", new DateTimeZone(\"UTC\"));\necho $d->format(\"c\"), \" \", $d->modify(\"+30 days\")->format(\"Y-m-d\");",
+    "description": "DateTimeImmutable returns new objects when modified."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar d = new DateTimeOffset(2024, 5, 17, 12, 30, 0, TimeSpan.Zero);\nConsole.WriteLine($\"{d:o} {d.AddDays(30):yyyy-MM-dd}\");",
+    "description": "DateTimeOffset keeps the UTC offset with the instant."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <chrono>\n#include <iostream>\n\nint main() {\n    using namespace std::chrono;\n    auto d = sys_days{year{2024} / May / 17};\n    std::cout << d + days{30} << \"\\n\";\n}",
+    "description": "std::chrono provides time points and durations, and C++20 adds calendar types."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final d = DateTime.utc(2024, 5, 17, 12, 30);\n  print('${d.toIso8601String()} ${d.add(const Duration(days: 30)).toIso8601String().substring(0, 10)}');\n}",
+    "description": "DateTime.utc builds a UTC time and add applies a Duration."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\td := time.Date(2024, 5, 17, 12, 30, 0, 0, time.UTC)\n\tfmt.Println(d.Format(time.RFC3339), d.AddDate(0, 0, 30).Format(\"2006-01-02\"))\n}",
+    "description": "time.Time carries an instant and location, and Duration measures spans."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "date -u -d \"2024-05-17 12:30\" +%FT%TZ\ndate -u -d \"2024-05-17 +30 days\" +%F",
+    "description": "date formats a timestamp and GNU date can do arithmetic."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.time.*\n\nfun main() {\n    val d = ZonedDateTime.of(2024, 5, 17, 12, 30, 0, 0, ZoneOffset.UTC)\n    println(\"$d ${d.plusDays(30).toLocalDate()}\")\n}",
+    "description": "kotlinx-datetime or java.time handle dates, and Instant marks a moment."
+  }
+}

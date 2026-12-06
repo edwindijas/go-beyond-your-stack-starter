@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "// Single thread, cooperative tasks: concurrency without shared-memory races.\nconst square = (n) => new Promise((resolve) => setTimeout(() => resolve(n * n), 10));\n\nconst results = await Promise.all([1, 2, 3].map(square));\nconsole.log(results.reduce((a, b) => a + b, 0)); // 14",
+    "description": "Tasks interleave on one thread through the event loop, so no locks are needed. Top-level await requires an ES module."
+  },
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def square(n):\n    await asyncio.sleep(0.01)      # yields to the event loop\n    return n * n\n\nasync def main():\n    results = await asyncio.gather(*(square(n) for n in (1, 2, 3)))\n    print(sum(results))  # 14\n\nasyncio.run(main())",
+    "description": "Coroutines interleave on one thread under an event loop, an event-driven model."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.atomic.AtomicInteger;\n\npublic class Main {\n    public static void main(String[] args) throws InterruptedException {\n        AtomicInteger sum = new AtomicInteger();   // shared memory model\n        Thread[] ts = new Thread[3];\n        for (int i = 0; i < 3; i++) {\n            final int n = i + 1;\n            ts[i] = new Thread(() -> sum.addAndGet(n * n));\n            ts[i].start();\n        }\n        for (Thread t : ts) t.join();\n        System.out.println(sum.get()); // 14\n    }\n}",
+    "description": "Threads update shared state, which needs synchronisation, here an atomic integer. This is the shared-memory model."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tresults := make(chan int)\n\tfor i := 1; i <= 3; i++ {\n\t\tgo func(n int) { results <- n * n }(i) // message passing between tasks\n\t}\n\tsum := 0\n\tfor i := 0; i < 3; i++ {\n\t\tsum += <-results\n\t}\n\tfmt.Println(sum) // 14\n}",
+    "description": "Goroutines share nothing and send results over a channel, the message-passing model."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    val results = (1..3).map { n -> async { delay(10); n * n } }.awaitAll()\n    println(results.sum()) // 14\n}",
+    "description": "Coroutines are suspendable tasks scheduled over a thread pool. Requires the kotlinx.coroutines library."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const temperature = 25;\nif (temperature > 20) {\n  console.log(\"warm\");\n} else {\n  console.log(\"cold\");\n}",
+    "description": "Runs one of two branches depending on whether a temperature is above 20. Conditions are evaluated for truthiness, so 0, empty strings and null count as false."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const temperature: number = 25;\nif (temperature > 20) {\n  console.log(\"warm\");\n} else {\n  console.log(\"cold\");\n}",
+    "description": "Runs one of two branches depending on whether a temperature is above 20."
+  },
+  "python": {
+    "language": "python",
+    "code": "temperature = 25\nif temperature > 20:\n    print(\"warm\")\nelse:\n    print(\"cold\")",
+    "description": "Runs one of two branches depending on whether a temperature is above 20. Truthiness also applies, so empty collections and 0 are false."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int temperature = 25;\n        if (temperature > 20) {\n            System.out.println(\"warm\");\n        } else {\n            System.out.println(\"cold\");\n        }\n    }\n}",
+    "description": "Runs one of two branches depending on whether a temperature is above 20."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint temperature = 25;\nif (temperature > 20)\n{\n    Console.WriteLine(\"warm\");\n}\nelse\n{\n    Console.WriteLine(\"cold\");\n}",
+    "description": "Runs one of two branches depending on whether a temperature is above 20."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int temperature = 25;\n    if (temperature > 20) {\n        std::cout << \"warm\\n\";\n    } else {\n        std::cout << \"cold\\n\";\n    }\n    return 0;\n}",
+    "description": "Runs one of two branches depending on whether a temperature is above 20."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttemperature := 25\n\tif temperature > 20 {\n\t\tfmt.Println(\"warm\")\n\t} else {\n\t\tfmt.Println(\"cold\")\n\t}\n}",
+    "description": "Runs one of two branches depending on whether a temperature is above 20. The condition must be a real bool, and parentheses around it are not used."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val temperature = 25\n    if (temperature > 20) {\n        println(\"warm\")\n    } else {\n        println(\"cold\")\n    }\n}",
+    "description": "Runs one of two branches depending on whether a temperature is above 20."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var temperature = 25;\n  if (temperature > 20) {\n    print('warm');\n  } else {\n    print('cold');\n  }\n}",
+    "description": "Runs one of two branches depending on whether a temperature is above 20."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$temperature = 25;\nif ($temperature > 20) {\n    echo \"warm\\n\";\n} else {\n    echo \"cold\\n\";\n}",
+    "description": "Runs one of two branches depending on whether a temperature is above 20."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ntemperature=25\nif (( temperature > 20 )); then\n  echo \"warm\"\nelse\n  echo \"cold\"\nfi",
+    "description": "Runs one of two branches depending on whether a temperature is above 20. The condition is a command, and (( )) turns an arithmetic comparison into a command."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT CASE WHEN 25 > 20 THEN 'warm' ELSE 'cold' END AS label;",
+    "description": "Runs one of two branches depending on whether a temperature is above 20. SQL has no if statement outside procedural extensions, so CASE chooses a value inside a query."
+  }
+}

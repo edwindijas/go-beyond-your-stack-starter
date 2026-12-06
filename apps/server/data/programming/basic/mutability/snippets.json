@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const nums = [1, 2];\nnums.push(3);\nconsole.log(nums);",
+    "description": "Creates a list of two numbers and changes that same list by adding a third. const prevents reassigning the variable, but the array it refers to can still change."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const nums: number[] = [1, 2];\nnums.push(3);\nconsole.log(nums);",
+    "description": "Creates a list of two numbers and changes that same list by adding a third."
+  },
+  "python": {
+    "language": "python",
+    "code": "nums = [1, 2]\nnums.append(3)\nprint(nums)",
+    "description": "Creates a list of two numbers and changes that same list by adding a third."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> nums = new ArrayList<>(List.of(1, 2));\n        nums.add(3);\n        System.out.println(nums);\n    }\n}",
+    "description": "Creates a list of two numbers and changes that same list by adding a third."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar nums = new List<int> { 1, 2 };\nnums.Add(3);\nConsole.WriteLine(string.Join(\", \", nums));",
+    "description": "Creates a list of two numbers and changes that same list by adding a third."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> nums{1, 2};\n    nums.push_back(3);\n    std::cout << nums.size() << '\\n';\n    return 0;\n}",
+    "description": "Creates a list of two numbers and changes that same list by adding a third. The program prints the size because vectors have no stream output operator."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnums := []int{1, 2}\n\tnums = append(nums, 3)\n\tfmt.Println(nums)\n}",
+    "description": "Creates a list of two numbers and changes that same list by adding a third. append may return a different slice, so the result is assigned back."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val nums = mutableListOf(1, 2)\n    nums.add(3)\n    println(nums)\n}",
+    "description": "Creates a list of two numbers and changes that same list by adding a third. mutableListOf creates a list that can change; listOf creates a read-only view."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var nums = [1, 2];\n  nums.add(3);\n  print(nums);\n}",
+    "description": "Creates a list of two numbers and changes that same list by adding a third."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$nums = [1, 2];\n$nums[] = 3;\nprint_r($nums);",
+    "description": "Creates a list of two numbers and changes that same list by adding a third. Arrays are values in PHP, so assigning one to another variable copies it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nnums=(1 2)\nnums+=(3)\necho \"${nums[@]}\"",
+    "description": "Creates a list of two numbers and changes that same list by adding a third."
+  }
+}

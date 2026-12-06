@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import threading\n\ncount = 0\ngate = threading.Lock()\n\ndef work():\n    global count\n    for _ in range(100_000):\n        with gate:               # one thread at a time\n            count += 1\n\na, b = threading.Thread(target=work), threading.Thread(target=work)\na.start(); b.start(); a.join(); b.join()\nprint(count)  # 200000",
+    "description": "The lock lets one thread at a time update the shared counter, so no updates are lost."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int count = 0;\n    static final Object gate = new Object();\n\n    public static void main(String[] args) throws Exception {\n        Runnable work = () -> {\n            for (int i = 0; i < 100_000; i++) {\n                synchronized (gate) { count++; }      // one thread at a time\n            }\n        };\n        Thread a = new Thread(work), b = new Thread(work);\n        a.start(); b.start(); a.join(); b.join();\n        System.out.println(count); // 200000\n    }\n}",
+    "description": "The synchronized block lets one thread at a time update the shared counter, so no updates are lost."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading.Tasks;\n\nint count = 0;\nobject gate = new();\nParallel.For(0, 2, _ => {\n    for (int i = 0; i < 100_000; i++)\n        lock (gate) { count++; }      // one thread at a time\n});\nConsole.WriteLine(count); // 200000",
+    "description": "The lock statement lets one thread at a time update the shared counter, so no updates are lost."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <atomic>\n#include <iostream>\n#include <thread>\n\nint main() {\n    std::atomic<int> count{0};\n    auto work = [&] { for (int i = 0; i < 100000; ++i) ++count; };   // atomic increment\n    std::thread a(work), b(work);\n    a.join(); b.join();\n    std::cout << count << \"\\n\";   // 200000\n}",
+    "description": "An atomic counter makes each update indivisible, so concurrent threads never lose an increment."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\tvar count atomic.Int64\n\tvar wg sync.WaitGroup\n\tfor g := 0; g < 2; g++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor i := 0; i < 100000; i++ {\n\t\t\t\tcount.Add(1) // atomic update, no lock needed\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n\tfmt.Println(count.Load()) // 200000\n}",
+    "description": "An atomic counter makes each update indivisible, so concurrent goroutines never lose an increment."
+  }
+}

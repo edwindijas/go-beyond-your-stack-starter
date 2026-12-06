@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const quickSort = (a) => a.length < 2 ? a : (([p, ...rest]) => [...quickSort(rest.filter((x) => x < p)), p, ...quickSort(rest.filter((x) => x >= p))])(a);\nconsole.log(quickSort([5, 2, 9, 1]));",
+    "description": "A pivot partitions the array into smaller and larger parts that are sorted recursively."
+  },
+  "python": {
+    "language": "python",
+    "code": "def quick_sort(a):\n    if len(a) < 2:\n        return a\n    p, rest = a[0], a[1:]\n    return quick_sort([x for x in rest if x < p]) + [p] + quick_sort([x for x in rest if x >= p])\n\nprint(quick_sort([5, 2, 9, 1]))",
+    "description": "The first element is the pivot and comprehensions partition the rest."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const quickSort = (a: number[]): number[] => a.length < 2 ? a : (([p, ...rest]) => [...quickSort(rest.filter((x) => x < p)), p, ...quickSort(rest.filter((x) => x >= p))])(a);\nconsole.log(quickSort([5, 2, 9, 1]));",
+    "description": "The same algorithm with a typed signature."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const quickSort = (a) => a.length < 2 ? a : (([p, ...rest]) => [...quickSort(rest.filter((x) => x < p)), p, ...quickSort(rest.filter((x) => x >= p))])(a);\nconsole.log(quickSort([5, 2, 9, 1]));",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Arrays;\n\npublic class Main {\n    static void quickSort(int[] a, int lo, int hi) {\n        if (lo >= hi) return;\n        int p = a[hi], i = lo;\n        for (int j = lo; j < hi; j++) if (a[j] < p) { int t = a[i]; a[i++] = a[j]; a[j] = t; }\n        int t = a[i]; a[i] = a[hi]; a[hi] = t;\n        quickSort(a, lo, i - 1);\n        quickSort(a, i + 1, hi);\n    }\n    public static void main(String[] args) {\n        int[] a = {5, 2, 9, 1};\n        quickSort(a, 0, a.length - 1);\n        System.out.println(Arrays.toString(a));\n    }\n}",
+    "description": "An in-place Lomuto partition and two recursive calls."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction quickSort(array $a): array {\n    if (count($a) < 2) return $a;\n    $p = array_shift($a);\n    return [...quickSort(array_filter($a, fn($x) => $x < $p)), $p, ...quickSort(array_filter($a, fn($x) => $x >= $p))];\n}\necho implode(\",\", quickSort([5, 2, 9, 1]));",
+    "description": "array_filter partitions around the pivot."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\",\", QuickSort([5, 2, 9, 1])));\n\nstatic int[] QuickSort(int[] a) =>\n    a.Length < 2 ? a : [.. QuickSort(a.Skip(1).Where(x => x < a[0]).ToArray()), a[0], .. QuickSort(a.Skip(1).Where(x => x >= a[0]).ToArray())];",
+    "description": "LINQ partitions around the first element."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nvoid quickSort(std::vector<int>::iterator b, std::vector<int>::iterator e) {\n    if (e - b < 2) return;\n    int p = *b;\n    auto mid = std::partition(b + 1, e, [p](int x) { return x < p; });\n    std::iter_swap(b, mid - 1);\n    quickSort(b, mid - 1);\n    quickSort(mid, e);\n}\n\nint main() {\n    std::vector<int> a{5, 2, 9, 1};\n    quickSort(a.begin(), a.end());\n    for (int n : a) std::cout << n << \" \";\n}",
+    "description": "std::partition splits around the pivot value."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "List<int> quickSort(List<int> a) {\n  if (a.length < 2) return a;\n  final p = a.first, rest = a.skip(1);\n  return [...quickSort(rest.where((x) => x < p).toList()), p, ...quickSort(rest.where((x) => x >= p).toList())];\n}\n\nvoid main() => print(quickSort([5, 2, 9, 1]));",
+    "description": "where partitions the rest of the list around the pivot."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc quickSort(a []int) {\n\tif len(a) < 2 {\n\t\treturn\n\t}\n\tp, i := a[len(a)-1], 0\n\tfor j := range a[:len(a)-1] {\n\t\tif a[j] < p {\n\t\t\ta[i], a[j] = a[j], a[i]\n\t\t\ti++\n\t\t}\n\t}\n\ta[i], a[len(a)-1] = a[len(a)-1], a[i]\n\tquickSort(a[:i])\n\tquickSort(a[i+1:])\n}\n\nfunc main() {\n\ta := []int{5, 2, 9, 1}\n\tquickSort(a)\n\tfmt.Println(a)\n}",
+    "description": "An in-place partition around the last element."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun quickSort(a: List<Int>): List<Int> {\n    if (a.size < 2) return a\n    val (small, large) = a.drop(1).partition { it < a[0] }\n    return quickSort(small) + a[0] + quickSort(large)\n}\n\nfun main() = println(quickSort(listOf(5, 2, 9, 1)))",
+    "description": "partition splits the rest into smaller and larger parts."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const target = { name: \"Ada\" };\nconst logged = new Proxy(target, {\n  get(obj, prop) {\n    console.log(\"reading\", String(prop));\n    return obj[prop];\n  },\n});\nconsole.log(logged.name);",
+    "description": "A Proxy intercepts property reads, so behaviour is defined by code that runs on other code."
+  },
+  "python": {
+    "language": "python",
+    "code": "def add_greeting(cls):\n    cls.greet = lambda self: f\"Hello from {type(self).__name__}\"   # class modified at definition time\n    return cls\n\n@add_greeting\nclass Service: pass\n\nprint(Service().greet())\nprint(type(\"Dynamic\", (), {\"x\": 1}).x)    # class created at run time",
+    "description": "A decorator adds a method to a class when it is defined, and type() builds a whole class at run time."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.lang.annotation.*;\nimport java.lang.reflect.Method;\n\npublic class Main {\n    @Retention(RetentionPolicy.RUNTIME) @interface Run {}\n\n    @Run public void hello() { System.out.println(\"hello\"); }\n\n    public static void main(String[] args) throws Exception {\n        for (Method m : Main.class.getDeclaredMethods())\n            if (m.isAnnotationPresent(Run.class)) m.invoke(new Main());   // code found and run by annotation\n    }\n}",
+    "description": "An annotation marks a method and the program finds and calls it at run time through reflection."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Dynamic {\n    public function __call($name, $args) {\n        return \"called $name with \" . implode(\",\", $args);\n    }\n}\necho (new Dynamic())->anyMethod(1, 2), \"\\n\";   // method does not exist in the class",
+    "description": "The __call magic method handles calls to methods that were never declared."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\ntemplate <int N>\nstruct Factorial { static constexpr int value = N * Factorial<N - 1>::value; };\ntemplate <>\nstruct Factorial<0> { static constexpr int value = 1; };\n\nint main() {\n    std::cout << Factorial<5>::value << \"\\n\";   // computed by the compiler: 120\n}",
+    "description": "Templates run code at compile time so the compiler itself computes the factorial."
+  }
+}

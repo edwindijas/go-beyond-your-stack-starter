@@ -1,0 +1,72 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT substring('2024-05-17' FROM '(\\d{4})-\\d{2}');",
+    "description": "Many databases offer a regex operator; PostgreSQL uses ~ and SUBSTRING with a pattern."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "const m = \"2024-05-17\".match(/(?<year>\\d{4})-(?<month>\\d{2})/);\nconsole.log(m.groups.year, m.groups.month);",
+    "description": "A regex literal matches the pattern and named groups capture parts of it."
+  },
+  "python": {
+    "language": "python",
+    "code": "import re\n\nm = re.match(r\"(?P<year>\\d{4})-(?P<month>\\d{2})\", \"2024-05-17\")\nprint(m[\"year\"], m[\"month\"])",
+    "description": "The re module compiles patterns and returns match objects."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const m = \"2024-05-17\".match(/(?<year>\\d{4})-(?<month>\\d{2})/);\nconsole.log(m?.groups?.year, m?.groups?.month);",
+    "description": "Typed access to the same match result."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const m = \"2024-05-17\".match(/(?<year>\\d{4})-(?<month>\\d{2})/);\nconsole.log(m.groups.year, m.groups.month);",
+    "description": "Node uses JavaScript regular expressions."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.regex.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Matcher m = Pattern.compile(\"(?<year>\\\\d{4})-(?<month>\\\\d{2})\").matcher(\"2024-05-17\");\n        if (m.find()) System.out.println(m.group(\"year\") + \" \" + m.group(\"month\"));\n    }\n}",
+    "description": "Pattern and Matcher compile and apply a regex."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\npreg_match('/(?<year>\\d{4})-(?<month>\\d{2})/', \"2024-05-17\", $m);\necho $m[\"year\"], \" \", $m[\"month\"];",
+    "description": "preg_match uses PCRE patterns and fills a matches array."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Text.RegularExpressions;\n\nvar m = Regex.Match(\"2024-05-17\", @\"(?<year>\\d{4})-(?<month>\\d{2})\");\nConsole.WriteLine($\"{m.Groups[\"year\"]} {m.Groups[\"month\"]}\");",
+    "description": "Regex.Match returns groups by name."
+  },
+  "html": {
+    "language": "html",
+    "code": "<input type=\"text\" name=\"zip\" pattern=\"[0-9]{5}\" title=\"Five digits\">",
+    "description": "The pattern attribute validates form input with a regular expression."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <regex>\n#include <string>\n\nint main() {\n    std::smatch m;\n    std::string s = \"2024-05-17\";\n    if (std::regex_search(s, m, std::regex(R\"((\\d{4})-(\\d{2}))\"))) std::cout << m[1] << \" \" << m[2] << \"\\n\";\n}",
+    "description": "std::regex matches ECMAScript patterns with numbered groups."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final m = RegExp(r'(?<year>\\d{4})-(?<month>\\d{2})').firstMatch('2024-05-17')!;\n  print('${m.namedGroup('year')} ${m.namedGroup('month')}');\n}",
+    "description": "RegExp.firstMatch returns a match with groups."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"regexp\"\n)\n\nfunc main() {\n\tre := regexp.MustCompile(`(\\d{4})-(\\d{2})`)\n\tfmt.Println(re.FindStringSubmatch(\"2024-05-17\")[1:])\n}",
+    "description": "The regexp package uses RE2 syntax, which guarantees linear-time matching."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "if [[ \"2024-05-17\" =~ ([0-9]{4})-([0-9]{2}) ]]; then\n  echo \"${BASH_REMATCH[1]} ${BASH_REMATCH[2]}\"\nfi",
+    "description": "[[ =~ ]] matches an extended regex and stores groups in BASH_REMATCH."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val m = Regex(\"\"\"(\\d{4})-(\\d{2})\"\"\").find(\"2024-05-17\")!!\n    println(m.groupValues.drop(1))\n}",
+    "description": "Regex.find returns a match with groups."
+  }
+}

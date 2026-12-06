@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Animal { speak() { return \"...\"; } }\nclass Dog extends Animal { speak() { return \"woof\"; } }\nconsole.log(new Dog().speak());",
+    "description": "A subclass method replaces the parent's, and super.speak() can still call it."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Animal:\n    def speak(self): return \"...\"\nclass Dog(Animal):\n    def speak(self): return \"woof\"\n\nprint(Dog().speak())",
+    "description": "A subclass redefines the method, and super() reaches the parent version."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Animal { speak(): string { return \"...\"; } }\nclass Dog extends Animal { override speak(): string { return \"woof\"; } }\nconsole.log(new Dog().speak());",
+    "description": "The override keyword makes the compiler check that a parent method exists."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Animal { speak() { return \"...\"; } }\nclass Dog extends Animal { speak() { return \"woof\"; } }\nconsole.log(new Dog().speak());",
+    "description": "Node uses JavaScript method overriding."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Animal { String speak() { return \"...\"; } }\n    static class Dog extends Animal { @Override String speak() { return \"woof\"; } }\n    public static void main(String[] args) {\n        System.out.println(new Dog().speak());\n    }\n}",
+    "description": "@Override asks the compiler to verify the method replaces a parent method."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Animal { public function speak(): string { return \"...\"; } }\nclass Dog extends Animal { public function speak(): string { return \"woof\"; } }\necho (new Dog())->speak();",
+    "description": "A child class redefines a parent method with a compatible signature."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(new Dog().Speak());\n\nclass Animal { public virtual string Speak() => \"...\"; }\nclass Dog : Animal { public override string Speak() => \"woof\"; }",
+    "description": "The base method must be virtual and the derived one marked override."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nstruct Animal { virtual const char* speak() const { return \"...\"; } virtual ~Animal() = default; };\nstruct Dog : Animal { const char* speak() const override { return \"woof\"; } };\n\nint main() {\n    Dog d;\n    const Animal& a = d;\n    std::cout << a.speak() << \"\\n\";\n}",
+    "description": "A virtual function is replaced in the derived class; override catches signature mistakes."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Animal { String speak() => '...'; }\nclass Dog extends Animal { @override String speak() => 'woof'; }\n\nvoid main() => print(Dog().speak());",
+    "description": "The @override annotation marks the replaced method."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "open class Animal { open fun speak() = \"...\" }\nclass Dog : Animal() { override fun speak() = \"woof\" }\n\nfun main() = println(Dog().speak())",
+    "description": "Both the parent member and the override must be explicit (open and override)."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "-- Declarative: say what result is wanted, not how to compute it.\nCREATE TABLE numbers (n INTEGER);\nINSERT INTO numbers VALUES (1), (2), (3), (4);\nSELECT SUM(n * n) FROM numbers WHERE n % 2 = 0;   -- 20",
+    "description": "SQL is declarative: the query states the result and the engine decides how to compute it."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "const numbers = [1, 2, 3, 4];\n\n// Imperative: describe the steps\nlet total = 0;\nfor (const n of numbers) if (n % 2 === 0) total += n * n;\n\n// Functional: describe the result\nconst functional = numbers.filter((n) => n % 2 === 0).reduce((s, n) => s + n * n, 0);\n\n// Object-oriented: bundle data with behaviour\nclass Squares {\n  constructor(items) { this.items = items; }\n  evenTotal() { return this.items.filter((n) => n % 2 === 0).reduce((s, n) => s + n * n, 0); }\n}\n\nconsole.log(total, functional, new Squares(numbers).evenTotal()); // 20 20 20",
+    "description": "The same task is written three ways: step by step, as an expression, and as an object with behaviour."
+  },
+  "python": {
+    "language": "python",
+    "code": "numbers = [1, 2, 3, 4]\n\n# Imperative: describe the steps\ntotal = 0\nfor n in numbers:\n    if n % 2 == 0:\n        total += n * n\n\n# Functional: describe the result\nfunctional = sum(n * n for n in numbers if n % 2 == 0)\n\n# Object-oriented: bundle data with behaviour\nclass Squares:\n    def __init__(self, items): self.items = items\n    def even_total(self): return sum(n * n for n in self.items if n % 2 == 0)\n\nprint(total, functional, Squares(numbers).even_total())  # 20 20 20",
+    "description": "The same task is written three ways: step by step, as an expression, and as an object with behaviour."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    record Squares(List<Integer> items) {            // object-oriented: data with behaviour\n        int evenTotal() { return items.stream().filter(n -> n % 2 == 0).mapToInt(n -> n * n).sum(); }\n    }\n\n    public static void main(String[] args) {\n        List<Integer> numbers = List.of(1, 2, 3, 4);\n\n        int total = 0;                               // imperative: describe the steps\n        for (int n : numbers) if (n % 2 == 0) total += n * n;\n\n        int functional = numbers.stream().filter(n -> n % 2 == 0).mapToInt(n -> n * n).sum(); // functional\n\n        System.out.println(total + \" \" + functional + \" \" + new Squares(numbers).evenTotal()); // 20 20 20\n    }\n}",
+    "description": "The same task is written three ways: step by step, as a stream expression, and as an object with behaviour."
+  }
+}

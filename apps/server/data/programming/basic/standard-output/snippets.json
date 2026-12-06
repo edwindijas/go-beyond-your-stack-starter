@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(\"result\");\nconsole.error(\"warning\");",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately. console.error writes to standard error under Node.js; in a browser both calls go to the developer console."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log(\"result\");\nconsole.error(\"warning\");",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "process.stdout.write(\"result\\n\");\nprocess.stderr.write(\"warning\\n\");",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sys\n\nprint(\"result\")\nprint(\"warning\", file=sys.stderr)",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately. print writes to standard output unless a file argument redirects it."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"result\");\n        System.err.println(\"warning\");\n    }\n}",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.Out.WriteLine(\"result\");\nConsole.Error.WriteLine(\"warning\");",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    std::cout << \"result\\n\";\n    std::cerr << \"warning\\n\";\n    return 0;\n}",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tfmt.Fprintln(os.Stdout, \"result\")\n\tfmt.Fprintln(os.Stderr, \"warning\")\n}",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(\"result\")\n    System.err.println(\"warning\")\n}",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  stdout.writeln('result');\n  stderr.writeln('warning');\n}",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfwrite(STDOUT, \"result\\n\");\nfwrite(STDERR, \"warning\\n\");",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho \"result\"\necho \"warning\" >&2",
+    "description": "Sends the normal result to standard output and a warning to standard error, which a shell can redirect separately. The >&2 redirection points a command's output at file descriptor 2, standard error."
+  }
+}

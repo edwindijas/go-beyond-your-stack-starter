@@ -59,7 +59,7 @@ func TestPropDupEntriesReported(t *testing.T) {
 		wantEntry := fmt.Sprintf("%q", dup)
 		wantPath := entries[tg.idx].Path
 
-		issues := Validate(entries)
+		issues := ValidateEntries(entries)
 		for _, is := range issues {
 			if is.Path == wantPath &&
 				strings.Contains(is.Message, "duplicate") &&

@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from typing import Protocol\n\nclass MessageSender(Protocol):\n    def send(self, text: str) -> None: ...\n\nclass Notifier:\n    def __init__(self, sender: MessageSender):\n        self.sender = sender\n    def alert(self, text: str):\n        self.sender.send(f\"ALERT: {text}\")\n\nclass ConsoleSender:\n    def send(self, text: str) -> None:\n        print(text)\n\nNotifier(ConsoleSender()).alert(\"disk full\")",
+    "description": "Notifier depends on a Protocol, so any object with a matching send method works."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface MessageSender { send(text: string): void; }\n\nclass Notifier {                       // high-level module depends on the abstraction\n  constructor(private sender: MessageSender) {}\n  alert(text: string) { this.sender.send(`ALERT: ${text}`); }\n}\n\nclass ConsoleSender implements MessageSender {   // low-level detail depends on it too\n  send(text: string) { console.log(text); }\n}\n\nnew Notifier(new ConsoleSender()).alert(\"disk full\");",
+    "description": "Notifier depends on the MessageSender interface, so the concrete sender can be replaced without editing Notifier."
+  },
+  "java": {
+    "language": "java",
+    "code": "interface MessageSender { void send(String text); }\n\nclass Notifier {\n    private final MessageSender sender;\n    Notifier(MessageSender sender) { this.sender = sender; }\n    void alert(String text) { sender.send(\"ALERT: \" + text); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new Notifier(System.out::println).alert(\"disk full\");\n    }\n}",
+    "description": "Notifier depends on the MessageSender interface, and any implementation, here a method reference, can be injected."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ninterface IMessageSender { void Send(string text); }\n\nclass Notifier(IMessageSender sender) {\n    public void Alert(string text) => sender.Send(\"ALERT: \" + text);\n}\n\nclass ConsoleSender : IMessageSender {\n    public void Send(string text) => Console.WriteLine(text);\n}\n\nclass Program {\n    static void Main() => new Notifier(new ConsoleSender()).Alert(\"disk full\");\n}",
+    "description": "Notifier depends on IMessageSender (primary constructor, C# 12) and receives the implementation from outside."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype MessageSender interface{ Send(text string) }\n\ntype Notifier struct{ Sender MessageSender }\n\nfunc (n Notifier) Alert(text string) { n.Sender.Send(\"ALERT: \" + text) }\n\ntype ConsoleSender struct{}\n\nfunc (ConsoleSender) Send(text string) { fmt.Println(text) }\n\nfunc main() { Notifier{ConsoleSender{}}.Alert(\"disk full\") }",
+    "description": "Notifier depends on a small interface, and ConsoleSender satisfies it without declaring it."
+  }
+}

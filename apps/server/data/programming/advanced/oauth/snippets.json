@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import secrets\nfrom urllib.parse import urlencode\n\n# Step 1 of the authorization code flow: send the user to the provider with a random state value.\nstate = secrets.token_urlsafe(16)\nurl = \"https://auth.example.test/authorize?\" + urlencode({\n    \"response_type\": \"code\",\n    \"client_id\": \"my-app\",\n    \"redirect_uri\": \"https://app.example.test/callback\",\n    \"scope\": \"profile\",\n    \"state\": state,\n})\nprint(url)\n# Step 2 (not run here): the provider redirects back with ?code=...&state=...\n# The app checks state matches, then exchanges the code for an access token at the token endpoint.",
+    "description": "The app redirects the user to the provider with a random state value and later exchanges the returned code for a token. The URL is a placeholder and no request is sent."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { randomBytes } = require(\"node:crypto\");\n\n// Step 1 of the authorization code flow: send the user to the provider with a random state value.\nconst state = randomBytes(16).toString(\"base64url\");\nconst url = new URL(\"https://auth.example.test/authorize\");\nurl.search = new URLSearchParams({\n  response_type: \"code\",\n  client_id: \"my-app\",\n  redirect_uri: \"https://app.example.test/callback\",\n  scope: \"profile\",\n  state,\n}).toString();\nconsole.log(url.href);\n// Step 2 (not run here): verify the returned state, then exchange the code for a token.",
+    "description": "The app redirects the user to the provider with a random state value and later exchanges the returned code for a token. The URL is a placeholder and no request is sent."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/rand\"\n\t\"encoding/base64\"\n\t\"fmt\"\n\t\"net/url\"\n)\n\nfunc main() {\n\tb := make([]byte, 16)\n\trand.Read(b)\n\tstate := base64.RawURLEncoding.EncodeToString(b)\n\n\tq := url.Values{\n\t\t\"response_type\": {\"code\"},\n\t\t\"client_id\":     {\"my-app\"},\n\t\t\"redirect_uri\":  {\"https://app.example.test/callback\"},\n\t\t\"scope\":         {\"profile\"},\n\t\t\"state\":         {state},\n\t}\n\tfmt.Println(\"https://auth.example.test/authorize?\" + q.Encode())\n\t// Next: verify the returned state, then exchange the code for a token.\n}",
+    "description": "The app redirects the user to the provider with a random state value and later exchanges the returned code for a token. The URL is a placeholder and no request is sent."
+  }
+}

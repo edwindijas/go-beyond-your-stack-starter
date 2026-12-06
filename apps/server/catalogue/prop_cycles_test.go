@@ -67,7 +67,7 @@ func propCyclesTransitivePrereqs(entries []Entry, id string) []string {
 func TestPropCyclesPrerequisiteCycleDetected(t *testing.T) {
 	rapid.Check(t, func(t *rapid.T) {
 		entries := genCloneEntries(genValidCatalogue(12).Draw(t, "catalogue"))
-		if issues := Validate(entries); len(propCyclesMembers(issues, "prerequisite cycle: ")) != 0 {
+		if issues := ValidateEntries(entries); len(propCyclesMembers(issues, "prerequisite cycle: ")) != 0 {
 			t.Fatalf("valid catalogue reported a cycle: %v", issues)
 		}
 
@@ -89,7 +89,7 @@ func TestPropCyclesPrerequisiteCycleDetected(t *testing.T) {
 		yi := genIndexByID(entries)[y]
 		entries[yi].Concept.Prerequisites = append(entries[yi].Concept.Prerequisites, x)
 
-		issues := Validate(entries)
+		issues := ValidateEntries(entries)
 		if !propCyclesHasAll(propCyclesMembers(issues, "prerequisite cycle: "), x, y) {
 			t.Fatalf("no prerequisite cycle issue listing %s and %s; issues: %v", x, y, issues)
 		}
@@ -99,7 +99,7 @@ func TestPropCyclesPrerequisiteCycleDetected(t *testing.T) {
 func TestPropCyclesHierarchyCycleDetected(t *testing.T) {
 	rapid.Check(t, func(t *rapid.T) {
 		entries := genCloneEntries(genValidCatalogue(12).Draw(t, "catalogue"))
-		if issues := Validate(entries); len(propCyclesMembers(issues, "hierarchy cycle: ")) != 0 {
+		if issues := ValidateEntries(entries); len(propCyclesMembers(issues, "hierarchy cycle: ")) != 0 {
 			t.Fatalf("valid catalogue reported a cycle: %v", issues)
 		}
 
@@ -140,7 +140,7 @@ func TestPropCyclesHierarchyCycleDetected(t *testing.T) {
 		dc := &entries[di].Concept
 		dc.SubConcepts = append(dc.SubConcepts, x)
 
-		issues := Validate(entries)
+		issues := ValidateEntries(entries)
 		if !propCyclesHasAll(propCyclesMembers(issues, "hierarchy cycle: "), x, d) {
 			t.Fatalf("no hierarchy cycle issue listing %s and %s; issues: %v", x, d, issues)
 		}

@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const add = (a, b) => a + b;\nconsole.assert(add(2, 3) === 5, \"add failed\");",
+    "description": "A test is a function that runs code and checks the result."
+  },
+  "python": {
+    "language": "python",
+    "code": "import unittest\n\ndef add(a, b): return a + b\n\nclass AddTest(unittest.TestCase):\n    def test_adds(self):\n        self.assertEqual(add(2, 3), 5)\n\nif __name__ == \"__main__\":\n    unittest.main()",
+    "description": "unittest from the standard library defines and runs test cases."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const add = (a: number, b: number): number => a + b;\nconsole.assert(add(2, 3) === 5, \"add failed\");",
+    "description": "The same check with typed parameters."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const test = require(\"node:test\");\nconst assert = require(\"node:assert\");\n\nconst add = (a, b) => a + b;\ntest(\"adds numbers\", () => assert.strictEqual(add(2, 3), 5));",
+    "description": "node:test runs test cases and reports which ones pass."
+  },
+  "java": {
+    "language": "java",
+    "code": "import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass AddTest {\n    static int add(int a, int b) { return a + b; }\n    @Test void adds() { assertEquals(5, add(2, 3)); }\n}",
+    "description": "JUnit marks test methods with @Test."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction add(int $a, int $b): int { return $a + $b; }\nif (add(2, 3) !== 5) { fwrite(STDERR, \"add failed\\n\"); exit(1); }\necho \"ok\";",
+    "description": "A plain script can check a result and exit non-zero on failure, which PHPUnit builds on."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using Xunit;\n\npublic class AddTests\n{\n    static int Add(int a, int b) => a + b;\n    [Fact] public void Adds() => Assert.Equal(5, Add(2, 3));\n}",
+    "description": "xUnit marks test methods with [Fact]."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <cassert>\n\nint add(int a, int b) { return a + b; }\n\nint main() { assert(add(2, 3) == 5); }",
+    "description": "The cassert header gives a minimal check, and frameworks such as GoogleTest add reporting."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'package:test/test.dart';\n\nint add(int a, int b) => a + b;\n\nvoid main() => test('adds', () => expect(add(2, 3), 5));",
+    "description": "package:test defines tests with test and expect."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"testing\"\n\nfunc add(a, b int) int { return a + b }\n\nfunc TestAdd(t *testing.T) {\n\tif got := add(2, 3); got != 5 {\n\t\tt.Errorf(\"add(2, 3) = %d, want 5\", got)\n\t}\n}",
+    "description": "A function named TestXxx in a _test.go file is run by go test."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "add() { echo $(( $1 + $2 )); }\n[[ $(add 2 3) == 5 ]] || { echo \"add failed\" >&2; exit 1; }\necho ok",
+    "description": "A shell test compares output and sets the exit status."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlin.test.Test\nimport kotlin.test.assertEquals\n\nclass AddTest {\n    private fun add(a: Int, b: Int) = a + b\n    @Test fun adds() = assertEquals(5, add(2, 3))\n}",
+    "description": "kotlin.test provides annotations and assertions."
+  }
+}

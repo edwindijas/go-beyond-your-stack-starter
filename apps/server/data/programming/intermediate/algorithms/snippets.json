@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function maxOf(nums) {\n  let best = nums[0];\n  for (const n of nums) if (n > best) best = n;\n  return best;\n}\nconsole.log(maxOf([3, 9, 4]));",
+    "description": "A step-by-step procedure that finds the largest value in a list."
+  },
+  "python": {
+    "language": "python",
+    "code": "def max_of(nums):\n    best = nums[0]\n    for n in nums:\n        if n > best:\n            best = n\n    return best\n\nprint(max_of([3, 9, 4]))",
+    "description": "The loop keeps the best value seen so far."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function maxOf(nums: number[]): number {\n  let best = nums[0];\n  for (const n of nums) if (n > best) best = n;\n  return best;\n}\nconsole.log(maxOf([3, 9, 4]));",
+    "description": "The same procedure with typed parameters."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function maxOf(nums) {\n  let best = nums[0];\n  for (const n of nums) if (n > best) best = n;\n  return best;\n}\nconsole.log(maxOf([3, 9, 4]));",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int maxOf(int[] nums) {\n        int best = nums[0];\n        for (int n : nums) if (n > best) best = n;\n        return best;\n    }\n    public static void main(String[] args) { System.out.println(maxOf(new int[] {3, 9, 4})); }\n}",
+    "description": "A single pass over the array tracks the maximum."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction maxOf(array $nums): int {\n    $best = $nums[0];\n    foreach ($nums as $n) if ($n > $best) $best = $n;\n    return $best;\n}\necho maxOf([3, 9, 4]);",
+    "description": "A loop compares each element with the current best."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic int MaxOf(int[] nums)\n{\n    int best = nums[0];\n    foreach (var n in nums) if (n > best) best = n;\n    return best;\n}\nConsole.WriteLine(MaxOf([3, 9, 4]));",
+    "description": "One pass keeps the largest value."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint maxOf(const std::vector<int>& nums) {\n    int best = nums[0];\n    for (int n : nums) if (n > best) best = n;\n    return best;\n}\n\nint main() { std::cout << maxOf({3, 9, 4}) << \"\\n\"; }",
+    "description": "A loop over a vector keeps the largest element."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int maxOf(List<int> nums) {\n  var best = nums.first;\n  for (final n in nums) { if (n > best) best = n; }\n  return best;\n}\n\nvoid main() => print(maxOf([3, 9, 4]));",
+    "description": "A loop keeps the best value so far."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc maxOf(nums []int) int {\n\tbest := nums[0]\n\tfor _, n := range nums {\n\t\tif n > best {\n\t\t\tbest = n\n\t\t}\n\t}\n\treturn best\n}\n\nfunc main() { fmt.Println(maxOf([]int{3, 9, 4})) }",
+    "description": "A single loop tracks the maximum."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "max_of() {\n  local best=$1\n  for n in \"$@\"; do (( n > best )) && best=$n; done\n  echo \"$best\"\n}\nmax_of 3 9 4",
+    "description": "The same procedure in a shell function."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun maxOf(nums: List<Int>): Int {\n    var best = nums[0]\n    for (n in nums) if (n > best) best = n\n    return best\n}\n\nfun main() = println(maxOf(listOf(3, 9, 4)))",
+    "description": "A loop keeps the best value so far."
+  }
+}

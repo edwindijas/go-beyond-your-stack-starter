@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import sys\n\ndata = [1, 2, 3]\nprint(sys.getrefcount(data))     # 2: the variable plus the temporary argument\nalias = data\nprint(sys.getrefcount(data))     # 3\ndel alias\nprint(sys.getrefcount(data))     # 2: freed when the count reaches 0",
+    "description": "Each name that refers to the list raises its count, and the object is freed the moment the count reaches zero."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$a = [1, 2, 3];\n$b = $a;                        // copy-on-write: both names share one value\nxdebug_debug_zval('a');        // shows refcount=2 when the xdebug extension is installed\nunset($b);                      // the count drops and the value is freed at zero",
+    "description": "PHP counts references to each value and frees it when the count reaches zero. Inspecting the count needs the xdebug extension."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <memory>\n\nint main() {\n    auto data = std::make_shared<int>(7);\n    std::cout << data.use_count() << \"\\n\";   // 1\n    {\n        auto alias = data;\n        std::cout << data.use_count() << \"\\n\";   // 2\n    }\n    std::cout << data.use_count() << \"\\n\";   // 1: freed when it reaches 0\n}",
+    "description": "shared_ptr counts its owners and frees the object when the last owner goes away."
+  }
+}

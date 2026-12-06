@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import base64, hashlib, hmac, json\n\ndef b64(data): return base64.urlsafe_b64encode(data).rstrip(b\"=\")\n\nsecret = b\"demo-only-secret\"       # placeholder, load real secrets from the environment\nheader = b64(json.dumps({\"alg\": \"HS256\", \"typ\": \"JWT\"}).encode())\npayload = b64(json.dumps({\"sub\": \"42\", \"role\": \"admin\"}).encode())\nsignature = b64(hmac.new(secret, header + b\".\" + payload, hashlib.sha256).digest())\ntoken = b\".\".join([header, payload, signature])\nprint(token.decode())",
+    "description": "A JWT is three base64url parts: header, payload and an HMAC signature over the first two. The demo secret is a placeholder."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { createHmac } = require(\"node:crypto\");\n\nconst b64 = (obj) => Buffer.from(JSON.stringify(obj)).toString(\"base64url\");\nconst secret = \"demo-only-secret\"; // placeholder, load real secrets from the environment\nconst unsigned = b64({ alg: \"HS256\", typ: \"JWT\" }) + \".\" + b64({ sub: \"42\", role: \"admin\" });\nconst signature = createHmac(\"sha256\", secret).update(unsigned).digest(\"base64url\");\nconsole.log(unsigned + \".\" + signature);",
+    "description": "A JWT is three base64url parts: header, payload and an HMAC signature over the first two. The demo secret is a placeholder."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Base64;\nimport javax.crypto.Mac;\nimport javax.crypto.spec.SecretKeySpec;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Base64.Encoder enc = Base64.getUrlEncoder().withoutPadding();\n        String unsigned = enc.encodeToString(\"{\\\"alg\\\":\\\"HS256\\\",\\\"typ\\\":\\\"JWT\\\"}\".getBytes()) + \".\"\n            + enc.encodeToString(\"{\\\"sub\\\":\\\"42\\\",\\\"role\\\":\\\"admin\\\"}\".getBytes());\n        Mac mac = Mac.getInstance(\"HmacSHA256\");\n        mac.init(new SecretKeySpec(\"demo-only-secret\".getBytes(), \"HmacSHA256\")); // placeholder secret\n        System.out.println(unsigned + \".\" + enc.encodeToString(mac.doFinal(unsigned.getBytes())));\n    }\n}",
+    "description": "A JWT is three base64url parts: header, payload and an HMAC signature over the first two. The demo secret is a placeholder."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/hmac\"\n\t\"crypto/sha256\"\n\t\"encoding/base64\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tenc := base64.RawURLEncoding\n\tsecret := []byte(\"demo-only-secret\") // placeholder, load real secrets from the environment\n\tunsigned := enc.EncodeToString([]byte(`{\"alg\":\"HS256\",\"typ\":\"JWT\"}`)) + \".\" +\n\t\tenc.EncodeToString([]byte(`{\"sub\":\"42\",\"role\":\"admin\"}`))\n\tmac := hmac.New(sha256.New, secret)\n\tmac.Write([]byte(unsigned))\n\tfmt.Println(unsigned + \".\" + enc.EncodeToString(mac.Sum(nil)))\n}",
+    "description": "A JWT is three base64url parts: header, payload and an HMAC signature over the first two. The demo secret is a placeholder."
+  }
+}

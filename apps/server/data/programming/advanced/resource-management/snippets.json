@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import os, tempfile\n\npath = os.path.join(tempfile.gettempdir(), \"demo-resource.txt\")\nwith open(path, \"w\") as f:      # the file is closed when the block ends, even on error\n    f.write(\"hello\")\nprint(f.closed)                  # True\nos.remove(path)",
+    "description": "The with block guarantees the file is closed when it ends, even if an exception occurs."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.io.*;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        Path path = Files.createTempFile(\"demo-resource\", \".txt\");\n        try (Writer w = Files.newBufferedWriter(path)) {   // closed when the block ends, even on error\n            w.write(\"hello\");\n        }\n        Files.delete(path);\n        System.out.println(\"closed and removed\");\n    }\n}",
+    "description": "try-with-resources guarantees the writer is closed when the block ends, even if an exception occurs."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar path = Path.GetTempFileName();\nusing (var writer = new StreamWriter(path))   // disposed when the block ends, even on error\n{\n    writer.Write(\"hello\");\n}\nFile.Delete(path);\nConsole.WriteLine(\"closed and removed\");",
+    "description": "The using statement guarantees Dispose runs when the block ends, even if an exception occurs."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <cstdio>\n#include <fstream>\n#include <iostream>\n\nint main() {\n    {\n        std::ofstream file(\"demo-resource.txt\");   // opened by the constructor\n        file << \"hello\";\n    }                                               // closed by the destructor, even on exceptions\n    std::remove(\"demo-resource.txt\");\n    std::cout << \"closed and removed\\n\";\n}",
+    "description": "RAII ties the file to a scope: the destructor closes it when the scope ends, even if an exception occurs."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tf, err := os.CreateTemp(\"\", \"demo-resource\")\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tdefer os.Remove(f.Name())\n\tdefer f.Close() // runs when main returns, even on panic\n\tfmt.Fprint(f, \"hello\")\n\tfmt.Println(\"written\")\n}",
+    "description": "defer schedules the close to run when the function returns, even if a panic occurs."
+  }
+}

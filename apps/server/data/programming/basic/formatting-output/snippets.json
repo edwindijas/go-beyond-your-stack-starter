@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const price = 3.14159;\nconsole.log(`Price: ${price.toFixed(2)}`);",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14. toFixed returns a string, so the number is rounded only for display."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const price: number = 3.14159;\nconsole.log(`Price: ${price.toFixed(2)}`);",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14."
+  },
+  "python": {
+    "language": "python",
+    "code": "price = 3.14159\nprint(f\"Price: {price:.2f}\")",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        double price = 3.14159;\n        System.out.printf(\"Price: %.2f%n\", price);\n    }\n}",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14. %n produces the platform line separator, while %.2f rounds to two decimals."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ndouble price = 3.14159;\nConsole.WriteLine($\"Price: {price:F2}\");",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14. The F2 format specifier fixes two decimal places and uses the current culture."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <cstdio>\n\nint main() {\n    double price = 3.14159;\n    std::printf(\"Price: %.2f\\n\", price);\n    return 0;\n}",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14. printf from <cstdio> is used here because iostream manipulators are more verbose, and C++20 also offers std::format."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tprice := 3.14159\n\tfmt.Printf(\"Price: %.2f\\n\", price)\n}",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val price = 3.14159\n    println(\"Price: %.2f\".format(price))\n}",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var price = 3.14159;\n  print('Price: ${price.toStringAsFixed(2)}');\n}",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$price = 3.14159;\nprintf(\"Price: %.2f\\n\", $price);",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nprice=3.14159\nprintf \"Price: %.2f\\n\" \"$price\"",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14. printf is a Bash builtin, and the format string repeats if given more arguments than placeholders."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 'Price: ' || ROUND(3.14159, 2);",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14. Formatting in SQL is dialect specific; ROUND limits the digits and || joins the text."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const price = 3.14159;\nconsole.log(`Price: ${price.toFixed(2)}`);",
+    "description": "Prints a decimal number rounded to two places inside a label, giving Price: 3.14. Runs unchanged under Node.js, using the same language features as JavaScript."
+  }
+}

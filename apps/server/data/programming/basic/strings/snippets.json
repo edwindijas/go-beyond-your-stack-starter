@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const greeting = \"Hello\";\nconsole.log(greeting, greeting.length);",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5. length counts UTF-16 code units, so some emoji count as two."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const greeting: string = \"Hello\";\nconsole.log(greeting, greeting.length);",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5."
+  },
+  "python": {
+    "language": "python",
+    "code": "greeting = \"Hello\"\nprint(greeting, len(greeting))",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String greeting = \"Hello\";\n        System.out.println(greeting + \" \" + greeting.length());\n    }\n}",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5. Strings are immutable, so every change creates a new String."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstring greeting = \"Hello\";\nConsole.WriteLine($\"{greeting} {greeting.Length}\");",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string greeting = \"Hello\";\n    std::cout << greeting << ' ' << greeting.size() << '\\n';\n    return 0;\n}",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5. std::string is mutable and owns its own buffer, unlike a C-style char array."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tgreeting := \"Hello\"\n\tfmt.Println(greeting, len(greeting))\n}",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5. len counts bytes of the UTF-8 encoding, not characters."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val greeting = \"Hello\"\n    println(\"$greeting ${greeting.length}\")\n}",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var greeting = 'Hello';\n  print('$greeting ${greeting.length}');\n}",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$greeting = \"Hello\";\necho $greeting, ' ', strlen($greeting), \"\\n\";",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ngreeting=\"Hello\"\necho \"$greeting ${#greeting}\"",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 'Hello' AS greeting, LENGTH('Hello') AS length;",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5. Length functions differ by dialect: LENGTH in most, LEN in SQL Server."
+  },
+  "css": {
+    "language": "css",
+    "code": ".greeting::after {\n  content: \"Hello\";\n}",
+    "description": "Stores the text Hello in a variable and prints it with its length, 5. CSS can only supply string values for properties such as content, and cannot store or measure them."
+  }
+}

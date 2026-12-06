@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const u = new URL(\"https://example.com:8443/api/users?id=7\");\nconsole.log(u.protocol, u.hostname, u.port, u.pathname, u.search);",
+    "description": "A URL names the protocol, host, port and path that a request needs."
+  },
+  "python": {
+    "language": "python",
+    "code": "from urllib.parse import urlparse\n\nu = urlparse(\"https://example.com:8443/api/users?id=7\")\nprint(u.scheme, u.hostname, u.port, u.path, u.query)",
+    "description": "urllib.parse splits a URL into its layers."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const u: URL = new URL(\"https://example.com:8443/api/users?id=7\");\nconsole.log(u.protocol, u.hostname, u.port, u.pathname, u.search);",
+    "description": "URL is typed in the DOM and Node type definitions."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const u = new URL(\"https://example.com:8443/api/users?id=7\");\nconsole.log(u.protocol, u.hostname, u.port, u.pathname, u.search);",
+    "description": "The WHATWG URL class is built into Node."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.URI;\n\npublic class Main {\n    public static void main(String[] args) {\n        URI u = URI.create(\"https://example.com:8443/api/users?id=7\");\n        System.out.println(u.getScheme() + \" \" + u.getHost() + \" \" + u.getPort() + \" \" + u.getPath() + \" \" + u.getQuery());\n    }\n}",
+    "description": "java.net.URI parses and exposes the parts."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nprint_r(parse_url(\"https://example.com:8443/api/users?id=7\"));",
+    "description": "parse_url breaks a URL into components."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar u = new Uri(\"https://example.com:8443/api/users?id=7\");\nConsole.WriteLine($\"{u.Scheme} {u.Host} {u.Port} {u.AbsolutePath} {u.Query}\");",
+    "description": "Uri exposes scheme, host, port and path."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final u = Uri.parse('https://example.com:8443/api/users?id=7');\n  print('${u.scheme} ${u.host} ${u.port} ${u.path} ${u.query}');\n}",
+    "description": "Uri.parse gives access to each part."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/url\"\n)\n\nfunc main() {\n\tu, _ := url.Parse(\"https://example.com:8443/api/users?id=7\")\n\tfmt.Println(u.Scheme, u.Hostname(), u.Port(), u.Path, u.RawQuery)\n}",
+    "description": "net/url parses the string into a structure."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.URI\n\nfun main() {\n    val u = URI(\"https://example.com:8443/api/users?id=7\")\n    println(\"${u.scheme} ${u.host} ${u.port} ${u.path} ${u.query}\")\n}",
+    "description": "java.net.URI parses the string."
+  }
+}

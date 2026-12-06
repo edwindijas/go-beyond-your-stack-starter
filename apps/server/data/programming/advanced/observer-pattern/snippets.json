@@ -1,0 +1,32 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Subject {\n  #observers = [];\n  subscribe(fn) { this.#observers.push(fn); }\n  notify(value) { this.#observers.forEach((fn) => fn(value)); }\n}\n\nconst temperature = new Subject();\ntemperature.subscribe((t) => console.log(\"display:\", t));\ntemperature.subscribe((t) => console.log(\"alarm:\", t > 30 ? \"HOT\" : \"ok\"));\ntemperature.notify(35);",
+    "description": "The subject keeps a list of observers and calls each one when its value changes, without knowing what they do."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Subject:\n    def __init__(self):\n        self._observers = []\n\n    def subscribe(self, fn):\n        self._observers.append(fn)\n\n    def notify(self, value):\n        for fn in self._observers:\n            fn(value)\n\ntemperature = Subject()\ntemperature.subscribe(lambda t: print(\"display:\", t))\ntemperature.subscribe(lambda t: print(\"alarm:\", \"HOT\" if t > 30 else \"ok\"))\ntemperature.notify(35)",
+    "description": "The subject keeps a list of observers and calls each one when its value changes, without knowing what they do."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { EventEmitter } = require(\"node:events\");\n\nconst temperature = new EventEmitter();\ntemperature.on(\"change\", (t) => console.log(\"display:\", t));\ntemperature.on(\"change\", (t) => console.log(\"alarm:\", t > 30 ? \"HOT\" : \"ok\"));\ntemperature.emit(\"change\", 35);",
+    "description": "EventEmitter is the built-in observer mechanism: listeners subscribe to an event name and emit notifies them all."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\nimport java.util.function.Consumer;\n\npublic class Main {\n    static class Subject {\n        private final List<Consumer<Integer>> observers = new ArrayList<>();\n        void subscribe(Consumer<Integer> fn) { observers.add(fn); }\n        void notifyAll(int value) { observers.forEach(fn -> fn.accept(value)); }\n    }\n\n    public static void main(String[] args) {\n        Subject temperature = new Subject();\n        temperature.subscribe(t -> System.out.println(\"display: \" + t));\n        temperature.subscribe(t -> System.out.println(\"alarm: \" + (t > 30 ? \"HOT\" : \"ok\")));\n        temperature.notifyAll(35);\n    }\n}",
+    "description": "The subject keeps a list of observers and calls each one when its value changes, without knowing what they do."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar temperature = new Thermometer();\ntemperature.Changed += t => Console.WriteLine($\"display: {t}\");\ntemperature.Changed += t => Console.WriteLine($\"alarm: {(t > 30 ? \"HOT\" : \"ok\")}\");\ntemperature.Set(35);\n\nclass Thermometer {\n    public event Action<int>? Changed;\n    public void Set(int value) => Changed?.Invoke(value);\n}",
+    "description": "The event is the observer mechanism built into the language: subscribers attach handlers and the owner raises it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Subject struct{ observers []func(int) }\n\nfunc (s *Subject) Subscribe(fn func(int)) { s.observers = append(s.observers, fn) }\nfunc (s *Subject) Notify(v int) {\n\tfor _, fn := range s.observers {\n\t\tfn(v)\n\t}\n}\n\nfunc main() {\n\tvar temperature Subject\n\ttemperature.Subscribe(func(t int) { fmt.Println(\"display:\", t) })\n\ttemperature.Subscribe(func(t int) {\n\t\tif t > 30 {\n\t\t\tfmt.Println(\"alarm: HOT\")\n\t\t}\n\t})\n\ttemperature.Notify(35)\n}",
+    "description": "The subject keeps a slice of observer functions and calls each one when its value changes."
+  }
+}

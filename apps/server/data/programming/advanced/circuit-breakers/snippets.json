@@ -1,0 +1,17 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class CircuitBreaker {\n  constructor(maxFailures = 3, resetAfterMs = 30000) {\n    Object.assign(this, { maxFailures, resetAfterMs, failures: 0, openedAt: null });\n  }\n  async call(fn) {\n    if (this.openedAt !== null) {\n      if (Date.now() - this.openedAt < this.resetAfterMs) throw new Error(\"circuit open\");\n      this.openedAt = null; // half-open: allow one trial call\n    }\n    try {\n      const result = await fn();\n      this.failures = 0;\n      return result;\n    } catch (err) {\n      if (++this.failures >= this.maxFailures) this.openedAt = Date.now();\n      throw err;\n    }\n  }\n}",
+    "description": "After repeated failures the breaker opens and rejects calls immediately, then allows a trial call once the reset time passes."
+  },
+  "python": {
+    "language": "python",
+    "code": "import time\n\nclass CircuitBreaker:\n    def __init__(self, max_failures=3, reset_after=30.0):\n        self.max_failures, self.reset_after = max_failures, reset_after\n        self.failures, self.opened_at = 0, None\n\n    def call(self, fn):\n        if self.opened_at is not None:\n            if time.monotonic() - self.opened_at < self.reset_after:\n                raise RuntimeError(\"circuit open\")\n            self.opened_at = None            # half-open: allow one trial call\n        try:\n            result = fn()\n        except Exception:\n            self.failures += 1\n            if self.failures >= self.max_failures:\n                self.opened_at = time.monotonic()\n            raise\n        self.failures = 0\n        return result",
+    "description": "After repeated failures the breaker opens and rejects calls immediately, then allows a trial call once the reset time passes."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"errors\"\n\t\"time\"\n)\n\ntype Breaker struct {\n\tmaxFailures int\n\tresetAfter  time.Duration\n\tfailures    int\n\topenedAt    time.Time\n}\n\nvar ErrOpen = errors.New(\"circuit open\")\n\nfunc (b *Breaker) Call(fn func() error) error {\n\tif !b.openedAt.IsZero() {\n\t\tif time.Since(b.openedAt) < b.resetAfter {\n\t\t\treturn ErrOpen\n\t\t}\n\t\tb.openedAt = time.Time{} // half-open: allow one trial call\n\t}\n\tif err := fn(); err != nil {\n\t\tb.failures++\n\t\tif b.failures >= b.maxFailures {\n\t\t\tb.openedAt = time.Now()\n\t\t}\n\t\treturn err\n\t}\n\tb.failures = 0\n\treturn nil\n}\n\nfunc main() {}",
+    "description": "After repeated failures the breaker opens and rejects calls immediately. This version is not goroutine-safe; add a mutex for shared use."
+  }
+}

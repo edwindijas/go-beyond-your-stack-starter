@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import os\n\napi_key = os.environ.get(\"PAYMENT_API_KEY\")      # secret comes from the environment, not the source code\nif not api_key:\n    raise SystemExit(\"PAYMENT_API_KEY is not set\")\nprint(\"key loaded, length\", len(api_key))         # never print the secret itself",
+    "description": "The secret is read from the environment at run time, the program fails clearly when it is missing, and the value is never logged."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const apiKey = process.env.PAYMENT_API_KEY;      // secret comes from the environment, not the source code\nif (!apiKey) {\n  console.error(\"PAYMENT_API_KEY is not set\");\n  process.exit(1);\n}\nconsole.log(\"key loaded, length\", apiKey.length);   // never print the secret itself",
+    "description": "The secret is read from the environment at run time, the program fails clearly when it is missing, and the value is never logged."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String apiKey = System.getenv(\"PAYMENT_API_KEY\");   // secret comes from the environment\n        if (apiKey == null || apiKey.isEmpty()) {\n            System.err.println(\"PAYMENT_API_KEY is not set\");\n            System.exit(1);\n        }\n        System.out.println(\"key loaded, length \" + apiKey.length());   // never print the secret itself\n    }\n}",
+    "description": "The secret is read from the environment at run time, the program fails clearly when it is missing, and the value is never logged."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tapiKey := os.Getenv(\"PAYMENT_API_KEY\") // secret comes from the environment, not the source code\n\tif apiKey == \"\" {\n\t\tfmt.Fprintln(os.Stderr, \"PAYMENT_API_KEY is not set\")\n\t\tos.Exit(1)\n\t}\n\tfmt.Println(\"key loaded, length\", len(apiKey)) // never print the secret itself\n}",
+    "description": "The secret is read from the environment at run time, the program fails clearly when it is missing, and the value is never logged."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n: \"${PAYMENT_API_KEY:?PAYMENT_API_KEY is not set}\"    # fail clearly when the secret is missing\necho \"key loaded, length ${#PAYMENT_API_KEY}\"          # never print the secret itself",
+    "description": "The secret is read from the environment, the script fails clearly when it is missing, and the value is never printed."
+  }
+}

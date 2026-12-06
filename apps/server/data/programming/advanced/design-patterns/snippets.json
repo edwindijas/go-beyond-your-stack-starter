@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "class Singleton:\n    \"\"\"Ensure one shared instance: a named, reusable solution to a recurring problem.\"\"\"\n    _instance = None\n\n    def __new__(cls):\n        if cls._instance is None:\n            cls._instance = super().__new__(cls)\n        return cls._instance\n\nprint(Singleton() is Singleton())  # True",
+    "description": "Singleton is one named pattern: it restricts a class to a single shared instance. Module-level objects are often the more idiomatic Python choice."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Config {\n  private static instance: Config | undefined;\n  private constructor() {}\n  static getInstance(): Config {\n    return (Config.instance ??= new Config());\n  }\n}\n\nconsole.log(Config.getInstance() === Config.getInstance()); // true",
+    "description": "A private constructor and a lazily created static instance implement the Singleton pattern."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static final class Config {\n        private static final Config INSTANCE = new Config();\n        private Config() {}\n        static Config getInstance() { return INSTANCE; }\n    }\n    public static void main(String[] args) {\n        System.out.println(Config.getInstance() == Config.getInstance()); // true\n    }\n}",
+    "description": "A private constructor and a static instance restrict the class to one shared object, the Singleton pattern."
+  }
+}

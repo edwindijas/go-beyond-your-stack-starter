@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from abc import ABC, abstractmethod\n\nclass UserRepository(ABC):                 # defined by the inner layer\n    @abstractmethod\n    def find_email(self, user_id): ...\n\nclass SendWelcome:                         # use case: knows nothing about storage details\n    def __init__(self, users): self.users = users\n    def run(self, user_id): return f\"mail to {self.users.find_email(user_id)}\"\n\nclass InMemoryUsers(UserRepository):      # outer layer implements the inner interface\n    def find_email(self, user_id): return \"ada@example.com\"\n\nprint(SendWelcome(InMemoryUsers()).run(1))",
+    "description": "The use case depends on an abstraction owned by the inner layer, and the storage detail in the outer layer implements it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface UserRepository { findEmail(id: number): string; } // owned by the inner layer\n\nclass SendWelcome {                                         // use case\n  constructor(private users: UserRepository) {}\n  run(id: number): string { return `mail to ${this.users.findEmail(id)}`; }\n}\n\nclass InMemoryUsers implements UserRepository {              // outer layer\n  findEmail(): string { return \"ada@example.com\"; }\n}\n\nconsole.log(new SendWelcome(new InMemoryUsers()).run(1));",
+    "description": "Source dependencies point inward: the use case knows only the interface, and the outer implementation depends on it."
+  },
+  "java": {
+    "language": "java",
+    "code": "interface UserRepository { String findEmail(int id); } // owned by the inner layer\n\nclass SendWelcome {                                    // use case\n    private final UserRepository users;\n    SendWelcome(UserRepository users) { this.users = users; }\n    String run(int id) { return \"mail to \" + users.findEmail(id); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        UserRepository inMemory = id -> \"ada@example.com\"; // outer layer\n        System.out.println(new SendWelcome(inMemory).run(1));\n    }\n}",
+    "description": "Source dependencies point inward: the use case knows only the interface, and the outer implementation depends on it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype UserRepository interface{ FindEmail(id int) string } // owned by the consumer\n\ntype SendWelcome struct{ Users UserRepository }\n\nfunc (s SendWelcome) Run(id int) string { return \"mail to \" + s.Users.FindEmail(id) }\n\ntype InMemoryUsers struct{}\n\nfunc (InMemoryUsers) FindEmail(int) string { return \"ada@example.com\" }\n\nfunc main() { fmt.Println(SendWelcome{InMemoryUsers{}}.Run(1)) }",
+    "description": "The use case declares the interface it needs and the outer type satisfies it implicitly."
+  }
+}

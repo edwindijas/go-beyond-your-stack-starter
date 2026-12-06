@@ -1,0 +1,17 @@
+{
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Runtime.InteropServices;\n\n[StructLayout(LayoutKind.Sequential)]\nstruct Padded { public byte A; public int B; public byte C; }\n\n[StructLayout(LayoutKind.Sequential)]\nstruct Packed { public int B; public byte A; public byte C; }\n\nclass Program {\n    static void Main() {\n        Console.WriteLine(Marshal.SizeOf<Padded>()); // 12\n        Console.WriteLine(Marshal.SizeOf<Packed>()); // 8\n    }\n}",
+    "description": "StructLayout.Sequential keeps declaration order, so padding appears between members of different sizes."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <cstddef>\n#include <iostream>\n\nstruct Padded { char a; int b; char c; };           // padding inserted between members\nstruct Packed { int b; char a; char c; };           // members reordered to reduce padding\n\nint main() {\n    std::cout << sizeof(Padded) << \" \" << alignof(Padded) << \"\\n\";  // typically 12 4\n    std::cout << sizeof(Packed) << \"\\n\";                           // typically 8\n}",
+    "description": "The compiler pads members to their alignment, so member order changes sizeof. Sizes shown are typical for common ABIs."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"unsafe\"\n)\n\ntype Padded struct {\n\tA byte\n\tB int32\n\tC byte\n}\n\ntype Packed struct {\n\tB int32\n\tA byte\n\tC byte\n}\n\nfunc main() {\n\tfmt.Println(unsafe.Sizeof(Padded{}), unsafe.Alignof(Padded{})) // 12 4\n\tfmt.Println(unsafe.Sizeof(Packed{}))                           // 8\n}",
+    "description": "Go pads struct fields to their alignment, so field order changes the struct size."
+  }
+}

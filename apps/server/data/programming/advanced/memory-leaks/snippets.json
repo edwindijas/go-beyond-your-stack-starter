@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const listeners = [];\n\nfunction subscribe(bigData) {\n  listeners.push(() => bigData.length);   // closure keeps bigData alive\n}\n\nfor (let i = 0; i < 1000; i++) subscribe(new Array(1000).fill(i));\nconsole.log(listeners.length);  // never unsubscribed, so memory only grows",
+    "description": "Callbacks stored in a long-lived array keep their captured data reachable. Removing listeners when done fixes it."
+  },
+  "python": {
+    "language": "python",
+    "code": "cache = {}\n\ndef handle(request_id):\n    cache[request_id] = bytearray(1024)   # added but never removed\n    return \"ok\"\n\nfor i in range(1000):\n    handle(i)\nprint(len(cache))   # grows forever in a long-running process",
+    "description": "A module-level cache keeps every entry reachable, so the garbage collector can never free them. Bounding or evicting entries fixes it."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static final List<byte[]> cache = new ArrayList<>();   // static field lives forever\n\n    public static void main(String[] args) {\n        for (int i = 0; i < 1000; i++) cache.add(new byte[1024]);   // never removed\n        System.out.println(cache.size());\n    }\n}",
+    "description": "A static collection keeps every entry reachable, so the garbage collector cannot free them. Bounding the cache fixes it."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <memory>\n\nvoid leak() {\n    int* data = new int[1024];   // never deleted: leaked on every call\n    (void)data;\n}\n\nvoid fixed() {\n    auto data = std::make_unique<int[]>(1024);   // freed automatically\n}\n\nint main() {\n    fixed();\n    leak();   // run under valgrind or -fsanitize=address to see the report\n}",
+    "description": "Memory from new[] is never released unless delete[] runs, while unique_ptr releases it automatically."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"runtime\"\n)\n\nfunc leak() {\n\tch := make(chan int)\n\tgo func() { <-ch }() // blocks forever, so the goroutine and its stack are never freed\n}\n\nfunc main() {\n\tfor i := 0; i < 1000; i++ {\n\t\tleak()\n\t}\n\tfmt.Println(\"goroutines:\", runtime.NumGoroutine())\n}",
+    "description": "Goroutines blocked forever on a channel never exit, so their memory is never released."
+  }
+}

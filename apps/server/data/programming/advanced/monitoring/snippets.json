@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import os, shutil, time\n\ndef check_disk(path=\"/\"):\n    usage = shutil.disk_usage(path)\n    return usage.used / usage.total\n\nfor _ in range(2):\n    ratio = check_disk()\n    status = \"ALERT\" if ratio > 0.9 else \"ok\"\n    print(f\"{time.strftime('%H:%M:%S')} disk {ratio:.0%} {status}\")\n    time.sleep(1)",
+    "description": "A loop samples a health metric at intervals and flags a threshold breach, the core of a monitoring check."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "setInterval(() => {\n  const heapMb = process.memoryUsage().heapUsed / 1024 / 1024;\n  const status = heapMb > 500 ? \"ALERT\" : \"ok\";\n  console.log(new Date().toISOString(), `heap ${heapMb.toFixed(1)} MB`, status);\n}, 1000);",
+    "description": "A timer samples a health metric at intervals and flags a threshold breach."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"runtime\"\n\t\"time\"\n)\n\nfunc main() {\n\tfor i := 0; i < 2; i++ {\n\t\tvar m runtime.MemStats\n\t\truntime.ReadMemStats(&m)\n\t\tstatus := \"ok\"\n\t\tif m.HeapAlloc > 500<<20 {\n\t\t\tstatus = \"ALERT\"\n\t\t}\n\t\tfmt.Println(time.Now().Format(\"15:04:05\"), \"heap\", m.HeapAlloc>>20, \"MB\", status)\n\t\ttime.Sleep(time.Second)\n\t}\n}",
+    "description": "A loop samples a health metric at intervals and flags a threshold breach."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nfor _ in 1 2; do\n  used=$(df -P / | awk 'NR==2 {gsub(\"%\",\"\",$5); print $5}')\n  status=ok; [ \"$used\" -gt 90 ] && status=ALERT\n  echo \"$(date +%H:%M:%S) disk ${used}% ${status}\"\n  sleep 1\ndone",
+    "description": "A loop samples disk usage at intervals and flags a threshold breach."
+  }
+}

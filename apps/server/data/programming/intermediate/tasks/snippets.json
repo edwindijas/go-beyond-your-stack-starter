@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const job = async (n) => n * 2;\nPromise.all([job(1), job(2)]).then(console.log);",
+    "description": "A promise started by an async function acts as a scheduled task."
+  },
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def job(n): return n * 2\n\nasync def main():\n    tasks = [asyncio.create_task(job(n)) for n in (1, 2)]\n    print([await t for t in tasks])\n\nasyncio.run(main())",
+    "description": "asyncio.create_task schedules a coroutine and tracks it as a Task."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const job = async (n: number): Promise<number> => n * 2;\nPromise.all([job(1), job(2)]).then(console.log);",
+    "description": "Promise.all awaits several typed tasks."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const job = async (n) => n * 2;\nPromise.all([job(1), job(2)]).then(console.log);",
+    "description": "Node tasks are promises or callbacks scheduled on the event loop."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ExecutorService ex = Executors.newFixedThreadPool(2);\n        Future<Integer> f = ex.submit(() -> 2);\n        System.out.println(f.get());\n        ex.shutdown();\n    }\n}",
+    "description": "An executor schedules tasks submitted as Callables."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading.Tasks;\n\nvar results = await Task.WhenAll(Task.Run(() => 2), Task.Run(() => 4));\nConsole.WriteLine(string.Join(\",\", results));",
+    "description": "Task represents a scheduled unit of work, and WhenAll waits for several."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <future>\n#include <iostream>\n\nint main() {\n    auto a = std::async(std::launch::async, [] { return 2; });\n    auto b = std::async(std::launch::async, [] { return 4; });\n    std::cout << a.get() + b.get() << \"\\n\";\n}",
+    "description": "std::async creates a task and returns a future that tracks it."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() async {\n  final r = await Future.wait([Future(() => 2), Future(() => 4)]);\n  print(r);\n}",
+    "description": "Futures.wait runs several futures and collects their results."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tch := make(chan int, 2)\n\tfor _, n := range []int{1, 2} {\n\t\tgo func() { ch <- n * 2 }()\n\t}\n\tfmt.Println(<-ch + <-ch)\n}",
+    "description": "Goroutines are scheduled by the runtime, and a channel collects their results."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "sleep 0.1 &\nsleep 0.1 &\njobs\nwait",
+    "description": "Background jobs are Bash's tasks, tracked with jobs and wait."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    val r = awaitAll(async { 2 }, async { 4 })\n    println(r)\n}",
+    "description": "coroutineScope launches child tasks and waits for them."
+  }
+}

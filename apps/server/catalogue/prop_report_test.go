@@ -45,7 +45,7 @@ func propReportShuffle(t *rapid.T, label string, entries []Entry) []Entry {
 // sorted issues and the report bytes.
 func propReportRun(root string) ([]Issue, []byte) {
 	entries, loadIssues := Load(root)
-	issues := append(append([]Issue{}, loadIssues...), Validate(entries)...)
+	issues := append(append([]Issue{}, loadIssues...), ValidateEntries(entries)...)
 	SortIssues(issues)
 	var buf bytes.Buffer
 	WriteReport(&buf, Summarize(entries, issues), issues)
@@ -84,7 +84,7 @@ func TestPropReportOrderedDeterministic(t *testing.T) {
 		// Validate must also be independent of the order of its input.
 		loaded, loadIssues := Load(rootA)
 		shuffled := propReportShuffle(t, "v", loaded)
-		viaShuffled := append(append([]Issue{}, loadIssues...), Validate(shuffled)...)
+		viaShuffled := append(append([]Issue{}, loadIssues...), ValidateEntries(shuffled)...)
 		SortIssues(viaShuffled)
 		var buf bytes.Buffer
 		WriteReport(&buf, Summarize(shuffled, viaShuffled), viaShuffled)

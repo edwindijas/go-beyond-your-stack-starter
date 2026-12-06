@@ -1,0 +1,22 @@
+{
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int onStack = 7;                    // primitive local: lives in the method's stack frame\n        int[] onHeap = new int[1000];       // array object: allocated on the heap, reclaimed by the garbage collector\n        System.out.println(onStack + \" \" + onHeap.length);\n    }\n}",
+    "description": "Primitive locals live in the stack frame and objects such as arrays live on the heap until the garbage collector reclaims them."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstruct Point { public int X; }          // value type: stored inline, usually on the stack\nclass Box { public int X; }             // reference type: object on the heap\n\nvar onStack = new Point { X = 1 };\nvar copy = onStack; copy.X = 2;         // copying a value type copies the data\nvar onHeap = new Box { X = 1 };\nvar alias = onHeap; alias.X = 2;        // copying a reference shares one heap object\nConsole.WriteLine($\"{onStack.X} {onHeap.X}\");   // 1 2",
+    "description": "Structs are copied by value and class instances live on the heap and are shared through references."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <memory>\n\nint main() {\n    int onStack = 7;                              // stack: freed automatically at the end of the scope\n    int* onHeap = new int(7);                     // heap: lives until deleted\n    std::cout << onStack << \" \" << *onHeap << \"\\n\";\n    delete onHeap;\n\n    auto managed = std::make_unique<int>(7);      // heap, freed automatically when the owner goes away\n    std::cout << *managed << \"\\n\";\n}",
+    "description": "Local variables live on the stack and are freed with their scope, while new allocates on the heap until it is deleted."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc stackValue() int { x := 7; return x }   // does not escape: can stay on the stack\n\nfunc heapValue() *int { x := 7; return &x }  // escapes to the heap because the caller keeps the pointer\n\nfunc main() {\n\tfmt.Println(stackValue(), *heapValue()) // build with: go build -gcflags=-m to see the escape analysis\n}",
+    "description": "The compiler decides between stack and heap by escape analysis: a value whose address outlives the function moves to the heap."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const numbers = [4, 8, 6];\nlet sum = 0;\nfor (const n of numbers) {\n  sum += n;\n}\nconst count = numbers.length;\nconsole.log(sum / count);",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const numbers: number[] = [4, 8, 6];\nlet sum = 0;\nfor (const n of numbers) {\n  sum += n;\n}\nconst count = numbers.length;\nconsole.log(sum / count);",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6."
+  },
+  "python": {
+    "language": "python",
+    "code": "numbers = [4, 8, 6]\ntotal = 0\nfor n in numbers:\n    total += n\ncount = len(numbers)\nprint(total / count)",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] numbers = {4, 8, 6};\n        int sum = 0;\n        for (int n : numbers) {\n            sum += n;\n        }\n        int count = numbers.length;\n        System.out.println((double) sum / count);\n    }\n}",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6. The cast to double before dividing prevents integer division."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] numbers = { 4, 8, 6 };\nint sum = 0;\nforeach (int n in numbers)\n{\n    sum += n;\n}\nint count = numbers.Length;\nConsole.WriteLine((double)sum / count);",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> numbers{4, 8, 6};\n    int sum = 0;\n    for (int n : numbers) {\n        sum += n;\n    }\n    int count = numbers.size();\n    std::cout << static_cast<double>(sum) / count << '\\n';\n    return 0;\n}",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnumbers := []int{4, 8, 6}\n\tsum := 0\n\tfor _, n := range numbers {\n\t\tsum += n\n\t}\n\tcount := len(numbers)\n\tfmt.Println(float64(sum) / float64(count))\n}",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6. Go does not mix int and float64 in one expression, so both values are converted explicitly."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val numbers = intArrayOf(4, 8, 6)\n    var sum = 0\n    for (n in numbers) {\n        sum += n\n    }\n    val count = numbers.size\n    println(sum.toDouble() / count)\n}",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var numbers = [4, 8, 6];\n  var sum = 0;\n  for (var n in numbers) {\n    sum += n;\n  }\n  var count = numbers.length;\n  print(sum / count);\n}",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$numbers = [4, 8, 6];\n$sum = 0;\nforeach ($numbers as $n) {\n    $sum += $n;\n}\n$count = count($numbers);\necho $sum / $count, \"\\n\";",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nnumbers=(4 8 6)\nsum=0\nfor n in \"${numbers[@]}\"; do\n  (( sum += n ))\ndone\ncount=${#numbers[@]}\necho $(( sum / count ))",
+    "description": "Solves the problem of averaging three numbers as three smaller steps: add them up, count them and divide the sum by the count to get 6. Bash arithmetic is integer only, which happens to give an exact result here."
+  }
+}

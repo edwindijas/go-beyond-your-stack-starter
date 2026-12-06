@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "for (let row = 1; row <= 2; row++) {\n  for (let col = 1; col <= 3; col++) {\n    console.log(row, col);\n  }\n}",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "for (let row = 1; row <= 2; row++) {\n  for (let col = 1; col <= 3; col++) {\n    console.log(row, col);\n  }\n}",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  },
+  "python": {
+    "language": "python",
+    "code": "for row in range(1, 3):\n    for col in range(1, 4):\n        print(row, col)",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs. The inner loop is simply a nested block with deeper indentation."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        for (int row = 1; row <= 2; row++) {\n            for (int col = 1; col <= 3; col++) {\n                System.out.println(row + \" \" + col);\n            }\n        }\n    }\n}",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nfor (int row = 1; row <= 2; row++)\n{\n    for (int col = 1; col <= 3; col++)\n    {\n        Console.WriteLine($\"{row} {col}\");\n    }\n}",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    for (int row = 1; row <= 2; row++) {\n        for (int col = 1; col <= 3; col++) {\n            std::cout << row << ' ' << col << '\\n';\n        }\n    }\n    return 0;\n}",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor row := 1; row <= 2; row++ {\n\t\tfor col := 1; col <= 3; col++ {\n\t\t\tfmt.Println(row, col)\n\t\t}\n\t}\n}",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    for (row in 1..2) {\n        for (col in 1..3) {\n            println(\"$row $col\")\n        }\n    }\n}",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  for (var row = 1; row <= 2; row++) {\n    for (var col = 1; col <= 3; col++) {\n      print('$row $col');\n    }\n  }\n}",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfor ($row = 1; $row <= 2; $row++) {\n    for ($col = 1; $col <= 3; $col++) {\n        echo \"$row $col\\n\";\n    }\n}",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nfor row in 1 2; do\n  for col in 1 2 3; do\n    echo \"$row $col\"\n  done\ndone",
+    "description": "Runs an inner loop over columns 1 to 3 completely for each of the two rows, printing six pairs."
+  }
+}

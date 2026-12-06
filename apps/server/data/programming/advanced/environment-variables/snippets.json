@@ -1,0 +1,37 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import os\n\nprint(\"mode:\", os.environ.get(\"APP_MODE\", \"development\"))\nprint(\"port:\", int(os.environ.get(\"APP_PORT\", \"8080\")))",
+    "description": "os.environ reads configuration from the process environment with defaults. Values are always strings."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const mode = process.env.APP_MODE ?? \"development\";\nconst port = Number(process.env.APP_PORT ?? 8080);\nconsole.log(\"mode:\", mode, \"port:\", port);",
+    "description": "process.env exposes the environment as strings and the nullish operator supplies defaults."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String mode = System.getenv().getOrDefault(\"APP_MODE\", \"development\");\n        System.out.println(\"mode: \" + mode);\n    }\n}",
+    "description": "System.getenv reads the process environment and getOrDefault supplies a fallback."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$mode = getenv(\"APP_MODE\") ?: \"development\";\necho \"mode: $mode\\n\";",
+    "description": "getenv returns false when unset so the short ternary supplies the default."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar mode = Environment.GetEnvironmentVariable(\"APP_MODE\") ?? \"development\";\nConsole.WriteLine($\"mode: {mode}\");",
+    "description": "Environment.GetEnvironmentVariable returns null when unset and ?? supplies the default."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tmode := os.Getenv(\"APP_MODE\")\n\tif mode == \"\" {\n\t\tmode = \"development\"\n\t}\n\tfmt.Println(\"mode:\", mode)\n}",
+    "description": "os.Getenv returns an empty string when unset, so the default is applied by hand."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nexport APP_MODE=staging\necho \"mode: ${APP_MODE}\"\necho \"port: ${APP_PORT:-8080}\"",
+    "description": "export sets a variable for child processes and the :- form supplies a default when it is unset."
+  }
+}

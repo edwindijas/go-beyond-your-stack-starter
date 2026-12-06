@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const TAX_RATE = 0.2;\nconst priceWithTax = (price) => price * (1 + TAX_RATE);\nconsole.log(priceWithTax(100));",
+    "description": "Descriptive names and a named constant make the intent obvious."
+  },
+  "python": {
+    "language": "python",
+    "code": "TAX_RATE = 0.2\n\ndef price_with_tax(price):\n    return price * (1 + TAX_RATE)\n\nprint(price_with_tax(100))",
+    "description": "PEP 8 naming and a constant make the intent clear."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const TAX_RATE = 0.2;\nconst priceWithTax = (price: number): number => price * (1 + TAX_RATE);\nconsole.log(priceWithTax(100));",
+    "description": "Types document intent alongside the names."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const TAX_RATE = 0.2;\nconst priceWithTax = (price) => price * (1 + TAX_RATE);\nconsole.log(priceWithTax(100));",
+    "description": "Node uses the JavaScript style."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static final double TAX_RATE = 0.2;\n    static double priceWithTax(double price) { return price * (1 + TAX_RATE); }\n    public static void main(String[] args) { System.out.println(priceWithTax(100)); }\n}",
+    "description": "A named constant and a descriptive method name replace a magic number."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nconst TAX_RATE = 0.2;\nfunction priceWithTax(float $price): float { return $price * (1 + TAX_RATE); }\necho priceWithTax(100);",
+    "description": "Typed parameters and a named constant clarify intent."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nconst double TaxRate = 0.2;\nstatic double PriceWithTax(double price) => price * (1 + TaxRate);\nConsole.WriteLine(PriceWithTax(100));",
+    "description": "A const and a clear method name replace a magic number."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nconstexpr double TAX_RATE = 0.2;\ndouble priceWithTax(double price) { return price * (1 + TAX_RATE); }\n\nint main() { std::cout << priceWithTax(100) << \"\\n\"; }",
+    "description": "constexpr names the magic number."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "const taxRate = 0.2;\ndouble priceWithTax(double price) => price * (1 + taxRate);\n\nvoid main() => print(priceWithTax(100));",
+    "description": "A const and a descriptive function name."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nconst taxRate = 0.2\n\nfunc priceWithTax(price float64) float64 { return price * (1 + taxRate) }\n\nfunc main() { fmt.Println(priceWithTax(100)) }",
+    "description": "A named constant and a clear function name."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "const val TAX_RATE = 0.2\n\nfun priceWithTax(price: Double) = price * (1 + TAX_RATE)\n\nfun main() = println(priceWithTax(100.0))",
+    "description": "A const val and a descriptive function name."
+  }
+}

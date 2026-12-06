@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT name, age FROM users WHERE age >= 18 ORDER BY name;",
+    "description": "SELECT chooses columns, WHERE filters rows and ORDER BY sorts the result."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (name TEXT, age INT)\")\ndb.executemany(\"INSERT INTO users VALUES (?, ?)\", [(\"Ada\", 36), (\"Bo\", 12)])\nprint(db.execute(\"SELECT name FROM users WHERE age >= 18\").fetchall())",
+    "description": "The standard sqlite3 module runs SQL against a local database."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(\"CREATE TABLE users (name TEXT, age INT); INSERT INTO users VALUES ('Ada', 36), ('Bo', 12)\");\nconsole.log(db.prepare(\"SELECT name FROM users WHERE age >= 18\").all());",
+    "description": "node:sqlite runs SQL against an in-memory database."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE users (name TEXT, age INT)\");\n$db->exec(\"INSERT INTO users VALUES ('Ada', 36), ('Bo', 12)\");\nprint_r($db->query(\"SELECT name FROM users WHERE age >= 18\")->fetchAll(PDO::FETCH_COLUMN));",
+    "description": "PDO with SQLite sends SQL from PHP and returns rows."
+  }
+}

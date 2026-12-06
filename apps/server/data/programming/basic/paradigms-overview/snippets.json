@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const numbers = [1, 2, 3];\nconst total = numbers.map((n) => n * n).reduce((a, b) => a + b, 0);\nconsole.log(total);",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14. This is the functional style: map and reduce transform values without a loop that mutates a counter."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const numbers: number[] = [1, 2, 3];\nconst total = numbers.map((n) => n * n).reduce((a, b) => a + b, 0);\nconsole.log(total);",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14."
+  },
+  "python": {
+    "language": "python",
+    "code": "numbers = [1, 2, 3]\nprint(sum(n * n for n in numbers))",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14. A generator expression with sum combines the functional and imperative styles."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> numbers = List.of(1, 2, 3);\n        int total = numbers.stream().mapToInt(n -> n * n).sum();\n        System.out.println(total);\n    }\n}",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14. Streams bring a functional pipeline style to an object-oriented language."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nint[] numbers = { 1, 2, 3 };\nint total = numbers.Select(n => n * n).Sum();\nConsole.WriteLine(total);",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <numeric>\n#include <vector>\n\nint main() {\n    std::vector<int> numbers{1, 2, 3};\n    int total = std::accumulate(numbers.begin(), numbers.end(), 0,\n                                [](int sum, int n) { return sum + n * n; });\n    std::cout << total << '\\n';\n    return 0;\n}",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnumbers := []int{1, 2, 3}\n\ttotal := 0\n\tfor _, n := range numbers {\n\t\ttotal += n * n\n\t}\n\tfmt.Println(total)\n}",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14. Go favours the imperative style, so the loop is the idiomatic answer here."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val numbers = listOf(1, 2, 3)\n    println(numbers.sumOf { it * it })\n}",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var numbers = [1, 2, 3];\n  var total = numbers.map((n) => n * n).fold(0, (a, b) => a + b);\n  print(total);\n}",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$numbers = [1, 2, 3];\necho array_sum(array_map(fn($n) => $n * $n, $numbers)), \"\\n\";",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ntotal=0\nfor n in 1 2 3; do\n  (( total += n * n ))\ndone\necho \"$total\"",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14. Shell scripts are imperative, with a loop that updates a variable."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT SUM(n * n) FROM (SELECT 1 AS n UNION ALL SELECT 2 UNION ALL SELECT 3);",
+    "description": "Solves the same problem, the sum of the squares of 1, 2 and 3, in whatever style the language favours; the answer is 14. SQL is declarative: the query states the result wanted and the database decides how to compute it."
+  }
+}

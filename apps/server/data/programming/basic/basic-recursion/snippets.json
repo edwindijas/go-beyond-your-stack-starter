@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function factorial(n) {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}\n\nconsole.log(factorial(5));",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120. Engines do not guarantee tail-call optimisation, so very deep recursion overflows the stack."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function factorial(n: number): number {\n  if (n <= 1) return 1;\n  return n * factorial(n - 1);\n}\n\nconsole.log(factorial(5));",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120."
+  },
+  "python": {
+    "language": "python",
+    "code": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\n\n\nprint(factorial(5))",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120. CPython limits recursion depth to about 1000 calls by default."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int factorial(int n) {\n        if (n <= 1) return 1;\n        return n * factorial(n - 1);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(factorial(5));\n    }\n}",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int Factorial(int n) => n <= 1 ? 1 : n * Factorial(n - 1);\n\n    static void Main() => Console.WriteLine(Factorial(5));\n}",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main() {\n    std::cout << factorial(5) << '\\n';\n}",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc factorial(n int) int {\n\tif n <= 1 {\n\t\treturn 1\n\t}\n\treturn n * factorial(n-1)\n}\n\nfunc main() {\n\tfmt.Println(factorial(5))\n}",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120. Go grows goroutine stacks as needed, so deep recursion rarely overflows."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun factorial(n: Int): Int = if (n <= 1) 1 else n * factorial(n - 1)\n\nfun main() {\n    println(factorial(5))\n}",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120. Kotlin supports tail recursion only for functions marked tailrec."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int factorial(int n) => n <= 1 ? 1 : n * factorial(n - 1);\n\nvoid main() {\n  print(factorial(5));\n}",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction factorial(int $n): int\n{\n    return $n <= 1 ? 1 : $n * factorial($n - 1);\n}\n\necho factorial(5), \"\\n\";",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nfactorial() {\n  local n=$1\n  if (( n <= 1 )); then\n    echo 1\n  else\n    echo $(( n * $(factorial $(( n - 1 ))) ))\n  fi\n}\n\nfactorial 5",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120. Each recursive call runs in a subshell through command substitution, which is slow."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "WITH RECURSIVE f(n, acc) AS (\n  SELECT 1, 1\n  UNION ALL\n  SELECT n + 1, acc * (n + 1) FROM f WHERE n < 5\n)\nSELECT acc FROM f WHERE n = 5;",
+    "description": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120. A recursive common table expression repeats a query until no new rows appear, which is SQL's form of recursion."
+  }
+}

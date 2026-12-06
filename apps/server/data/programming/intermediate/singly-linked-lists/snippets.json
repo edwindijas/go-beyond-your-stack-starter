@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Node { constructor(value, next = null) { this.value = value; this.next = next; } }\nclass List {\n  head = null;\n  prepend(v) { this.head = new Node(v, this.head); }\n}\nconst l = new List();\nl.prepend(2); l.prepend(1);\nconsole.log(l.head.value, l.head.next.value);",
+    "description": "A list object tracks the head and prepends in constant time."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Node:\n    def __init__(self, value, next=None):\n        self.value, self.next = value, next\n\nclass List:\n    head = None\n    def prepend(self, v):\n        self.head = Node(v, self.head)\n\nl = List()\nl.prepend(2); l.prepend(1)\nprint(l.head.value, l.head.next.value)",
+    "description": "A list class that stores the head node."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class ListNode { constructor(public value: number, public next: ListNode | null = null) {} }\nclass List {\n  head: ListNode | null = null;\n  prepend(v: number): void { this.head = new ListNode(v, this.head); }\n}\nconst l = new List();\nl.prepend(2); l.prepend(1);\nconsole.log(l.head?.value);",
+    "description": "A typed singly linked list with a head pointer."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Node { constructor(value, next = null) { this.value = value; this.next = next; } }\nclass List {\n  head = null;\n  prepend(v) { this.head = new Node(v, this.head); }\n}\nconst l = new List();\nl.prepend(2); l.prepend(1);\nconsole.log(l.head.value, l.head.next.value);",
+    "description": "Node uses JavaScript classes."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Node { int value; Node next; Node(int v, Node n) { value = v; next = n; } }\n    static class MyList {\n        Node head;\n        void prepend(int v) { head = new Node(v, head); }\n    }\n    public static void main(String[] args) {\n        MyList l = new MyList();\n        l.prepend(2); l.prepend(1);\n        System.out.println(l.head.value + \" \" + l.head.next.value);\n    }\n}",
+    "description": "A singly linked list class with a head field."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Node { public function __construct(public int $value, public ?Node $next = null) {} }\nclass LinkedList {\n    public ?Node $head = null;\n    public function prepend(int $v): void { $this->head = new Node($v, $this->head); }\n}\n$l = new LinkedList();\n$l->prepend(2); $l->prepend(1);\necho $l->head->value, $l->head->next->value;",
+    "description": "Prepending creates a node that points at the old head."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar l = new SinglyList();\nl.Prepend(2); l.Prepend(1);\nConsole.WriteLine($\"{l.Head!.Value} {l.Head.Next!.Value}\");\n\nclass Node(int value, Node? next) { public int Value = value; public Node? Next = next; }\nclass SinglyList\n{\n    public Node? Head;\n    public void Prepend(int v) => Head = new Node(v, Head);\n}",
+    "description": "A class with a head node and a prepend method."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <memory>\n\nstruct Node {\n    int value;\n    std::unique_ptr<Node> next;\n};\n\nint main() {\n    std::unique_ptr<Node> head;\n    for (int v : {2, 1}) head = std::make_unique<Node>(Node{v, std::move(head)});\n    std::cout << head->value << \" \" << head->next->value << \"\\n\";\n}",
+    "description": "unique_ptr owns each next node, so destroying the head frees the chain."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Node {\n  final int value;\n  final Node? next;\n  Node(this.value, this.next);\n}\n\nclass SinglyList {\n  Node? head;\n  void prepend(int v) => head = Node(v, head);\n}\n\nvoid main() {\n  final l = SinglyList()..prepend(2)..prepend(1);\n  print('${l.head!.value} ${l.head!.next!.value}');\n}",
+    "description": "A list class that holds the head node."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Node struct {\n\tValue int\n\tNext  *Node\n}\n\ntype List struct{ Head *Node }\n\nfunc (l *List) Prepend(v int) { l.Head = &Node{v, l.Head} }\n\nfunc main() {\n\tl := &List{}\n\tl.Prepend(2)\n\tl.Prepend(1)\n\tfmt.Println(l.Head.Value, l.Head.Next.Value)\n}",
+    "description": "A list struct tracks the head pointer."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Node(val value: Int, val next: Node?)\n\nclass SinglyList {\n    var head: Node? = null\n    fun prepend(v: Int) { head = Node(v, head) }\n}\n\nfun main() {\n    val l = SinglyList().apply { prepend(2); prepend(1) }\n    println(\"${l.head!!.value} ${l.head!!.next!!.value}\")\n}",
+    "description": "A class with a mutable head."
+  }
+}

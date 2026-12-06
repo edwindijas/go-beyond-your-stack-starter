@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "// Over-engineered\nclass SumStrategy { run(xs) { return xs.reduce((a, b) => a + b, 0); } }\nclass Calculator {\n  constructor(strategy) { this.strategy = strategy; }\n  calculate(xs) { return this.strategy.run(xs); }\n}\n\n// Simple\nconst total = (xs) => xs.reduce((a, b) => a + b, 0);\n\nconsole.log(new Calculator(new SumStrategy()).calculate([1, 2, 3]), total([1, 2, 3]));",
+    "description": "Both versions add the numbers but the simple function is easier to read, test and change."
+  },
+  "python": {
+    "language": "python",
+    "code": "# Over-engineered\nclass SumStrategy:\n    def run(self, xs): return sum(xs)\nclass Calculator:\n    def __init__(self, strategy): self.strategy = strategy\n    def calculate(self, xs): return self.strategy.run(xs)\n\n# Simple\ndef total(xs):\n    return sum(xs)\n\nprint(Calculator(SumStrategy()).calculate([1, 2, 3]), total([1, 2, 3]))",
+    "description": "Both versions add the numbers but the simple function is easier to read, test and change."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    // Simple: one method does the job. No strategy, factory or calculator class is needed.\n    static int total(List<Integer> xs) {\n        int sum = 0;\n        for (int x : xs) sum += x;\n        return sum;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(total(List.of(1, 2, 3)));\n    }\n}",
+    "description": "A single plain method solves the problem without extra abstraction layers."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\n// Simple: one function does the job. No interface or struct is needed.\nfunc total(xs []int) int {\n\tsum := 0\n\tfor _, x := range xs {\n\t\tsum += x\n\t}\n\treturn sum\n}\n\nfunc main() { fmt.Println(total([]int{1, 2, 3})) }",
+    "description": "A single plain function solves the problem without extra abstraction layers."
+  }
+}

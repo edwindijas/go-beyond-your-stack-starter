@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const total = 3 + 4.5;\nconsole.log(total);",
+    "description": "Adds a whole number and a decimal number and prints 7.5. Every JavaScript number is a 64-bit float, so no conversion is involved."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const total: number = 3 + 4.5;\nconsole.log(total);",
+    "description": "Adds a whole number and a decimal number and prints 7.5."
+  },
+  "python": {
+    "language": "python",
+    "code": "total = 3 + 4.5\nprint(total)",
+    "description": "Adds a whole number and a decimal number and prints 7.5."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        double total = 3 + 4.5;\n        System.out.println(total);\n    }\n}",
+    "description": "Adds a whole number and a decimal number and prints 7.5. Adding an int to a double promotes the int to double automatically."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ndouble total = 3 + 4.5;\nConsole.WriteLine(total);",
+    "description": "Adds a whole number and a decimal number and prints 7.5."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    double total = 3 + 4.5;\n    std::cout << total << '\\n';\n    return 0;\n}",
+    "description": "Adds a whole number and a decimal number and prints 7.5."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttotal := 3 + 4.5\n\tfmt.Println(total)\n}",
+    "description": "Adds a whole number and a decimal number and prints 7.5. Untyped constants are combined exactly and the result becomes a float64."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val total = 3 + 4.5\n    println(total)\n}",
+    "description": "Adds a whole number and a decimal number and prints 7.5."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var total = 3 + 4.5;\n  print(total);\n}",
+    "description": "Adds a whole number and a decimal number and prints 7.5."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$total = 3 + 4.5;\necho $total, \"\\n\";",
+    "description": "Adds a whole number and a decimal number and prints 7.5."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nawk 'BEGIN { print 3 + 4.5 }'",
+    "description": "Adds a whole number and a decimal number and prints 7.5. Bash cannot add decimals itself, so awk does the arithmetic."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 3 + 4.5 AS total;",
+    "description": "Adds a whole number and a decimal number and prints 7.5."
+  }
+}

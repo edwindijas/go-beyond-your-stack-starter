@@ -1,0 +1,37 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function subsetsWithSum(nums, target) {\n  const results = [], path = [];\n  function search(start, remaining) {\n    if (remaining === 0) results.push([...path]);\n    for (let i = start; i < nums.length; i++) {\n      if (nums[i] > remaining) continue; // prune\n      path.push(nums[i]);\n      search(i + 1, remaining - nums[i]);\n      path.pop(); // undo the choice\n    }\n  }\n  search(0, target);\n  return results;\n}\nconsole.log(subsetsWithSum([2, 3, 5, 7], 10)); // [[2,3,5],[3,7]]",
+    "description": "Builds subsets step by step, undoing each choice with pop() and pruning branches that exceed the target."
+  },
+  "python": {
+    "language": "python",
+    "code": "def subsets_with_sum(nums, target):\n    results, path = [], []\n\n    def search(start, remaining):\n        if remaining == 0:\n            results.append(path.copy())\n        for i in range(start, len(nums)):\n            if nums[i] > remaining:      # prune: this branch cannot succeed\n                continue\n            path.append(nums[i])\n            search(i + 1, remaining - nums[i])\n            path.pop()                   # undo the choice and try the next one\n\n    search(0, target)\n    return results\n\nprint(subsets_with_sum([2, 3, 5, 7], 10))  # [[2, 3, 5], [3, 7]]",
+    "description": "Builds subsets step by step, undoing each choice with pop() and pruning branches that exceed the target."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function subsetsWithSum(nums: number[], target: number): number[][] {\n  const results: number[][] = [];\n  const path: number[] = [];\n  function search(start: number, remaining: number): void {\n    if (remaining === 0) results.push([...path]);\n    for (let i = start; i < nums.length; i++) {\n      if (nums[i] > remaining) continue; // prune\n      path.push(nums[i]);\n      search(i + 1, remaining - nums[i]);\n      path.pop(); // undo the choice\n    }\n  }\n  search(0, target);\n  return results;\n}\nconsole.log(subsetsWithSum([2, 3, 5, 7], 10)); // [[2,3,5],[3,7]]",
+    "description": "Builds subsets step by step, undoing each choice with pop() and pruning branches that exceed the target."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.*;\n\npublic class Main {\n    static void search(int[] nums, int start, int remaining, Deque<Integer> path, List<List<Integer>> out) {\n        if (remaining == 0) out.add(new ArrayList<>(path));\n        for (int i = start; i < nums.length; i++) {\n            if (nums[i] > remaining) continue; // prune\n            path.addLast(nums[i]);\n            search(nums, i + 1, remaining - nums[i], path, out);\n            path.removeLast(); // undo the choice\n        }\n    }\n    public static void main(String[] args) {\n        List<List<Integer>> out = new ArrayList<>();\n        search(new int[]{2, 3, 5, 7}, 0, 10, new ArrayDeque<>(), out);\n        System.out.println(out); // [[2, 3, 5], [3, 7]]\n    }\n}",
+    "description": "Builds subsets step by step, undoing each choice with removeLast() and pruning branches that exceed the target."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nvoid search(const std::vector<int>& nums, size_t start, int remaining,\n            std::vector<int>& path, std::vector<std::vector<int>>& out) {\n    if (remaining == 0) out.push_back(path);\n    for (size_t i = start; i < nums.size(); ++i) {\n        if (nums[i] > remaining) continue;  // prune\n        path.push_back(nums[i]);\n        search(nums, i + 1, remaining - nums[i], path, out);\n        path.pop_back();                    // undo the choice\n    }\n}\n\nint main() {\n    std::vector<std::vector<int>> out;\n    std::vector<int> path;\n    search({2, 3, 5, 7}, 0, 10, path, out);\n    for (auto& s : out) { for (int x : s) std::cout << x << \" \"; std::cout << \"\\n\"; }  // 2 3 5 / 3 7\n}",
+    "description": "Builds subsets step by step, undoing each choice with pop_back() and pruning branches that exceed the target."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc search(nums []int, start, remaining int, path []int, out *[][]int) {\n\tif remaining == 0 {\n\t\t*out = append(*out, append([]int(nil), path...))\n\t}\n\tfor i := start; i < len(nums); i++ {\n\t\tif nums[i] > remaining {\n\t\t\tcontinue // prune\n\t\t}\n\t\tsearch(nums, i+1, remaining-nums[i], append(path, nums[i]), out)\n\t}\n}\n\nfunc main() {\n\tvar out [][]int\n\tsearch([]int{2, 3, 5, 7}, 0, 10, nil, &out)\n\tfmt.Println(out) // [[2 3 5] [3 7]]\n}",
+    "description": "Passing append(path, x) to the recursive call acts as the choice, and returning discards it. The result copies the path because slices share backing arrays."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun subsetsWithSum(nums: List<Int>, target: Int): List<List<Int>> {\n    val results = mutableListOf<List<Int>>()\n    val path = mutableListOf<Int>()\n    fun search(start: Int, remaining: Int) {\n        if (remaining == 0) results.add(path.toList())\n        for (i in start until nums.size) {\n            if (nums[i] > remaining) continue // prune\n            path.add(nums[i])\n            search(i + 1, remaining - nums[i])\n            path.removeLast() // undo the choice\n        }\n    }\n    search(0, target)\n    return results\n}\n\nfun main() = println(subsetsWithSum(listOf(2, 3, 5, 7), 10)) // [[2, 3, 5], [3, 7]]",
+    "description": "A local recursive function builds subsets, undoing each choice with removeLast()."
+  }
+}

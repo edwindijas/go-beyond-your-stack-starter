@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const MAX_RETRIES = 3;\nlet retryCount = 0;\nconsole.log(retryCount, MAX_RETRIES);",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects. camelCase for variables and upper snake case for constants is the common style."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const MAX_RETRIES = 3;\nlet retryCount = 0;\nconsole.log(retryCount, MAX_RETRIES);",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects."
+  },
+  "python": {
+    "language": "python",
+    "code": "MAX_RETRIES = 3\nretry_count = 0\nprint(retry_count, MAX_RETRIES)",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects. PEP 8 uses snake_case for variables and upper case for constants."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        final int MAX_RETRIES = 3;\n        int retryCount = 0;\n        System.out.println(retryCount + \" of \" + MAX_RETRIES);\n    }\n}",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nconst int MaxRetries = 3;\nint retryCount = 0;\nConsole.WriteLine($\"{retryCount} of {MaxRetries}\");",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects. C# usually uses PascalCase for constants and camelCase for locals."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    constexpr int kMaxRetries = 3;\n    int retry_count = 0;\n    std::cout << retry_count << \" of \" << kMaxRetries << '\\n';\n    return 0;\n}",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects. Styles vary by project; this follows the Google style guide."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tconst maxRetries = 3\n\tretryCount := 0\n\tfmt.Println(retryCount, maxRetries)\n}",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects. Go uses mixedCaps, and a leading capital letter would also export the name from a package."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "const val MAX_RETRIES = 3\n\nfun main() {\n    var retryCount = 0\n    println(\"$retryCount of $MAX_RETRIES\")\n}",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  const maxRetries = 3;\n  var retryCount = 0;\n  print('$retryCount of $maxRetries');\n}",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nconst MAX_RETRIES = 3;\n$retryCount = 0;\necho \"$retryCount of \" . MAX_RETRIES . \"\\n\";",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nreadonly MAX_RETRIES=3\nretry_count=0\necho \"$retry_count of $MAX_RETRIES\"",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects. Upper case is conventional for constants and environment variables, lower case for locals."
+  },
+  "css": {
+    "language": "css",
+    "code": ":root {\n  --max-retries: 3;\n  --retry-count: 0;\n}",
+    "description": "Names a constant and a multi-word variable in the style that language's community expects. Custom property names are case sensitive and conventionally kebab-case."
+  }
+}

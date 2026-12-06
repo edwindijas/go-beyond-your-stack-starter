@@ -1,0 +1,47 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT '192.168.1.10'::inet << '192.168.0.0/16'::cidr;",
+    "description": "PostgreSQL has an inet type that stores IP addresses."
+  },
+  "python": {
+    "language": "python",
+    "code": "import ipaddress\n\nip = ipaddress.ip_address(\"192.168.1.10\")\nprint(ip.version, ip.is_private)",
+    "description": "The ipaddress module parses and inspects addresses."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const net = require(\"node:net\");\nconsole.log(net.isIP(\"192.168.1.10\"), net.isIP(\"::1\"), net.isIP(\"not-an-ip\"));",
+    "description": "net.isIP classifies a string as IPv4, IPv6 or neither."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.InetAddress;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        InetAddress ip = InetAddress.getByName(\"192.168.1.10\");\n        System.out.println(ip.getHostAddress() + \" \" + ip.isSiteLocalAddress());\n    }\n}",
+    "description": "InetAddress parses literal addresses without a lookup."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nvar_dump(filter_var(\"192.168.1.10\", FILTER_VALIDATE_IP, FILTER_FLAG_IPV4));",
+    "description": "filter_var validates IP addresses."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net;\n\nvar ip = IPAddress.Parse(\"192.168.1.10\");\nConsole.WriteLine($\"{ip} {ip.AddressFamily}\");",
+    "description": "IPAddress.Parse reads a textual address."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final ip = InternetAddress('192.168.1.10');\n  print('${ip.address} ${ip.type}');\n}",
+    "description": "InternetAddress parses literals and reports their type."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net\"\n)\n\nfunc main() {\n\tip := net.ParseIP(\"192.168.1.10\")\n\tfmt.Println(ip, ip.IsPrivate())\n}",
+    "description": "net.ParseIP returns nil for invalid text."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.InetAddress\n\nfun main() = println(InetAddress.getByName(\"192.168.1.10\").isSiteLocalAddress)",
+    "description": "java.net.InetAddress represents an address."
+  }
+}

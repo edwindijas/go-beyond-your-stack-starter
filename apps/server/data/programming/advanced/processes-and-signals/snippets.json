@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import os, signal, time\n\ndef on_term(signum, frame):\n    print(\"caught SIGTERM, cleaning up\")\n    raise SystemExit(0)\n\nsignal.signal(signal.SIGTERM, on_term)\nos.kill(os.getpid(), signal.SIGTERM)   # send ourselves a signal\ntime.sleep(5)",
+    "description": "signal.signal installs a handler for SIGTERM so the program can clean up when the signal arrives."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "process.on(\"SIGTERM\", () => {\n  console.log(\"caught SIGTERM, cleaning up\");\n  process.exit(0);\n});\n\nprocess.kill(process.pid, \"SIGTERM\");   // send ourselves a signal\nsetTimeout(() => {}, 5000);",
+    "description": "process.on installs a handler for SIGTERM so the program can clean up when the signal arrives."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"os/signal\"\n\t\"syscall\"\n)\n\nfunc main() {\n\tsig := make(chan os.Signal, 1)\n\tsignal.Notify(sig, syscall.SIGTERM)\n\tsyscall.Kill(syscall.Getpid(), syscall.SIGTERM) // send ourselves a signal\n\t<-sig\n\tfmt.Println(\"caught SIGTERM, cleaning up\")\n}",
+    "description": "signal.Notify delivers SIGTERM on a channel so the program can clean up when the signal arrives. Unix only."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ncleanup() { echo \"caught SIGTERM, cleaning up\"; exit 0; }\ntrap cleanup TERM\n\nsleep 30 &            # background child process\nkill -TERM $$         # send this shell a termination signal\nwait",
+    "description": "trap installs a handler for SIGTERM so the script can clean up when the signal arrives."
+  }
+}

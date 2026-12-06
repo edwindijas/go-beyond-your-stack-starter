@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function search(a, t) {\n  let steps = 0;\n  for (const x of a) { steps++; if (x === t) break; }\n  return steps;\n}\nconst a = [1, 2, 3, 4, 5];\nconsole.log(search(a, 1), search(a, 5), search(a, 9));",
+    "description": "A step counter shows that linear search does more work in the worst case than in the best case."
+  },
+  "python": {
+    "language": "python",
+    "code": "def search(a, t):\n    steps = 0\n    for x in a:\n        steps += 1\n        if x == t:\n            break\n    return steps\n\na = [1, 2, 3, 4, 5]\nprint(search(a, 1), search(a, 5), search(a, 9))",
+    "description": "Best case is one step and worst case is the list length."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function search(a: number[], t: number): number {\n  let steps = 0;\n  for (const x of a) { steps++; if (x === t) break; }\n  return steps;\n}\nconst a = [1, 2, 3, 4, 5];\nconsole.log(search(a, 1), search(a, 5), search(a, 9));",
+    "description": "Counting steps for best and worst cases."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function search(a, t) {\n  let steps = 0;\n  for (const x of a) { steps++; if (x === t) break; }\n  return steps;\n}\nconst a = [1, 2, 3, 4, 5];\nconsole.log(search(a, 1), search(a, 5), search(a, 9));",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int search(int[] a, int t) {\n        int steps = 0;\n        for (int x : a) { steps++; if (x == t) break; }\n        return steps;\n    }\n    public static void main(String[] args) {\n        int[] a = {1, 2, 3, 4, 5};\n        System.out.println(search(a, 1) + \" \" + search(a, 5) + \" \" + search(a, 9));\n    }\n}",
+    "description": "Counting loop iterations for best and worst inputs."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction search(array $a, int $t): int {\n    $steps = 0;\n    foreach ($a as $x) { $steps++; if ($x === $t) break; }\n    return $steps;\n}\n$a = [1, 2, 3, 4, 5];\necho search($a, 1), search($a, 5), search($a, 9);",
+    "description": "A step counter reports the work done for each case."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic int Search(int[] a, int t)\n{\n    int steps = 0;\n    foreach (var x in a) { steps++; if (x == t) break; }\n    return steps;\n}\nint[] a = [1, 2, 3, 4, 5];\nConsole.WriteLine($\"{Search(a, 1)} {Search(a, 5)} {Search(a, 9)}\");",
+    "description": "A counter records the iterations for each input."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint search(const std::vector<int>& a, int t) {\n    int steps = 0;\n    for (int x : a) { steps++; if (x == t) break; }\n    return steps;\n}\n\nint main() {\n    std::vector<int> a{1, 2, 3, 4, 5};\n    std::cout << search(a, 1) << \" \" << search(a, 5) << \" \" << search(a, 9) << \"\\n\";\n}",
+    "description": "The step count shows how input position changes the work."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int search(List<int> a, int t) {\n  var steps = 0;\n  for (final x in a) { steps++; if (x == t) break; }\n  return steps;\n}\n\nvoid main() {\n  final a = [1, 2, 3, 4, 5];\n  print([search(a, 1), search(a, 5), search(a, 9)]);\n}",
+    "description": "Counting iterations for the three cases."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc search(a []int, t int) int {\n\tsteps := 0\n\tfor _, x := range a {\n\t\tsteps++\n\t\tif x == t {\n\t\t\tbreak\n\t\t}\n\t}\n\treturn steps\n}\n\nfunc main() {\n\ta := []int{1, 2, 3, 4, 5}\n\tfmt.Println(search(a, 1), search(a, 5), search(a, 9))\n}",
+    "description": "A step counter measures best, worst and missing cases."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun search(a: List<Int>, t: Int): Int {\n    var steps = 0\n    for (x in a) { steps++; if (x == t) break }\n    return steps\n}\n\nfun main() {\n    val a = listOf(1, 2, 3, 4, 5)\n    println(\"${search(a, 1)} ${search(a, 5)} ${search(a, 9)}\")\n}",
+    "description": "Counting the iterations for each case."
+  }
+}

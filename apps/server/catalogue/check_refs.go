@@ -14,7 +14,7 @@ import (
 // References to missing concepts and self references are reported once, and are
 // then ignored by the hierarchy comparison so one bad ID does not cascade.
 // When several files declare the same id, the first file in path order stands
-// for that id in the lookups. The result is not sorted; Validate sorts it.
+// for that id in the lookups. The result is not sorted; ValidateEntries sorts it.
 func checkRefs(entries []Entry) []Issue {
 	var issues []Issue
 

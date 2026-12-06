@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const regular = (price) => price;\nconst member = (price) => price * 0.9;\nconst blackFriday = (price) => price * 0.5;\n\nconst checkout = (price, pricing) => pricing(price);   // the strategy is chosen by the caller\nconsole.log(checkout(100, regular), checkout(100, member), checkout(100, blackFriday));  // 100 90 50",
+    "description": "Each pricing rule is a function with the same signature, so checkout can use any of them without changes."
+  },
+  "python": {
+    "language": "python",
+    "code": "def regular(price): return price\ndef member(price): return price * 0.9\ndef black_friday(price): return price * 0.5\n\ndef checkout(price, pricing):          # the strategy is chosen by the caller\n    return pricing(price)\n\nprint(checkout(100, regular), checkout(100, member), checkout(100, black_friday))   # 100 90.0 50.0",
+    "description": "Each pricing rule is a function with the same signature, so checkout can use any of them without changes."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Pricing { apply(price: number): number; }\n\nclass Regular implements Pricing { apply(p: number) { return p; } }\nclass Member implements Pricing { apply(p: number) { return p * 0.9; } }\nclass BlackFriday implements Pricing { apply(p: number) { return p * 0.5; } }\n\nconst checkout = (price: number, pricing: Pricing) => pricing.apply(price);   // the strategy is chosen by the caller\nconsole.log(checkout(100, new Regular()), checkout(100, new Member()), checkout(100, new BlackFriday()));",
+    "description": "Each pricing rule implements one interface, so checkout can use any of them without changes."
+  },
+  "java": {
+    "language": "java",
+    "code": "interface Pricing { double apply(double price); }\n\nclass Checkout {\n    double total(double price, Pricing pricing) { return pricing.apply(price); }   // the strategy is chosen by the caller\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Checkout checkout = new Checkout();\n        Pricing regular = p -> p;\n        Pricing member = p -> p * 0.9;\n        Pricing blackFriday = p -> p * 0.5;\n        System.out.println(checkout.total(100, regular) + \" \" + checkout.total(100, member) + \" \" + checkout.total(100, blackFriday));\n    }\n}",
+    "description": "Each pricing rule implements one interface, and lambdas make the implementations short, so Checkout can use any of them."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Pricing func(price float64) float64\n\nfunc regular(p float64) float64     { return p }\nfunc member(p float64) float64      { return p * 0.9 }\nfunc blackFriday(p float64) float64 { return p * 0.5 }\n\nfunc checkout(price float64, pricing Pricing) float64 { return pricing(price) } // the strategy is chosen by the caller\n\nfunc main() {\n\tfmt.Println(checkout(100, regular), checkout(100, member), checkout(100, blackFriday)) // 100 90 50\n}",
+    "description": "Each pricing rule is a function with the same signature, so checkout can use any of them without changes."
+  }
+}

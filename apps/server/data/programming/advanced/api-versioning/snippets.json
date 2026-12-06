@@ -1,0 +1,17 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const getUserV1 = (u) => ({ name: `${u.first} ${u.last}` });\nconst getUserV2 = (u) => ({ firstName: u.first, lastName: u.last }); // breaking change\n\nconst routes = { \"/v1/users/1\": getUserV1, \"/v2/users/1\": getUserV2 };\n\nconst user = { first: \"Ada\", last: \"Lovelace\" };\nconsole.log(routes[\"/v1/users/1\"](user)); // old clients keep working\nconsole.log(routes[\"/v2/users/1\"](user));",
+    "description": "A version prefix in the path routes old and new clients to different handlers."
+  },
+  "python": {
+    "language": "python",
+    "code": "def get_user_v1(user):\n    return {\"name\": user[\"first\"] + \" \" + user[\"last\"]}\n\ndef get_user_v2(user):\n    return {\"first_name\": user[\"first\"], \"last_name\": user[\"last\"]}  # breaking change\n\nROUTES = {\"/v1/users/1\": get_user_v1, \"/v2/users/1\": get_user_v2}\n\nuser = {\"first\": \"Ada\", \"last\": \"Lovelace\"}\nprint(ROUTES[\"/v1/users/1\"](user))  # old clients keep working\nprint(ROUTES[\"/v2/users/1\"](user))",
+    "description": "A version prefix in the path routes old and new clients to different handlers, so the breaking change in v2 does not affect v1."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype User struct{ First, Last string }\n\nfunc v1(u User) map[string]string { return map[string]string{\"name\": u.First + \" \" + u.Last} }\nfunc v2(u User) map[string]string { return map[string]string{\"first_name\": u.First, \"last_name\": u.Last} }\n\nfunc main() {\n\troutes := map[string]func(User) map[string]string{\"/v1/users/1\": v1, \"/v2/users/1\": v2}\n\tu := User{\"Ada\", \"Lovelace\"}\n\tfmt.Println(routes[\"/v1/users/1\"](u)) // old clients keep working\n\tfmt.Println(routes[\"/v2/users/1\"](u))\n}",
+    "description": "A version prefix in the path routes old and new clients to different handlers."
+  }
+}

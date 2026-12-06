@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const a = 7;\nconst b = 2;\nconsole.log(a + b, a > b, a > b && b > 0);",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const a: number = 7;\nconst b: number = 2;\nconsole.log(a + b, a > b, a > b && b > 0);",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2."
+  },
+  "python": {
+    "language": "python",
+    "code": "a = 7\nb = 2\nprint(a + b, a > b, a > b and b > 0)",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2. Logical operators are the words and, or and not."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 7;\n        int b = 2;\n        System.out.println((a + b) + \" \" + (a > b) + \" \" + (a > b && b > 0));\n    }\n}",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint a = 7;\nint b = 2;\nConsole.WriteLine($\"{a + b} {a > b} {a > b && b > 0}\");",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int a = 7;\n    int b = 2;\n    std::cout << std::boolalpha << (a + b) << ' ' << (a > b) << ' ' << (a > b && b > 0) << '\\n';\n    return 0;\n}",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta, b := 7, 2\n\tfmt.Println(a+b, a > b, a > b && b > 0)\n}",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val a = 7\n    val b = 2\n    println(\"${a + b} ${a > b} ${a > b && b > 0}\")\n}",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var a = 7;\n  var b = 2;\n  print('${a + b} ${a > b} ${a > b && b > 0}');\n}",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$a = 7;\n$b = 2;\nvar_dump($a + $b, $a > $b, $a > $b && $b > 0);",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\na=7\nb=2\necho $(( a + b )) $(( a > b )) $(( a > b && b > 0 ))",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2. Arithmetic expansion evaluates comparisons to 1 for true and 0 for false."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 7 + 2, 7 > 2, 7 > 2 AND 2 > 0;",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2. Operators run per row inside queries, and = is comparison, not assignment."
+  },
+  "css": {
+    "language": "css",
+    "code": ".box {\n  width: calc(7px + 2px);\n}",
+    "description": "Uses an arithmetic, a comparison and a logical operator on the numbers 7 and 2. calc is the only place CSS evaluates arithmetic operators, and it needs spaces around + and -."
+  }
+}

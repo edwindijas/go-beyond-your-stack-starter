@@ -1,0 +1,7 @@
+{
+  "bash": {
+    "language": "bash",
+    "code": "git init demo\ncd demo\necho \"hello\" > a.txt\ngit add a.txt\ngit commit -m \"Add a.txt\"\ngit log --oneline",
+    "description": "git records snapshots of the files as commits that can be inspected and compared."
+  }
+}

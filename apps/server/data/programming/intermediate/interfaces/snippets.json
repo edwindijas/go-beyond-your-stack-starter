@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const swimmer = { swim: () => \"swimming\" };\nfunction act(s) { return s.swim(); }\nconsole.log(act(swimmer));",
+    "description": "JavaScript has no interface keyword; any object with the right methods satisfies the contract."
+  },
+  "python": {
+    "language": "python",
+    "code": "from typing import Protocol\n\nclass Swimmer(Protocol):\n    def swim(self) -> str: ...\n\nclass Duck:\n    def swim(self) -> str:\n        return \"swimming\"\n\ndef act(s: Swimmer) -> str:\n    return s.swim()\n\nprint(act(Duck()))",
+    "description": "A typing.Protocol describes behaviour that classes satisfy structurally."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Swimmer { swim(): string }\nconst duck: Swimmer = { swim: () => \"swimming\" };\nconsole.log(duck.swim());",
+    "description": "An interface describes the shape an object must have and is checked structurally."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const swimmer = { swim: () => \"swimming\" };\nfunction act(s) { return s.swim(); }\nconsole.log(act(swimmer));",
+    "description": "Node relies on JavaScript duck typing rather than declared interfaces."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    interface Swimmer { String swim(); }\n    static class Duck implements Swimmer {\n        public String swim() { return \"swimming\"; }\n    }\n    public static void main(String[] args) {\n        Swimmer s = new Duck();\n        System.out.println(s.swim());\n    }\n}",
+    "description": "A class implements an interface explicitly."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\ninterface Swimmer { public function swim(): string; }\nclass Duck implements Swimmer {\n    public function swim(): string { return \"swimming\"; }\n}\necho (new Duck())->swim();",
+    "description": "A class declares that it implements an interface and must define all its methods."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nISwimmer s = new Duck();\nConsole.WriteLine(s.Swim());\n\ninterface ISwimmer { string Swim(); }\nclass Duck : ISwimmer { public string Swim() => \"swimming\"; }",
+    "description": "Interface names conventionally start with I."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nstruct Swimmer {\n    virtual std::string swim() const = 0;\n    virtual ~Swimmer() = default;\n};\nstruct Duck : Swimmer {\n    std::string swim() const override { return \"swimming\"; }\n};\n\nint main() {\n    Duck d;\n    const Swimmer& s = d;\n    std::cout << s.swim() << \"\\n\";\n}",
+    "description": "C++ expresses an interface as an abstract class with a pure virtual function."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "abstract interface class Swimmer {\n  String swim();\n}\nclass Duck implements Swimmer {\n  @override\n  String swim() => 'swimming';\n}\n\nvoid main() => print(Duck().swim());",
+    "description": "Every Dart class defines an implicit interface that other classes can implement."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Swimmer interface{ Swim() string }\n\ntype Duck struct{}\n\nfunc (Duck) Swim() string { return \"swimming\" }\n\nfunc main() {\n\tvar s Swimmer = Duck{}\n\tfmt.Println(s.Swim())\n}",
+    "description": "A type satisfies an interface implicitly by having the methods; no implements keyword exists."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "interface Swimmer { fun swim(): String }\nclass Duck : Swimmer { override fun swim() = \"swimming\" }\n\nfun main() = println(Duck().swim())",
+    "description": "Kotlin interfaces may include default method bodies."
+  }
+}

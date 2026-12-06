@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const discounted = (price, pct) => price - price * pct / 100;\nconsole.log(discounted(200, 10), discounted(50, 20));",
+    "description": "The repeated discount calculation is extracted into one named function; behaviour is unchanged."
+  },
+  "python": {
+    "language": "python",
+    "code": "def discounted(price, pct):\n    return price - price * pct / 100\n\nprint(discounted(200, 10), discounted(50, 20))",
+    "description": "Extract function replaces duplicated expressions."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const discounted = (price: number, pct: number): number => price - price * pct / 100;\nconsole.log(discounted(200, 10), discounted(50, 20));",
+    "description": "An extracted, typed helper replaces duplicated arithmetic."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const discounted = (price, pct) => price - price * pct / 100;\nconsole.log(discounted(200, 10), discounted(50, 20));",
+    "description": "Node uses the JavaScript style."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static double discounted(double price, double pct) { return price - price * pct / 100; }\n    public static void main(String[] args) {\n        System.out.println(discounted(200, 10) + \" \" + discounted(50, 20));\n    }\n}",
+    "description": "Extract Method replaces repeated arithmetic."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction discounted(float $price, float $pct): float { return $price - $price * $pct / 100; }\necho discounted(200, 10), \" \", discounted(50, 20);",
+    "description": "The duplicated calculation lives in one function."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic double Discounted(double price, double pct) => price - price * pct / 100;\nConsole.WriteLine($\"{Discounted(200, 10)} {Discounted(50, 20)}\");",
+    "description": "An extracted method removes duplication."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\ndouble discounted(double price, double pct) { return price - price * pct / 100; }\n\nint main() { std::cout << discounted(200, 10) << \" \" << discounted(50, 20) << \"\\n\"; }",
+    "description": "The shared logic is moved into a function."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "double discounted(double price, double pct) => price - price * pct / 100;\n\nvoid main() => print('${discounted(200, 10)} ${discounted(50, 20)}');",
+    "description": "One function replaces the repeated arithmetic."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc discounted(price, pct float64) float64 { return price - price*pct/100 }\n\nfunc main() { fmt.Println(discounted(200, 10), discounted(50, 20)) }",
+    "description": "Extracting a function removes duplicated arithmetic."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun discounted(price: Double, pct: Double) = price - price * pct / 100\n\nfun main() = println(\"${discounted(200.0, 10.0)} ${discounted(50.0, 20.0)}\")",
+    "description": "Extract function turns duplication into one named expression."
+  }
+}

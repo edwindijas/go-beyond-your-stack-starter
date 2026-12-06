@@ -1,0 +1,62 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT * FROM sales.orders;",
+    "description": "A schema qualifies table names so that objects with the same name can coexist."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "const Geometry = {\n  area: (w, h) => w * h,\n};\nconsole.log(Geometry.area(2, 3));",
+    "description": "JavaScript has no namespace keyword, so an object or module scope groups related names."
+  },
+  "python": {
+    "language": "python",
+    "code": "import math\n\nprint(math.sqrt(16))",
+    "description": "A module or class acts as a namespace, and import binds its name."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "namespace Geometry {\n  export const area = (w: number, h: number): number => w * h;\n}\nconsole.log(Geometry.area(2, 3));",
+    "description": "The namespace keyword groups declarations under one name."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const Geometry = { area: (w, h) => w * h };\nconsole.log(Geometry.area(2, 3));",
+    "description": "Each Node module has its own scope, so top-level names do not clash."
+  },
+  "java": {
+    "language": "java",
+    "code": "package com.example.geometry;\n\npublic class Main {\n    static int area(int w, int h) { return w * h; }\n    public static void main(String[] args) { System.out.println(area(2, 3)); }\n}",
+    "description": "A package declaration places classes in a namespace."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nnamespace App\\Geometry;\n\nfunction area(int $w, int $h): int { return $w * $h; }\necho area(2, 3), \" \", \\strlen(\"abc\");",
+    "description": "A namespace declaration prefixes the names that follow it."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(Geometry.Shapes.Area(2, 3));\n\nnamespace Geometry\n{\n    static class Shapes { public static int Area(int w, int h) => w * h; }\n}",
+    "description": "A namespace groups types and prevents name clashes."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nnamespace geometry {\n    int area(int w, int h) { return w * h; }\n}\n\nint main() { std::cout << geometry::area(2, 3) << \"\\n\"; }",
+    "description": "A namespace scopes names, and :: accesses them."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:math' as math;\n\nvoid main() => print(math.sqrt(16));",
+    "description": "Dart uses library prefixes with as to avoid name clashes."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\nfunc main() { fmt.Println(math.Sqrt(16)) }",
+    "description": "Each package is a namespace, and identifiers are qualified by the package name."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlin.math.sqrt as squareRoot\n\nfun main() = println(squareRoot(16.0))",
+    "description": "Packages group declarations, and import aliases resolve clashes."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function parseAge(s) {\n  const n = Number(s);\n  if (Number.isNaN(n)) throw new Error(`invalid age: ${s}`);\n  return n;\n}\ntry { parseAge(\"abc\"); } catch (e) { console.log(e.message); }",
+    "description": "Invalid input is detected and reported, and the program carries on with a fallback."
+  },
+  "python": {
+    "language": "python",
+    "code": "def parse_age(s):\n    try:\n        return int(s)\n    except ValueError:\n        raise ValueError(f\"invalid age: {s}\")\n\ntry:\n    parse_age(\"abc\")\nexcept ValueError as e:\n    print(e)",
+    "description": "raise signals the failure and except handles it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function parseAge(s: string): number {\n  const n = Number(s);\n  if (Number.isNaN(n)) throw new Error(`invalid age: ${s}`);\n  return n;\n}\ntry { parseAge(\"abc\"); } catch (e) { console.log(e instanceof Error ? e.message : e); }",
+    "description": "A caught value has type unknown, so it is narrowed before use."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function parseAge(s) {\n  const n = Number(s);\n  if (Number.isNaN(n)) throw new Error(`invalid age: ${s}`);\n  return n;\n}\ntry { parseAge(\"abc\"); } catch (e) { console.log(e.message); }",
+    "description": "Node uses exceptions for synchronous code and error-first callbacks or rejected promises for asynchronous code."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int parseAge(String s) {\n        try { return Integer.parseInt(s); }\n        catch (NumberFormatException e) { throw new IllegalArgumentException(\"invalid age: \" + s, e); }\n    }\n    public static void main(String[] args) {\n        try { parseAge(\"abc\"); } catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }\n    }\n}",
+    "description": "Checked and unchecked exceptions are caught with try and catch."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction parseAge(string $s): int {\n    if (!is_numeric($s)) throw new InvalidArgumentException(\"invalid age: $s\");\n    return (int)$s;\n}\ntry { parseAge(\"abc\"); } catch (InvalidArgumentException $e) { echo $e->getMessage(); }",
+    "description": "PHP throws Exception objects for recoverable failures."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ntry { Console.WriteLine(int.Parse(\"abc\")); }\ncatch (FormatException e) { Console.WriteLine(e.Message); }",
+    "description": "Exceptions derive from System.Exception and are handled with catch."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <stdexcept>\n#include <string>\n\nint main() {\n    try { std::stoi(\"abc\"); }\n    catch (const std::invalid_argument& e) { std::cout << \"invalid age\\n\"; }\n}",
+    "description": "throw raises an exception object and catch handles it by type."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  try {\n    int.parse('abc');\n  } on FormatException catch (e) {\n    print(e.message);\n  }\n}",
+    "description": "Dart can throw any object, usually an Exception."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc main() {\n\tif _, err := strconv.Atoi(\"abc\"); err != nil {\n\t\tfmt.Println(\"invalid age:\", err)\n\t}\n}",
+    "description": "Go returns errors as values, and callers check them explicitly."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "set -e\nif ! [[ \"abc\" =~ ^[0-9]+$ ]]; then\n  echo \"invalid age: abc\" >&2\nfi",
+    "description": "set -e stops the script on failure, and an if tests a command's exit status."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val age = try { \"abc\".toInt() } catch (e: NumberFormatException) { -1 }\n    println(age)\n}",
+    "description": "Kotlin has only unchecked exceptions, and try is an expression."
+  }
+}

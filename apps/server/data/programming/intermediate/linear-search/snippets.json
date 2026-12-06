@@ -1,0 +1,67 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT * FROM items WHERE id = 9;",
+    "description": "WHERE without an index makes the database scan every row."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "function linearSearch(a, t) {\n  for (let i = 0; i < a.length; i++) if (a[i] === t) return i;\n  return -1;\n}\nconsole.log(linearSearch([5, 2, 9, 1], 9));",
+    "description": "Each element is checked in turn until the target is found."
+  },
+  "python": {
+    "language": "python",
+    "code": "def linear_search(a, t):\n    for i, x in enumerate(a):\n        if x == t:\n            return i\n    return -1\n\nprint(linear_search([5, 2, 9, 1], 9))",
+    "description": "A loop with enumerate returns the first match."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function linearSearch(a: number[], t: number): number {\n  for (let i = 0; i < a.length; i++) if (a[i] === t) return i;\n  return -1;\n}\nconsole.log(linearSearch([5, 2, 9, 1], 9));",
+    "description": "Typed linear search."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function linearSearch(a, t) {\n  for (let i = 0; i < a.length; i++) if (a[i] === t) return i;\n  return -1;\n}\nconsole.log(linearSearch([5, 2, 9, 1], 9));",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int linearSearch(int[] a, int t) {\n        for (int i = 0; i < a.length; i++) if (a[i] == t) return i;\n        return -1;\n    }\n    public static void main(String[] args) {\n        System.out.println(linearSearch(new int[] {5, 2, 9, 1}, 9));\n    }\n}",
+    "description": "A for loop returns the first matching index."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nvar_dump(array_search(9, [5, 2, 9, 1]));",
+    "description": "array_search performs a linear scan."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(Array.IndexOf(new[] { 5, 2, 9, 1 }, 9));",
+    "description": "Array.IndexOf scans from the start."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> a{5, 2, 9, 1};\n    auto it = std::find(a.begin(), a.end(), 9);\n    std::cout << (it == a.end() ? -1 : it - a.begin()) << \"\\n\";\n}",
+    "description": "std::find scans a range for the first match."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() => print([5, 2, 9, 1].indexOf(9));",
+    "description": "indexOf scans the list and returns -1 when absent."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"slices\"\n)\n\nfunc main() { fmt.Println(slices.Index([]int{5, 2, 9, 1}, 9)) }",
+    "description": "A range loop checks each element."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "a=(5 2 9 1)\nfor i in \"${!a[@]}\"; do\n  [[ ${a[i]} -eq 9 ]] && { echo \"$i\"; break; }\ndone",
+    "description": "A loop compares each element and prints the first matching index."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() = println(listOf(5, 2, 9, 1).indexOf(9))",
+    "description": "indexOf scans the list."
+  }
+}

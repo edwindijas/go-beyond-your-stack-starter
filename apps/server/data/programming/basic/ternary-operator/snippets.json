@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const age = 20;\nconsole.log(age >= 18 ? \"adult\" : \"minor\");",
+    "description": "Picks the word adult or minor from a single condition inside one expression."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const age: number = 20;\nconsole.log(age >= 18 ? \"adult\" : \"minor\");",
+    "description": "Picks the word adult or minor from a single condition inside one expression."
+  },
+  "python": {
+    "language": "python",
+    "code": "age = 20\nprint(\"adult\" if age >= 18 else \"minor\")",
+    "description": "Picks the word adult or minor from a single condition inside one expression. Python writes the value first and the condition second, with no question mark."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        System.out.println(age >= 18 ? \"adult\" : \"minor\");\n    }\n}",
+    "description": "Picks the word adult or minor from a single condition inside one expression."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint age = 20;\nConsole.WriteLine(age >= 18 ? \"adult\" : \"minor\");",
+    "description": "Picks the word adult or minor from a single condition inside one expression."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int age = 20;\n    std::cout << (age >= 18 ? \"adult\" : \"minor\") << '\\n';\n    return 0;\n}",
+    "description": "Picks the word adult or minor from a single condition inside one expression."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val age = 20\n    println(if (age >= 18) \"adult\" else \"minor\")\n}",
+    "description": "Picks the word adult or minor from a single condition inside one expression. Kotlin has no ternary operator because if is already an expression."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var age = 20;\n  print(age >= 18 ? 'adult' : 'minor');\n}",
+    "description": "Picks the word adult or minor from a single condition inside one expression."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$age = 20;\necho $age >= 18 ? \"adult\" : \"minor\", \"\\n\";",
+    "description": "Picks the word adult or minor from a single condition inside one expression. Nested ternaries without parentheses are an error in PHP 8."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT CASE WHEN 20 >= 18 THEN 'adult' ELSE 'minor' END;",
+    "description": "Picks the word adult or minor from a single condition inside one expression. CASE is the SQL expression form of a conditional."
+  }
+}

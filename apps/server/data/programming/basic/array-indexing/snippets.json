@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const scores = [90, 80, 70];\nconsole.log(scores[0], scores[scores.length - 1]);",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores. An out-of-range index yields undefined instead of an error."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const scores: number[] = [90, 80, 70];\nconsole.log(scores[0], scores[scores.length - 1]);",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores."
+  },
+  "python": {
+    "language": "python",
+    "code": "scores = [90, 80, 70]\nprint(scores[0], scores[-1])",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores. Negative indexes count from the end, so -1 is the last element."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {90, 80, 70};\n        System.out.println(scores[0] + \" \" + scores[scores.length - 1]);\n    }\n}",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] scores = { 90, 80, 70 };\nConsole.WriteLine($\"{scores[0]} {scores[^1]}\");",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores. The ^1 index counts from the end, and an invalid index throws IndexOutOfRangeException."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <array>\n#include <iostream>\n\nint main() {\n    std::array<int, 3> scores{90, 80, 70};\n    std::cout << scores[0] << ' ' << scores[scores.size() - 1] << '\\n';\n    return 0;\n}",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores. operator[] does not check bounds, so an invalid index is undefined behaviour; at() throws instead."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tscores := []int{90, 80, 70}\n\tfmt.Println(scores[0], scores[len(scores)-1])\n}",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores. An out-of-range index panics at runtime."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val scores = intArrayOf(90, 80, 70)\n    println(\"${scores[0]} ${scores.last()}\")\n}",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var scores = [90, 80, 70];\n  print('${scores[0]} ${scores.last}');\n}",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$scores = [90, 80, 70];\necho $scores[0], ' ', $scores[count($scores) - 1], \"\\n\";",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores. An undefined index produces a warning and null."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nscores=(90 80 70)\necho \"${scores[0]} ${scores[-1]}\"",
+    "description": "Reads the first element at index 0 and the last element of a list of three scores. A negative index needs Bash 4.3 or later, and an out-of-range index expands to nothing."
+  }
+}

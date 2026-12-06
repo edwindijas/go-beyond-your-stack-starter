@@ -1,0 +1,47 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const original = Object.freeze([1, 2, 3]);\nconst extended = [...original, 4];\nconsole.log(original, extended);",
+    "description": "Builds a collection that cannot change and derives a new one with an extra element, leaving the original untouched. Object.freeze makes the array reject changes, and the spread syntax creates a new array instead."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const original: readonly number[] = [1, 2, 3];\nconst extended = [...original, 4];\nconsole.log(original, extended);",
+    "description": "Builds a collection that cannot change and derives a new one with an extra element, leaving the original untouched. readonly only affects the type system and does not freeze the array at runtime."
+  },
+  "python": {
+    "language": "python",
+    "code": "original = (1, 2, 3)\nextended = original + (4,)\nprint(original, extended)",
+    "description": "Builds a collection that cannot change and derives a new one with an extra element, leaving the original untouched. Tuples cannot change after creation, so adding an element makes a new tuple."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> original = List.of(1, 2, 3);\n        List<Integer> extended = new ArrayList<>(original);\n        extended.add(4);\n        System.out.println(original + \" \" + extended);\n    }\n}",
+    "description": "Builds a collection that cannot change and derives a new one with an extra element, leaving the original untouched. List.of returns an unmodifiable list, and calling add on it throws UnsupportedOperationException."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Immutable;\n\nvar original = ImmutableList.Create(1, 2, 3);\nvar extended = original.Add(4);\nConsole.WriteLine($\"{original.Count} {extended.Count}\");",
+    "description": "Builds a collection that cannot change and derives a new one with an extra element, leaving the original untouched. ImmutableList lives in System.Collections.Immutable, and Add returns a new list."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    const std::vector<int> original{1, 2, 3};\n    std::vector<int> extended = original;\n    extended.push_back(4);\n    std::cout << original.size() << ' ' << extended.size() << '\\n';\n    return 0;\n}",
+    "description": "Builds a collection that cannot change and derives a new one with an extra element, leaving the original untouched. const stops changes through that name, and copying is needed to get a modifiable version."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val original = listOf(1, 2, 3)\n    val extended = original + 4\n    println(\"$original $extended\")\n}",
+    "description": "Builds a collection that cannot change and derives a new one with an extra element, leaving the original untouched. listOf returns a read-only list, and the plus operator creates a new one."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  const original = [1, 2, 3];\n  final extended = [...original, 4];\n  print('$original $extended');\n}",
+    "description": "Builds a collection that cannot change and derives a new one with an extra element, leaving the original untouched. const makes the list deeply immutable at compile time."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$original = [1, 2, 3];\n$extended = [...$original, 4];\necho count($original), ' ', count($extended), \"\\n\";",
+    "description": "Builds a collection that cannot change and derives a new one with an extra element, leaving the original untouched. Arrays are copied on assignment, so changing the copy never affects the original."
+  }
+}

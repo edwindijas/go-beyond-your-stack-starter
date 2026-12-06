@@ -106,3 +106,168 @@ Errors: 0
 | Validation errors | 0 |
 
 Regenerate these numbers after any catalogue change.
+
+## Comparison and snippets files
+
+Every concept directory also holds two generated files beside `concept.json`:
+
+```
+data/programming/<level>/<slug>/concept.json
+data/programming/<level>/<slug>/comparison.json
+data/programming/<level>/<slug>/snippets.json
+```
+
+All JSON files are UTF-8 with two-space indentation and a trailing newline. `concept.json` is never changed by the generation. There is no central `similarity` or `snippets` directory. The tutor languages are the entries in `data/lang/skills.json` with `can_tutor: true` and `type: "language"`.
+
+## comparison.json schema
+
+A `comparison.json` is a complete matrix of the form `source_language -> target_language -> array of Mapping`.
+
+- There is exactly one source key per tutor language and, under each source, exactly one target key for every other tutor language. A language never maps to itself, and no key lies outside the tutor set.
+- `javascript -> go` and `go -> javascript` are independent entries with independently derived scores.
+- Each target value is an array, so one concept can map to several target constructs.
+- Where the target language has no meaningful counterpart, the array holds exactly one Empty_Mapping. An Empty_Mapping never appears together with another mapping.
+- Two mappings in one array must not share the same `source` and `target`.
+
+Each Mapping has these fields and no others:
+
+| Field | Type | Rules |
+|---|---|---|
+| `source` | string or `null` | A Construct_ID from the registry whose prefix is the source language key. `null` when the source language has no construct for the concept. |
+| `target` | string or `null` | A Construct_ID from the registry whose prefix is the target language key. `null` only in an Empty_Mapping. |
+| `scores` | object | Exactly the seven keys `purpose`, `syntax`, `semantics`, `behaviour`, `memory`, `type_system`, `runtime`. Each is a number from 0.0 to 1.0 with at most two decimals. |
+| `overall_similarity` | number | From 0.0 to 1.0. Must match the Weighting_Formula within 0.005. |
+| `relationship` | string | `equivalent`, `similar`, `partial`, `different` or `none`. |
+| `learning_action` | string | `ignore`, `adapt`, `adapt_and_fill_gaps`, `new` or `review`. |
+| `relationship_note` | string, optional | One sentence giving the reason when `relationship` is outside the suggested range. |
+
+An Empty_Mapping has `target: null`, `relationship: "none"`, `learning_action: "new"`, all seven scores `0.0` and `overall_similarity: 0.0`.
+
+Example (the other pairs are omitted here, but a real file contains all of them):
+
+```json
+{
+  "javascript": {
+    "go": [
+      {
+        "source": "javascript.arrays",
+        "target": "go.slices",
+        "scores": { "purpose": 1.0, "syntax": 0.5, "semantics": 0.8, "behaviour": 0.7, "memory": 0.4, "type_system": 0.5, "runtime": 0.6 },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  }
+}
+```
+
+Scores describe the relationship between constructs only. Learner knowledge is never an input. Equivalent concepts are not assumed to share syntax or implementation, so `syntax` and `runtime` are scored separately from `purpose`. Mappings are chosen by comparing meaning, not names, and unrelated constructs are never forced into a mapping to avoid an Empty_Mapping.
+
+## snippets.json schema
+
+A `snippets.json` is an object whose keys are language keys. Each value has exactly these fields:
+
+| Field | Type | Rules |
+|---|---|---|
+| `language` | string | Equal to the enclosing key. |
+| `code` | string | Non-empty. Newlines are escaped as `\n`. |
+| `description` | string | Non-empty. One or two sentences that explain any important difference from other languages. |
+
+No key may lie outside the tutor set. A language that cannot express the concept is omitted, so not every language needs an entry.
+
+```json
+{
+  "go": {
+    "language": "go",
+    "code": "nums := []int{1, 2, 3}\nnums = append(nums, 4)",
+    "description": "A slice grows with append, which may allocate a new backing array."
+  }
+}
+```
+
+## Snippet authoring guidance
+
+- Write a short example that demonstrates the concept in that language.
+- Use the idiomatic style of the language.
+- The snippet must be valid for its language. Where the language can run a file, include the imports or declarations needed to run it.
+- Use the same example scenario across languages for a concept wherever the languages can express it.
+- Add a code comment only where it aids understanding.
+- If a language cannot express the concept, omit its key. Never write a fabricated snippet that does not demonstrate the concept.
+- A snippet must not contain secrets, network calls to external hosts, or destructive file operations.
+
+## Weighting_Formula
+
+`overall_similarity` is the arithmetic mean of the seven dimension scores, rounded to two decimal places:
+
+```
+overall_similarity = round((purpose + syntax + semantics + behaviour + memory + type_system + runtime) / 7, 2)
+```
+
+The validator reports an error when the stated value differs from this by more than 0.005. An Empty_Mapping has `overall_similarity` `0.0`. The `normalise-comparisons` command re-derives this value from `scores`.
+
+## Relationship ranges
+
+The relationship is assigned from `overall_similarity` using these suggested ranges:
+
+| Relationship | Overall similarity |
+|---|---|
+| `equivalent` | 0.90 to 1.00 |
+| `similar` | 0.70 to 0.89 |
+| `partial` | 0.40 to 0.69 |
+| `different` | 0.10 to 0.39 |
+| `none` | 0.00 to 0.09 |
+
+When semantic or behavioural differences make the range misleading, assign the relationship that better reflects the difference and add a one-sentence `relationship_note`. The validator warns when a relationship is outside the range and has no note. A mapping has `relationship: "none"` exactly when `target` is `null`, and then `learning_action` is `new` and `overall_similarity` is `0.0`.
+
+## Learning_Action rules
+
+| Relationship | Learning action |
+|---|---|
+| `equivalent` | `ignore` |
+| `similar` | `adapt` |
+| `partial` | `adapt_and_fill_gaps` |
+| `different` | `review` when the target construct shares its purpose with the concept, otherwise `new` |
+| `none` | `new` |
+
+The validator reports an error when `learning_action` does not follow from `relationship` by this table.
+
+## Language_Key table
+
+| Skill name | Language_Key |
+|---|---|
+| SQL | `sql` |
+| JavaScript | `javascript` |
+| Python | `python` |
+| TypeScript | `typescript` |
+| Node.js | `nodejs` |
+| Java | `java` |
+| PHP | `php` |
+| CSS | `css` |
+| C# | `csharp` |
+| HTML | `html` |
+| C++ | `cpp` |
+| Dart | `dart` |
+| Golang | `go` |
+| Bash | `bash` |
+| Kotlin | `kotlin` |
+
+A tutor language with no key in this table is a validation error.
+
+## Construct registry format
+
+`data/lang/constructs.json` lists every valid construct per language key:
+
+```json
+{
+  "go": [
+    { "id": "go.slices", "name": "Slices", "description": "A dynamically sized view over an underlying array." }
+  ]
+}
+```
+
+- Each construct has `id`, `name` and `description`.
+- `id` is `<language_key>.<construct-slug>` with a lowercase kebab-case slug, and its prefix equals the key of the list that holds it.
+- Construct IDs are unique. A duplicate is an error.
+- `description` is one sentence of at most 200 characters.
+- Only constructs that exist in the stated language belong in the registry. Mapping `source` and `target` values must come from it. Never invent an ID.

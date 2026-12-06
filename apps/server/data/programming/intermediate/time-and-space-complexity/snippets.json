@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const a = [1, 2, 3, 4];\nconst copy = [...a].reverse();\na.reverse();\nconsole.log(a, copy);",
+    "description": "Reversing in place uses O(1) extra space and a reversed copy uses O(n) extra space; both take O(n) time."
+  },
+  "python": {
+    "language": "python",
+    "code": "a = [1, 2, 3, 4]\ncopy = a[::-1]\na.reverse()\nprint(a, copy)",
+    "description": "list.reverse works in place and reversed() builds an iterator."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const a: number[] = [1, 2, 3, 4];\nconst copy = [...a].reverse();\na.reverse();\nconsole.log(a, copy);",
+    "description": "In-place reversal needs no extra array, a copy does."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const a = [1, 2, 3, 4];\nconst copy = [...a].reverse();\na.reverse();\nconsole.log(a, copy);",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.Collections;\nimport java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> a = new ArrayList<>(List.of(1, 2, 3, 4));\n        List<Integer> copy = new ArrayList<>(a);\n        Collections.reverse(copy);\n        Collections.reverse(a);\n        System.out.println(a + \" \" + copy);\n    }\n}",
+    "description": "Collections.reverse works in place and a copy needs new storage."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$a = [1, 2, 3, 4];\n$copy = array_reverse($a);\nfor ($i = 0, $j = count($a) - 1; $i < $j; $i++, $j--) [$a[$i], $a[$j]] = [$a[$j], $a[$i]];\necho implode(\",\", $a), \" \", implode(\",\", $copy);",
+    "description": "array_reverse returns a copy, so in-place reversal needs a manual swap loop."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nvar a = new List<int> { 1, 2, 3, 4 };\nvar copy = a.AsEnumerable().Reverse().ToList();\na.Reverse();\nConsole.WriteLine($\"{string.Join(\",\", a)} {string.Join(\",\", copy)}\");",
+    "description": "List<T>.Reverse is in place and LINQ Reverse creates a new sequence."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> a{1, 2, 3, 4};\n    std::vector<int> copy(a.rbegin(), a.rend());\n    std::reverse(a.begin(), a.end());\n    std::cout << a[0] << \" \" << copy[0] << \"\\n\";\n}",
+    "description": "std::reverse is in place and a copy is built separately."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final a = [1, 2, 3, 4];\n  final copy = a.reversed.toList();\n  for (var i = 0, j = a.length - 1; i < j; i++, j--) { final t = a[i]; a[i] = a[j]; a[j] = t; }\n  print('$a $copy');\n}",
+    "description": "reversed is a lazy view while a reversed copy needs toList."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"slices\"\n)\n\nfunc main() {\n\ta := []int{1, 2, 3, 4}\n\tcopy := slices.Clone(a)\n\tslices.Reverse(copy)\n\tslices.Reverse(a)\n\tfmt.Println(a, copy)\n}",
+    "description": "slices.Reverse works in place and a copy needs a new slice."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val a = mutableListOf(1, 2, 3, 4)\n    val copy = a.reversed()\n    a.reverse()\n    println(\"$a $copy\")\n}",
+    "description": "reverse works in place on a mutable list and asReversed or reversed creates a view or copy."
+  }
+}

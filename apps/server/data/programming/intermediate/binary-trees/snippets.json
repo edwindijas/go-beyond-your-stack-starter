@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Node { constructor(v, l = null, r = null) { this.value = v; this.left = l; this.right = r; } }\nconst inorder = (n) => n ? [...inorder(n.left), n.value, ...inorder(n.right)] : [];\nconsole.log(inorder(new Node(2, new Node(1), new Node(3))));",
+    "description": "Each node has at most a left and a right child."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Node:\n    def __init__(self, v, l=None, r=None):\n        self.value, self.left, self.right = v, l, r\n\ndef inorder(n):\n    if n:\n        yield from inorder(n.left)\n        yield n.value\n        yield from inorder(n.right)\n\nprint(list(inorder(Node(2, Node(1), Node(3)))))",
+    "description": "A generator walks the tree in order."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class TNode { constructor(public value: number, public left: TNode | null = null, public right: TNode | null = null) {} }\nconst inorder = (n: TNode | null): number[] => n ? [...inorder(n.left), n.value, ...inorder(n.right)] : [];\nconsole.log(inorder(new TNode(2, new TNode(1), new TNode(3))));",
+    "description": "A typed binary node with nullable children."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Node { constructor(v, l = null, r = null) { this.value = v; this.left = l; this.right = r; } }\nconst inorder = (n) => n ? [...inorder(n.left), n.value, ...inorder(n.right)] : [];\nconsole.log(inorder(new Node(2, new Node(1), new Node(3))));",
+    "description": "Node uses JavaScript classes for trees."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    record Node(int value, Node left, Node right) {}\n    static void inorder(Node n) {\n        if (n == null) return;\n        inorder(n.left()); System.out.println(n.value()); inorder(n.right());\n    }\n    public static void main(String[] args) {\n        inorder(new Node(2, new Node(1, null, null), new Node(3, null, null)));\n    }\n}",
+    "description": "A record with left and right children."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Node { public function __construct(public int $v, public ?Node $l = null, public ?Node $r = null) {} }\nfunction inorder(?Node $n): array { return $n ? [...inorder($n->l), $n->v, ...inorder($n->r)] : []; }\necho implode(\",\", inorder(new Node(2, new Node(1), new Node(3))));",
+    "description": "A recursive function collects values in order."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nInOrder(new Node(2, new Node(1, null, null), new Node(3, null, null)));\n\nstatic void InOrder(Node? n)\n{\n    if (n is null) return;\n    InOrder(n.Left); Console.WriteLine(n.Value); InOrder(n.Right);\n}\nrecord Node(int Value, Node? Left, Node? Right);",
+    "description": "A record with two optional children."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <memory>\n\nstruct Node {\n    int value;\n    std::unique_ptr<Node> left, right;\n};\n\nvoid inorder(const Node* n) {\n    if (!n) return;\n    inorder(n->left.get()); std::cout << n->value << \"\\n\"; inorder(n->right.get());\n}\n\nint main() {\n    Node root{2, std::make_unique<Node>(Node{1, nullptr, nullptr}), std::make_unique<Node>(Node{3, nullptr, nullptr})};\n    inorder(&root);\n}",
+    "description": "unique_ptr owns each child, so deleting the root deletes the tree."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Node {\n  final int value;\n  final Node? left, right;\n  Node(this.value, [this.left, this.right]);\n}\n\nvoid inorder(Node? n) {\n  if (n == null) return;\n  inorder(n.left); print(n.value); inorder(n.right);\n}\n\nvoid main() => inorder(Node(2, Node(1), Node(3)));",
+    "description": "A class with nullable left and right children."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Node struct {\n\tValue       int\n\tLeft, Right *Node\n}\n\nfunc inorder(n *Node) {\n\tif n == nil {\n\t\treturn\n\t}\n\tinorder(n.Left)\n\tfmt.Println(n.Value)\n\tinorder(n.Right)\n}\n\nfunc main() { inorder(&Node{2, &Node{1, nil, nil}, &Node{3, nil, nil}}) }",
+    "description": "A struct with two child pointers."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "data class Node(val value: Int, val left: Node? = null, val right: Node? = null)\n\nfun inorder(n: Node?) {\n    n ?: return\n    inorder(n.left); println(n.value); inorder(n.right)\n}\n\nfun main() = inorder(Node(2, Node(1), Node(3)))",
+    "description": "A data class with nullable children."
+  }
+}

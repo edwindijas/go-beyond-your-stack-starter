@@ -1,0 +1,67 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "WITH RECURSIVE fact(n, f) AS (\n  SELECT 1, 1\n  UNION ALL\n  SELECT n + 1, f * (n + 1) FROM fact WHERE n < 5\n)\nSELECT f FROM fact WHERE n = 5;",
+    "description": "A recursive common table expression repeatedly joins its own result until no rows are added."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "function factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\nconsole.log(factorial(5));",
+    "description": "A function that calls itself with a smaller input until it reaches the base case."
+  },
+  "python": {
+    "language": "python",
+    "code": "def factorial(n):\n    return 1 if n <= 1 else n * factorial(n - 1)\n\nprint(factorial(5))",
+    "description": "Python has a recursion limit of about 1000 frames and no tail-call optimisation."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function factorial(n: number): number {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\nconsole.log(factorial(5));",
+    "description": "Recursion is the same as in JavaScript, with typed parameter and return values."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function factorial(n) {\n  return n <= 1 ? 1 : n * factorial(n - 1);\n}\nconsole.log(factorial(5));",
+    "description": "Recursion works as in JavaScript; deep recursion can overflow the call stack."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static long factorial(int n) {\n        return n <= 1 ? 1 : n * factorial(n - 1);\n    }\n    public static void main(String[] args) {\n        System.out.println(factorial(5));\n    }\n}",
+    "description": "A static method calls itself; long recursion can throw StackOverflowError."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction factorial(int $n): int {\n    return $n <= 1 ? 1 : $n * factorial($n - 1);\n}\necho factorial(5);",
+    "description": "A PHP function can call itself by name."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic long Factorial(int n) => n <= 1 ? 1 : n * Factorial(n - 1);\nConsole.WriteLine(Factorial(5));",
+    "description": "A method calls itself with a smaller argument until the base case."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nlong factorial(int n) {\n    return n <= 1 ? 1 : n * factorial(n - 1);\n}\nint main() {\n    std::cout << factorial(5) << \"\\n\";\n}",
+    "description": "A C++ function can recurse, and compilers may optimise tail calls but do not guarantee it."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int factorial(int n) => n <= 1 ? 1 : n * factorial(n - 1);\n\nvoid main() {\n  print(factorial(5));\n}",
+    "description": "Dart functions can call themselves directly."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc factorial(n int) int {\n\tif n <= 1 {\n\t\treturn 1\n\t}\n\treturn n * factorial(n-1)\n}\n\nfunc main() {\n\tfmt.Println(factorial(5))\n}",
+    "description": "Go grows goroutine stacks dynamically, so deep recursion is rarely a problem."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "factorial() {\n  local n=$1\n  if (( n <= 1 )); then echo 1; else echo $(( n * $(factorial $((n - 1))) )); fi\n}\nfactorial 5",
+    "description": "A Bash function can call itself, returning results through command substitution."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun factorial(n: Int): Long = if (n <= 1) 1 else n * factorial(n - 1)\n\nfun main() {\n    println(factorial(5))\n}",
+    "description": "A Kotlin function calls itself; the tailrec modifier turns tail recursion into a loop."
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import threading\n\ndef greet(name):\n    print(f\"hello from {name}\")\n\nt = threading.Thread(target=greet, args=(\"worker\",))\nt.start()          # runs concurrently with the main thread\nt.join()           # wait for it to finish\nprint(\"main done\")",
+    "description": "A new thread runs a function concurrently with the main thread, and join waits for it to finish."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { Worker, isMainThread } = require(\"node:worker_threads\");\n\nif (isMainThread) {\n  const worker = new Worker(__filename);          // runs concurrently with the main thread\n  worker.on(\"exit\", () => console.log(\"main done\"));\n} else {\n  console.log(\"hello from worker\");\n}",
+    "description": "A worker thread runs the same script on its own thread, and the main thread learns when it exits. Worker threads do not share variables with the main thread."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) throws InterruptedException {\n        Thread t = new Thread(() -> System.out.println(\"hello from worker\"));\n        t.start();      // runs concurrently with the main thread\n        t.join();       // wait for it to finish\n        System.out.println(\"main done\");\n    }\n}",
+    "description": "A new thread runs a task concurrently with the main thread, and join waits for it to finish."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading;\n\nvar t = new Thread(() => Console.WriteLine(\"hello from worker\"));\nt.Start();     // runs concurrently with the main thread\nt.Join();      // wait for it to finish\nConsole.WriteLine(\"main done\");",
+    "description": "A new thread runs a task concurrently with the main thread, and Join waits for it to finish."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <thread>\n\nint main() {\n    std::thread t([] { std::cout << \"hello from worker\\n\"; });   // runs concurrently with main\n    t.join();                                                     // wait for it to finish\n    std::cout << \"main done\\n\";\n}",
+    "description": "A new thread runs a function concurrently with main, and join waits for it to finish."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\twg.Add(1)\n\tgo func() { // goroutines are scheduled onto OS threads by the Go runtime\n\t\tdefer wg.Done()\n\t\tfmt.Println(\"hello from worker\")\n\t}()\n\twg.Wait()\n\tfmt.Println(\"main done\")\n}",
+    "description": "A goroutine runs concurrently with main and the WaitGroup waits for it. Go multiplexes goroutines over OS threads instead of exposing threads directly."
+  }
+}

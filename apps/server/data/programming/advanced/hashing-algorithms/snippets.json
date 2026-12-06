@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import hashlib\n\nfor name in (\"md5\", \"sha256\", \"sha3_256\"):\n    print(name, hashlib.new(name, b\"hello\").hexdigest())",
+    "description": "Different algorithms produce different digest lengths for the same input. MD5 is shown only for comparison and is unsafe for security."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { createHash } = require(\"node:crypto\");\n\nfor (const name of [\"md5\", \"sha256\", \"sha3-256\"]) {\n  console.log(name, createHash(name).update(\"hello\").digest(\"hex\"));\n}",
+    "description": "Different algorithms produce different digest lengths for the same input. MD5 is shown only for comparison and is unsafe for security."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.security.MessageDigest;\nimport java.util.HexFormat;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        for (String name : new String[] {\"MD5\", \"SHA-256\", \"SHA3-256\"}) {\n            byte[] d = MessageDigest.getInstance(name).digest(\"hello\".getBytes());\n            System.out.println(name + \" \" + HexFormat.of().formatHex(d));\n        }\n    }\n}",
+    "description": "Different algorithms produce different digest lengths for the same input. MD5 is shown only for comparison and is unsafe for security."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/md5\"\n\t\"crypto/sha256\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tfmt.Printf(\"md5 %x\\n\", md5.Sum([]byte(\"hello\")))\n\tfmt.Printf(\"sha256 %x\\n\", sha256.Sum256([]byte(\"hello\")))\n}",
+    "description": "Different algorithms produce different digest lengths for the same input. MD5 is shown only for comparison and is unsafe for security."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nprintf 'hello' | shasum -a 256\nprintf 'hello' | shasum -a 512",
+    "description": "Command-line tools hash standard input with a chosen algorithm. A longer digest comes from SHA-512."
+  }
+}

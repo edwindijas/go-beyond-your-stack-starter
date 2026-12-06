@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Rect {\n  constructor(w, h) { this.w = w; this.h = h; }\n}\nconsole.log(new Rect(2, 3));",
+    "description": "The constructor method runs on new and initialises the fields."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Rect:\n    def __init__(self, w, h):\n        self.w, self.h = w, h\n\nr = Rect(2, 3)\nprint(r.w, r.h)",
+    "description": "__init__ initialises the object after Python creates it with __new__."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Rect {\n  constructor(public w: number, public h: number) {}\n}\nconsole.log(new Rect(2, 3));",
+    "description": "A typed constructor."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Rect {\n  constructor(w, h) { this.w = w; this.h = h; }\n}\nconsole.log(new Rect(2, 3));",
+    "description": "Node uses JavaScript constructors."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Rect {\n        final int w, h;\n        Rect(int w, int h) { this.w = w; this.h = h; }\n    }\n    public static void main(String[] args) {\n        Rect r = new Rect(2, 3);\n        System.out.println(r.w + \" \" + r.h);\n    }\n}",
+    "description": "A constructor has the class name and no return type."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Rect {\n    public function __construct(public int $w, public int $h) {}\n}\n$r = new Rect(2, 3);\necho $r->w, $r->h;",
+    "description": "Constructor promotion declares and assigns properties in one place."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar r = new Rect(2, 3);\nConsole.WriteLine($\"{r.W} {r.H}\");\n\nclass Rect\n{\n    public int W { get; }\n    public int H { get; }\n    public Rect(int w, int h) { W = w; H = h; }\n}",
+    "description": "A constructor initialises the fields, and a primary constructor is also available."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nstruct Rect {\n    int w, h;\n    Rect(int w, int h) : w(w), h(h) {}\n    ~Rect() { std::cout << \"gone\\n\"; }\n};\n\nint main() {\n    Rect r(2, 3);\n    std::cout << r.w << \" \" << r.h << \"\\n\";\n}",
+    "description": "The member initialiser list sets fields before the body runs, and a destructor cleans up."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Rect {\n  final int w, h;\n  Rect(this.w, this.h);\n  Rect.square(int s) : this(s, s);\n}\n\nvoid main() => print(Rect.square(2).w);",
+    "description": "Named constructors give alternative ways to create an object."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Rect struct{ W, H int }\n\nfunc NewRect(w, h int) *Rect { return &Rect{W: w, H: h} }\n\nfunc main() {\n\tr := NewRect(2, 3)\n\tfmt.Println(r.W, r.H)\n}",
+    "description": "Go has no constructors; a New function that returns a value is the convention."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Rect(val w: Int, val h: Int) {\n    constructor(side: Int) : this(side, side)\n}\n\nfun main() = println(Rect(2).w)",
+    "description": "Primary and secondary constructors, with init blocks for extra setup."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "class Account:\n    def __init__(self, balance):\n        assert balance >= 0, \"precondition: opening balance must be >= 0\"\n        self.balance = balance\n\n    def withdraw(self, amount):\n        assert 0 < amount <= self.balance, \"precondition: 0 < amount <= balance\"\n        before = self.balance\n        self.balance -= amount\n        assert self.balance == before - amount and self.balance >= 0, \"postcondition\"\n        return self.balance\n\nprint(Account(100).withdraw(30))  # 70",
+    "description": "assert statements express the contract, but they are skipped when Python runs with -O."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Account {\n        private int balance;\n        Account(int balance) {\n            if (balance < 0) throw new IllegalArgumentException(\"opening balance must be >= 0\");\n            this.balance = balance;\n        }\n        int withdraw(int amount) {\n            if (amount <= 0 || amount > balance) throw new IllegalArgumentException(\"0 < amount <= balance\");\n            int before = balance;\n            balance -= amount;\n            assert balance == before - amount && balance >= 0 : \"postcondition\";\n            return balance;\n        }\n    }\n    public static void main(String[] args) {\n        System.out.println(new Account(100).withdraw(30)); // 70\n    }\n}",
+    "description": "Explicit exceptions guard preconditions at the public boundary, and assert checks internal postconditions when run with -ea."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Diagnostics;\n\nclass Account(int balance) {\n    private int _balance = balance >= 0 ? balance : throw new ArgumentOutOfRangeException(nameof(balance));\n\n    public int Withdraw(int amount) {\n        if (amount <= 0 || amount > _balance) throw new ArgumentOutOfRangeException(nameof(amount));\n        int before = _balance;\n        _balance -= amount;\n        Debug.Assert(_balance == before - amount && _balance >= 0, \"postcondition\");\n        return _balance;\n    }\n}\n\nclass Program { static void Main() => Console.WriteLine(new Account(100).Withdraw(30)); } // 70",
+    "description": "Exceptions guard preconditions and Debug.Assert checks postconditions in debug builds."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Account(private var balance: Int) {\n    init { require(balance >= 0) { \"precondition: opening balance must be >= 0\" } }\n\n    fun withdraw(amount: Int): Int {\n        require(amount in 1..balance) { \"precondition: 0 < amount <= balance\" }\n        val before = balance\n        balance -= amount\n        check(balance == before - amount && balance >= 0) { \"postcondition violated\" }\n        return balance\n    }\n}\n\nfun main() = println(Account(100).withdraw(30)) // 70",
+    "description": "require checks preconditions and check verifies the postcondition and invariant. A violation throws."
+  }
+}

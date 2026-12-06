@@ -1,0 +1,27 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "-- What the application sends when it concatenates input x' OR '1'='1 into the query:\n--   SELECT * FROM users WHERE name = 'x' OR '1'='1'      -- the OR makes every row match\n-- A parameterised statement keeps the value out of the SQL text:\nPREPARE find_user AS SELECT * FROM users WHERE name = $1;   -- PostgreSQL syntax\nEXECUTE find_user('x'' OR ''1''=''1');                       -- matches only a user with that exact name",
+    "description": "Concatenated input changes the meaning of the query, while a prepared statement treats the value only as data."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (name TEXT, secret TEXT)\")\ndb.execute(\"INSERT INTO users VALUES ('ada', 's3cret')\")\n\nname = \"x' OR '1'='1\"\nunsafe = db.execute(f\"SELECT * FROM users WHERE name = '{name}'\").fetchall()      # input becomes SQL\nsafe = db.execute(\"SELECT * FROM users WHERE name = ?\", (name,)).fetchall()        # input stays data\nprint(len(unsafe), len(safe))   # 1 0",
+    "description": "String-building lets hostile input rewrite the query and return every row, while a parameter is always treated as data."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "// Requires Node.js 22.5 or later (built-in SQLite)\nconst { DatabaseSync } = require(\"node:sqlite\");\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(\"CREATE TABLE users (name TEXT, secret TEXT); INSERT INTO users VALUES ('ada', 's3cret');\");\n\nconst name = \"x' OR '1'='1\";\nconst unsafe = db.prepare(`SELECT * FROM users WHERE name = '${name}'`).all();   // input becomes SQL\nconst safe = db.prepare(\"SELECT * FROM users WHERE name = ?\").all(name);           // input stays data\nconsole.log(unsafe.length, safe.length);   // 1 0",
+    "description": "String-building lets hostile input rewrite the query and return every row, while a parameter is always treated as data."
+  },
+  "java": {
+    "language": "java",
+    "code": "// Requires: org.xerial:sqlite-jdbc on the classpath\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws SQLException {\n        try (Connection c = DriverManager.getConnection(\"jdbc:sqlite::memory:\"); Statement st = c.createStatement()) {\n            st.execute(\"CREATE TABLE users (name TEXT, secret TEXT)\");\n            st.execute(\"INSERT INTO users VALUES ('ada', 's3cret')\");\n            String name = \"x' OR '1'='1\";\n\n            try (ResultSet unsafe = st.executeQuery(\"SELECT * FROM users WHERE name = '\" + name + \"'\")) {   // input becomes SQL\n                System.out.println(unsafe.next());   // true\n            }\n            try (PreparedStatement ps = c.prepareStatement(\"SELECT * FROM users WHERE name = ?\")) {\n                ps.setString(1, name);                // input stays data\n                System.out.println(ps.executeQuery().next());   // false\n            }\n        }\n    }\n}",
+    "description": "String-building lets hostile input rewrite the query and return every row, while a bound parameter is always treated as data. Needs a SQLite JDBC driver."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO('sqlite::memory:');\n$db->exec(\"CREATE TABLE users (name TEXT, secret TEXT)\");\n$db->exec(\"INSERT INTO users VALUES ('ada', 's3cret')\");\n\n$name = \"x' OR '1'='1\";\n$unsafe = $db->query(\"SELECT * FROM users WHERE name = '$name'\")->fetchAll();   // input becomes SQL\n$stmt = $db->prepare(\"SELECT * FROM users WHERE name = ?\");\n$stmt->execute([$name]);                                                           // input stays data\necho count($unsafe), \" \", count($stmt->fetchAll()), \"\\n\";   // 1 0",
+    "description": "String-building lets hostile input rewrite the query and return every row, while a bound parameter is always treated as data."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const result = [1, 2, 3, 4].filter((n) => n % 2 === 0).map((n) => n * 10);\nconsole.log(result);",
+    "description": "filter and map take functions as arguments."
+  },
+  "python": {
+    "language": "python",
+    "code": "result = list(map(lambda n: n * 10, filter(lambda n: n % 2 == 0, [1, 2, 3, 4])))\nprint(result)",
+    "description": "Functions are objects, so map and filter accept them."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function apply(xs: number[], f: (n: number) => number): number[] {\n  return xs.map(f);\n}\nconsole.log(apply([1, 2], (n) => n * 10));",
+    "description": "Function types describe the callback parameters."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const apply = (xs, f) => xs.map(f);\nconsole.log(apply([1, 2], (n) => n * 10));",
+    "description": "Callbacks passed to Node APIs are higher-order functions in practice."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(List.of(1, 2, 3, 4).stream().filter(n -> n % 2 == 0).map(n -> n * 10).toList());\n    }\n}",
+    "description": "Stream methods take functional interfaces as arguments."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$even = array_filter([1, 2, 3, 4], fn($n) => $n % 2 === 0);\nprint_r(array_map(fn($n) => $n * 10, $even));",
+    "description": "array_filter and array_map accept callables."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\",\", new[] { 1, 2, 3, 4 }.Where(n => n % 2 == 0).Select(n => n * 10)));",
+    "description": "LINQ methods receive delegates as arguments."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v{1, 2, 3, 4}, out(4);\n    std::transform(v.begin(), v.end(), out.begin(), [](int n) { return n * 10; });\n    std::cout << out[3] << \"\\n\";\n}",
+    "description": "std::transform accepts any callable, such as a lambda."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print([1, 2, 3, 4].where((n) => n.isEven).map((n) => n * 10).toList());\n}",
+    "description": "Iterable methods accept function arguments."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc apply(xs []int, f func(int) int) []int {\n\tout := make([]int, 0, len(xs))\n\tfor _, x := range xs {\n\t\tout = append(out, f(x))\n\t}\n\treturn out\n}\n\nfunc main() {\n\tfmt.Println(apply([]int{1, 2}, func(n int) int { return n * 10 }))\n}",
+    "description": "Go functions are values, so a function type can be a parameter."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(listOf(1, 2, 3, 4).filter { it % 2 == 0 }.map { it * 10 })\n}",
+    "description": "Collection operations take lambdas, and functions can have function-typed parameters."
+  }
+}

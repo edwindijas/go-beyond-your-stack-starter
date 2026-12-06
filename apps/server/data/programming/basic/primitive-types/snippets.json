@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const count = 3;\nconst rate = 0.5;\nconst flag = true;\nconsole.log(typeof count, typeof rate, typeof flag);",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has. JavaScript has one number type for integers and decimals, so count and rate share a type."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const count: number = 3;\nconst rate: number = 0.5;\nconst flag: boolean = true;\nconsole.log(typeof count, typeof rate, typeof flag);",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has."
+  },
+  "python": {
+    "language": "python",
+    "code": "count = 3\nrate = 0.5\nflag = True\nprint(type(count).__name__, type(rate).__name__, type(flag).__name__)",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has. Python has no primitives in the Java sense; every value is an object, including numbers and booleans."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int count = 3;\n        double rate = 0.5;\n        boolean flag = true;\n        System.out.println(Integer.BYTES + \" \" + Double.BYTES + \" \" + flag);\n    }\n}",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has. Primitives have fixed sizes and are not objects; the sizes come from the wrapper classes."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint count = 3;\ndouble rate = 0.5;\nbool flag = true;\nConsole.WriteLine($\"{sizeof(int)} {sizeof(double)} {flag}\");",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int count = 3;\n    double rate = 0.5;\n    bool flag = true;\n    std::cout << sizeof(count) << ' ' << sizeof(rate) << ' ' << flag << '\\n';\n    return 0;\n}",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has. Sizes of fundamental types depend on the platform, so sizeof reports what this build uses."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tcount := 3\n\trate := 0.5\n\tflag := true\n\tfmt.Printf(\"%T %T %T\\n\", count, rate, flag)\n}",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has. %T prints the static type chosen by inference."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val count = 3\n    val rate = 0.5\n    val flag = true\n    println(\"${count::class.simpleName} ${rate::class.simpleName} ${flag::class.simpleName}\")\n}",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var count = 3;\n  var rate = 0.5;\n  var flag = true;\n  print('${count.runtimeType} ${rate.runtimeType} ${flag.runtimeType}');\n}",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$count = 3;\n$rate = 0.5;\n$flag = true;\necho gettype($count), ' ', gettype($rate), ' ', gettype($flag), \"\\n\";",
+    "description": "Declares an integer, a decimal and a boolean and reports what type or size each has."
+  }
+}

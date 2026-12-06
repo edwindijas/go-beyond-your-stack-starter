@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Point {\n  constructor(x, y) { this.x = x; this.y = y; }\n  toString() { return `(${this.x}, ${this.y})`; }\n}\nconsole.log(String(new Point(1, 2)));",
+    "description": "A class declares a constructor and methods; instances are created with new."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\nprint(Point(1, 2))",
+    "description": "The __init__ method initialises each new instance."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Point {\n  constructor(public x: number, public y: number) {}\n  toString(): string { return `(${this.x}, ${this.y})`; }\n}\nconsole.log(String(new Point(1, 2)));",
+    "description": "Parameter properties declare and assign fields in the constructor."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Point {\n  constructor(x, y) { this.x = x; this.y = y; }\n  toString() { return `(${this.x}, ${this.y})`; }\n}\nconsole.log(String(new Point(1, 2)));",
+    "description": "Node uses JavaScript classes."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Point {\n        final int x, y;\n        Point(int x, int y) { this.x = x; this.y = y; }\n        @Override public String toString() { return \"(\" + x + \", \" + y + \")\"; }\n    }\n    public static void main(String[] args) {\n        System.out.println(new Point(1, 2));\n    }\n}",
+    "description": "A class with final fields and an overridden toString."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Point {\n    public function __construct(public int $x, public int $y) {}\n    public function __toString(): string { return \"($this->x, $this->y)\"; }\n}\necho new Point(1, 2);",
+    "description": "A class with typed properties and a __toString method."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(new Point(1, 2));\n\nclass Point(int x, int y)\n{\n    public override string ToString() => $\"({x}, {y})\";\n}",
+    "description": "A class with get-only properties set by the constructor."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nclass Point {\npublic:\n    Point(int x, int y) : x(x), y(y) {}\n    void print() const { std::cout << \"(\" << x << \", \" << y << \")\\n\"; }\nprivate:\n    int x, y;\n};\n\nint main() { Point(1, 2).print(); }",
+    "description": "Struct and class differ only in default access; a constructor initialises members."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Point {\n  final int x, y;\n  Point(this.x, this.y);\n  @override\n  String toString() => '($x, $y)';\n}\n\nvoid main() => print(Point(1, 2));",
+    "description": "A class with a constructor that uses initialising formals."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Point struct{ X, Y int }\n\nfunc (p Point) String() string { return fmt.Sprintf(\"(%d, %d)\", p.X, p.Y) }\n\nfunc main() {\n\tfmt.Println(Point{1, 2})\n}",
+    "description": "A struct type with a method defined on it; there is no class keyword."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Point(val x: Int, val y: Int) {\n    override fun toString() = \"($x, $y)\"\n}\n\nfun main() = println(Point(1, 2))",
+    "description": "A primary constructor declares properties in the class header."
+  }
+}

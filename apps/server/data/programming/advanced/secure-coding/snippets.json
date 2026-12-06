@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (name TEXT, role TEXT)\")\ndb.execute(\"INSERT INTO users VALUES ('ada', 'admin')\")\n\nname = \"x' OR '1'='1\"                                                     # hostile input\nrows = db.execute(\"SELECT * FROM users WHERE name = ?\", (name,)).fetchall()   # parameterised: treated as data\nprint(rows)   # []",
+    "description": "Untrusted input is passed as a query parameter so it is treated as data and cannot change the query."
+  },
+  "java": {
+    "language": "java",
+    "code": "// Requires: org.xerial:sqlite-jdbc on the classpath\nimport java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws SQLException {\n        try (Connection c = DriverManager.getConnection(\"jdbc:sqlite::memory:\")) {\n            c.createStatement().execute(\"CREATE TABLE users (name TEXT, role TEXT)\");\n            c.createStatement().execute(\"INSERT INTO users VALUES ('ada', 'admin')\");\n\n            String name = \"x' OR '1'='1\";                                     // hostile input\n            try (PreparedStatement ps = c.prepareStatement(\"SELECT * FROM users WHERE name = ?\")) {\n                ps.setString(1, name);                                         // treated as data\n                System.out.println(ps.executeQuery().next());                  // false\n            }\n        }\n    }\n}",
+    "description": "Untrusted input is bound as a query parameter so it is treated as data and cannot change the query. Needs a SQLite JDBC driver."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"database/sql\"\n\t\"fmt\"\n\n\t_ \"modernc.org/sqlite\" // pure-Go SQLite driver\n)\n\nfunc main() {\n\tdb, _ := sql.Open(\"sqlite\", \":memory:\")\n\tdb.Exec(\"CREATE TABLE users (name TEXT, role TEXT)\")\n\tdb.Exec(\"INSERT INTO users VALUES ('ada', 'admin')\")\n\n\tname := \"x' OR '1'='1\" // hostile input\n\tvar role string\n\terr := db.QueryRow(\"SELECT role FROM users WHERE name = ?\", name).Scan(&role) // treated as data\n\tfmt.Println(err)                                                              // sql: no rows in result set\n}",
+    "description": "Untrusted input is bound as a query parameter so it is treated as data and cannot change the query. Needs the modernc.org/sqlite driver."
+  }
+}

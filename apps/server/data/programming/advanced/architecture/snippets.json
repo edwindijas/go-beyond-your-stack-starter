@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "# Three parts, each with one job: storage, rules, entry point.\nclass OrderStore:\n    def __init__(self): self._orders = []\n    def add(self, order): self._orders.append(order)\n\nclass OrderService:\n    def __init__(self, store): self._store = store\n    def place(self, sku, qty):\n        if qty <= 0: raise ValueError(\"quantity must be positive\")\n        self._store.add({\"sku\": sku, \"qty\": qty})\n\nservice = OrderService(OrderStore())\nservice.place(\"book\", 2)",
+    "description": "Storage, business rules and the caller are separate components that talk only through small interfaces."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface OrderStore { add(order: { sku: string; qty: number }): void; }\n\nclass OrderService {\n  constructor(private store: OrderStore) {}\n  place(sku: string, qty: number): void {\n    if (qty <= 0) throw new Error(\"quantity must be positive\");\n    this.store.add({ sku, qty });\n  }\n}\n\nconst orders: { sku: string; qty: number }[] = [];\nnew OrderService({ add: (o) => orders.push(o) }).place(\"book\", 2);",
+    "description": "Storage, business rules and the caller are separate components that depend on an interface."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    interface OrderStore { void add(String sku, int qty); }\n\n    static class OrderService {\n        private final OrderStore store;\n        OrderService(OrderStore store) { this.store = store; }\n        void place(String sku, int qty) {\n            if (qty <= 0) throw new IllegalArgumentException(\"quantity must be positive\");\n            store.add(sku, qty);\n        }\n    }\n\n    public static void main(String[] args) {\n        List<String> orders = new ArrayList<>();\n        new OrderService((sku, qty) -> orders.add(sku + \"x\" + qty)).place(\"book\", 2);\n        System.out.println(orders);\n    }\n}",
+    "description": "Storage, business rules and the caller are separate components that depend on an interface."
+  }
+}

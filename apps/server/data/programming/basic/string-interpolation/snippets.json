@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const name = \"Ada\";\nconsole.log(`Hello, ${name}!`);",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text. Interpolation needs backtick template literals; ordinary quotes do not substitute."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const name: string = \"Ada\";\nconsole.log(`Hello, ${name}!`);",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text."
+  },
+  "python": {
+    "language": "python",
+    "code": "name = \"Ada\"\nprint(f\"Hello, {name}!\")",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Ada\";\n        System.out.println(\"Hello, %s!\".formatted(name));\n    }\n}",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text. Java has no built-in interpolation syntax, so formatted fills in a format string."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstring name = \"Ada\";\nConsole.WriteLine($\"Hello, {name}!\");",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <format>\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string name = \"Ada\";\n    std::cout << std::format(\"Hello, {}!\", name) << '\\n';\n    return 0;\n}",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text. std::format needs C++20 and a standard library that supports it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tname := \"Ada\"\n\tfmt.Printf(\"Hello, %s!\\n\", name)\n}",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text. Go has no interpolation syntax, so Printf fills in the %s verb."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val name = \"Ada\"\n    println(\"Hello, $name!\")\n}",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var name = 'Ada';\n  print('Hello, $name!');\n}",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$name = \"Ada\";\necho \"Hello, $name!\\n\";",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text. Interpolation works only inside double-quoted strings, not single-quoted ones."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nname=\"Ada\"\necho \"Hello, $name!\"",
+    "description": "Builds the greeting Hello, Ada! by placing a variable inside the text. Variables expand inside double quotes but not single quotes."
+  }
+}

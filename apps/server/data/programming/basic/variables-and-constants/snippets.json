@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const TAX_RATE = 0.2;\nlet price = 50;\nprice = price * (1 + TAX_RATE);\nconsole.log(price);",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const TAX_RATE = 0.2;\nlet price: number = 50;\nprice = price * (1 + TAX_RATE);\nconsole.log(price);",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it."
+  },
+  "python": {
+    "language": "python",
+    "code": "from typing import Final\n\nTAX_RATE: Final = 0.2\nprice = 50\nprice = price * (1 + TAX_RATE)\nprint(price)",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it. Final is checked only by type checkers; Python itself does not stop reassignment."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        final double TAX_RATE = 0.2;\n        double price = 50;\n        price = price * (1 + TAX_RATE);\n        System.out.println(price);\n    }\n}",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it. final stops reassignment of the variable, not changes to a mutable object it refers to."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nconst double TaxRate = 0.2;\ndouble price = 50;\nprice = price * (1 + TaxRate);\nConsole.WriteLine(price);",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    constexpr double kTaxRate = 0.2;\n    double price = 50;\n    price = price * (1 + kTaxRate);\n    std::cout << price << '\\n';\n    return 0;\n}",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tconst taxRate = 0.2\n\tprice := 50.0\n\tprice = price * (1 + taxRate)\n\tfmt.Println(price)\n}",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val taxRate = 0.2\n    var price = 50.0\n    price *= 1 + taxRate\n    println(price)\n}",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  const taxRate = 0.2;\n  var price = 50.0;\n  price = price * (1 + taxRate);\n  print(price);\n}",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nconst TAX_RATE = 0.2;\n$price = 50;\n$price = $price * (1 + TAX_RATE);\necho $price, \"\\n\";",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nreadonly TAX_RATE=1.2\nprice=50\nprice=$(( price * 12 / 10 ))\necho \"$price\"",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it. Bash has no floating point, so the rate is scaled as an integer and readonly blocks reassignment."
+  },
+  "css": {
+    "language": "css",
+    "code": ":root {\n  --tax-rate: 1.2;\n  --price: 50;\n}\n\n.total {\n  width: calc(var(--price) * var(--tax-rate) * 1px);\n}",
+    "description": "Keeps a tax rate that never changes beside a price that is recalculated once with it. Custom properties can be overridden later in the cascade, so they only act as constants by convention."
+  }
+}

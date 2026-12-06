@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const scores = [90, 80, 70];\nlet total = 0;\nfor (const score of scores) {\n  total += score;\n}\nconsole.log(total);",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240. for...of visits values; the older for...in would visit string keys."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const scores: number[] = [90, 80, 70];\nlet total = 0;\nfor (const score of scores) {\n  total += score;\n}\nconsole.log(total);",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240."
+  },
+  "python": {
+    "language": "python",
+    "code": "scores = [90, 80, 70]\ntotal = 0\nfor score in scores:\n    total += score\nprint(total)",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {90, 80, 70};\n        int total = 0;\n        for (int score : scores) {\n            total += score;\n        }\n        System.out.println(total);\n    }\n}",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] scores = { 90, 80, 70 };\nint total = 0;\nforeach (int score in scores)\n{\n    total += score;\n}\nConsole.WriteLine(total);",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> scores{90, 80, 70};\n    int total = 0;\n    for (int score : scores) {\n        total += score;\n    }\n    std::cout << total << '\\n';\n    return 0;\n}",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tscores := []int{90, 80, 70}\n\ttotal := 0\n\tfor _, score := range scores {\n\t\ttotal += score\n\t}\n\tfmt.Println(total)\n}",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240. range returns the index and the value, so the index is discarded with an underscore."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val scores = intArrayOf(90, 80, 70)\n    var total = 0\n    for (score in scores) {\n        total += score\n    }\n    println(total)\n}",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var scores = [90, 80, 70];\n  var total = 0;\n  for (var score in scores) {\n    total += score;\n  }\n  print(total);\n}",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$scores = [90, 80, 70];\n$total = 0;\nforeach ($scores as $score) {\n    $total += $score;\n}\necho $total, \"\\n\";",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nscores=(90 80 70)\ntotal=0\nfor score in \"${scores[@]}\"; do\n  (( total += score ))\ndone\necho \"$total\"",
+    "description": "Visits every element of a list of scores in order to add them up, printing 240. The quoted [@] expansion yields each element as a separate word."
+  }
+}

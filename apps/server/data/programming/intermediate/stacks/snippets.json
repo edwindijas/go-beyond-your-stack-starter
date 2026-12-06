@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const stack = [];\nstack.push(1);\nstack.push(2);\nconsole.log(stack.pop());",
+    "description": "An array works as a stack with push and pop at the end."
+  },
+  "python": {
+    "language": "python",
+    "code": "stack = []\nstack.append(1)\nstack.append(2)\nprint(stack.pop())",
+    "description": "A list is the usual stack, with append and pop at the end."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const stack: number[] = [];\nstack.push(1);\nstack.push(2);\nconsole.log(stack.pop());",
+    "description": "A typed array restricts the stack to one element type."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const stack = [];\nstack.push(1);\nstack.push(2);\nconsole.log(stack.pop());",
+    "description": "Node has no stack type; a plain array is used, as in JavaScript."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Main {\n    public static void main(String[] args) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(1);\n        stack.push(2);\n        System.out.println(stack.pop());\n    }\n}",
+    "description": "ArrayDeque is the recommended stack; the legacy Stack class is synchronized and slower."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$stack = [];\narray_push($stack, 1);\narray_push($stack, 2);\necho array_pop($stack);",
+    "description": "array_push and array_pop treat a PHP array as a stack."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar stack = new Stack<int>();\nstack.Push(1);\nstack.Push(2);\nConsole.WriteLine(stack.Pop());",
+    "description": "Stack<T> is a generic last-in first-out collection."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <stack>\n\nint main() {\n    std::stack<int> stack;\n    stack.push(1);\n    stack.push(2);\n    std::cout << stack.top() << \"\\n\";\n    stack.pop();\n}",
+    "description": "std::stack adapts a container and exposes top, push and pop; pop returns nothing."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final stack = <int>[];\n  stack.add(1);\n  stack.add(2);\n  print(stack.removeLast());\n}",
+    "description": "A List is used as a stack with add and removeLast."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tstack := []int{}\n\tstack = append(stack, 1, 2)\n\ttop := stack[len(stack)-1]\n\tstack = stack[:len(stack)-1]\n\tfmt.Println(top, len(stack))\n}",
+    "description": "A slice serves as a stack: append to push and reslice to pop."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "stack=()\nstack+=(1)\nstack+=(2)\necho \"${stack[-1]}\"\nunset 'stack[-1]'",
+    "description": "A Bash array can push with += and pop by unsetting the last index."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val stack = ArrayDeque<Int>()\n    stack.addLast(1)\n    stack.addLast(2)\n    println(stack.removeLast())\n}",
+    "description": "ArrayDeque offers addLast and removeLast for stack behaviour."
+  }
+}

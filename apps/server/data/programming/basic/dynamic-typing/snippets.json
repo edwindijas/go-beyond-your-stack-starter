@@ -1,0 +1,32 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let value = 5;\nconsole.log(typeof value);\nvalue = \"five\";\nconsole.log(typeof value);",
+    "description": "Stores a number in a variable, then reuses the same variable for a string, so the type belongs to the value rather than the variable."
+  },
+  "python": {
+    "language": "python",
+    "code": "value = 5\nprint(type(value).__name__)\nvalue = \"five\"\nprint(type(value).__name__)",
+    "description": "Stores a number in a variable, then reuses the same variable for a string, so the type belongs to the value rather than the variable. The type of a value is checked only when an operation runs, and annotations are not enforced."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$value = 5;\necho gettype($value), \"\\n\";\n$value = \"five\";\necho gettype($value), \"\\n\";",
+    "description": "Stores a number in a variable, then reuses the same variable for a string, so the type belongs to the value rather than the variable."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ndynamic value = 5;\nConsole.WriteLine(value.GetType().Name);\nvalue = \"five\";\nConsole.WriteLine(value.GetType().Name);",
+    "description": "Stores a number in a variable, then reuses the same variable for a string, so the type belongs to the value rather than the variable. dynamic switches off compile-time checking for that variable; ordinary C# variables are statically typed."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  dynamic value = 5;\n  print(value.runtimeType);\n  value = 'five';\n  print(value.runtimeType);\n}",
+    "description": "Stores a number in a variable, then reuses the same variable for a string, so the type belongs to the value rather than the variable. dynamic opts out of static checking, whereas var fixes the type from the first value."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nvalue=5\nvalue=\"five\"\necho \"$value\"",
+    "description": "Stores a number in a variable, then reuses the same variable for a string, so the type belongs to the value rather than the variable. Bash stores every value as a string, so the second assignment does not change a type."
+  }
+}

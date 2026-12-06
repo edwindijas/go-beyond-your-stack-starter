@@ -15,7 +15,7 @@ func TestPropValidCataloguesPass(t *testing.T) {
 		entries := genValidCatalogue(12).Draw(t, "catalogue")
 
 		// In-memory validation.
-		if issues := Validate(entries); len(issues) != 0 {
+		if issues := ValidateEntries(entries); len(issues) != 0 {
 			t.Fatalf("valid in-memory catalogue reported issues: %v", issues)
 		}
 
@@ -30,7 +30,7 @@ func TestPropValidCataloguesPass(t *testing.T) {
 		if len(loadIssues) != 0 {
 			t.Fatalf("load issues: %v", loadIssues)
 		}
-		if issues := Validate(loaded); len(issues) != 0 {
+		if issues := ValidateEntries(loaded); len(issues) != 0 {
 			t.Fatalf("valid on-disk catalogue reported issues: %v", issues)
 		}
 	})

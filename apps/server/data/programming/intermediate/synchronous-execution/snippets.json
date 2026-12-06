@@ -1,0 +1,67 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 'a';\nSELECT 'b';",
+    "description": "Statements in a script run one after another, each completing before the next begins."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "function task(name) { console.log(\"run\", name); return name; }\ntask(\"a\");\ntask(\"b\");\nconsole.log(\"done\");",
+    "description": "Each call finishes before the next one starts, blocking the single thread."
+  },
+  "python": {
+    "language": "python",
+    "code": "def task(name):\n    print(\"run\", name)\n\ntask(\"a\")\ntask(\"b\")\nprint(\"done\")",
+    "description": "Statements and calls execute strictly in order."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function task(name: string): string { console.log(\"run\", name); return name; }\ntask(\"a\");\ntask(\"b\");\nconsole.log(\"done\");",
+    "description": "Typed synchronous calls run in the written order."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function task(name) { console.log(\"run\", name); return name; }\ntask(\"a\");\ntask(\"b\");\nconsole.log(\"done\");",
+    "description": "Node runs synchronous code to completion before handling queued events."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static void task(String name) { System.out.println(\"run \" + name); }\n    public static void main(String[] args) {\n        task(\"a\");\n        task(\"b\");\n        System.out.println(\"done\");\n    }\n}",
+    "description": "The main thread runs each method to completion in sequence."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction task(string $name): void { echo \"run $name\\n\"; }\ntask(\"a\");\ntask(\"b\");\necho \"done\\n\";",
+    "description": "PHP executes each statement before moving on, which is its default model."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic void Task1(string name) => Console.WriteLine($\"run {name}\");\nTask1(\"a\");\nTask1(\"b\");\nConsole.WriteLine(\"done\");",
+    "description": "Calls complete in order unless they are awaited asynchronously."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nvoid task(const char* name) { std::cout << \"run \" << name << \"\\n\"; }\n\nint main() {\n    task(\"a\");\n    task(\"b\");\n    std::cout << \"done\\n\";\n}",
+    "description": "Ordinary C++ code runs sequentially on the calling thread."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void task(String name) => print('run $name');\n\nvoid main() {\n  task('a');\n  task('b');\n  print('done');\n}",
+    "description": "Synchronous Dart code runs to completion before any queued future."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc task(name string) { fmt.Println(\"run\", name) }\n\nfunc main() {\n\ttask(\"a\")\n\ttask(\"b\")\n\tfmt.Println(\"done\")\n}",
+    "description": "Without goroutines, calls execute one after another."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "task() { echo \"run $1\"; }\ntask a\ntask b\necho done",
+    "description": "Commands run in order, each waiting for the previous one to finish."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun task(name: String) = println(\"run $name\")\n\nfun main() {\n    task(\"a\")\n    task(\"b\")\n    println(\"done\")\n}",
+    "description": "Plain function calls run sequentially."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const req = new Request(\"http://127.0.0.1/users\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({ name: \"Ada\" }) });\nconsole.log(await req.json());\nconst res = new Response(JSON.stringify({ id: 1 }), { headers: { \"Content-Type\": \"application/json\" } });\nconsole.log(await res.json());",
+    "description": "A JSON body is serialised into the request and read back from the response with json()."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json\nfrom urllib.request import Request\n\nreq = Request(\"http://127.0.0.1/users\", data=json.dumps({\"name\": \"Ada\"}).encode(), headers={\"Content-Type\": \"application/json\"})\nprint(req.get_method(), json.loads(req.data))",
+    "description": "The request body is bytes that are encoded before sending and decoded after reading."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const res = new Response(JSON.stringify({ id: 1 }));\nconst body = (await res.json()) as { id: number };\nconsole.log(body.id);",
+    "description": "The response body is typed after parsing."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconst server = http.createServer((req, res) => {\n  let data = \"\";\n  req.on(\"data\", (c) => (data += c)).on(\"end\", () => res.end(JSON.stringify({ got: JSON.parse(data) })));\n}).listen(0, \"127.0.0.1\", async () => {\n  const r = await fetch(`http://127.0.0.1:${server.address().port}`, { method: \"POST\", body: '{\"name\":\"Ada\"}' });\n  console.log(await r.json());\n  server.close();\n});",
+    "description": "A server reads the request body from the stream and writes a response body."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.URI;\nimport java.net.http.HttpRequest;\n\npublic class Main {\n    public static void main(String[] args) {\n        HttpRequest r = HttpRequest.newBuilder(URI.create(\"http://127.0.0.1/users\"))\n            .header(\"Content-Type\", \"application/json\")\n            .POST(HttpRequest.BodyPublishers.ofString(\"{\\\"name\\\":\\\"Ada\\\"}\")).build();\n        System.out.println(r.bodyPublisher().get().contentLength());\n    }\n}",
+    "description": "BodyPublishers and BodyHandlers convert between objects and body bytes."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$body = json_decode(file_get_contents(\"php://input\") ?: \"{}\", true);\nheader(\"Content-Type: application/json\");\necho json_encode([\"got\" => $body]);",
+    "description": "php://input holds the raw request body."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net.Http;\nusing System.Text;\n\nvar body = new StringContent(\"{\\\"name\\\":\\\"Ada\\\"}\", Encoding.UTF8, \"application/json\");\nConsole.WriteLine(await body.ReadAsStringAsync());",
+    "description": "StringContent wraps a JSON body with its content type."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\n\nvoid main() {\n  final body = utf8.encode(jsonEncode({'name': 'Ada'}));\n  print(jsonDecode(utf8.decode(body)));\n}",
+    "description": "Bodies are encoded to bytes with utf8 and jsonEncode."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"strings\"\n)\n\nfunc main() {\n\th := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { b, _ := io.ReadAll(r.Body); w.Write(b) })\n\trec := httptest.NewRecorder()\n\th.ServeHTTP(rec, httptest.NewRequest(\"POST\", \"/users\", strings.NewReader(`{\"name\":\"Ada\"}`)))\n\tfmt.Println(rec.Body.String())\n}",
+    "description": "httptest builds a request with a body and records the response body."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.URI\nimport java.net.http.HttpRequest\n\nfun main() {\n    val r = HttpRequest.newBuilder(URI(\"http://127.0.0.1/users\")).POST(HttpRequest.BodyPublishers.ofString(\"\"\"{\"name\":\"Ada\"}\"\"\")).build()\n    println(r.method())\n}",
+    "description": "The JDK HttpRequest carries a string body."
+  }
+}

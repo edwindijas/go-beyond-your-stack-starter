@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import tempfile, pathlib\n\npath = pathlib.Path(tempfile.gettempdir()) / \"in.txt\"\npath.write_text(\"a\\nb\\n\")\nwith open(path, encoding=\"utf-8\") as f:\n    for line in f:\n        print(line.rstrip())",
+    "description": "Iterating over the file object reads it line by line."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\"), os = require(\"os\"), path = require(\"path\");\nconst file = path.join(os.tmpdir(), \"in.txt\");\nfs.writeFileSync(file, \"a\\nb\\n\");\nconsole.log(fs.readFileSync(file, \"utf8\").split(\"\\n\").filter(Boolean));",
+    "description": "readFileSync returns the whole file as a string when an encoding is given."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path file = Files.createTempFile(\"in\", \".txt\");\n        Files.writeString(file, \"a\\nb\\n\");\n        System.out.println(Files.readAllLines(file));\n    }\n}",
+    "description": "Files.readAllLines loads each line into a list."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$file = sys_get_temp_dir() . \"/in.txt\";\nfile_put_contents($file, \"a\\nb\\n\");\nprint_r(file($file, FILE_IGNORE_NEW_LINES));",
+    "description": "file() reads the lines of a file into an array."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar file = Path.Combine(Path.GetTempPath(), \"in.txt\");\nFile.WriteAllText(file, \"a\\nb\\n\");\nforeach (var line in File.ReadLines(file)) Console.WriteLine(line);",
+    "description": "File.ReadLines streams the lines lazily."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <fstream>\n#include <iostream>\n#include <string>\n\nint main() {\n    auto file = std::filesystem::temp_directory_path() / \"in.txt\";\n    std::ofstream(file) << \"a\\nb\\n\";\n    std::ifstream in(file);\n    for (std::string line; std::getline(in, line);) std::cout << line << \"\\n\";\n}",
+    "description": "std::getline reads one line at a time from an ifstream."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final file = File('${Directory.systemTemp.path}/in.txt')..writeAsStringSync('a\\nb\\n');\n  print(file.readAsLinesSync());\n}",
+    "description": "readAsLinesSync returns the lines as a list."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tfile := filepath.Join(os.TempDir(), \"in.txt\")\n\tos.WriteFile(file, []byte(\"a\\nb\\n\"), 0o644)\n\tf, _ := os.Open(file)\n\tdefer f.Close()\n\tfor s := bufio.NewScanner(f); s.Scan(); {\n\t\tfmt.Println(s.Text())\n\t}\n}",
+    "description": "bufio.Scanner reads the file line by line."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "file=$(mktemp)\nprintf 'a\\nb\\n' > \"$file\"\nwhile IFS= read -r line; do echo \"$line\"; done < \"$file\"",
+    "description": "A while read loop processes the file one line at a time."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.io.File\n\nfun main() {\n    val file = File.createTempFile(\"in\", \".txt\").apply { writeText(\"a\\nb\\n\") }\n    file.forEachLine { println(it) }\n}",
+    "description": "forEachLine reads and closes the file."
+  }
+}

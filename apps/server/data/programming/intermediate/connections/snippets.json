@@ -1,0 +1,32 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\nconn = sqlite3.connect(\":memory:\")\nprint(conn.execute(\"SELECT 1\").fetchone())\nconn.close()",
+    "description": "A connection is opened, used to run queries and then closed."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\nconsole.log(db.prepare(\"SELECT 1 AS one\").get());\ndb.close();",
+    "description": "DatabaseSync opens a connection to the database and close releases it."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.sql.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (Connection c = DriverManager.getConnection(\"jdbc:sqlite::memory:\"); ResultSet r = c.createStatement().executeQuery(\"SELECT 1\")) {\n            r.next();\n            System.out.println(r.getInt(1));\n        }\n    }\n}",
+    "description": "DriverManager returns a Connection that try-with-resources closes."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\necho $db->query(\"SELECT 1\")->fetchColumn();\n$db = null;",
+    "description": "A PDO object represents the connection."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing Microsoft.Data.Sqlite;\n\nusing var conn = new SqliteConnection(\"Data Source=:memory:\");\nconn.Open();\nvar cmd = conn.CreateCommand();\ncmd.CommandText = \"SELECT 1\";\nConsole.WriteLine(cmd.ExecuteScalar());",
+    "description": "A using block disposes the connection when it ends."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"database/sql\"\n\t\"fmt\"\n\n\t_ \"modernc.org/sqlite\"\n)\n\nfunc main() {\n\tdb, _ := sql.Open(\"sqlite\", \":memory:\")\n\tdefer db.Close()\n\tvar n int\n\tdb.QueryRow(\"SELECT 1\").Scan(&n)\n\tfmt.Println(n)\n}",
+    "description": "sql.Open creates a pool of connections and Close releases it."
+  }
+}

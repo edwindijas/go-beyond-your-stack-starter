@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import hashlib, hmac, os\n\nsalt = os.urandom(16)\nstored = hashlib.pbkdf2_hmac(\"sha256\", b\"correct horse\", salt, 600_000)    # slow, salted password hash\n\ndef check(password):\n    attempt = hashlib.pbkdf2_hmac(\"sha256\", password, salt, 600_000)\n    return hmac.compare_digest(attempt, stored)                             # constant-time comparison\n\nprint(check(b\"correct horse\"), check(b\"wrong\"))   # True False",
+    "description": "Passwords are stored as slow salted hashes and compared in constant time, so a leaked database does not reveal them."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { scryptSync, randomBytes, timingSafeEqual } = require(\"node:crypto\");\n\nconst salt = randomBytes(16);\nconst stored = scryptSync(\"correct horse\", salt, 32);         // slow, salted password hash\n\nconst check = (password) => timingSafeEqual(scryptSync(password, salt, 32), stored);   // constant-time comparison\nconsole.log(check(\"correct horse\"), check(\"wrong\"));            // true false",
+    "description": "Passwords are stored as slow salted hashes and compared in constant time, so a leaked database does not reveal them."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/rand\"\n\t\"crypto/subtle\"\n\t\"crypto/sha256\"\n\t\"fmt\"\n)\n\nfunc hash(password string, salt []byte) []byte {\n\tsum := sha256.Sum256(append(salt, password...)) // use bcrypt or argon2 in production; shown to keep the example in the standard library\n\treturn sum[:]\n}\n\nfunc main() {\n\tsalt := make([]byte, 16)\n\trand.Read(salt)\n\tstored := hash(\"correct horse\", salt)\n\tfmt.Println(subtle.ConstantTimeCompare(hash(\"correct horse\", salt), stored) == 1) // true\n\tfmt.Println(subtle.ConstantTimeCompare(hash(\"wrong\", salt), stored) == 1)         // false\n}",
+    "description": "Passwords are stored as salted hashes and compared in constant time. A real system should use a slow hash such as bcrypt or argon2."
+  }
+}

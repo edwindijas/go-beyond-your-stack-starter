@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function divide(a, b) {\n  return [Math.trunc(a / b), a % b];\n}\n\nconst [quotient, remainder] = divide(7, 2);\nconsole.log(quotient, remainder);",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately. JavaScript returns one value, so the pair travels in an array that the caller destructures."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function divide(a: number, b: number): [number, number] {\n  return [Math.trunc(a / b), a % b];\n}\n\nconst [quotient, remainder] = divide(7, 2);\nconsole.log(quotient, remainder);",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately."
+  },
+  "python": {
+    "language": "python",
+    "code": "def divide(a, b):\n    return a // b, a % b\n\n\nquotient, remainder = divide(7, 2)\nprint(quotient, remainder)",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately. Returning several values actually returns one tuple, which the caller unpacks."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int[] divide(int a, int b) {\n        return new int[] {a / b, a % b};\n    }\n\n    public static void main(String[] args) {\n        int[] result = divide(7, 2);\n        System.out.println(result[0] + \" \" + result[1]);\n    }\n}",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately. Java returns one value, so the pair is packed into an array or a record."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static (int Quotient, int Remainder) Divide(int a, int b) => (a / b, a % b);\n\n    static void Main()\n    {\n        var (quotient, remainder) = Divide(7, 2);\n        Console.WriteLine($\"{quotient} {remainder}\");\n    }\n}",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <utility>\n\nstd::pair<int, int> divide(int a, int b) {\n    return {a / b, a % b};\n}\n\nint main() {\n    auto [quotient, remainder] = divide(7, 2);\n    std::cout << quotient << ' ' << remainder << '\\n';\n}",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately. A std::pair carries the two values, and structured bindings unpack it in C++17."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc divide(a, b int) (int, int) {\n\treturn a / b, a % b\n}\n\nfunc main() {\n\tquotient, remainder := divide(7, 2)\n\tfmt.Println(quotient, remainder)\n}",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately. Go functions can return several values directly, which is also how errors are usually reported."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun divide(a: Int, b: Int): Pair<Int, Int> = Pair(a / b, a % b)\n\nfun main() {\n    val (quotient, remainder) = divide(7, 2)\n    println(\"$quotient $remainder\")\n}",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "(int, int) divide(int a, int b) => (a ~/ b, a % b);\n\nvoid main() {\n  var (quotient, remainder) = divide(7, 2);\n  print('$quotient $remainder');\n}",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately. Records require Dart 3 and return several values with a single type."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction divide(int $a, int $b): array\n{\n    return [intdiv($a, $b), $a % $b];\n}\n\n[$quotient, $remainder] = divide(7, 2);\necho \"$quotient $remainder\\n\";",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ndivide() {\n  echo $(( $1 / $2 )) $(( $1 % $2 ))\n}\n\nread -r quotient remainder <<< \"$(divide 7 2)\"\necho \"$quotient $remainder\"",
+    "description": "Returns both the quotient and the remainder of 7 divided by 2 from one function and reads them back separately. Bash functions return only an exit status, so values are printed and captured by the caller."
+  }
+}

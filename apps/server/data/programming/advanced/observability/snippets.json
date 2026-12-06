@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import json, time, uuid\n\ndef handle(order_id):\n    trace_id = uuid.uuid4().hex[:8]\n    start = time.perf_counter()\n    result = \"ok\"                      # real work would go here\n    print(json.dumps({                 # log, metric and trace identifiers in one structured event\n        \"trace_id\": trace_id,\n        \"event\": \"order.handled\",\n        \"order_id\": order_id,\n        \"duration_ms\": round((time.perf_counter() - start) * 1000, 3),\n        \"result\": result,\n    }))\n\nhandle(42)",
+    "description": "One structured event carries a trace id, context and timing so a system can be understood from its outputs."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { randomUUID } = require(\"node:crypto\");\n\nfunction handle(orderId) {\n  const traceId = randomUUID().slice(0, 8);\n  const start = performance.now();\n  const result = \"ok\";                  // real work would go here\n  console.log(JSON.stringify({\n    trace_id: traceId,\n    event: \"order.handled\",\n    order_id: orderId,\n    duration_ms: Number((performance.now() - start).toFixed(3)),\n    result,\n  }));\n}\nhandle(42);",
+    "description": "One structured event carries a trace id, context and timing so a system can be understood from its outputs."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.UUID;\n\npublic class Main {\n    public static void main(String[] args) {\n        String traceId = UUID.randomUUID().toString().substring(0, 8);\n        long start = System.nanoTime();\n        String result = \"ok\";                       // real work would go here\n        long ms = (System.nanoTime() - start) / 1_000_000;\n        System.out.printf(\"{\\\"trace_id\\\":\\\"%s\\\",\\\"event\\\":\\\"order.handled\\\",\\\"order_id\\\":42,\\\"duration_ms\\\":%d,\\\"result\\\":\\\"%s\\\"}%n\",\n            traceId, ms, result);\n    }\n}",
+    "description": "One structured event carries a trace id, context and timing so a system can be understood from its outputs."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"log/slog\"\n\t\"os\"\n\t\"time\"\n)\n\nfunc main() {\n\tlog := slog.New(slog.NewJSONHandler(os.Stdout, nil))\n\tstart := time.Now()\n\tlog.Info(\"order.handled\",\n\t\t\"trace_id\", \"a1b2c3d4\",\n\t\t\"order_id\", 42,\n\t\t\"duration_ms\", time.Since(start).Milliseconds(),\n\t\t\"result\", \"ok\")\n}",
+    "description": "One structured event carries a trace id, context and timing so a system can be understood from its outputs."
+  }
+}

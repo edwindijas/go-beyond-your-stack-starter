@@ -1,0 +1,47 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "document.cookie = \"theme=dark; Max-Age=3600; SameSite=Lax; Secure\";\nconsole.log(document.cookie);",
+    "description": "document.cookie reads and writes the cookies visible to a page."
+  },
+  "python": {
+    "language": "python",
+    "code": "from http.cookies import SimpleCookie\n\nc = SimpleCookie()\nc[\"theme\"] = \"dark\"\nc[\"theme\"][\"max-age\"] = 3600\nc[\"theme\"][\"httponly\"] = True\nprint(c.output())",
+    "description": "http.cookies builds and parses cookie headers."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconst server = http.createServer((req, res) => {\n  res.setHeader(\"Set-Cookie\", \"theme=dark; HttpOnly; Max-Age=3600; SameSite=Lax\");\n  res.end(req.headers.cookie ?? \"no cookie yet\");\n}).listen(0, \"127.0.0.1\", async () => {\n  const r = await fetch(`http://127.0.0.1:${server.address().port}`);\n  console.log(r.headers.get(\"set-cookie\"));\n  server.close();\n});",
+    "description": "The server sets a cookie with Set-Cookie and reads it from the Cookie header on later requests."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.HttpCookie;\n\npublic class Main {\n    public static void main(String[] args) {\n        HttpCookie c = HttpCookie.parse(\"Set-Cookie: theme=dark; Max-Age=3600; HttpOnly\").get(0);\n        System.out.println(c.getName() + \"=\" + c.getValue() + \" \" + c.getMaxAge() + \" \" + c.isHttpOnly());\n    }\n}",
+    "description": "HttpCookie parses a Set-Cookie header value."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nsetcookie(\"theme\", \"dark\", [\"expires\" => time() + 3600, \"httponly\" => true, \"samesite\" => \"Lax\"]);\necho $_COOKIE[\"theme\"] ?? \"no cookie yet\";",
+    "description": "setcookie sends a Set-Cookie header and $_COOKIE holds the cookies sent by the client."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net;\n\nvar c = new Cookie(\"theme\", \"dark\") { HttpOnly = true, Expires = DateTime.UtcNow.AddHours(1) };\nConsole.WriteLine($\"{c.Name}={c.Value} {c.HttpOnly}\");",
+    "description": "Cookie objects model a name, value and attributes."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final c = Cookie('theme', 'dark')..httpOnly = true..maxAge = 3600;\n  print(c);\n}",
+    "description": "Cookie from dart:io formats and parses cookies."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\nfunc main() {\n\tc := &http.Cookie{Name: \"theme\", Value: \"dark\", MaxAge: 3600, HttpOnly: true, SameSite: http.SameSiteLaxMode}\n\tfmt.Println(c.String())\n}",
+    "description": "http.Cookie.String renders the Set-Cookie header value."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.HttpCookie\n\nfun main() {\n    val c = HttpCookie.parse(\"Set-Cookie: theme=dark; Max-Age=3600\").first()\n    println(\"${c.name}=${c.value} ${c.maxAge}\")\n}",
+    "description": "java.net.HttpCookie parses a cookie header."
+  }
+}

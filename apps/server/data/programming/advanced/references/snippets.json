@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const a = [\"a\"];\nconst alias = a;        // both names refer to the same array\nalias.push(\"b\");\nconsole.log(a);          // [ 'a', 'b' ]\nconsole.log(a === alias); // true",
+    "description": "Two names refer to the same array object, so a change through one is visible through the other."
+  },
+  "python": {
+    "language": "python",
+    "code": "a = [\"a\"]\nalias = a             # both names refer to the same list\nalias.append(\"b\")\nprint(a)              # ['a', 'b']\nprint(a is alias)     # True",
+    "description": "Two names refer to the same list object, so a change through one is visible through the other."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    static void add(List<String> list) { list.add(\"b\"); }   // the reference is copied, the list is shared\n\n    public static void main(String[] args) {\n        List<String> a = new ArrayList<>(List.of(\"a\"));\n        List<String> alias = a;\n        add(alias);\n        System.out.println(a);   // [a, b]\n    }\n}",
+    "description": "Two variables hold references to the same list, so a change through one is visible through the other."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar a = new List<string> { \"a\" };\nvar alias = a;           // both variables refer to the same list\nalias.Add(\"b\");\nConsole.WriteLine(string.Join(\",\", a));   // a,b\n\nstatic void Increment(ref int n) => n++;  // ref passes the variable itself\nint value = 1;\nIncrement(ref value);\nConsole.WriteLine(value);                  // 2",
+    "description": "Class instances are shared through references and ref passes a value-type variable itself."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nvoid addOne(int& n) { n += 1; }      // reference parameter: changes the caller's variable\n\nint main() {\n    int value = 1;\n    int& alias = value;               // another name for value\n    alias = 5;\n    addOne(value);\n    std::cout << value << \"\\n\";       // 6\n}",
+    "description": "A reference is another name for an existing variable, so changes through it change the original."
+  }
+}

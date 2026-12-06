@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const compose = (...fns) => (x) => fns.reduceRight((v, f) => f(v), x);\nconst inc = (n) => n + 1;\nconst dbl = (n) => n * 2;\nconsole.log(compose(dbl, inc)(3));",
+    "description": "A compose helper chains functions right to left."
+  },
+  "python": {
+    "language": "python",
+    "code": "from functools import reduce\n\ndef compose(*fns):\n    return lambda x: reduce(lambda v, f: f(v), reversed(fns), x)\n\nprint(compose(lambda n: n * 2, lambda n: n + 1)(3))",
+    "description": "functools.reduce can fold a list of functions into one."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const compose = <A, B, C>(f: (b: B) => C, g: (a: A) => B) => (a: A): C => f(g(a));\nconsole.log(compose((n: number) => n * 2, (n: number) => n + 1)(3));",
+    "description": "Typed compose of two functions."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const compose = (f, g) => (x) => f(g(x));\nconsole.log(compose((n) => n * 2, (n) => n + 1)(3));",
+    "description": "Node code composes functions the same way as JavaScript, often with async steps."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.function.Function;\n\npublic class Main {\n    public static void main(String[] args) {\n        Function<Integer, Integer> inc = n -> n + 1;\n        Function<Integer, Integer> dbl = n -> n * 2;\n        System.out.println(dbl.compose(inc).apply(3));\n    }\n}",
+    "description": "Function.compose chains two functions."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$compose = fn(callable $f, callable $g) => fn($x) => $f($g($x));\necho $compose(fn($n) => $n * 2, fn($n) => $n + 1)(3);",
+    "description": "A closure returns a function that applies two callables in sequence."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nFunc<int, int> inc = n => n + 1;\nFunc<int, int> dbl = n => n * 2;\nFunc<int, int> composed = x => dbl(inc(x));\nConsole.WriteLine(composed(3));",
+    "description": "A generic helper composes two Func delegates."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    auto compose = [](auto f, auto g) { return [=](auto x) { return f(g(x)); }; };\n    auto r = compose([](int n) { return n * 2; }, [](int n) { return n + 1; });\n    std::cout << r(3) << \"\\n\";\n}",
+    "description": "A generic lambda returns a lambda that applies f after g."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int Function(int) compose(int Function(int) f, int Function(int) g) => (x) => f(g(x));\n\nvoid main() {\n  print(compose((n) => n * 2, (n) => n + 1)(3));\n}",
+    "description": "A function returning a function composes two others."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc Compose[A, B, C any](f func(B) C, g func(A) B) func(A) C {\n\treturn func(a A) C { return f(g(a)) }\n}\n\nfunc main() {\n\tfmt.Println(Compose(func(n int) int { return n * 2 }, func(n int) int { return n + 1 })(3))\n}",
+    "description": "Generics let a Compose helper work for any matching function types."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "infix fun <A, B, C> ((B) -> C).after(g: (A) -> B): (A) -> C = { a -> this(g(a)) }\n\nfun main() {\n    val inc = { n: Int -> n + 1 }\n    val dbl = { n: Int -> n * 2 }\n    println((dbl after inc)(3))\n}",
+    "description": "An infix extension function can express composition fluently."
+  }
+}

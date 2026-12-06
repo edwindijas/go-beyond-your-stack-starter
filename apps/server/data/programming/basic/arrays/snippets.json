@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const scores = [90, 80, 70];\nconsole.log(scores);",
+    "description": "Creates an ordered collection of three scores and prints all of them. JavaScript arrays are resizable objects with no fixed element type."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const scores: number[] = [90, 80, 70];\nconsole.log(scores);",
+    "description": "Creates an ordered collection of three scores and prints all of them."
+  },
+  "python": {
+    "language": "python",
+    "code": "scores = [90, 80, 70]\nprint(scores)",
+    "description": "Creates an ordered collection of three scores and prints all of them. Python's list is resizable and can hold mixed types, so it plays the role of an array."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] scores = {90, 80, 70};\n        System.out.println(Arrays.toString(scores));\n    }\n}",
+    "description": "Creates an ordered collection of three scores and prints all of them. Arrays have a fixed length and print as a reference unless converted with Arrays.toString."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] scores = { 90, 80, 70 };\nConsole.WriteLine(string.Join(\", \", scores));",
+    "description": "Creates an ordered collection of three scores and prints all of them."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <array>\n#include <iostream>\n\nint main() {\n    std::array<int, 3> scores{90, 80, 70};\n    for (int score : scores) {\n        std::cout << score << ' ';\n    }\n    std::cout << '\\n';\n    return 0;\n}",
+    "description": "Creates an ordered collection of three scores and prints all of them. std::array has a size fixed at compile time, unlike a vector."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tscores := [3]int{90, 80, 70}\n\tfmt.Println(scores)\n}",
+    "description": "Creates an ordered collection of three scores and prints all of them. The size is part of an array's type, so [3]int and [4]int are different types; slices are used far more often."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val scores = intArrayOf(90, 80, 70)\n    println(scores.joinToString())\n}",
+    "description": "Creates an ordered collection of three scores and prints all of them."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var scores = [90, 80, 70];\n  print(scores);\n}",
+    "description": "Creates an ordered collection of three scores and prints all of them."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$scores = [90, 80, 70];\nprint_r($scores);",
+    "description": "Creates an ordered collection of three scores and prints all of them."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nscores=(90 80 70)\necho \"${scores[@]}\"",
+    "description": "Creates an ordered collection of three scores and prints all of them. Bash arrays are sparse and one-dimensional, and quoting the expansion keeps elements intact."
+  }
+}

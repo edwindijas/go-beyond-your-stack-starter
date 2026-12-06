@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import cProfile\nimport pstats\n\ndef slow_sum(n):\n    return sum([i * i for i in range(n)])\n\ndef work():\n    for _ in range(50):\n        slow_sum(20_000)\n\nprofiler = cProfile.Profile()\nprofiler.runcall(work)\npstats.Stats(profiler).sort_stats(\"cumulative\").print_stats(3)",
+    "description": "cProfile records how long each function takes so the slowest call paths are found by measurement."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { performance, PerformanceObserver } = require(\"node:perf_hooks\");\n\nconst obs = new PerformanceObserver((list) => {\n  for (const e of list.getEntries()) console.log(e.name, e.duration.toFixed(2), \"ms\");\n});\nobs.observe({ entryTypes: [\"measure\"] });\n\nperformance.mark(\"start\");\nlet total = 0;\nfor (let i = 0; i < 5e7; i++) total += i % 7;\nperformance.mark(\"end\");\nperformance.measure(\"loop\", \"start\", \"end\");",
+    "description": "Marks and measures record how long a section takes so the slow section is found by measurement."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static long work() {\n        long total = 0;\n        for (int i = 0; i < 50_000_000; i++) total += i % 7;\n        return total;\n    }\n\n    public static void main(String[] args) {\n        long start = System.nanoTime();\n        long result = work();\n        System.out.println(result + \" took \" + (System.nanoTime() - start) / 1_000_000 + \" ms\");\n    }\n}",
+    "description": "Timing a section shows its cost. Real profilers such as JFR sample the whole program instead of one section."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"runtime/pprof\"\n)\n\nfunc work() int {\n\ttotal := 0\n\tfor i := 0; i < 50_000_000; i++ {\n\t\ttotal += i % 7\n\t}\n\treturn total\n}\n\nfunc main() {\n\tf, _ := os.CreateTemp(\"\", \"cpu-*.prof\")\n\tdefer os.Remove(f.Name())\n\tpprof.StartCPUProfile(f)\n\tfmt.Println(work())\n\tpprof.StopCPUProfile()\n\tfmt.Println(\"profile written; inspect with: go tool pprof\", f.Name())\n}",
+    "description": "pprof samples where the CPU spends its time. The temporary profile is deleted at exit, so keep it if you want to inspect it."
+  }
+}

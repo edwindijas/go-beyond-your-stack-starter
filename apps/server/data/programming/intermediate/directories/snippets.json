@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import tempfile, pathlib\n\nroot = pathlib.Path(tempfile.mkdtemp())\n(root / \"a\" / \"b\").mkdir(parents=True)\nprint([p.name for p in root.iterdir()])",
+    "description": "Path.mkdir with parents builds the hierarchy."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\"), os = require(\"os\"), path = require(\"path\");\nconst root = fs.mkdtempSync(path.join(os.tmpdir(), \"d-\"));\nfs.mkdirSync(path.join(root, \"a\", \"b\"), { recursive: true });\nconsole.log(fs.readdirSync(root));",
+    "description": "mkdirSync with recursive creates nested directories, and readdirSync lists them."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path root = Files.createTempDirectory(\"d\");\n        Files.createDirectories(root.resolve(\"a/b\"));\n        try (var s = Files.list(root)) { s.forEach(p -> System.out.println(p.getFileName())); }\n    }\n}",
+    "description": "Files.createDirectories builds the whole chain."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$root = sys_get_temp_dir() . \"/d-\" . uniqid();\nmkdir(\"$root/a/b\", 0777, true);\nprint_r(array_values(array_diff(scandir($root), [\".\", \"..\"])));",
+    "description": "mkdir with recursive true creates nested directories."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar root = Directory.CreateTempSubdirectory().FullName;\nDirectory.CreateDirectory(Path.Combine(root, \"a\", \"b\"));\nforeach (var d in Directory.GetDirectories(root)) Console.WriteLine(Path.GetFileName(d));",
+    "description": "Directory.CreateDirectory creates all missing parents."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <iostream>\nnamespace fs = std::filesystem;\n\nint main() {\n    auto root = fs::temp_directory_path() / \"d-demo\";\n    fs::create_directories(root / \"a\" / \"b\");\n    for (auto& e : fs::directory_iterator(root)) std::cout << e.path().filename() << \"\\n\";\n}",
+    "description": "create_directories makes the whole path."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final root = Directory.systemTemp.createTempSync('d');\n  Directory('${root.path}/a/b').createSync(recursive: true);\n  print(root.listSync().length);\n}",
+    "description": "create with recursive builds nested directories."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\troot, _ := os.MkdirTemp(\"\", \"d\")\n\tos.MkdirAll(filepath.Join(root, \"a\", \"b\"), 0o755)\n\tentries, _ := os.ReadDir(root)\n\tfmt.Println(len(entries))\n}",
+    "description": "os.MkdirAll creates nested directories."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "root=$(mktemp -d)\nmkdir -p \"$root/a/b\"\nls \"$root\"",
+    "description": "mkdir -p creates nested directories."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.nio.file.Files\n\nfun main() {\n    val root = Files.createTempDirectory(\"d\").toFile()\n    root.resolve(\"a/b\").mkdirs()\n    println(root.list()?.toList())\n}",
+    "description": "mkdirs creates the full chain."
+  }
+}

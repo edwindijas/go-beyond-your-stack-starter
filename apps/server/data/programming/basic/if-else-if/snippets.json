@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const score = 85;\nif (score >= 90) {\n  console.log(\"A\");\n} else if (score >= 80) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const score: number = 85;\nif (score >= 90) {\n  console.log(\"A\");\n} else if (score >= 80) {\n  console.log(\"B\");\n} else {\n  console.log(\"C\");\n}",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches."
+  },
+  "python": {
+    "language": "python",
+    "code": "score = 85\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelse:\n    print(\"C\")",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches. Python spells the middle branch elif."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int score = 85;\n        if (score >= 90) {\n            System.out.println(\"A\");\n        } else if (score >= 80) {\n            System.out.println(\"B\");\n        } else {\n            System.out.println(\"C\");\n        }\n    }\n}",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint score = 85;\nif (score >= 90)\n{\n    Console.WriteLine(\"A\");\n}\nelse if (score >= 80)\n{\n    Console.WriteLine(\"B\");\n}\nelse\n{\n    Console.WriteLine(\"C\");\n}",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int score = 85;\n    if (score >= 90) {\n        std::cout << \"A\\n\";\n    } else if (score >= 80) {\n        std::cout << \"B\\n\";\n    } else {\n        std::cout << \"C\\n\";\n    }\n    return 0;\n}",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tscore := 85\n\tif score >= 90 {\n\t\tfmt.Println(\"A\")\n\t} else if score >= 80 {\n\t\tfmt.Println(\"B\")\n\t} else {\n\t\tfmt.Println(\"C\")\n\t}\n}",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches. Go has no elif keyword, so else if is two keywords joined by a space."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val score = 85\n    if (score >= 90) {\n        println(\"A\")\n    } else if (score >= 80) {\n        println(\"B\")\n    } else {\n        println(\"C\")\n    }\n}",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var score = 85;\n  if (score >= 90) {\n    print('A');\n  } else if (score >= 80) {\n    print('B');\n  } else {\n    print('C');\n  }\n}",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$score = 85;\nif ($score >= 90) {\n    echo \"A\\n\";\n} elseif ($score >= 80) {\n    echo \"B\\n\";\n} else {\n    echo \"C\\n\";\n}",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches. PHP accepts elseif, and also else if, but not mixed with the alternative colon syntax."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nscore=85\nif (( score >= 90 )); then\n  echo \"A\"\nelif (( score >= 80 )); then\n  echo \"B\"\nelse\n  echo \"C\"\nfi",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches. Bash spells the middle branch elif, and the chain ends with fi."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT CASE\n  WHEN 85 >= 90 THEN 'A'\n  WHEN 85 >= 80 THEN 'B'\n  ELSE 'C'\nEND AS grade;",
+    "description": "Maps the score 85 to a grade by testing conditions in order and running only the first branch that matches. CASE returns the result of the first WHEN that is true."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const isEven = (n) => n % 2 === 0;\nconsole.assert(isEven(4) && !isEven(5), \"isEven failed\");",
+    "description": "A unit test calls one function and asserts on its result."
+  },
+  "python": {
+    "language": "python",
+    "code": "import unittest\n\ndef is_even(n): return n % 2 == 0\n\nclass IsEvenTest(unittest.TestCase):\n    def test_even(self):\n        self.assertTrue(is_even(4))\n        self.assertFalse(is_even(5))\n\nif __name__ == \"__main__\":\n    unittest.main()",
+    "description": "A unittest case checks one function in isolation."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const isEven = (n: number): boolean => n % 2 === 0;\nconsole.assert(isEven(4) && !isEven(5), \"isEven failed\");",
+    "description": "The unit under test has typed parameters."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const test = require(\"node:test\");\nconst assert = require(\"node:assert\");\n\nconst isEven = (n) => n % 2 === 0;\ntest(\"isEven\", () => {\n  assert.ok(isEven(4));\n  assert.ok(!isEven(5));\n});",
+    "description": "A unit test checks one small function in isolation."
+  },
+  "java": {
+    "language": "java",
+    "code": "import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.*;\n\nclass EvenTest {\n    static boolean isEven(int n) { return n % 2 == 0; }\n    @Test void even() { assertTrue(isEven(4)); assertFalse(isEven(5)); }\n}",
+    "description": "JUnit assertions verify one method's result."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction isEven(int $n): bool { return $n % 2 === 0; }\nassert(isEven(4) && !isEven(5));\necho \"ok\";",
+    "description": "A simple script asserts on one function."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using Xunit;\n\npublic class EvenTests\n{\n    static bool IsEven(int n) => n % 2 == 0;\n    [Fact] public void Even() { Assert.True(IsEven(4)); Assert.False(IsEven(5)); }\n}",
+    "description": "An xUnit test asserts on one method."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <cassert>\n\nbool isEven(int n) { return n % 2 == 0; }\n\nint main() { assert(isEven(4) && !isEven(5)); }",
+    "description": "assert checks one function's behaviour."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'package:test/test.dart';\n\nbool isEven(int n) => n.isEven;\n\nvoid main() => test('isEven', () { expect(isEven(4), isTrue); expect(isEven(5), isFalse); });",
+    "description": "test and expect from package:test."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"testing\"\n\nfunc isEven(n int) bool { return n%2 == 0 }\n\nfunc TestIsEven(t *testing.T) {\n\tfor _, c := range []struct{ n int; want bool }{{4, true}, {5, false}} {\n\t\tif got := isEven(c.n); got != c.want {\n\t\t\tt.Errorf(\"isEven(%d) = %v\", c.n, got)\n\t\t}\n\t}\n}",
+    "description": "Table-driven tests run the same check over several inputs."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlin.test.*\n\nclass EvenTest {\n    private fun isEven(n: Int) = n % 2 == 0\n    @Test fun even() { assertTrue(isEven(4)); assertFalse(isEven(5)) }\n}",
+    "description": "kotlin.test checks one function."
+  }
+}

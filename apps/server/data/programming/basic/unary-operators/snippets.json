@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let n = 5;\nconsole.log(-n);\nn++;\nconsole.log(n);",
+    "description": "Negates a number with unary minus and then increments it by one. Prefix and postfix ++ differ in the value of the expression, though not in the final value of n."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let n: number = 5;\nconsole.log(-n);\nn++;\nconsole.log(n);",
+    "description": "Negates a number with unary minus and then increments it by one."
+  },
+  "python": {
+    "language": "python",
+    "code": "n = 5\nprint(-n)\nn += 1\nprint(n)",
+    "description": "Negates a number with unary minus and then increments it by one. Python has no ++ operator, so n += 1 replaces it."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int n = 5;\n        System.out.println(-n);\n        n++;\n        System.out.println(n);\n    }\n}",
+    "description": "Negates a number with unary minus and then increments it by one."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint n = 5;\nConsole.WriteLine(-n);\nn++;\nConsole.WriteLine(n);",
+    "description": "Negates a number with unary minus and then increments it by one."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int n = 5;\n    std::cout << -n << '\\n';\n    n++;\n    std::cout << n << '\\n';\n    return 0;\n}",
+    "description": "Negates a number with unary minus and then increments it by one."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn := 5\n\tfmt.Println(-n)\n\tn++\n\tfmt.Println(n)\n}",
+    "description": "Negates a number with unary minus and then increments it by one. ++ is a statement in Go, so it cannot be used inside an expression."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var n = 5\n    println(-n)\n    n++\n    println(n)\n}",
+    "description": "Negates a number with unary minus and then increments it by one."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var n = 5;\n  print(-n);\n  n++;\n  print(n);\n}",
+    "description": "Negates a number with unary minus and then increments it by one."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$n = 5;\necho -$n, \"\\n\";\n$n++;\necho $n, \"\\n\";",
+    "description": "Negates a number with unary minus and then increments it by one."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nn=5\necho $(( -n ))\n(( n++ ))\necho \"$n\"",
+    "description": "Negates a number with unary minus and then increments it by one. The ++ operator works only inside arithmetic evaluation."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT -5;",
+    "description": "Negates a number with unary minus and then increments it by one."
+  }
+}

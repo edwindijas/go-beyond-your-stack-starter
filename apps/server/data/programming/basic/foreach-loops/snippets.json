@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const fruits = [\"apple\", \"pear\", \"plum\"];\nfor (const fruit of fruits) {\n  console.log(fruit);\n}",
+    "description": "Visits each item of a list of fruit in order without using an index. for...of iterates values, while for...in iterates property names and is rarely right for arrays."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const fruits: string[] = [\"apple\", \"pear\", \"plum\"];\nfor (const fruit of fruits) {\n  console.log(fruit);\n}",
+    "description": "Visits each item of a list of fruit in order without using an index."
+  },
+  "python": {
+    "language": "python",
+    "code": "fruits = [\"apple\", \"pear\", \"plum\"]\nfor fruit in fruits:\n    print(fruit)",
+    "description": "Visits each item of a list of fruit in order without using an index. Any iterable works in a for loop, not just lists."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> fruits = List.of(\"apple\", \"pear\", \"plum\");\n        for (String fruit : fruits) {\n            System.out.println(fruit);\n        }\n    }\n}",
+    "description": "Visits each item of a list of fruit in order without using an index."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstring[] fruits = { \"apple\", \"pear\", \"plum\" };\nforeach (string fruit in fruits)\n{\n    Console.WriteLine(fruit);\n}",
+    "description": "Visits each item of a list of fruit in order without using an index."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    std::vector<std::string> fruits{\"apple\", \"pear\", \"plum\"};\n    for (const auto& fruit : fruits) {\n        std::cout << fruit << '\\n';\n    }\n    return 0;\n}",
+    "description": "Visits each item of a list of fruit in order without using an index."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfruits := []string{\"apple\", \"pear\", \"plum\"}\n\tfor _, fruit := range fruits {\n\t\tfmt.Println(fruit)\n\t}\n}",
+    "description": "Visits each item of a list of fruit in order without using an index. range yields an index and a value, so the blank identifier discards the index."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val fruits = listOf(\"apple\", \"pear\", \"plum\")\n    for (fruit in fruits) {\n        println(fruit)\n    }\n}",
+    "description": "Visits each item of a list of fruit in order without using an index."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var fruits = ['apple', 'pear', 'plum'];\n  for (var fruit in fruits) {\n    print(fruit);\n  }\n}",
+    "description": "Visits each item of a list of fruit in order without using an index."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$fruits = [\"apple\", \"pear\", \"plum\"];\nforeach ($fruits as $fruit) {\n    echo $fruit, \"\\n\";\n}",
+    "description": "Visits each item of a list of fruit in order without using an index. foreach also supports foreach ($array as $key => $value) for keys."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nfruits=(apple pear plum)\nfor fruit in \"${fruits[@]}\"; do\n  echo \"$fruit\"\ndone",
+    "description": "Visits each item of a list of fruit in order without using an index. Quoting the array expansion keeps items with spaces intact."
+  }
+}

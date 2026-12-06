@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import tempfile, pathlib\n\npath = pathlib.Path(tempfile.gettempdir()) / \"text.txt\"\npath.write_text(\"café\\n\", encoding=\"utf-8\")\nprint(path.read_text(encoding=\"utf-8\").strip())",
+    "description": "Naming the encoding avoids relying on the platform default."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\"), os = require(\"os\"), path = require(\"path\");\nconst file = path.join(os.tmpdir(), \"text.txt\");\nfs.writeFileSync(file, \"caf\\u00e9\\n\", \"utf8\");\nconsole.log(fs.readFileSync(file, \"utf8\").trim());",
+    "description": "The encoding argument tells Node to decode the bytes as UTF-8 text."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.charset.StandardCharsets;\nimport java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path file = Files.createTempFile(\"text\", \".txt\");\n        Files.writeString(file, \"café\\n\", StandardCharsets.UTF_8);\n        System.out.print(Files.readString(file, StandardCharsets.UTF_8));\n    }\n}",
+    "description": "Files.writeString uses UTF-8 unless another charset is given."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$file = sys_get_temp_dir() . \"/text.txt\";\nfile_put_contents($file, \"café\\n\");\necho trim(file_get_contents($file));",
+    "description": "PHP treats file contents as bytes, so UTF-8 text is written and read unchanged."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\nusing System.Text;\n\nvar file = Path.Combine(Path.GetTempPath(), \"text.txt\");\nFile.WriteAllText(file, \"café\\n\", Encoding.UTF8);\nConsole.Write(File.ReadAllText(file, Encoding.UTF8));",
+    "description": "File.WriteAllText defaults to UTF-8 without a byte-order mark."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <fstream>\n#include <iostream>\n\nint main() {\n    auto file = std::filesystem::temp_directory_path() / \"text.txt\";\n    std::ofstream(file) << \"caf\\xC3\\xA9\\n\";\n    std::cout << std::ifstream(file).rdbuf();\n}",
+    "description": "std::ofstream writes the bytes of a UTF-8 string literal unchanged."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final file = File('${Directory.systemTemp.path}/text.txt')..writeAsStringSync('café\\n');\n  print(file.readAsStringSync().trim());\n}",
+    "description": "writeAsStringSync defaults to UTF-8."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tfile := filepath.Join(os.TempDir(), \"text.txt\")\n\tos.WriteFile(file, []byte(\"café\\n\"), 0o644)\n\tdata, _ := os.ReadFile(file)\n\tfmt.Print(string(data))\n}",
+    "description": "Go strings are UTF-8, so text is written as-is."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "file=$(mktemp)\necho \"café\" > \"$file\"\ncat \"$file\"",
+    "description": "The shell writes bytes unchanged, so the terminal and locale decide how they display."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.io.File\n\nfun main() {\n    val file = File.createTempFile(\"text\", \".txt\")\n    file.writeText(\"café\\n\", Charsets.UTF_8)\n    print(file.readText(Charsets.UTF_8))\n}",
+    "description": "writeText and readText use UTF-8 by default."
+  }
+}

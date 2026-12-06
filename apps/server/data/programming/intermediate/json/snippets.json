@@ -1,0 +1,57 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT json_extract('{\"name\":\"Ada\",\"langs\":[\"go\",\"js\"]}', '$.langs[0]');",
+    "description": "Many SQL databases provide JSON functions for extracting values from JSON text."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "const text = JSON.stringify({ name: \"Ada\", langs: [\"go\", \"js\"], active: true });\nconsole.log(text, JSON.parse(text).langs[0]);",
+    "description": "JSON.stringify turns a value into JSON text and JSON.parse reverses it."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json\n\ntext = json.dumps({\"name\": \"Ada\", \"langs\": [\"go\", \"js\"], \"active\": True})\nprint(text, json.loads(text)[\"langs\"][0])",
+    "description": "The json module maps dicts and lists to JSON objects and arrays."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface User { name: string; langs: string[]; active: boolean }\nconst text = JSON.stringify({ name: \"Ada\", langs: [\"go\", \"js\"], active: true });\nconst user: User = JSON.parse(text);\nconsole.log(text, user.langs[0]);",
+    "description": "The parsed value is typed explicitly because JSON.parse returns any."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const text = JSON.stringify({ name: \"Ada\", langs: [\"go\", \"js\"], active: true });\nconsole.log(text, JSON.parse(text).langs[0]);",
+    "description": "JSON is a global object in Node."
+  },
+  "java": {
+    "language": "java",
+    "code": "import com.fasterxml.jackson.databind.ObjectMapper;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        var m = new ObjectMapper();\n        String text = m.writeValueAsString(Map.of(\"name\", \"Ada\"));\n        System.out.println(text + \" \" + m.readTree(text).get(\"name\").asText());\n    }\n}",
+    "description": "The JDK has no JSON parser, so libraries such as Jackson map JSON to objects."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$text = json_encode([\"name\" => \"Ada\", \"langs\" => [\"go\", \"js\"], \"active\" => true]);\necho $text, \" \", json_decode($text, true)[\"langs\"][0];",
+    "description": "json_encode and json_decode convert between arrays and JSON text."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Text.Json;\n\nvar text = JsonSerializer.Serialize(new { name = \"Ada\", active = true });\nConsole.WriteLine($\"{text} {JsonDocument.Parse(text).RootElement.GetProperty(\"name\")}\");",
+    "description": "System.Text.Json serialises objects to JSON text."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\n\nvoid main() {\n  final text = jsonEncode({'name': 'Ada', 'langs': ['go', 'js']});\n  print('$text ${jsonDecode(text)['langs'][0]}');\n}",
+    "description": "jsonEncode and jsonDecode in dart:convert convert between maps and text."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n)\n\ntype User struct {\n\tName  string   `json:\"name\"`\n\tLangs []string `json:\"langs\"`\n}\n\nfunc main() {\n\tb, _ := json.Marshal(User{\"Ada\", []string{\"go\", \"js\"}})\n\tvar u User\n\tjson.Unmarshal(b, &u)\n\tfmt.Println(string(b), u.Langs[0])\n}",
+    "description": "Struct tags name the JSON keys for encoding/json."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.serialization.*\nimport kotlinx.serialization.json.*\n\n@Serializable data class User(val name: String, val langs: List<String>)\n\nfun main() {\n    val text = Json.encodeToString(User(\"Ada\", listOf(\"go\", \"js\")))\n    println(\"$text ${Json.decodeFromString<User>(text).langs[0]}\")\n}",
+    "description": "kotlinx.serialization encodes and decodes @Serializable classes."
+  }
+}

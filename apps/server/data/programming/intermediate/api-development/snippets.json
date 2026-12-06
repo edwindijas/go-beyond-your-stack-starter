@@ -1,0 +1,42 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import json\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.parse import parse_qs, urlparse\n\nclass H(BaseHTTPRequestHandler):\n    def do_GET(self):\n        u = urlparse(self.path)\n        try: body, code = {\"result\": int(parse_qs(u.query)[\"n\"][0]) * 2}, 200\n        except (KeyError, ValueError): body, code = {\"error\": \"bad request\"}, 400\n        self.send_response(code); self.send_header(\"Content-Type\", \"application/json\"); self.end_headers()\n        self.wfile.write(json.dumps(body).encode())\n\nHTTPServer((\"127.0.0.1\", 8080), H).serve_forever()",
+    "description": "http.server serves a JSON endpoint and rejects bad input with 400."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nhttp.createServer((req, res) => {\n  const url = new URL(req.url, \"http://localhost\");\n  const n = Number(url.searchParams.get(\"n\"));\n  res.setHeader(\"Content-Type\", \"application/json\");\n  if (url.pathname !== \"/double\" || Number.isNaN(n)) { res.statusCode = 400; return res.end('{\"error\":\"bad request\"}'); }\n  res.end(JSON.stringify({ result: n * 2 }));\n}).listen(8080, \"127.0.0.1\");",
+    "description": "A server exposes a JSON endpoint and validates its input."
+  },
+  "java": {
+    "language": "java",
+    "code": "import com.sun.net.httpserver.HttpServer;\nimport java.net.InetSocketAddress;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        HttpServer s = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 8080), 0);\n        s.createContext(\"/double\", e -> {\n            byte[] b = \"{\\\"result\\\":4}\".getBytes();\n            e.getResponseHeaders().add(\"Content-Type\", \"application/json\");\n            e.sendResponseHeaders(200, b.length); e.getResponseBody().write(b); e.close();\n        });\n        s.start();\n    }\n}",
+    "description": "HttpServer handles requests on a port."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nheader(\"Content-Type: application/json\");\n$n = filter_input(INPUT_GET, \"n\", FILTER_VALIDATE_INT);\nif ($n === false || $n === null) { http_response_code(400); echo json_encode([\"error\" => \"bad request\"]); exit; }\necho json_encode([\"result\" => $n * 2]);",
+    "description": "A PHP script reads query parameters and returns JSON."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "var app = WebApplication.CreateBuilder().Build();\napp.MapGet(\"/double\", (int? n) => n is null ? Results.BadRequest(new { error = \"bad request\" }) : Results.Ok(new { result = n * 2 }));\napp.Run(\"http://127.0.0.1:8080\");",
+    "description": "A minimal API maps a route and validates the query parameter."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\nimport 'dart:io';\n\nFuture<void> main() async {\n  final srv = await HttpServer.bind(InternetAddress.loopbackIPv4, 8080);\n  await for (final r in srv) {\n    final n = int.tryParse(r.uri.queryParameters['n'] ?? '');\n    r.response.headers.contentType = ContentType.json;\n    if (n == null) r.response.statusCode = 400;\n    r.response.write(jsonEncode(n == null ? {'error': 'bad request'} : {'result': n * 2}));\n    await r.response.close();\n  }\n}",
+    "description": "HttpServer listens for requests and writes JSON responses."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n\t\"strconv\"\n)\n\nfunc main() {\n\thttp.HandleFunc(\"/double\", func(w http.ResponseWriter, r *http.Request) {\n\t\tn, err := strconv.Atoi(r.URL.Query().Get(\"n\"))\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tif err != nil {\n\t\t\tw.WriteHeader(http.StatusBadRequest)\n\t\t\tjson.NewEncoder(w).Encode(map[string]string{\"error\": \"bad request\"})\n\t\t\treturn\n\t\t}\n\t\tjson.NewEncoder(w).Encode(map[string]int{\"result\": n * 2})\n\t})\n\thttp.ListenAndServe(\"127.0.0.1:8080\", nil)\n}",
+    "description": "A handler decodes input and encodes a JSON result."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import com.sun.net.httpserver.HttpServer\nimport java.net.InetSocketAddress\n\nfun main() {\n    val s = HttpServer.create(InetSocketAddress(\"127.0.0.1\", 8080), 0)\n    s.createContext(\"/double\") { e -> val b = \"\"\"{\"result\":4}\"\"\".toByteArray(); e.sendResponseHeaders(200, b.size.toLong()); e.responseBody.write(b); e.close() }\n    s.start()\n}",
+    "description": "The JDK HttpServer hosts a handler written in Kotlin."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Account {\n  #balance = 0;\n  deposit(n) { if (n > 0) this.#balance += n; }\n  get balance() { return this.#balance; }\n}\nconst a = new Account();\na.deposit(50);\nconsole.log(a.balance);",
+    "description": "A #private field can only be reached from inside the class."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Account:\n    def __init__(self):\n        self._balance = 0\n    def deposit(self, n):\n        if n > 0:\n            self._balance += n\n    @property\n    def balance(self):\n        return self._balance\n\na = Account()\na.deposit(50)\nprint(a.balance)",
+    "description": "Python hides nothing by force; an underscore prefix signals internal state."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Account {\n  private balance = 0;\n  deposit(n: number): void { if (n > 0) this.balance += n; }\n  get total(): number { return this.balance; }\n}\nconst a = new Account();\na.deposit(50);\nconsole.log(a.total);",
+    "description": "The private modifier is checked at compile time; #private is enforced at run time."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Account {\n  #balance = 0;\n  deposit(n) { if (n > 0) this.#balance += n; }\n  get balance() { return this.#balance; }\n}\nconst a = new Account();\na.deposit(50);\nconsole.log(a.balance);",
+    "description": "Node uses JavaScript private fields; module scope also hides unexported values."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Account {\n        private int balance;\n        void deposit(int n) { if (n > 0) balance += n; }\n        int balance() { return balance; }\n    }\n    public static void main(String[] args) {\n        Account a = new Account();\n        a.deposit(50);\n        System.out.println(a.balance());\n    }\n}",
+    "description": "Private fields with a validating method guard the object's state."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Account {\n    private int $balance = 0;\n    public function deposit(int $n): void { if ($n > 0) $this->balance += $n; }\n    public function balance(): int { return $this->balance; }\n}\n$a = new Account();\n$a->deposit(50);\necho $a->balance();",
+    "description": "private properties are reachable only inside the class."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar a = new Account();\na.Deposit(50);\nConsole.WriteLine(a.Balance);\n\nclass Account\n{\n    public int Balance { get; private set; }\n    public void Deposit(int n) { if (n > 0) Balance += n; }\n}",
+    "description": "A private setter keeps changes inside the class."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nclass Account {\n    int balance = 0;\npublic:\n    void deposit(int n) { if (n > 0) balance += n; }\n    int get() const { return balance; }\n};\n\nint main() {\n    Account a;\n    a.deposit(50);\n    std::cout << a.get() << \"\\n\";\n}",
+    "description": "private members are accessible only to the class and its friends."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Account {\n  int _balance = 0;\n  void deposit(int n) { if (n > 0) _balance += n; }\n  int get balance => _balance;\n}\n\nvoid main() {\n  final a = Account()..deposit(50);\n  print(a.balance);\n}",
+    "description": "An underscore makes a member private to its library, not to its class."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Account struct{ balance int }\n\nfunc (a *Account) Deposit(n int) {\n\tif n > 0 {\n\t\ta.balance += n\n\t}\n}\nfunc (a *Account) Balance() int { return a.balance }\n\nfunc main() {\n\ta := &Account{}\n\ta.Deposit(50)\n\tfmt.Println(a.Balance())\n}",
+    "description": "Go encapsulates by package: lowercase names are unexported and hidden from other packages."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Account {\n    var balance = 0\n        private set\n    fun deposit(n: Int) { if (n > 0) balance += n }\n}\n\nfun main() {\n    val a = Account()\n    a.deposit(50)\n    println(a.balance)\n}",
+    "description": "A private setter exposes the value read-only."
+  }
+}

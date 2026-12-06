@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const names = [\"Ada\", \"Linus\"];\nconst ages = { Ada: 36, Linus: 28 };\nconsole.log(names, ages.Ada);",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both. Plain objects serve as lookup tables, while Map is the better choice for arbitrary keys."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const names: string[] = [\"Ada\", \"Linus\"];\nconst ages: Record<string, number> = { Ada: 36, Linus: 28 };\nconsole.log(names, ages.Ada);",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both."
+  },
+  "python": {
+    "language": "python",
+    "code": "names = [\"Ada\", \"Linus\"]\nages = {\"Ada\": 36, \"Linus\": 28}\nprint(names, ages[\"Ada\"])",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> names = List.of(\"Ada\", \"Linus\");\n        Map<String, Integer> ages = Map.of(\"Ada\", 36, \"Linus\", 28);\n        System.out.println(names + \" \" + ages.get(\"Ada\"));\n    }\n}",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both. List.of and Map.of create immutable collections."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar names = new List<string> { \"Ada\", \"Linus\" };\nvar ages = new Dictionary<string, int> { [\"Ada\"] = 36, [\"Linus\"] = 28 };\nConsole.WriteLine($\"{names.Count} {ages[\"Ada\"]}\");",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <unordered_map>\n#include <vector>\n\nint main() {\n    std::vector<std::string> names{\"Ada\", \"Linus\"};\n    std::unordered_map<std::string, int> ages{{\"Ada\", 36}, {\"Linus\", 28}};\n    std::cout << names.size() << ' ' << ages[\"Ada\"] << '\\n';\n    return 0;\n}",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnames := []string{\"Ada\", \"Linus\"}\n\tages := map[string]int{\"Ada\": 36, \"Linus\": 28}\n\tfmt.Println(names, ages[\"Ada\"])\n}",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val names = listOf(\"Ada\", \"Linus\")\n    val ages = mapOf(\"Ada\" to 36, \"Linus\" to 28)\n    println(\"$names ${ages[\"Ada\"]}\")\n}",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var names = ['Ada', 'Linus'];\n  var ages = {'Ada': 36, 'Linus': 28};\n  print('$names ${ages['Ada']}');\n}",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$names = [\"Ada\", \"Linus\"];\n$ages = [\"Ada\" => 36, \"Linus\" => 28];\necho count($names), ' ', $ages[\"Ada\"], \"\\n\";",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both. One array type plays both roles: with integer keys it is a list and with string keys it is a map."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nnames=(Ada Linus)\ndeclare -A ages=([Ada]=36 [Linus]=28)\necho \"${#names[@]} ${ages[Ada]}\"",
+    "description": "Holds an ordered list of names in one structure and a name-to-age lookup in another, then reads from both. Associative arrays need Bash 4 or later, and the plain array is indexed by position."
+  }
+}

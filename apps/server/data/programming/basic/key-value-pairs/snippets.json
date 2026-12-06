@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const ages = new Map([[\"Ada\", 36], [\"Linus\", 28]]);\nconsole.log(ages.get(\"Ada\"));",
+    "description": "Stores ages under people's names and looks up the age for the key Ada."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const ages = new Map<string, number>([[\"Ada\", 36], [\"Linus\", 28]]);\nconsole.log(ages.get(\"Ada\"));",
+    "description": "Stores ages under people's names and looks up the age for the key Ada. Map keeps insertion order and accepts any key type, unlike a plain object."
+  },
+  "python": {
+    "language": "python",
+    "code": "ages = {\"Ada\": 36, \"Linus\": 28}\nprint(ages[\"Ada\"])",
+    "description": "Stores ages under people's names and looks up the age for the key Ada. Looking up a missing key raises KeyError, whereas get returns None."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> ages = Map.of(\"Ada\", 36, \"Linus\", 28);\n        System.out.println(ages.get(\"Ada\"));\n    }\n}",
+    "description": "Stores ages under people's names and looks up the age for the key Ada. Map.of is immutable and its iteration order is unspecified."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar ages = new Dictionary<string, int> { [\"Ada\"] = 36, [\"Linus\"] = 28 };\nConsole.WriteLine(ages[\"Ada\"]);",
+    "description": "Stores ages under people's names and looks up the age for the key Ada."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <unordered_map>\n\nint main() {\n    std::unordered_map<std::string, int> ages{{\"Ada\", 36}, {\"Linus\", 28}};\n    std::cout << ages[\"Ada\"] << '\\n';\n    return 0;\n}",
+    "description": "Stores ages under people's names and looks up the age for the key Ada. operator[] inserts a default value when the key is missing, so find is safer for lookups."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tages := map[string]int{\"Ada\": 36, \"Linus\": 28}\n\tfmt.Println(ages[\"Ada\"])\n}",
+    "description": "Stores ages under people's names and looks up the age for the key Ada. Looking up a missing key returns the zero value, so the two-value form value, ok := ages[key] tells them apart."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val ages = mapOf(\"Ada\" to 36, \"Linus\" to 28)\n    println(ages[\"Ada\"])\n}",
+    "description": "Stores ages under people's names and looks up the age for the key Ada."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var ages = {'Ada': 36, 'Linus': 28};\n  print(ages['Ada']);\n}",
+    "description": "Stores ages under people's names and looks up the age for the key Ada."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$ages = [\"Ada\" => 36, \"Linus\" => 28];\necho $ages[\"Ada\"], \"\\n\";",
+    "description": "Stores ages under people's names and looks up the age for the key Ada. PHP arrays are ordered maps, so a single type serves as list and dictionary."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ndeclare -A ages=([Ada]=36 [Linus]=28)\necho \"${ages[Ada]}\"",
+    "description": "Stores ages under people's names and looks up the age for the key Ada. Associative arrays need Bash 4 or later."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE ages (name TEXT PRIMARY KEY, age INTEGER);\nINSERT INTO ages VALUES ('Ada', 36), ('Linus', 28);\nSELECT age FROM ages WHERE name = 'Ada';",
+    "description": "Stores ages under people's names and looks up the age for the key Ada. A table with a primary key behaves like a persistent map from key to row."
+  }
+}

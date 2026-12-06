@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import os, platform\n\nprint(\"os:\", platform.system())\nprint(\"pid:\", os.getpid())          # the process the OS scheduled for this program\nprint(\"cpus:\", os.cpu_count())\nprint(\"cwd:\", os.getcwd())",
+    "description": "The program asks the operating system for its process id, CPU count and working directory."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const os = require(\"node:os\");\n\nconsole.log(\"os:\", os.platform());\nconsole.log(\"pid:\", process.pid);       // the process the OS scheduled for this program\nconsole.log(\"cpus:\", os.cpus().length);\nconsole.log(\"cwd:\", process.cwd());",
+    "description": "The program asks the operating system for its process id, CPU count and working directory."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"os: \" + System.getProperty(\"os.name\"));\n        System.out.println(\"pid: \" + ProcessHandle.current().pid());   // the process the OS scheduled\n        System.out.println(\"cpus: \" + Runtime.getRuntime().availableProcessors());\n        System.out.println(\"cwd: \" + System.getProperty(\"user.dir\"));\n    }\n}",
+    "description": "The program asks the operating system for its process id, CPU count and working directory."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"runtime\"\n)\n\nfunc main() {\n\tfmt.Println(\"os:\", runtime.GOOS)\n\tfmt.Println(\"pid:\", os.Getpid()) // the process the OS scheduled for this program\n\tfmt.Println(\"cpus:\", runtime.NumCPU())\n\twd, _ := os.Getwd()\n\tfmt.Println(\"cwd:\", wd)\n}",
+    "description": "The program asks the operating system for its process id, CPU count and working directory."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho \"os: $(uname -s)\"\necho \"pid: $$\"          # the process the OS scheduled for this shell\necho \"cwd: $PWD\"",
+    "description": "The shell reports the operating system, its own process id and its working directory."
+  }
+}

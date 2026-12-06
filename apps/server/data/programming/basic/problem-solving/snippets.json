@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "for (let i = 1; i <= 5; i++) {\n  console.log(i % 3 === 0 ? \"Fizz\" : i);\n}",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "for (let i = 1; i <= 5; i++) {\n  console.log(i % 3 === 0 ? \"Fizz\" : i);\n}",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3."
+  },
+  "python": {
+    "language": "python",
+    "code": "for i in range(1, 6):\n    print(\"Fizz\" if i % 3 == 0 else i)",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            System.out.println(i % 3 == 0 ? \"Fizz\" : String.valueOf(i));\n        }\n    }\n}",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3. Both branches of the conditional must be strings, so the number is converted with String.valueOf."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nfor (int i = 1; i <= 5; i++)\n{\n    Console.WriteLine(i % 3 == 0 ? \"Fizz\" : i.ToString());\n}",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3. Both branches of the conditional must be strings, so the number is converted with ToString."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        std::cout << (i % 3 == 0 ? \"Fizz\" : std::to_string(i)) << '\\n';\n    }\n    return 0;\n}",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3. std::to_string turns the number into text so both branches of the conditional have one type."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 1; i <= 5; i++ {\n\t\tif i%3 == 0 {\n\t\t\tfmt.Println(\"Fizz\")\n\t\t} else {\n\t\t\tfmt.Println(i)\n\t\t}\n\t}\n}",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    for (i in 1..5) {\n        println(if (i % 3 == 0) \"Fizz\" else i)\n    }\n}",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  for (var i = 1; i <= 5; i++) {\n    print(i % 3 == 0 ? 'Fizz' : i);\n  }\n}",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfor ($i = 1; $i <= 5; $i++) {\n    echo $i % 3 === 0 ? \"Fizz\" : $i, \"\\n\";\n}",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nfor i in 1 2 3 4 5; do\n  if (( i % 3 == 0 )); then\n    echo \"Fizz\"\n  else\n    echo \"$i\"\n  fi\ndone",
+    "description": "Solves a small puzzle by combining a loop and a condition: count from 1 to 5 and print Fizz in place of every multiple of 3."
+  }
+}

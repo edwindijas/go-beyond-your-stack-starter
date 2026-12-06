@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "// Repeated: the same tax rule is written in two places and can drift apart.\nconst invoiceTotalDup = (net) => net + net * 0.2;\nconst quoteTotalDup = (net) => net + net * 0.2;\n\n// DRY: one authoritative definition.\nconst TAX_RATE = 0.2;\nconst withTax = (net) => net * (1 + TAX_RATE);\n\nconsole.log(withTax(100)); // 120",
+    "description": "The tax rule lives in one function, so a rate change is made once."
+  },
+  "python": {
+    "language": "python",
+    "code": "# Repeated: the same tax rule is written in two places and can drift apart.\ndef invoice_total_dup(net): return net + net * 0.2\ndef quote_total_dup(net):   return net + net * 0.2\n\n# DRY: one authoritative definition.\nTAX_RATE = 0.2\ndef with_tax(net): return net * (1 + TAX_RATE)\n\nprint(with_tax(100))  # 120.0",
+    "description": "The tax rule lives in one function, so a rate change is made once."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static final double TAX_RATE = 0.2;\n\n    // One authoritative definition used by invoices, quotes and any other caller.\n    static double withTax(double net) { return net * (1 + TAX_RATE); }\n\n    public static void main(String[] args) {\n        System.out.println(withTax(100)); // 120.0\n    }\n}",
+    "description": "The tax rule lives in one method, so a rate change is made once."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nconst taxRate = 0.2\n\n// One authoritative definition used by invoices, quotes and any other caller.\nfunc withTax(net float64) float64 { return net * (1 + taxRate) }\n\nfunc main() { fmt.Println(withTax(100)) } // 120",
+    "description": "The tax rule lives in one function, so a rate change is made once."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nbackup() {                       # one definition instead of copying the tar command per directory\n  tar -czf \"$1.tar.gz\" \"$1\"\n}\n\nfor dir in docs src config; do\n  backup \"$dir\"\ndone",
+    "description": "A function holds the repeated logic once and a loop reuses it."
+  }
+}

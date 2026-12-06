@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());",
+    "description": "A function returned from makeCounter keeps access to its private count variable."
+  },
+  "python": {
+    "language": "python",
+    "code": "def make_counter():\n    count = 0\n    def next_value():\n        nonlocal count\n        count += 1\n        return count\n    return next_value\n\nnext_value = make_counter()\nprint(next_value(), next_value())",
+    "description": "An inner function reads the enclosing count, and nonlocal lets it rebind the variable."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function makeCounter(): () => number {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());",
+    "description": "The same closure with an explicit return type; the captured variable is typed by inference."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next(), next());",
+    "description": "Node code relies on closures heavily, for example when a callback captures local state."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.atomic.AtomicInteger;\nimport java.util.function.IntSupplier;\n\npublic class Main {\n    static IntSupplier makeCounter() {\n        AtomicInteger count = new AtomicInteger();\n        return count::incrementAndGet;\n    }\n    public static void main(String[] args) {\n        IntSupplier next = makeCounter();\n        System.out.println(next.getAsInt() + \" \" + next.getAsInt());\n    }\n}",
+    "description": "A lambda can only capture effectively final locals, so the mutable state lives in an AtomicInteger."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction makeCounter(): Closure {\n    $count = 0;\n    return function () use (&$count) {\n        return ++$count;\n    };\n}\n$next = makeCounter();\necho $next(), $next();",
+    "description": "PHP closures must capture outer variables explicitly with use, and by reference to modify them."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nFunc<int> MakeCounter()\n{\n    int count = 0;\n    return () => ++count;\n}\nvar next = MakeCounter();\nConsole.WriteLine($\"{next()} {next()}\");",
+    "description": "The lambda captures the local variable itself, so later calls see the updated value."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <functional>\n#include <iostream>\n\nstd::function<int()> makeCounter() {\n    int count = 0;\n    return [count]() mutable { return ++count; };\n}\nint main() {\n    auto next = makeCounter();\n    std::cout << next() << \" \" << next() << \"\\n\";\n}",
+    "description": "A lambda captures by value or reference; mutable allows changing the copied count."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int Function() makeCounter() {\n  var count = 0;\n  return () => ++count;\n}\n\nvoid main() {\n  final next = makeCounter();\n  print('${next()} ${next()}');\n}",
+    "description": "Dart functions are first-class and capture the surrounding variables lexically."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc makeCounter() func() int {\n\tcount := 0\n\treturn func() int {\n\t\tcount++\n\t\treturn count\n\t}\n}\n\nfunc main() {\n\tnext := makeCounter()\n\tfmt.Println(next(), next())\n}",
+    "description": "A function literal captures count by reference, so each call updates the shared variable."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun makeCounter(): () -> Int {\n    var count = 0\n    return { ++count }\n}\n\nfun main() {\n    val next = makeCounter()\n    println(\"${next()} ${next()}\")\n}",
+    "description": "Kotlin lambdas capture and may modify local vars directly."
+  }
+}

@@ -91,7 +91,7 @@ func TestPropNamingMutationsReported(t *testing.T) {
 			c.ID += "x"
 		}
 
-		issues := Validate(entries)
+		issues := ValidateEntries(entries)
 		if !propNamingHasIssueFor(issues, entries[i].Path) {
 			t.Fatalf("mutation %d on %s: no issue names the file; issues: %v", kind, entries[i].Path, issues)
 		}

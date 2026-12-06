@@ -1,0 +1,5732 @@
+{
+  "bash": {
+    "cpp": [
+      {
+        "source": "bash.arrays",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "bash.arrays",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.38,
+          "behaviour": 0.47,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.58,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "bash.arrays",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.52,
+          "behaviour": 0.59,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.68,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "bash.arrays",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.4,
+          "behaviour": 0.49,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "bash.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "bash.arrays",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.52,
+          "behaviour": 0.59,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.68,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "bash.arrays",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "bash.arrays",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.38,
+          "behaviour": 0.47,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.58,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "bash.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "bash.arrays",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.52,
+          "behaviour": 0.59,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.68,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "bash.arrays",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.4,
+          "behaviour": 0.49,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "bash.arrays",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.64,
+          "behaviour": 0.69,
+          "memory": 0.82,
+          "type_system": 0.79,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "bash.arrays",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.52,
+          "behaviour": 0.59,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.68,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "bash.arrays",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.4,
+          "behaviour": 0.49,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "bash.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "bash.arrays",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.71,
+          "behaviour": 0.76,
+          "memory": 0.82,
+          "type_system": 0.79,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "python": [
+      {
+        "source": "bash.arrays",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.71,
+          "behaviour": 0.76,
+          "memory": 0.82,
+          "type_system": 0.79,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "sql": [
+      {
+        "source": "bash.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "bash.arrays",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.6,
+          "behaviour": 0.66,
+          "memory": 0.82,
+          "type_system": 0.7,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.72,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "cpp": {
+    "bash": [
+      {
+        "source": "cpp.arrays",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.38,
+          "behaviour": 0.47,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.58,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "cpp.arrays",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.arrays",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "cpp.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "cpp.arrays",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "go": [
+      {
+        "source": "cpp.arrays",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.81,
+          "behaviour": 0.84,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.arrays",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.68,
+          "behaviour": 0.74,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.68,
+          "behaviour": 0.74,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "cpp.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "cpp.arrays",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.arrays",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "cpp.arrays",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.6,
+          "behaviour": 0.65,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.47,
+          "behaviour": 0.55,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "cpp.arrays",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.arrays",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "cpp.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "cpp.arrays",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.6,
+          "behaviour": 0.65,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.47,
+          "behaviour": 0.55,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "cpp.arrays",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.55,
+          "behaviour": 0.61,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.7,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.42,
+          "behaviour": 0.51,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.61,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "cpp.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "cpp.arrays",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.71,
+          "behaviour": 0.74,
+          "memory": 0.78,
+          "type_system": 0.88,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "cpp.vector",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.64,
+          "memory": 0.78,
+          "type_system": 0.88,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.72,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "csharp": {
+    "bash": [
+      {
+        "source": "csharp.arrays",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.52,
+          "behaviour": 0.59,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.68,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "csharp.list",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.4,
+          "behaviour": 0.49,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "csharp.arrays",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.arrays",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.list",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "csharp.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "csharp.arrays",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.89,
+          "behaviour": 0.91,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "csharp.list",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "go": [
+      {
+        "source": "csharp.arrays",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.82,
+          "behaviour": 0.84,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.arrays",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.list",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "csharp.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "csharp.arrays",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.91,
+          "behaviour": 0.92,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "csharp.arrays",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.73,
+          "syntax": 0.78,
+          "semantics": 0.79,
+          "behaviour": 0.82,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.list",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.73,
+          "syntax": 0.78,
+          "semantics": 0.79,
+          "behaviour": 0.82,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "csharp.arrays",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.list",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.56,
+          "behaviour": 0.62,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "csharp.arrays",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.89,
+          "behaviour": 0.91,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "csharp.arrays",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.list",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "csharp.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "csharp.arrays",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.list",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.55,
+          "behaviour": 0.61,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "python": [
+      {
+        "source": "csharp.arrays",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.62,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.list",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "csharp.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "csharp.arrays",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.79,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "csharp.list",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.78,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "css": {
+    "bash": [
+      {
+        "source": null,
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "dart": {
+    "bash": [
+      {
+        "source": "dart.lists",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.52,
+          "behaviour": 0.59,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.68,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "dart.lists",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "dart.lists",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "dart.lists",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.89,
+          "behaviour": 0.91,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "dart.lists",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "dart.lists",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": "dart.lists",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.82,
+          "behaviour": 0.84,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "dart.lists",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "dart.lists",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "dart.lists",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.89,
+          "behaviour": 0.91,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "dart.lists",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "dart.lists",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "dart.lists",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.78,
+          "semantics": 0.89,
+          "behaviour": 0.9,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "dart.lists",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.68,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "dart.lists",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "dart.lists",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "python": [
+      {
+        "source": "dart.lists",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.62,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "sql": [
+      {
+        "source": "dart.lists",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "dart.lists",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.81,
+          "behaviour": 0.83,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.88,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "go": {
+    "bash": [
+      {
+        "source": "go.arrays",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.slices",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.38,
+          "behaviour": 0.47,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.58,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "go.arrays",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.81,
+          "behaviour": 0.84,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.arrays",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.68,
+          "behaviour": 0.74,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.slices",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.68,
+          "behaviour": 0.74,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "go.arrays",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.82,
+          "behaviour": 0.84,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.arrays",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.slices",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "go.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "go.arrays",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.82,
+          "behaviour": 0.84,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.slices",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "go.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "go.arrays",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.82,
+          "behaviour": 0.84,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.arrays",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.slices",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "go.arrays",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.64,
+          "behaviour": 0.68,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.slices",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.52,
+          "behaviour": 0.58,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.69,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "go.arrays",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.82,
+          "behaviour": 0.84,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.arrays",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.slices",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "go.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "go.arrays",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.64,
+          "behaviour": 0.68,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.slices",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.52,
+          "behaviour": 0.58,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.69,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "go.arrays",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.6,
+          "behaviour": 0.65,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.slices",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.48,
+          "behaviour": 0.55,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "go.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "go.arrays",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.75,
+          "behaviour": 0.77,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "go.slices",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.63,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "html": {
+    "bash": [
+      {
+        "source": null,
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "java": {
+    "bash": [
+      {
+        "source": "java.arrays",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.52,
+          "behaviour": 0.59,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.68,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "java.list",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.4,
+          "behaviour": 0.49,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "java.arrays",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.arrays",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.list",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "java.arrays",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.91,
+          "behaviour": 0.92,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "java.arrays",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.73,
+          "syntax": 0.78,
+          "semantics": 0.79,
+          "behaviour": 0.82,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.list",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.73,
+          "syntax": 0.78,
+          "semantics": 0.79,
+          "behaviour": 0.82,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "java.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "java.arrays",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.89,
+          "behaviour": 0.91,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "java.list",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "go": [
+      {
+        "source": "java.arrays",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.82,
+          "behaviour": 0.84,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.arrays",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.list",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "java.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "java.arrays",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.list",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.56,
+          "behaviour": 0.62,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "java.arrays",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.76,
+          "semantics": 0.88,
+          "behaviour": 0.9,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "java.arrays",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.66,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.list",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.66,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "java.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "java.arrays",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.list",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.55,
+          "behaviour": 0.61,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "python": [
+      {
+        "source": "java.arrays",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.62,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.list",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "java.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "java.arrays",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.79,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "java.list",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.78,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "javascript": {
+    "bash": [
+      {
+        "source": "javascript.arrays",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.64,
+          "behaviour": 0.69,
+          "memory": 0.82,
+          "type_system": 0.79,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "javascript.arrays",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.6,
+          "behaviour": 0.65,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "javascript.arrays",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.47,
+          "behaviour": 0.55,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "javascript.arrays",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "javascript.arrays",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.56,
+          "behaviour": 0.62,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "javascript.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "javascript.arrays",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "go": [
+      {
+        "source": "javascript.arrays",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.64,
+          "behaviour": 0.68,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "javascript.arrays",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.52,
+          "behaviour": 0.58,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.69,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "javascript.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "javascript.arrays",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "javascript.arrays",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.56,
+          "behaviour": 0.62,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "javascript.arrays",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "javascript.arrays",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.56,
+          "behaviour": 0.62,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "javascript.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "javascript.arrays",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.84,
+          "behaviour": 0.85,
+          "memory": 0.97,
+          "type_system": 0.95,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.89,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "python": [
+      {
+        "source": "javascript.arrays",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.6,
+          "semantics": 0.81,
+          "behaviour": 0.83,
+          "memory": 0.97,
+          "type_system": 0.95,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "sql": [
+      {
+        "source": "javascript.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "javascript.arrays",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.92,
+          "semantics": 0.87,
+          "behaviour": 0.89,
+          "memory": 0.97,
+          "type_system": 0.82,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ]
+  },
+  "kotlin": {
+    "bash": [
+      {
+        "source": "kotlin.arrays",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.52,
+          "behaviour": 0.59,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.68,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.3,
+          "semantics": 0.4,
+          "behaviour": 0.49,
+          "memory": 0.82,
+          "type_system": 0.58,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "kotlin.arrays",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.arrays",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.67,
+          "behaviour": 0.72,
+          "memory": 0.78,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "kotlin.arrays",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.89,
+          "behaviour": 0.91,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "kotlin.arrays",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.7,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "kotlin.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "kotlin.arrays",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.78,
+          "semantics": 0.89,
+          "behaviour": 0.9,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.68,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "go": [
+      {
+        "source": "kotlin.arrays",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.82,
+          "behaviour": 0.84,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.arrays",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "kotlin.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "kotlin.arrays",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.76,
+          "semantics": 0.88,
+          "behaviour": 0.9,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      },
+      {
+        "source": "kotlin.arrays",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.66,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.66,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.97,
+          "type_system": 0.94,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "kotlin.arrays",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.56,
+          "behaviour": 0.62,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "kotlin.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "kotlin.arrays",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.55,
+          "behaviour": 0.61,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "python": [
+      {
+        "source": "kotlin.arrays",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.62,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "kotlin.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "kotlin.arrays",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.76,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "kotlin.lists",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.66,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.78,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "nodejs": {
+    "bash": [
+      {
+        "source": null,
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "php": {
+    "bash": [
+      {
+        "source": "php.arrays",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.71,
+          "behaviour": 0.76,
+          "memory": 0.82,
+          "type_system": 0.79,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "php.arrays",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.6,
+          "behaviour": 0.65,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "php.arrays",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.47,
+          "behaviour": 0.55,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "php.arrays",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "php.arrays",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.55,
+          "behaviour": 0.61,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "php.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "php.arrays",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "go": [
+      {
+        "source": "php.arrays",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.64,
+          "behaviour": 0.68,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.77,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "php.arrays",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.52,
+          "behaviour": 0.58,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.69,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "php.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "php.arrays",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "php.arrays",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.55,
+          "behaviour": 0.61,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "php.arrays",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.84,
+          "behaviour": 0.85,
+          "memory": 0.97,
+          "type_system": 0.95,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.89,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "php.arrays",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "php.arrays",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.55,
+          "behaviour": 0.61,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "php.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": "php.arrays",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.83,
+          "behaviour": 0.86,
+          "memory": 0.97,
+          "type_system": 0.95,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "sql": [
+      {
+        "source": "php.arrays",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "php.arrays",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.78,
+          "behaviour": 0.8,
+          "memory": 0.97,
+          "type_system": 0.82,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "python": {
+    "bash": [
+      {
+        "source": "python.lists",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.71,
+          "behaviour": 0.76,
+          "memory": 0.82,
+          "type_system": 0.79,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "python.lists",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.55,
+          "behaviour": 0.61,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.7,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "python.lists",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.42,
+          "behaviour": 0.51,
+          "memory": 0.78,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.61,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "python.lists",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.62,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "python.lists",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "python.lists",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "python.lists",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.62,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "go": [
+      {
+        "source": "python.lists",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.6,
+          "behaviour": 0.65,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "python.lists",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.48,
+          "behaviour": 0.55,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "python.lists",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "python.lists",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.62,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "python.lists",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "python.lists",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.6,
+          "semantics": 0.81,
+          "behaviour": 0.83,
+          "memory": 0.97,
+          "type_system": 0.95,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "python.lists",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.62,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "python.lists",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.71,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.57,
+          "memory": 0.97,
+          "type_system": 0.64,
+          "runtime": 0.84
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "python.lists",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "python.lists",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.52,
+          "semantics": 0.83,
+          "behaviour": 0.86,
+          "memory": 0.97,
+          "type_system": 0.95,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "sql": [
+      {
+        "source": "python.lists",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "python.lists",
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.56,
+          "semantics": 0.74,
+          "behaviour": 0.77,
+          "memory": 0.97,
+          "type_system": 0.82,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "sql": {
+    "bash": [
+      {
+        "source": null,
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": null,
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.15,
+          "syntax": 0.1,
+          "semantics": 0.11,
+          "behaviour": 0.11,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.11,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": "typescript.arrays-tuples",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "typescript": {
+    "bash": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "bash.arrays",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.4,
+          "semantics": 0.6,
+          "behaviour": 0.66,
+          "memory": 0.82,
+          "type_system": 0.7,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.72,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "cpp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.71,
+          "behaviour": 0.74,
+          "memory": 0.78,
+          "type_system": 0.88,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.8,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "cpp.vector",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.64,
+          "memory": 0.78,
+          "type_system": 0.88,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.72,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "csharp.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.79,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "csharp.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.78,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "dart.lists",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.8,
+          "semantics": 0.81,
+          "behaviour": 0.83,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.88,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "go": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "go.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.68,
+          "semantics": 0.75,
+          "behaviour": 0.77,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "go.slices",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.58,
+          "semantics": 0.63,
+          "behaviour": 0.67,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.8
+        },
+        "overall_similarity": 0.75,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "java.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.79,
+          "behaviour": 0.81,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "java.list",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.62,
+          "semantics": 0.67,
+          "behaviour": 0.71,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.78,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "javascript.arrays",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.92,
+          "semantics": 0.87,
+          "behaviour": 0.89,
+          "memory": 0.97,
+          "type_system": 0.82,
+          "runtime": 0.96
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "kotlin.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.76,
+          "semantics": 0.8,
+          "behaviour": 0.82,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.87,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "kotlin.lists",
+        "scores": {
+          "purpose": 0.72,
+          "syntax": 0.66,
+          "semantics": 0.68,
+          "behaviour": 0.72,
+          "memory": 0.97,
+          "type_system": 0.88,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.78,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "php.arrays",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.72,
+          "semantics": 0.78,
+          "behaviour": 0.8,
+          "memory": 0.97,
+          "type_system": 0.82,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "python": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": "python.lists",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.56,
+          "semantics": 0.74,
+          "behaviour": 0.77,
+          "memory": 0.97,
+          "type_system": 0.82,
+          "runtime": 0.88
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "sql": [
+      {
+        "source": "typescript.arrays-tuples",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  }
+}

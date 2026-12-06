@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import ipaddress\n\nALLOWED = [ipaddress.ip_network(\"10.0.0.0/8\"), ipaddress.ip_network(\"192.168.1.0/24\")]\n\ndef allowed(addr):\n    ip = ipaddress.ip_address(addr)\n    return any(ip in net for net in ALLOWED)\n\nprint(allowed(\"10.2.3.4\"))      # True\nprint(allowed(\"203.0.113.9\"))   # False: default deny",
+    "description": "An allow-list of networks with default deny is the core of a firewall rule check."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const net = require(\"node:net\");\n\nconst allowList = new net.BlockList();\nallowList.addSubnet(\"10.0.0.0\", 8);\nallowList.addSubnet(\"192.168.1.0\", 24);\n\nconsole.log(allowList.check(\"10.2.3.4\"));      // true\nconsole.log(allowList.check(\"203.0.113.9\"));   // false: default deny",
+    "description": "A BlockList used as an allow-list of subnets with default deny is the core of a firewall rule check."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    static final List<String> ALLOWED_PREFIXES = List.of(\"10.\", \"192.168.1.\");\n\n    static boolean allowed(String addr) {\n        return ALLOWED_PREFIXES.stream().anyMatch(addr::startsWith);   // default deny\n    }\n\n    public static void main(String[] args) {\n        System.out.println(allowed(\"10.2.3.4\"));\n        System.out.println(allowed(\"203.0.113.9\"));\n    }\n}",
+    "description": "An allow-list with default deny is the core of a firewall rule check. Prefix matching is a simplification of real CIDR matching."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/netip\"\n)\n\nvar allowed = []netip.Prefix{netip.MustParsePrefix(\"10.0.0.0/8\"), netip.MustParsePrefix(\"192.168.1.0/24\")}\n\nfunc isAllowed(addr string) bool {\n\tip := netip.MustParseAddr(addr)\n\tfor _, p := range allowed {\n\t\tif p.Contains(ip) {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false // default deny\n}\n\nfunc main() {\n\tfmt.Println(isAllowed(\"10.2.3.4\"))\n\tfmt.Println(isAllowed(\"203.0.113.9\"))\n}",
+    "description": "An allow-list of networks with default deny is the core of a firewall rule check."
+  }
+}

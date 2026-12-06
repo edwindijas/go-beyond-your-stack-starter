@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import os\n\ns = os.stat(__file__)\nprint(s.st_size, os.path.isfile(__file__), s.st_mtime)",
+    "description": "os.stat exposes size and timestamps."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\");\nconst s = fs.statSync(__filename);\nconsole.log(s.size, s.isFile(), s.mtime.toISOString());",
+    "description": "fs.statSync returns the size, type and modification time."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.*;\nimport java.nio.file.attribute.BasicFileAttributes;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path p = Files.createTempFile(\"meta\", \".txt\");\n        Files.writeString(p, \"hello\");\n        BasicFileAttributes a = Files.readAttributes(p, BasicFileAttributes.class);\n        System.out.println(a.size() + \" \" + a.isRegularFile() + \" \" + a.lastModifiedTime());\n    }\n}",
+    "description": "Files.readAttributes reads size and times in one call."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\necho filesize(__FILE__), \" \", is_file(__FILE__) ? \"file\" : \"other\", \" \", date(\"c\", filemtime(__FILE__));",
+    "description": "filesize, filemtime and is_file read the metadata."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar p = Path.GetTempFileName();\nFile.WriteAllText(p, \"hello\");\nvar info = new FileInfo(p);\nConsole.WriteLine($\"{info.Length} {info.LastWriteTimeUtc:o}\");",
+    "description": "FileInfo exposes length and timestamps."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <fstream>\n#include <iostream>\nnamespace fs = std::filesystem;\n\nint main() {\n    auto p = fs::temp_directory_path() / \"meta.txt\";\n    std::ofstream(p) << \"hello\";\n    std::cout << fs::file_size(p) << \" \" << fs::is_regular_file(p) << \"\\n\";\n}",
+    "description": "std::filesystem reports size and last write time."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final f = File('${Directory.systemTemp.path}/meta.txt')..writeAsStringSync('hello');\n  final s = f.statSync();\n  print('${s.size} ${s.type} ${s.modified}');\n}",
+    "description": "File.statSync returns size, type and modified time."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tp := filepath.Join(os.TempDir(), \"meta.txt\")\n\tos.WriteFile(p, []byte(\"hello\"), 0o644)\n\tinfo, _ := os.Stat(p)\n\tfmt.Println(info.Size(), info.Mode().IsRegular(), info.ModTime())\n}",
+    "description": "os.Stat returns a FileInfo with size, mode and modification time."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "file=$(mktemp)\necho hello > \"$file\"\nstat -c '%s %y' \"$file\" 2>/dev/null || stat -f '%z %Sm' \"$file\"",
+    "description": "stat prints a file's size and modification time."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.io.File\n\nfun main() {\n    val f = File.createTempFile(\"meta\", \".txt\").apply { writeText(\"hello\") }\n    println(\"${f.length()} ${f.isFile} ${f.lastModified()}\")\n}",
+    "description": "File exposes length and lastModified."
+  }
+}

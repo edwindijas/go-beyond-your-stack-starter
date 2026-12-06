@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Counter {\n  static created = 0;\n  id;\n  constructor() { this.id = ++Counter.created; }\n}\nnew Counter();\nconsole.log(new Counter().id, Counter.created);",
+    "description": "A static field belongs to the class; an instance field belongs to each object."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Counter:\n    created = 0\n    def __init__(self):\n        Counter.created += 1\n        self.id = Counter.created\n\nCounter()\nprint(Counter().id, Counter.created)",
+    "description": "A class attribute is shared by all instances, while self attributes are per instance."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Counter {\n  static created = 0;\n  readonly id: number;\n  constructor() { this.id = ++Counter.created; }\n}\nnew Counter();\nconsole.log(new Counter().id, Counter.created);",
+    "description": "Static members are typed and accessed through the class name."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Counter {\n  static created = 0;\n  id;\n  constructor() { this.id = ++Counter.created; }\n}\nnew Counter();\nconsole.log(new Counter().id, Counter.created);",
+    "description": "Node uses JavaScript static members."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Counter {\n        static int created = 0;\n        final int id = ++created;\n    }\n    public static void main(String[] args) {\n        new Counter();\n        System.out.println(new Counter().id + \" \" + Counter.created);\n    }\n}",
+    "description": "A static field exists once per class, an instance field once per object."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Counter {\n    public static int $created = 0;\n    public int $id;\n    public function __construct() { $this->id = ++self::$created; }\n}\nnew Counter();\necho (new Counter())->id, Counter::$created;",
+    "description": "static properties are accessed with :: and instance ones with ->."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nnew Counter();\nConsole.WriteLine($\"{new Counter().Id} {Counter.Created}\");\n\nclass Counter\n{\n    public static int Created;\n    public int Id { get; } = ++Created;\n}",
+    "description": "static members are accessed through the type name."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nstruct Counter {\n    static inline int created = 0;\n    int id = ++created;\n};\n\nint main() {\n    Counter a, b;\n    std::cout << b.id << \" \" << Counter::created << \"\\n\";\n}",
+    "description": "A static data member is defined once and shared by all instances."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Counter {\n  static int created = 0;\n  final int id = ++created;\n}\n\nvoid main() {\n  Counter();\n  print('${Counter().id} ${Counter.created}');\n}",
+    "description": "static members belong to the class, not to instances."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nvar created int\n\ntype Counter struct{ ID int }\n\nfunc NewCounter() Counter {\n\tcreated++\n\treturn Counter{ID: created}\n}\n\nfunc main() {\n\tNewCounter()\n\tfmt.Println(NewCounter().ID, created)\n}",
+    "description": "Go has no static members; package-level variables and functions play that role."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Counter {\n    companion object { var created = 0 }\n    val id = ++created\n}\n\nfun main() {\n    Counter()\n    println(\"${Counter().id} ${Counter.created}\")\n}",
+    "description": "A companion object holds the members that belong to the class."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE INDEX idx_users_email ON users (email);\nSELECT * FROM users WHERE email = 'ada@example.com';",
+    "description": "An index on a column lets the database find matching rows without scanning the whole table."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (email TEXT)\")\ndb.execute(\"CREATE INDEX idx_users_email ON users (email)\")\nprint(db.execute(\"EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'a'\").fetchall())",
+    "description": "EXPLAIN QUERY PLAN shows whether SQLite uses the index."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(\"CREATE TABLE users (email TEXT); CREATE INDEX idx_users_email ON users (email)\");\nconsole.log(db.prepare(\"EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'a'\").all());",
+    "description": "node:sqlite creates the index and queries the plan."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE users (email TEXT)\");\n$db->exec(\"CREATE INDEX idx_users_email ON users (email)\");\nprint_r($db->query(\"EXPLAIN QUERY PLAN SELECT * FROM users WHERE email = 'a'\")->fetchAll(PDO::FETCH_ASSOC));",
+    "description": "PDO runs CREATE INDEX like any other statement."
+  }
+}

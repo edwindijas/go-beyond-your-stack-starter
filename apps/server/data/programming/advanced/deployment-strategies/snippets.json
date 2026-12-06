@@ -1,0 +1,7 @@
+{
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Blue/green switch: start the new version beside the old, check it, then flip traffic.\nset -euo pipefail\n\nstart_version() { echo \"starting $1 on port $2\"; }        # placeholder for the real start command\nhealthy()       { echo \"health check passed for port $1\"; }  # placeholder for a real check\nswitch_traffic(){ echo \"router now points to port $1\"; }\n\nstart_version green 8081\nhealthy 8081\nswitch_traffic 8081      # rollback is switching back to the old port 8080",
+    "description": "The new version runs next to the old one and traffic moves only after a health check, so rollback is just switching back. The functions are placeholders."
+  }
+}

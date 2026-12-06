@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const ages = new Map([[\"ada\", 36]]);\nages.set(\"alan\", 41);\nconsole.log(ages.get(\"ada\"), ages.size);",
+    "description": "A Map holds key-value pairs with any key type and keeps insertion order."
+  },
+  "python": {
+    "language": "python",
+    "code": "ages = {\"ada\": 36}\nages[\"alan\"] = 41\nprint(ages[\"ada\"], len(ages))",
+    "description": "A dict maps keys to values and preserves insertion order."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const ages = new Map<string, number>([[\"ada\", 36]]);\nages.set(\"alan\", 41);\nconsole.log(ages.get(\"ada\"), ages.size);",
+    "description": "A typed Map, or a Record type for plain objects."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const ages = new Map([[\"ada\", 36]]);\nages.set(\"alan\", 41);\nconsole.log(ages.get(\"ada\"), ages.size);",
+    "description": "Node uses the JavaScript Map."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> ages = new HashMap<>(Map.of(\"ada\", 36));\n        ages.put(\"alan\", 41);\n        System.out.println(ages.get(\"ada\") + \" \" + ages.size());\n    }\n}",
+    "description": "HashMap stores key-value pairs without guaranteeing order."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$ages = [\"ada\" => 36];\n$ages[\"alan\"] = 41;\necho $ages[\"ada\"], count($ages);",
+    "description": "PHP arrays are ordered maps from int or string keys to values."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar ages = new Dictionary<string, int> { [\"ada\"] = 36 };\nages[\"alan\"] = 41;\nConsole.WriteLine($\"{ages[\"ada\"]} {ages.Count}\");",
+    "description": "Dictionary<TKey,TValue> is the hash-based map."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    std::map<std::string, int> ages{{\"ada\", 36}};\n    ages[\"alan\"] = 41;\n    std::cout << ages[\"ada\"] << \" \" << ages.size() << \"\\n\";\n}",
+    "description": "std::map is ordered by key, and std::unordered_map is hashed."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final ages = {'ada': 36};\n  ages['alan'] = 41;\n  print('${ages['ada']} ${ages.length}');\n}",
+    "description": "A Map literal keeps insertion order."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tages := map[string]int{\"ada\": 36}\n\tages[\"alan\"] = 41\n\tv, ok := ages[\"ada\"]\n\tfmt.Println(v, ok, len(ages))\n}",
+    "description": "The built-in map type with a comma-ok lookup."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "declare -A ages=([ada]=36)\nages[alan]=41\necho \"${ages[ada]} ${#ages[@]}\"",
+    "description": "declare -A creates an associative array."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val ages = mutableMapOf(\"ada\" to 36)\n    ages[\"alan\"] = 41\n    println(\"${ages[\"ada\"]} ${ages.size}\")\n}",
+    "description": "mapOf and mutableMapOf create read-only and mutable maps."
+  }
+}

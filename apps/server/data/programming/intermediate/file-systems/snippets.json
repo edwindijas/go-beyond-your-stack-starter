@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import shutil, tempfile\n\ntotal, used, free = shutil.disk_usage(tempfile.gettempdir())\nprint(total > 0, free <= total)",
+    "description": "shutil.disk_usage reports the capacity of the file system holding a path."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\"), os = require(\"os\");\nconsole.log(os.tmpdir(), fs.existsSync(os.tmpdir()));",
+    "description": "os and fs show the temp directory and what the file system holds there."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        FileStore s = Files.getFileStore(Path.of(System.getProperty(\"java.io.tmpdir\")));\n        System.out.println(s.getTotalSpace() > 0);\n    }\n}",
+    "description": "FileStore describes the file system that holds a path."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$dir = sys_get_temp_dir();\nvar_dump(disk_total_space($dir) > 0, disk_free_space($dir) <= disk_total_space($dir));",
+    "description": "disk_total_space and disk_free_space describe the file system holding a path."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar d = new DriveInfo(Path.GetPathRoot(Path.GetTempPath())!);\nConsole.WriteLine($\"{d.TotalSize > 0} {d.DriveType}\");",
+    "description": "DriveInfo reports capacity and type."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <iostream>\n\nint main() {\n    auto s = std::filesystem::space(std::filesystem::temp_directory_path());\n    std::cout << (s.capacity > 0) << \"\\n\";\n}",
+    "description": "std::filesystem::space returns capacity and free space."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() => print(Directory.systemTemp.existsSync());",
+    "description": "Directory.systemTemp points at a location whose file system the platform manages."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tinfo, err := os.Stat(os.TempDir())\n\tfmt.Println(err == nil && info.IsDir())\n}",
+    "description": "os.TempDir and os.Stat show the OS-managed location."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "df -h \"$(mktemp -d)\" | tail -n 1",
+    "description": "df shows the file system that holds a path."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.io.File\n\nfun main() {\n    val tmp = File(System.getProperty(\"java.io.tmpdir\"))\n    println(tmp.totalSpace > 0)\n}",
+    "description": "File reports total and free space of the partition."
+  }
+}

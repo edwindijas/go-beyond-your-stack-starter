@@ -1,0 +1,12 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const makeReplica = () => ({ value: 0, reachable: true });\n\nfunction write(primary, secondary, value, mode) {\n  if (!secondary.reachable) { // network partition\n    if (mode === \"CP\") throw new Error(\"unavailable: cannot guarantee consistency\");\n    primary.value = value; // AP: accept the write, replicas diverge\n    return \"accepted, replicas now differ\";\n  }\n  primary.value = secondary.value = value;\n  return \"accepted\";\n}\n\nconst a = makeReplica(), b = makeReplica();\nb.reachable = false;\nconsole.log(write(a, b, 1, \"AP\"));\ntry { write(a, b, 2, \"CP\"); } catch (e) { console.log(e.message); }",
+    "description": "During a partition a CP store refuses the write to stay consistent, while an AP store accepts it and lets replicas diverge."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Replica:\n    def __init__(self): self.value, self.reachable = 0, True\n\ndef write(primary, secondary, value, mode):\n    if not secondary.reachable:            # network partition\n        if mode == \"CP\":\n            raise RuntimeError(\"unavailable: cannot guarantee consistency\")\n        primary.value = value              # AP: accept the write, replicas diverge\n        return \"accepted, replicas now differ\"\n    primary.value = secondary.value = value\n    return \"accepted\"\n\na, b = Replica(), Replica()\nb.reachable = False\nprint(write(a, b, 1, \"AP\"))\ntry: write(a, b, 2, \"CP\")\nexcept RuntimeError as e: print(e)",
+    "description": "During a partition a CP store refuses the write to stay consistent, while an AP store accepts it and lets replicas diverge."
+  }
+}

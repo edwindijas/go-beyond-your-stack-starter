@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const day = 2;\nswitch (day) {\n  case 1:\n    console.log(\"Monday\");\n    break;\n  case 2:\n    console.log(\"Tuesday\");\n    break;\n  default:\n    console.log(\"Other\");\n}",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. Without break a case falls through into the next one."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const day: number = 2;\nswitch (day) {\n  case 1:\n    console.log(\"Monday\");\n    break;\n  case 2:\n    console.log(\"Tuesday\");\n    break;\n  default:\n    console.log(\"Other\");\n}",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else."
+  },
+  "python": {
+    "language": "python",
+    "code": "day = 2\nmatch day:\n    case 1:\n        print(\"Monday\")\n    case 2:\n        print(\"Tuesday\")\n    case _:\n        print(\"Other\")",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. match, added in Python 3.10, also supports structural patterns, not only constants."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int day = 2;\n        String name = switch (day) {\n            case 1 -> \"Monday\";\n            case 2 -> \"Tuesday\";\n            default -> \"Other\";\n        };\n        System.out.println(name);\n    }\n}",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. The arrow form is an expression with no fall-through, available since Java 14."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint day = 2;\nstring name = day switch\n{\n    1 => \"Monday\",\n    2 => \"Tuesday\",\n    _ => \"Other\",\n};\nConsole.WriteLine(name);",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. A switch expression must cover every input, and the discard pattern _ is the default."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int day = 2;\n    switch (day) {\n        case 1:\n            std::cout << \"Monday\\n\";\n            break;\n        case 2:\n            std::cout << \"Tuesday\\n\";\n            break;\n        default:\n            std::cout << \"Other\\n\";\n    }\n    return 0;\n}",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. Without break a case falls through into the next one, and the switch value must be an integral or enum type."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tday := 2\n\tswitch day {\n\tcase 1:\n\t\tfmt.Println(\"Monday\")\n\tcase 2:\n\t\tfmt.Println(\"Tuesday\")\n\tdefault:\n\t\tfmt.Println(\"Other\")\n\t}\n}",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. Cases do not fall through, so no break is needed."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val day = 2\n    val name = when (day) {\n        1 -> \"Monday\"\n        2 -> \"Tuesday\"\n        else -> \"Other\"\n    }\n    println(name)\n}",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. when is an expression and does not fall through."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var day = 2;\n  switch (day) {\n    case 1:\n      print('Monday');\n    case 2:\n      print('Tuesday');\n    default:\n      print('Other');\n  }\n}",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. Cases do not fall through in Dart 3, so no break is needed."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$day = 2;\n$name = match ($day) {\n    1 => \"Monday\",\n    2 => \"Tuesday\",\n    default => \"Other\",\n};\necho $name, \"\\n\";",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. match compares strictly and returns a value, and it throws if no arm matches and there is no default."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nday=2\ncase $day in\n  1) echo \"Monday\" ;;\n  2) echo \"Tuesday\" ;;\n  *) echo \"Other\" ;;\nesac",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else. case matches glob patterns, and each branch ends with ;;."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT CASE 2\n  WHEN 1 THEN 'Monday'\n  WHEN 2 THEN 'Tuesday'\n  ELSE 'Other'\nEND AS name;",
+    "description": "Selects the name of a weekday from a number by matching it against fixed values with a default for anything else."
+  }
+}

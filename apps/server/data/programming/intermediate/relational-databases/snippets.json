@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE books (id INTEGER PRIMARY KEY, author_id INTEGER REFERENCES authors (id), title TEXT);\nSELECT a.name, b.title FROM authors a JOIN books b ON b.author_id = a.id;",
+    "description": "Related tables are linked by keys and queried together with a join."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE books (author_id INTEGER REFERENCES authors (id), title TEXT);\nINSERT INTO authors VALUES (1, 'Le Guin'); INSERT INTO books VALUES (1, 'Earthsea');\n\"\"\")\nprint(db.execute(\"SELECT a.name, b.title FROM authors a JOIN books b ON b.author_id = a.id\").fetchall())",
+    "description": "sqlite3 is a relational database engine available in the standard library."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(`CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE books (author_id INT, title TEXT);\nINSERT INTO authors VALUES (1, 'Le Guin'); INSERT INTO books VALUES (1, 'Earthsea');`);\nconsole.log(db.prepare(\"SELECT a.name, b.title FROM authors a JOIN books b ON b.author_id = a.id\").all());",
+    "description": "node:sqlite provides an embedded relational database."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE authors (id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE books (author_id INT, title TEXT);\nINSERT INTO authors VALUES (1, 'Le Guin'); INSERT INTO books VALUES (1, 'Earthsea');\");\nprint_r($db->query(\"SELECT a.name, b.title FROM authors a JOIN books b ON b.author_id = a.id\")->fetchAll(PDO::FETCH_ASSOC));",
+    "description": "PDO connects PHP to relational engines such as SQLite, MySQL and PostgreSQL."
+  }
+}

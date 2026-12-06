@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function subtotal(price, quantity) {\n  return price * quantity;\n}\n\nfunction tax(amount) {\n  return amount * 0.2;\n}\n\nconst base = subtotal(5, 3);\nconsole.log(base + tax(base));",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function subtotal(price: number, quantity: number): number {\n  return price * quantity;\n}\n\nfunction tax(amount: number): number {\n  return amount * 0.2;\n}\n\nconst base = subtotal(5, 3);\nconsole.log(base + tax(base));",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job."
+  },
+  "python": {
+    "language": "python",
+    "code": "def subtotal(price, quantity):\n    return price * quantity\n\n\ndef tax(amount):\n    return amount * 0.2\n\n\nbase = subtotal(5, 3)\nprint(base + tax(base))",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static double subtotal(double price, int quantity) {\n        return price * quantity;\n    }\n\n    static double tax(double amount) {\n        return amount * 0.2;\n    }\n\n    public static void main(String[] args) {\n        double base = subtotal(5, 3);\n        System.out.println(base + tax(base));\n    }\n}",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static double Subtotal(double price, int quantity) => price * quantity;\n\n    static double Tax(double amount) => amount * 0.2;\n\n    static void Main()\n    {\n        double baseAmount = Subtotal(5, 3);\n        Console.WriteLine(baseAmount + Tax(baseAmount));\n    }\n}",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job. The variable is named baseAmount because base is a keyword in C#."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\ndouble subtotal(double price, int quantity) {\n    return price * quantity;\n}\n\ndouble tax(double amount) {\n    return amount * 0.2;\n}\n\nint main() {\n    double base = subtotal(5, 3);\n    std::cout << base + tax(base) << '\\n';\n}",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc subtotal(price float64, quantity int) float64 {\n\treturn price * float64(quantity)\n}\n\nfunc tax(amount float64) float64 {\n\treturn amount * 0.2\n}\n\nfunc main() {\n\tbase := subtotal(5, 3)\n\tfmt.Println(base + tax(base))\n}",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun subtotal(price: Double, quantity: Int) = price * quantity\n\nfun tax(amount: Double) = amount * 0.2\n\nfun main() {\n    val base = subtotal(5.0, 3)\n    println(base + tax(base))\n}",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "double subtotal(double price, int quantity) => price * quantity;\n\ndouble tax(double amount) => amount * 0.2;\n\nvoid main() {\n  var base = subtotal(5, 3);\n  print(base + tax(base));\n}",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction subtotal(float $price, int $quantity): float\n{\n    return $price * $quantity;\n}\n\nfunction tax(float $amount): float\n{\n    return $amount * 0.2;\n}\n\n$base = subtotal(5, 3);\necho $base + tax($base), \"\\n\";",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nsubtotal() {\n  echo $(( $1 * $2 ))\n}\n\ntax() {\n  echo $(( $1 * 2 / 10 ))\n}\n\nbase=$(subtotal 5 3)\necho $(( base + $(tax \"$base\") ))",
+    "description": "Splits one calculation, a total of 18 with tax, into two small functions that each do a single job. Bash arithmetic is integer only, so the 20 percent tax is computed as multiply by 2 and divide by 10."
+  }
+}

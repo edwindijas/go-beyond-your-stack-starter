@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "import { timingSafeEqual } from \"node:crypto\";\n\nconst apiKeys = { \"svc-a\": \"s3cr3t-value\" }; // example value only; load real keys from a secret store\n\nfunction authenticate(clientId, presentedKey) {\n  const expected = Buffer.from(apiKeys[clientId] ?? \"\");\n  const given = Buffer.from(presentedKey);\n  return expected.length === given.length && timingSafeEqual(expected, given);\n}\n\nconsole.log(authenticate(\"svc-a\", \"s3cr3t-value\")); // true\nconsole.log(authenticate(\"svc-a\", \"guess\"));        // false",
+    "description": "The API key is compared with timingSafeEqual after a length check so response timing leaks nothing useful."
+  },
+  "python": {
+    "language": "python",
+    "code": "import hmac\n\nAPI_KEYS = {\"svc-a\": \"s3cr3t-value\"}  # example value only; load real keys from a secret store\n\ndef authenticate(client_id, presented_key):\n    expected = API_KEYS.get(client_id, \"\")\n    return hmac.compare_digest(expected.encode(), presented_key.encode())\n\nprint(authenticate(\"svc-a\", \"s3cr3t-value\"))  # True\nprint(authenticate(\"svc-a\", \"guess\"))         # False",
+    "description": "The API key is compared in constant time so response timing does not leak how much of a guess was correct."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.security.MessageDigest;\nimport java.util.Map;\n\npublic class Main {\n    static final Map<String, String> API_KEYS = Map.of(\"svc-a\", \"s3cr3t-value\"); // example value only\n\n    static boolean authenticate(String clientId, String presented) {\n        String expected = API_KEYS.getOrDefault(clientId, \"\");\n        return MessageDigest.isEqual(expected.getBytes(), presented.getBytes());\n    }\n\n    public static void main(String[] args) {\n        System.out.println(authenticate(\"svc-a\", \"s3cr3t-value\")); // true\n        System.out.println(authenticate(\"svc-a\", \"guess\"));        // false\n    }\n}",
+    "description": "MessageDigest.isEqual compares the key bytes in constant time."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/subtle\"\n\t\"fmt\"\n)\n\nvar apiKeys = map[string]string{\"svc-a\": \"s3cr3t-value\"} // example value only\n\nfunc authenticate(clientID, presented string) bool {\n\texpected := apiKeys[clientID]\n\treturn subtle.ConstantTimeCompare([]byte(expected), []byte(presented)) == 1\n}\n\nfunc main() {\n\tfmt.Println(authenticate(\"svc-a\", \"s3cr3t-value\")) // true\n\tfmt.Println(authenticate(\"svc-a\", \"guess\"))        // false\n}",
+    "description": "The API key is compared in constant time so timing does not leak information."
+  }
+}

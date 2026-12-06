@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const servers = [\"app-1\", \"app-2\", \"app-3\"];\nlet index = 0;\nconst nextServer = () => servers[index++ % servers.length];   // round robin\n\nfor (let id = 0; id < 6; id++) console.log(`request ${id} -> ${nextServer()}`);",
+    "description": "Round robin hands each request to the next server in turn, spreading load evenly across them."
+  },
+  "python": {
+    "language": "python",
+    "code": "from itertools import cycle\n\nservers = [\"app-1\", \"app-2\", \"app-3\"]\nnext_server = cycle(servers).__next__      # round robin\n\nfor request_id in range(6):\n    print(f\"request {request_id} -> {next_server()}\")",
+    "description": "Round robin hands each request to the next server in turn, spreading load evenly across them."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const cluster = require(\"node:cluster\");\nconst http = require(\"node:http\");\n\nif (cluster.isPrimary) {\n  for (let i = 0; i < 3; i++) cluster.fork();   // the primary distributes connections round robin\n} else {\n  http.createServer((req, res) => res.end(`handled by worker ${process.pid}`)).listen(8080, \"127.0.0.1\");\n}",
+    "description": "The cluster module forks workers and the primary process spreads incoming connections across them."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\nimport java.util.concurrent.atomic.AtomicInteger;\n\npublic class Main {\n    static final List<String> servers = List.of(\"app-1\", \"app-2\", \"app-3\");\n    static final AtomicInteger counter = new AtomicInteger();\n\n    static String nextServer() { return servers.get(counter.getAndIncrement() % servers.size()); }\n\n    public static void main(String[] args) {\n        for (int id = 0; id < 6; id++) System.out.println(\"request \" + id + \" -> \" + nextServer());\n    }\n}",
+    "description": "An atomic counter picks the next server in turn, so it stays correct when many threads call it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync/atomic\"\n)\n\nvar servers = []string{\"app-1\", \"app-2\", \"app-3\"}\nvar counter atomic.Uint64\n\nfunc nextServer() string { return servers[(counter.Add(1)-1)%uint64(len(servers))] }\n\nfunc main() {\n\tfor id := 0; id < 6; id++ {\n\t\tfmt.Printf(\"request %d -> %s\\n\", id, nextServer())\n\t}\n}",
+    "description": "An atomic counter picks the next server in turn, so it stays correct when many goroutines call it."
+  }
+}

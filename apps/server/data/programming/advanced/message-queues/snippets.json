@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const jobs = [];\nconst enqueue = (job) => jobs.push(job);          // producer returns immediately\n\nfunction drain() {\n  while (jobs.length) console.log(\"processing\", jobs.shift());\n}\n\n[\"job-0\", \"job-1\", \"job-2\"].forEach(enqueue);\nsetImmediate(drain);                               // consumer runs later",
+    "description": "Jobs are queued and a consumer processes them later in first-in, first-out order. This queue lives in one process only."
+  },
+  "python": {
+    "language": "python",
+    "code": "import queue\nimport threading\n\njobs = queue.Queue()\n\ndef worker():\n    while (job := jobs.get()) is not None:\n        print(\"processing\", job)\n        jobs.task_done()\n\nt = threading.Thread(target=worker)\nt.start()\nfor n in range(3):\n    jobs.put(f\"job-{n}\")      # producer does not wait for processing\njobs.put(None)                # sentinel to stop the worker\nt.join()",
+    "description": "The producer puts jobs on a queue and returns, and a worker takes them off and processes them in order."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.LinkedBlockingQueue;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        LinkedBlockingQueue<String> jobs = new LinkedBlockingQueue<>();\n        Thread worker = new Thread(() -> {\n            try {\n                String job;\n                while (!(job = jobs.take()).equals(\"STOP\")) System.out.println(\"processing \" + job);\n            } catch (InterruptedException ignored) {}\n        });\n        worker.start();\n        for (int n = 0; n < 3; n++) jobs.put(\"job-\" + n);  // producer does not wait for processing\n        jobs.put(\"STOP\");\n        worker.join();\n    }\n}",
+    "description": "The producer puts jobs on a queue and returns, and a worker takes them off and processes them in order."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tjobs := make(chan string, 10) // buffered channel acts as the queue\n\tvar wg sync.WaitGroup\n\twg.Add(1)\n\tgo func() {\n\t\tdefer wg.Done()\n\t\tfor job := range jobs {\n\t\t\tfmt.Println(\"processing\", job)\n\t\t}\n\t}()\n\tfor n := 0; n < 3; n++ {\n\t\tjobs <- fmt.Sprintf(\"job-%d\", n) // producer does not wait for processing\n\t}\n\tclose(jobs)\n\twg.Wait()\n}",
+    "description": "A buffered channel holds jobs so the producer returns at once, and a worker drains it in order."
+  }
+}

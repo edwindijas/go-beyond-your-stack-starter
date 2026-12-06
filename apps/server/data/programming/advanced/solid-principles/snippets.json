@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from abc import ABC, abstractmethod\n\nclass Notifier(ABC):                         # abstraction that callers depend on (D, O, L)\n    @abstractmethod\n    def send(self, message): ...\n\nclass EmailNotifier(Notifier):               # new channels extend without editing OrderService (O)\n    def send(self, message): print(\"email:\", message)\n\nclass SmsNotifier(Notifier):                 # substitutable for any Notifier (L)\n    def send(self, message): print(\"sms:\", message)\n\nclass OrderService:                          # one job: placing orders (S)\n    def __init__(self, notifier: Notifier):  # dependency injected (D)\n        self.notifier = notifier\n    def place(self, item): self.notifier.send(f\"ordered {item}\")\n\nOrderService(EmailNotifier()).place(\"book\")\nOrderService(SmsNotifier()).place(\"book\")",
+    "description": "One small example touches single responsibility, open-closed, substitution and dependency inversion. Interface segregation shows in the one-method Notifier."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Notifier { send(message: string): void; }              // abstraction callers depend on (D, I)\n\nclass EmailNotifier implements Notifier {                        // new channels extend without editing OrderService (O)\n  send(message: string) { console.log(\"email:\", message); }\n}\nclass SmsNotifier implements Notifier {                          // substitutable for any Notifier (L)\n  send(message: string) { console.log(\"sms:\", message); }\n}\n\nclass OrderService {                                             // one job: placing orders (S)\n  constructor(private notifier: Notifier) {}                     // dependency injected (D)\n  place(item: string) { this.notifier.send(`ordered ${item}`); }\n}\n\nnew OrderService(new EmailNotifier()).place(\"book\");\nnew OrderService(new SmsNotifier()).place(\"book\");",
+    "description": "One small example touches single responsibility, open-closed, substitution, interface segregation and dependency inversion."
+  },
+  "java": {
+    "language": "java",
+    "code": "interface Notifier { void send(String message); }                // abstraction callers depend on (D, I)\n\nclass EmailNotifier implements Notifier {                        // new channels extend without editing OrderService (O)\n    public void send(String message) { System.out.println(\"email: \" + message); }\n}\n\nclass SmsNotifier implements Notifier {                          // substitutable for any Notifier (L)\n    public void send(String message) { System.out.println(\"sms: \" + message); }\n}\n\nclass OrderService {                                             // one job: placing orders (S)\n    private final Notifier notifier;\n    OrderService(Notifier notifier) { this.notifier = notifier; }  // dependency injected (D)\n    void place(String item) { notifier.send(\"ordered \" + item); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new OrderService(new EmailNotifier()).place(\"book\");\n        new OrderService(new SmsNotifier()).place(\"book\");\n    }\n}",
+    "description": "One small example touches single responsibility, open-closed, substitution, interface segregation and dependency inversion."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nnew OrderService(new EmailNotifier()).Place(\"book\");\nnew OrderService(new SmsNotifier()).Place(\"book\");\n\ninterface INotifier { void Send(string message); }                     // abstraction callers depend on (D, I)\nclass EmailNotifier : INotifier { public void Send(string m) => Console.WriteLine($\"email: {m}\"); }  // open for extension (O)\nclass SmsNotifier : INotifier { public void Send(string m) => Console.WriteLine($\"sms: {m}\"); }      // substitutable (L)\n\nclass OrderService(INotifier notifier) {                               // one job: placing orders (S); injected dependency (D)\n    public void Place(string item) => notifier.Send($\"ordered {item}\");\n}",
+    "description": "One small example touches single responsibility, open-closed, substitution, interface segregation and dependency inversion."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Notifier interface{ Send(message string) } // abstraction callers depend on (D, I)\n\ntype EmailNotifier struct{}                     // new channels extend without editing OrderService (O)\ntype SmsNotifier struct{}                       // substitutable for any Notifier (L)\n\nfunc (EmailNotifier) Send(m string) { fmt.Println(\"email:\", m) }\nfunc (SmsNotifier) Send(m string)   { fmt.Println(\"sms:\", m) }\n\ntype OrderService struct{ notifier Notifier }   // one job: placing orders (S); dependency injected (D)\n\nfunc (s OrderService) Place(item string) { s.notifier.Send(\"ordered \" + item) }\n\nfunc main() {\n\tOrderService{EmailNotifier{}}.Place(\"book\")\n\tOrderService{SmsNotifier{}}.Place(\"book\")\n}",
+    "description": "One small example touches single responsibility, open-closed, substitution, interface segregation and dependency inversion."
+  }
+}

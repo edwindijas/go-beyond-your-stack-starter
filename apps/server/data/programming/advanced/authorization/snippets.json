@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const permissions = {\n  admin: new Set([\"read\", \"write\", \"delete\"]),\n  editor: new Set([\"read\", \"write\"]),\n  viewer: new Set([\"read\"]),\n};\n\nconst isAllowed = (role, action) => permissions[role]?.has(action) ?? false;\n\nconsole.log(isAllowed(\"editor\", \"write\"));  // true\nconsole.log(isAllowed(\"viewer\", \"delete\")); // false",
+    "description": "A role-to-permission table decides what an authenticated identity may do. Unknown roles are denied."
+  },
+  "python": {
+    "language": "python",
+    "code": "PERMISSIONS = {\n    \"admin\": {\"read\", \"write\", \"delete\"},\n    \"editor\": {\"read\", \"write\"},\n    \"viewer\": {\"read\"},\n}\n\ndef is_allowed(role, action):\n    return action in PERMISSIONS.get(role, set())\n\nprint(is_allowed(\"editor\", \"write\"))   # True\nprint(is_allowed(\"viewer\", \"delete\"))  # False",
+    "description": "A role-to-permission table decides what an already authenticated identity may do. Unknown roles get no permissions."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Map;\nimport java.util.Set;\n\npublic class Main {\n    static final Map<String, Set<String>> PERMISSIONS = Map.of(\n        \"admin\", Set.of(\"read\", \"write\", \"delete\"),\n        \"editor\", Set.of(\"read\", \"write\"),\n        \"viewer\", Set.of(\"read\"));\n\n    static boolean isAllowed(String role, String action) {\n        return PERMISSIONS.getOrDefault(role, Set.of()).contains(action);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isAllowed(\"editor\", \"write\"));  // true\n        System.out.println(isAllowed(\"viewer\", \"delete\")); // false\n    }\n}",
+    "description": "A role-to-permission table decides what an authenticated identity may do. Unknown roles are denied."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nvar permissions = map[string]map[string]bool{\n\t\"admin\":  {\"read\": true, \"write\": true, \"delete\": true},\n\t\"editor\": {\"read\": true, \"write\": true},\n\t\"viewer\": {\"read\": true},\n}\n\nfunc isAllowed(role, action string) bool { return permissions[role][action] }\n\nfunc main() {\n\tfmt.Println(isAllowed(\"editor\", \"write\"))  // true\n\tfmt.Println(isAllowed(\"viewer\", \"delete\")) // false\n}",
+    "description": "Reading a missing key from a nested map returns false, so unknown roles are denied by default."
+  }
+}

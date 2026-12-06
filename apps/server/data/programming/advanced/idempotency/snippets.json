@@ -1,0 +1,27 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE payments (request_id TEXT PRIMARY KEY, amount INTEGER);\n\nINSERT INTO payments (request_id, amount) VALUES ('req-1', 10)\nON CONFLICT (request_id) DO NOTHING;\nINSERT INTO payments (request_id, amount) VALUES ('req-1', 10)\nON CONFLICT (request_id) DO NOTHING;   -- no second row\n\nSELECT COUNT(*) FROM payments;          -- 1",
+    "description": "A unique request id plus ON CONFLICT DO NOTHING makes the insert safe to repeat. This syntax suits PostgreSQL and SQLite."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "const processed = new Map();\n\nfunction charge(requestId, amount) {\n  if (processed.has(requestId)) return processed.get(requestId);\n  const result = `charged ${amount}`;\n  processed.set(requestId, result);\n  return result;\n}\nconsole.log(charge(\"req-1\", 10));\nconsole.log(charge(\"req-1\", 10)); // same result, no second charge",
+    "description": "The request id is remembered so repeating the call returns the first result instead of charging twice."
+  },
+  "python": {
+    "language": "python",
+    "code": "processed = {}\n\ndef charge(request_id, amount):\n    if request_id in processed:           # repeat of the same request\n        return processed[request_id]\n    result = f\"charged {amount}\"\n    processed[request_id] = result\n    return result\n\nprint(charge(\"req-1\", 10))\nprint(charge(\"req-1\", 10))   # same result, no second charge",
+    "description": "The request id is remembered so repeating the call returns the first result instead of charging twice."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    static Map<String, String> processed = new HashMap<>();\n\n    static String charge(String requestId, int amount) {\n        return processed.computeIfAbsent(requestId, id -> \"charged \" + amount);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(charge(\"req-1\", 10));\n        System.out.println(charge(\"req-1\", 10)); // same result, no second charge\n    }\n}",
+    "description": "computeIfAbsent runs the work once per request id, so repeating the call returns the first result."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nvar processed = map[string]string{}\n\nfunc charge(requestID string, amount int) string {\n\tif r, ok := processed[requestID]; ok {\n\t\treturn r\n\t}\n\tr := fmt.Sprintf(\"charged %d\", amount)\n\tprocessed[requestID] = r\n\treturn r\n}\n\nfunc main() {\n\tfmt.Println(charge(\"req-1\", 10))\n\tfmt.Println(charge(\"req-1\", 10)) // same result, no second charge\n}",
+    "description": "The request id is remembered so repeating the call returns the first result instead of charging twice."
+  }
+}

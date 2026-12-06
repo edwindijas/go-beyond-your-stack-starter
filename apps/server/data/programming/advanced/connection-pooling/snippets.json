@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import queue\n\nclass Pool:\n    def __init__(self, factory, size):\n        self._idle = queue.Queue()\n        for _ in range(size):\n            self._idle.put(factory())\n\n    def acquire(self, timeout=5):\n        return self._idle.get(timeout=timeout)   # blocks when all connections are in use\n\n    def release(self, conn):\n        self._idle.put(conn)\n\npool = Pool(lambda: object(), size=2)\nconn = pool.acquire()\npool.release(conn)",
+    "description": "A fixed set of connections is created once and handed out and returned through a thread-safe queue instead of opening one per request."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.ArrayBlockingQueue;\nimport java.util.concurrent.BlockingQueue;\n\npublic class Main {\n    static class Pool {\n        private final BlockingQueue<Object> idle;\n        Pool(int size) {\n            idle = new ArrayBlockingQueue<>(size);\n            for (int i = 0; i < size; i++) idle.add(new Object());\n        }\n        Object acquire() throws InterruptedException { return idle.take(); } // blocks when empty\n        void release(Object conn) { idle.add(conn); }\n    }\n    public static void main(String[] args) throws Exception {\n        Pool pool = new Pool(2);\n        Object conn = pool.acquire();\n        pool.release(conn);\n    }\n}",
+    "description": "A blocking queue holds idle connections. Real applications use a library such as HikariCP."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\ntype Conn struct{ ID int }\n\ntype Pool struct{ idle chan *Conn }\n\nfunc NewPool(size int) *Pool {\n\tp := &Pool{idle: make(chan *Conn, size)}\n\tfor i := 0; i < size; i++ {\n\t\tp.idle <- &Conn{ID: i}\n\t}\n\treturn p\n}\n\nfunc (p *Pool) Acquire() *Conn  { return <-p.idle } // blocks when all are in use\nfunc (p *Pool) Release(c *Conn) { p.idle <- c }\n\nfunc main() {\n\tp := NewPool(2)\n\tc := p.Acquire()\n\tp.Release(c)\n}",
+    "description": "A buffered channel acts as the idle list: receiving takes a connection and sending returns it."
+  }
+}

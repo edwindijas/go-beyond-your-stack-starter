@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function selectionSort(a) {\n  for (let i = 0; i < a.length - 1; i++) {\n    let m = i;\n    for (let j = i + 1; j < a.length; j++) if (a[j] < a[m]) m = j;\n    [a[i], a[m]] = [a[m], a[i]];\n  }\n  return a;\n}\nconsole.log(selectionSort([5, 2, 9, 1]));",
+    "description": "Each pass selects the smallest remaining element and swaps it into place."
+  },
+  "python": {
+    "language": "python",
+    "code": "def selection_sort(a):\n    for i in range(len(a) - 1):\n        m = min(range(i, len(a)), key=a.__getitem__)\n        a[i], a[m] = a[m], a[i]\n    return a\n\nprint(selection_sort([5, 2, 9, 1]))",
+    "description": "min with a key finds the smallest remaining index."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function selectionSort(a: number[]): number[] {\n  for (let i = 0; i < a.length - 1; i++) {\n    let m = i;\n    for (let j = i + 1; j < a.length; j++) if (a[j] < a[m]) m = j;\n    [a[i], a[m]] = [a[m], a[i]];\n  }\n  return a;\n}\nconsole.log(selectionSort([5, 2, 9, 1]));",
+    "description": "The same algorithm with typed parameters."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function selectionSort(a) {\n  for (let i = 0; i < a.length - 1; i++) {\n    let m = i;\n    for (let j = i + 1; j < a.length; j++) if (a[j] < a[m]) m = j;\n    [a[i], a[m]] = [a[m], a[i]];\n  }\n  return a;\n}\nconsole.log(selectionSort([5, 2, 9, 1]));",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Arrays;\n\npublic class Main {\n    static void selectionSort(int[] a) {\n        for (int i = 0; i < a.length - 1; i++) {\n            int m = i;\n            for (int j = i + 1; j < a.length; j++) if (a[j] < a[m]) m = j;\n            int t = a[i]; a[i] = a[m]; a[m] = t;\n        }\n    }\n    public static void main(String[] args) {\n        int[] a = {5, 2, 9, 1};\n        selectionSort(a);\n        System.out.println(Arrays.toString(a));\n    }\n}",
+    "description": "Each outer iteration finds the minimum index and swaps."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction selectionSort(array &$a): void {\n    for ($i = 0; $i < count($a) - 1; $i++) {\n        $m = $i;\n        for ($j = $i + 1; $j < count($a); $j++) if ($a[$j] < $a[$m]) $m = $j;\n        [$a[$i], $a[$m]] = [$a[$m], $a[$i]];\n    }\n}\n$a = [5, 2, 9, 1];\nselectionSort($a);\necho implode(\",\", $a);",
+    "description": "The array is sorted in place via a reference."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] a = [5, 2, 9, 1];\nfor (int i = 0; i < a.Length - 1; i++)\n{\n    int m = i;\n    for (int j = i + 1; j < a.Length; j++) if (a[j] < a[m]) m = j;\n    (a[i], a[m]) = (a[m], a[i]);\n}\nConsole.WriteLine(string.Join(\",\", a));",
+    "description": "Tuple swaps keep the loop short."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> a{5, 2, 9, 1};\n    for (auto it = a.begin(); it != a.end(); ++it)\n        std::iter_swap(it, std::min_element(it, a.end()));\n    for (int n : a) std::cout << n << \" \";\n}",
+    "description": "std::min_element finds the smallest remaining element."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void selectionSort(List<int> a) {\n  for (var i = 0; i < a.length - 1; i++) {\n    var m = i;\n    for (var j = i + 1; j < a.length; j++) { if (a[j] < a[m]) m = j; }\n    final t = a[i]; a[i] = a[m]; a[m] = t;\n  }\n}\n\nvoid main() {\n  final a = [5, 2, 9, 1];\n  selectionSort(a);\n  print(a);\n}",
+    "description": "Find the minimum index of the unsorted part and swap."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc selectionSort(a []int) {\n\tfor i := 0; i < len(a)-1; i++ {\n\t\tm := i\n\t\tfor j := i + 1; j < len(a); j++ {\n\t\t\tif a[j] < a[m] {\n\t\t\t\tm = j\n\t\t\t}\n\t\t}\n\t\ta[i], a[m] = a[m], a[i]\n\t}\n}\n\nfunc main() {\n\ta := []int{5, 2, 9, 1}\n\tselectionSort(a)\n\tfmt.Println(a)\n}",
+    "description": "The smallest element of the unsorted tail is swapped to the front."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun selectionSort(a: IntArray) {\n    for (i in 0 until a.size - 1) {\n        var m = i\n        for (j in i + 1 until a.size) if (a[j] < a[m]) m = j\n        val t = a[i]; a[i] = a[m]; a[m] = t\n    }\n}\n\nfun main() {\n    val a = intArrayOf(5, 2, 9, 1)\n    selectionSort(a)\n    println(a.toList())\n}",
+    "description": "An in-place selection sort on an IntArray."
+  }
+}

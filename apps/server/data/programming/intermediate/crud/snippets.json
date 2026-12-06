@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "INSERT INTO tasks (title, done) VALUES ('write', 0);\nSELECT * FROM tasks;\nUPDATE tasks SET done = 1 WHERE title = 'write';\nDELETE FROM tasks WHERE done = 1;",
+    "description": "INSERT, SELECT, UPDATE and DELETE cover create, read, update and delete."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE tasks (title TEXT, done INT)\")\ndb.execute(\"INSERT INTO tasks VALUES ('write', 0)\")\ndb.execute(\"UPDATE tasks SET done = 1 WHERE title = 'write'\")\nprint(db.execute(\"SELECT * FROM tasks\").fetchall())\ndb.execute(\"DELETE FROM tasks WHERE done = 1\")",
+    "description": "Each CRUD step is a statement executed on the connection."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(\"CREATE TABLE tasks (title TEXT, done INT); INSERT INTO tasks VALUES ('write', 0)\");\ndb.exec(\"UPDATE tasks SET done = 1 WHERE title = 'write'\");\nconsole.log(db.prepare(\"SELECT * FROM tasks\").all());\ndb.exec(\"DELETE FROM tasks WHERE done = 1\");",
+    "description": "The same four statements run through node:sqlite."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE tasks (title TEXT, done INT); INSERT INTO tasks VALUES ('write', 0)\");\n$db->exec(\"UPDATE tasks SET done = 1 WHERE title = 'write'\");\nprint_r($db->query(\"SELECT * FROM tasks\")->fetchAll(PDO::FETCH_ASSOC));\n$db->exec(\"DELETE FROM tasks WHERE done = 1\");",
+    "description": "exec runs create, update and delete, and query reads."
+  }
+}

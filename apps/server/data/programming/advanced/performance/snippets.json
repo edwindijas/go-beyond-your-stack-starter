@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function time(label, fn) {\n  const start = performance.now();\n  fn();\n  console.log(label, (performance.now() - start).toFixed(2), \"ms\");\n}\n\ntime(\"push\", () => { const a = []; for (let i = 0; i < 1e6; i++) a.push(i); });\ntime(\"unshift\", () => { const a = []; for (let i = 0; i < 5e4; i++) a.unshift(i); });",
+    "description": "Timing different array operations shows that operations that look similar can differ greatly in cost."
+  },
+  "python": {
+    "language": "python",
+    "code": "import timeit\n\nslow = timeit.timeit(\"sum([n * n for n in range(10_000)])\", number=200)\nfast = timeit.timeit(\"sum(n * n for n in range(10_000))\", number=200)\nprint(f\"list comprehension: {slow:.3f}s  generator: {fast:.3f}s\")",
+    "description": "Measuring with timeit compares two versions of the same work so an optimisation is judged on numbers."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        long start = System.nanoTime();\n        String s = \"\";\n        for (int i = 0; i < 20000; i++) s += \"x\";\n        long concat = System.nanoTime() - start;\n\n        start = System.nanoTime();\n        StringBuilder b = new StringBuilder();\n        for (int i = 0; i < 20000; i++) b.append(\"x\");\n        long builder = System.nanoTime() - start;\n\n        System.out.println(s.length() + \" \" + b.length() + \" concat ns: \" + concat + \" builder ns: \" + builder);\n    }\n}",
+    "description": "Timing two ways to build the same string shows the cost of repeated concatenation versus a builder."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n\t\"time\"\n)\n\nfunc main() {\n\tstart := time.Now()\n\ts := \"\"\n\tfor i := 0; i < 20000; i++ {\n\t\ts += \"x\"\n\t}\n\tconcat := time.Since(start)\n\n\tstart = time.Now()\n\tvar b strings.Builder\n\tfor i := 0; i < 20000; i++ {\n\t\tb.WriteString(\"x\")\n\t}\n\tbuilder := time.Since(start)\n\tfmt.Println(len(s), len(b.String()), \"concat:\", concat, \"builder:\", builder)\n}",
+    "description": "Timing two ways to build the same string shows the cost of repeated concatenation versus a builder."
+  }
+}

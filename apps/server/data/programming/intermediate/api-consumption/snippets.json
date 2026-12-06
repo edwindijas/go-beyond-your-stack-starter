@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "async function getUser(id) {\n  const res = await fetch(`http://127.0.0.1:8080/users/${id}`);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return res.json();\n}\ngetUser(1).then(console.log).catch((e) => console.error(e.message));",
+    "description": "The client checks response.ok before reading the JSON body."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json, urllib.error, urllib.request\n\ntry:\n    with urllib.request.urlopen(\"http://127.0.0.1:8080/users/1\", timeout=2) as r:\n        print(json.load(r))\nexcept urllib.error.URLError as e:\n    print(\"request failed:\", e.reason)",
+    "description": "urllib raises HTTPError for error statuses, which the client handles."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface User { id: number; name: string }\nasync function getUser(id: number): Promise<User> {\n  const res = await fetch(`http://127.0.0.1:8080/users/${id}`);\n  if (!res.ok) throw new Error(`HTTP ${res.status}`);\n  return (await res.json()) as User;\n}\ngetUser(1).then(console.log).catch((e: Error) => console.error(e.message));",
+    "description": "The parsed body gets a type, and errors are handled."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconst server = http.createServer((q, r) => { r.statusCode = 200; r.end('{\"id\":1}'); }).listen(0, \"127.0.0.1\", async () => {\n  const res = await fetch(`http://127.0.0.1:${server.address().port}/users/1`);\n  console.log(res.ok, await res.json());\n  server.close();\n});",
+    "description": "Node's built-in fetch consumes a local API and reports non-success codes."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.URI;\nimport java.net.http.*;\nimport java.time.Duration;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        var req = HttpRequest.newBuilder(URI.create(\"http://127.0.0.1:8080/users/1\")).timeout(Duration.ofSeconds(2)).build();\n        try {\n            var res = HttpClient.newHttpClient().send(req, HttpResponse.BodyHandlers.ofString());\n            System.out.println(res.statusCode() + \" \" + res.body());\n        } catch (java.io.IOException e) { System.out.println(\"request failed\"); }\n    }\n}",
+    "description": "HttpClient sends the request with a timeout and returns a typed response."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$ctx = stream_context_create([\"http\" => [\"timeout\" => 2, \"ignore_errors\" => true]]);\n$body = @file_get_contents(\"http://127.0.0.1:8080/users/1\", false, $ctx);\necho $body === false ? \"request failed\" : $body;",
+    "description": "file_get_contents with a stream context sets a timeout and reads the body."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net.Http;\n\nusing var client = new HttpClient { Timeout = TimeSpan.FromSeconds(2) };\ntry\n{\n    var res = await client.GetAsync(\"http://127.0.0.1:8080/users/1\");\n    res.EnsureSuccessStatusCode();\n    Console.WriteLine(await res.Content.ReadAsStringAsync());\n}\ncatch (HttpRequestException e) { Console.WriteLine(\"request failed: \" + e.Message); }",
+    "description": "HttpClient with EnsureSuccessStatusCode raises on error codes."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\nimport 'dart:io';\n\nFuture<void> main() async {\n  try {\n    final res = await (await HttpClient().getUrl(Uri.parse('http://127.0.0.1:8080/users/1'))).close();\n    print('${res.statusCode} ${await utf8.decodeStream(res)}');\n  } on SocketException catch (e) { print('request failed: ${e.message}'); }\n}",
+    "description": "HttpClient requests a URL, and the program handles connection errors."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"time\"\n)\n\nfunc main() {\n\tc := http.Client{Timeout: 2 * time.Second}\n\tres, err := c.Get(\"http://127.0.0.1:8080/users/1\")\n\tif err != nil {\n\t\tfmt.Println(\"request failed:\", err)\n\t\treturn\n\t}\n\tdefer res.Body.Close()\n\tbody, _ := io.ReadAll(res.Body)\n\tfmt.Println(res.StatusCode, string(body))\n}",
+    "description": "http.Client with a timeout, and the caller checks the status."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.URI\nimport java.net.http.*\n\nfun main() {\n    val req = HttpRequest.newBuilder(URI(\"http://127.0.0.1:8080/users/1\")).build()\n    runCatching { HttpClient.newHttpClient().send(req, HttpResponse.BodyHandlers.ofString()) }\n        .onSuccess { println(\"${it.statusCode()} ${it.body()}\") }\n        .onFailure { println(\"request failed\") }\n}",
+    "description": "The JDK HttpClient is used from Kotlin."
+  }
+}

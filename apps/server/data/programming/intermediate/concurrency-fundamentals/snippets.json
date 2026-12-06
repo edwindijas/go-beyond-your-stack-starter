@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nasync function download(name) { await wait(20); return name; }\nconsole.log(await Promise.all([download(\"a\"), download(\"b\")]));",
+    "description": "Independent pieces of work are structured as separate async functions that overlap in time."
+  },
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def download(name):\n    await asyncio.sleep(0.02)\n    return name\n\nasync def main():\n    print(await asyncio.gather(download(\"a\"), download(\"b\")))\n\nasyncio.run(main())",
+    "description": "Coroutines are independent pieces of work scheduled together."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));\nasync function download(name: string): Promise<string> { await wait(20); return name; }\nconsole.log(await Promise.all([download(\"a\"), download(\"b\")]));",
+    "description": "Typed async functions run concurrently via Promise.all."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nasync function download(name) { await wait(20); return name; }\nconsole.log(await Promise.all([download(\"a\"), download(\"b\")]));",
+    "description": "Node structures concurrent work around the event loop."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\nimport java.util.concurrent.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ExecutorService ex = Executors.newFixedThreadPool(2);\n        for (Future<String> f : ex.invokeAll(List.<Callable<String>>of(() -> \"a\", () -> \"b\"))) System.out.println(f.get());\n        ex.shutdown();\n    }\n}",
+    "description": "An executor structures work as independent tasks."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading.Tasks;\n\nasync Task<string> Download(string n) { await Task.Delay(20); return n; }\nConsole.WriteLine(string.Join(\",\", await Task.WhenAll(Download(\"a\"), Download(\"b\"))));",
+    "description": "Independent tasks are started together and awaited as a group."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <future>\n#include <iostream>\n\nint main() {\n    auto a = std::async(std::launch::async, [] { return 'a'; });\n    auto b = std::async(std::launch::async, [] { return 'b'; });\n    std::cout << a.get() << b.get() << \"\\n\";\n}",
+    "description": "std::async splits work into independent futures."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "Future<String> download(String n) => Future.delayed(const Duration(milliseconds: 20), () => n);\n\nvoid main() async => print(await Future.wait([download('a'), download('b')]));",
+    "description": "Futures structure independent work on the event loop."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tch := make(chan string, 2)\n\tfor _, n := range []string{\"a\", \"b\"} {\n\t\tgo func() { ch <- n }()\n\t}\n\tfmt.Println(<-ch, <-ch)\n}",
+    "description": "Goroutines communicate through channels instead of shared memory."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    println(awaitAll(async { \"a\" }, async { \"b\" }))\n}",
+    "description": "Structured concurrency ties child coroutines to a parent scope."
+  }
+}

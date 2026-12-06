@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let n = 0;\nwhile (true) {\n  n++;\n  if (n === 3) break;\n}\nconsole.log(n);",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3. Without the break this loop would block the thread, and in a browser it would freeze the page."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let n: number = 0;\nwhile (true) {\n  n++;\n  if (n === 3) break;\n}\nconsole.log(n);",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3."
+  },
+  "python": {
+    "language": "python",
+    "code": "n = 0\nwhile True:\n    n += 1\n    if n == 3:\n        break\nprint(n)",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int n = 0;\n        while (true) {\n            n++;\n            if (n == 3) break;\n        }\n        System.out.println(n);\n    }\n}",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint n = 0;\nwhile (true)\n{\n    n++;\n    if (n == 3) break;\n}\nConsole.WriteLine(n);",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int n = 0;\n    while (true) {\n        n++;\n        if (n == 3) break;\n    }\n    std::cout << n << '\\n';\n    return 0;\n}",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn := 0\n\tfor {\n\t\tn++\n\t\tif n == 3 {\n\t\t\tbreak\n\t\t}\n\t}\n\tfmt.Println(n)\n}",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3. A for loop with no condition is Go's idiomatic endless loop."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var n = 0\n    while (true) {\n        n++\n        if (n == 3) break\n    }\n    println(n)\n}",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var n = 0;\n  while (true) {\n    n++;\n    if (n == 3) break;\n  }\n  print(n);\n}",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$n = 0;\nwhile (true) {\n    $n++;\n    if ($n === 3) break;\n}\necho $n, \"\\n\";",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nn=0\nwhile true; do\n  (( n++ ))\n  (( n == 3 )) && break\ndone\necho \"$n\"",
+    "description": "Starts a loop whose condition is always true and ends it from inside with break once the counter reaches 3. true is a command that always succeeds, so the loop runs until break."
+  }
+}

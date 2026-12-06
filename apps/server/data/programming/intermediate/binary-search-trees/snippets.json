@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Node { constructor(v) { this.value = v; this.left = this.right = null; } }\nfunction insert(n, v) {\n  if (!n) return new Node(v);\n  if (v < n.value) n.left = insert(n.left, v); else n.right = insert(n.right, v);\n  return n;\n}\nlet root = null;\nfor (const v of [5, 2, 8, 1]) root = insert(root, v);\nconsole.log(root.left.value, root.right.value);",
+    "description": "Smaller values go left and larger go right, so in-order traversal is sorted."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Node:\n    def __init__(self, v):\n        self.value, self.left, self.right = v, None, None\n\ndef insert(n, v):\n    if n is None:\n        return Node(v)\n    if v < n.value:\n        n.left = insert(n.left, v)\n    else:\n        n.right = insert(n.right, v)\n    return n\n\nroot = None\nfor v in (5, 2, 8, 1):\n    root = insert(root, v)\nprint(root.left.value, root.right.value)",
+    "description": "Recursive insert keeps the ordering invariant."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class BNode { left: BNode | null = null; right: BNode | null = null; constructor(public value: number) {} }\nfunction insert(n: BNode | null, v: number): BNode {\n  if (!n) return new BNode(v);\n  if (v < n.value) n.left = insert(n.left, v); else n.right = insert(n.right, v);\n  return n;\n}\nlet root: BNode | null = null;\nfor (const v of [5, 2, 8, 1]) root = insert(root, v);\nconsole.log(root!.left!.value, root!.right!.value);",
+    "description": "A typed insert function."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Node { constructor(v) { this.value = v; this.left = this.right = null; } }\nfunction insert(n, v) {\n  if (!n) return new Node(v);\n  if (v < n.value) n.left = insert(n.left, v); else n.right = insert(n.right, v);\n  return n;\n}\nlet root = null;\nfor (const v of [5, 2, 8, 1]) root = insert(root, v);\nconsole.log(root.left.value, root.right.value);",
+    "description": "Node uses JavaScript classes."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Node { int v; Node l, r; Node(int v) { this.v = v; } }\n    static Node insert(Node n, int v) {\n        if (n == null) return new Node(v);\n        if (v < n.v) n.l = insert(n.l, v); else n.r = insert(n.r, v);\n        return n;\n    }\n    public static void main(String[] args) {\n        Node root = null;\n        for (int v : new int[] {5, 2, 8, 1}) root = insert(root, v);\n        System.out.println(root.l.v + \" \" + root.r.v);\n    }\n}",
+    "description": "Recursive insertion keeps smaller keys on the left."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Node { public ?Node $l = null; public ?Node $r = null; public function __construct(public int $v) {} }\nfunction insert(?Node $n, int $v): Node {\n    if (!$n) return new Node($v);\n    if ($v < $n->v) $n->l = insert($n->l, $v); else $n->r = insert($n->r, $v);\n    return $n;\n}\n$root = null;\nforeach ([5, 2, 8, 1] as $v) $root = insert($root, $v);\necho $root->l->v, $root->r->v;",
+    "description": "Insert places values by comparison."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nNode? root = null;\nforeach (var v in new[] { 5, 2, 8, 1 }) root = Insert(root, v);\nConsole.WriteLine($\"{root!.L!.V} {root.R!.V}\");\n\nstatic Node Insert(Node? n, int v)\n{\n    if (n is null) return new Node(v);\n    if (v < n.V) n.L = Insert(n.L, v); else n.R = Insert(n.R, v);\n    return n;\n}\nclass Node(int v) { public int V = v; public Node? L, R; }",
+    "description": "A recursive insert on a node class."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nstruct Node { int v; Node *l = nullptr, *r = nullptr; };\n\nNode* insert(Node* n, int v) {\n    if (!n) return new Node{v};\n    if (v < n->v) n->l = insert(n->l, v); else n->r = insert(n->r, v);\n    return n;\n}\n\nint main() {\n    Node* root = nullptr;\n    for (int v : {5, 2, 8, 1}) root = insert(root, v);\n    std::cout << root->l->v << \" \" << root->r->v << \"\\n\";\n}",
+    "description": "Insertion by pointer-to-pointer; a std::set is the usual balanced tree in practice."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Node {\n  final int v;\n  Node? l, r;\n  Node(this.v);\n}\n\nNode insert(Node? n, int v) {\n  if (n == null) return Node(v);\n  if (v < n.v) { n.l = insert(n.l, v); } else { n.r = insert(n.r, v); }\n  return n;\n}\n\nvoid main() {\n  Node? root;\n  for (final v in [5, 2, 8, 1]) root = insert(root, v);\n  print('${root!.l!.v} ${root.r!.v}');\n}",
+    "description": "A recursive insert on a node class."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Node struct {\n\tV    int\n\tL, R *Node\n}\n\nfunc insert(n *Node, v int) *Node {\n\tif n == nil {\n\t\treturn &Node{V: v}\n\t}\n\tif v < n.V {\n\t\tn.L = insert(n.L, v)\n\t} else {\n\t\tn.R = insert(n.R, v)\n\t}\n\treturn n\n}\n\nfunc main() {\n\tvar root *Node\n\tfor _, v := range []int{5, 2, 8, 1} {\n\t\troot = insert(root, v)\n\t}\n\tfmt.Println(root.L.V, root.R.V)\n}",
+    "description": "Insert returns the possibly new subtree root."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Node(val v: Int) { var l: Node? = null; var r: Node? = null }\n\nfun insert(n: Node?, v: Int): Node {\n    if (n == null) return Node(v)\n    if (v < n.v) n.l = insert(n.l, v) else n.r = insert(n.r, v)\n    return n\n}\n\nfun main() {\n    var root: Node? = null\n    for (v in listOf(5, 2, 8, 1)) root = insert(root, v)\n    println(\"${root!!.l!!.v} ${root.r!!.v}\")\n}",
+    "description": "A recursive insert that returns the updated subtree."
+  }
+}

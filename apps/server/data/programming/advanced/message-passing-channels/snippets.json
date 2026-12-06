@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def producer(q):\n    await q.put(\"ping\")\n\nasync def main():\n    q = asyncio.Queue()\n    asyncio.create_task(producer(q))\n    print(await q.get())\n\nasyncio.run(main())",
+    "description": "Tasks communicate through an asyncio.Queue instead of sharing variables."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.ArrayBlockingQueue;\nimport java.util.concurrent.BlockingQueue;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        BlockingQueue<String> messages = new ArrayBlockingQueue<>(1);\n        new Thread(() -> {\n            try { messages.put(\"ping\"); } catch (InterruptedException ignored) {}\n        }).start();\n        System.out.println(messages.take());\n    }\n}",
+    "description": "Threads communicate through a blocking queue instead of sharing variables."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:isolate';\n\nvoid main() async {\n  final port = ReceivePort();\n  await Isolate.spawn((SendPort send) => send.send('ping'), port.sendPort);\n  print(await port.first);\n}",
+    "description": "Isolates share no memory and communicate only by sending messages over ports."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tmessages := make(chan string)\n\tgo func() {\n\t\tmessages <- \"ping\"   // send blocks until received\n\t}()\n\tfmt.Println(<-messages)  // receive\n}",
+    "description": "Goroutines communicate by sending values over a channel instead of sharing memory."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.channels.Channel\n\nfun main() = runBlocking {\n    val messages = Channel<String>()\n    launch { messages.send(\"ping\") }\n    println(messages.receive())\n}",
+    "description": "Coroutines communicate by sending values over a channel. Needs kotlinx-coroutines."
+  }
+}

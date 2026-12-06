@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function bubbleSort(a) {\n  for (let i = 0; i < a.length - 1; i++)\n    for (let j = 0; j < a.length - 1 - i; j++)\n      if (a[j] > a[j + 1]) [a[j], a[j + 1]] = [a[j + 1], a[j]];\n  return a;\n}\nconsole.log(bubbleSort([5, 2, 9, 1]));",
+    "description": "Adjacent out-of-order elements are swapped on each pass until no swaps remain."
+  },
+  "python": {
+    "language": "python",
+    "code": "def bubble_sort(a):\n    for i in range(len(a) - 1):\n        for j in range(len(a) - 1 - i):\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n    return a\n\nprint(bubble_sort([5, 2, 9, 1]))",
+    "description": "Tuple assignment swaps two elements without a temporary."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function bubbleSort(a: number[]): number[] {\n  for (let i = 0; i < a.length - 1; i++)\n    for (let j = 0; j < a.length - 1 - i; j++)\n      if (a[j] > a[j + 1]) [a[j], a[j + 1]] = [a[j + 1], a[j]];\n  return a;\n}\nconsole.log(bubbleSort([5, 2, 9, 1]));",
+    "description": "The same algorithm with a number[] parameter."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function bubbleSort(a) {\n  for (let i = 0; i < a.length - 1; i++)\n    for (let j = 0; j < a.length - 1 - i; j++)\n      if (a[j] > a[j + 1]) [a[j], a[j + 1]] = [a[j + 1], a[j]];\n  return a;\n}\nconsole.log(bubbleSort([5, 2, 9, 1]));",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Arrays;\n\npublic class Main {\n    static void bubbleSort(int[] a) {\n        for (int i = 0; i < a.length - 1; i++)\n            for (int j = 0; j < a.length - 1 - i; j++)\n                if (a[j] > a[j + 1]) { int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    }\n    public static void main(String[] args) {\n        int[] a = {5, 2, 9, 1};\n        bubbleSort(a);\n        System.out.println(Arrays.toString(a));\n    }\n}",
+    "description": "The array is sorted in place with a temporary variable for swaps."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction bubbleSort(array &$a): void {\n    for ($i = 0; $i < count($a) - 1; $i++)\n        for ($j = 0; $j < count($a) - 1 - $i; $j++)\n            if ($a[$j] > $a[$j + 1]) [$a[$j], $a[$j + 1]] = [$a[$j + 1], $a[$j]];\n}\n$a = [5, 2, 9, 1];\nbubbleSort($a);\necho implode(\",\", $a);",
+    "description": "The array is passed by reference and sorted in place."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] a = [5, 2, 9, 1];\nfor (int i = 0; i < a.Length - 1; i++)\n    for (int j = 0; j < a.Length - 1 - i; j++)\n        if (a[j] > a[j + 1]) (a[j], a[j + 1]) = (a[j + 1], a[j]);\nConsole.WriteLine(string.Join(\",\", a));",
+    "description": "Tuple deconstruction swaps the elements."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <utility>\n#include <vector>\n\nvoid bubbleSort(std::vector<int>& a) {\n    for (size_t i = 0; i + 1 < a.size(); i++)\n        for (size_t j = 0; j + 1 < a.size() - i; j++)\n            if (a[j] > a[j + 1]) std::swap(a[j], a[j + 1]);\n}\n\nint main() {\n    std::vector<int> a{5, 2, 9, 1};\n    bubbleSort(a);\n    for (int n : a) std::cout << n << \" \";\n}",
+    "description": "std::swap exchanges two elements."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void bubbleSort(List<int> a) {\n  for (var i = 0; i < a.length - 1; i++) {\n    for (var j = 0; j < a.length - 1 - i; j++) {\n      if (a[j] > a[j + 1]) { final t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; }\n    }\n  }\n}\n\nvoid main() {\n  final a = [5, 2, 9, 1];\n  bubbleSort(a);\n  print(a);\n}",
+    "description": "The list is sorted in place."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc bubbleSort(a []int) {\n\tfor i := 0; i < len(a)-1; i++ {\n\t\tfor j := 0; j < len(a)-1-i; j++ {\n\t\t\tif a[j] > a[j+1] {\n\t\t\t\ta[j], a[j+1] = a[j+1], a[j]\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc main() {\n\ta := []int{5, 2, 9, 1}\n\tbubbleSort(a)\n\tfmt.Println(a)\n}",
+    "description": "Go swaps with a multiple assignment."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun bubbleSort(a: IntArray) {\n    for (i in 0 until a.size - 1)\n        for (j in 0 until a.size - 1 - i)\n            if (a[j] > a[j + 1]) { val t = a[j]; a[j] = a[j + 1]; a[j + 1] = t }\n}\n\nfun main() {\n    val a = intArrayOf(5, 2, 9, 1)\n    bubbleSort(a)\n    println(a.toList())\n}",
+    "description": "The function sorts a mutable array in place."
+  }
+}

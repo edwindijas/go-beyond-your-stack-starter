@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function area(width, height) {\n  const result = width * height;\n  return result;\n}\n\nconsole.log(area(3, 4));",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns. A var declared in a function is function scoped, while let and const are scoped to the nearest block."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function area(width: number, height: number): number {\n  const result = width * height;\n  return result;\n}\n\nconsole.log(area(3, 4));",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns."
+  },
+  "python": {
+    "language": "python",
+    "code": "def area(width, height):\n    result = width * height\n    return result\n\n\nprint(area(3, 4))",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns. Names assigned inside a function are local to it unless declared global or nonlocal."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int area(int width, int height) {\n        int result = width * height;\n        return result;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(area(3, 4));\n    }\n}",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int Area(int width, int height)\n    {\n        int result = width * height;\n        return result;\n    }\n\n    static void Main() => Console.WriteLine(Area(3, 4));\n}",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint area(int width, int height) {\n    int result = width * height;\n    return result;\n}\n\nint main() {\n    std::cout << area(3, 4) << '\\n';\n}",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc area(width, height int) int {\n\tresult := width * height\n\treturn result\n}\n\nfunc main() {\n\tfmt.Println(area(3, 4))\n}",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun area(width: Int, height: Int): Int {\n    val result = width * height\n    return result\n}\n\nfun main() {\n    println(area(3, 4))\n}",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int area(int width, int height) {\n  final result = width * height;\n  return result;\n}\n\nvoid main() {\n  print(area(3, 4));\n}",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction area(int $width, int $height): int\n{\n    $result = $width * $height;\n    return $result;\n}\n\necho area(3, 4), \"\\n\";",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\narea() {\n  local result=$(( $1 * $2 ))\n  echo \"$result\"\n}\narea 3 4",
+    "description": "Parameters and the local result exist only while the function runs and cannot be read after it returns. Without local, result would become a global variable."
+  }
+}

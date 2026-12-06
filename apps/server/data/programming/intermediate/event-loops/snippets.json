@@ -1,0 +1,42 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "setTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"sync\");",
+    "description": "Callbacks wait in queues until the call stack is empty; promise callbacks run before timers."
+  },
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def say(n):\n    await asyncio.sleep(0)\n    print(n)\n\nasync def main():\n    await asyncio.gather(say(1), say(2))\n\nasyncio.run(main())",
+    "description": "asyncio runs one event loop that switches between tasks at await points."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "setTimeout(() => console.log(\"timer\"), 0);\nPromise.resolve().then(() => console.log(\"promise\"));\nconsole.log(\"sync\");",
+    "description": "TypeScript runs on the JavaScript event loop, so ordering is the same."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "setTimeout(() => console.log(\"timeout\"), 0);\nsetImmediate(() => console.log(\"immediate\"));\nprocess.nextTick(() => console.log(\"tick\"));",
+    "description": "Node's event loop has phases for timers, I/O and setImmediate."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading.Tasks;\n\nawait Task.Yield();\nConsole.WriteLine(\"resumed\");",
+    "description": ".NET has no single global loop; UI frameworks provide a synchronization context that acts like one."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:async';\n\nvoid main() {\n  Future(() => print('event'));\n  scheduleMicrotask(() => print('microtask'));\n  print('sync');\n}",
+    "description": "Dart's event loop drains microtasks before taking the next event."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tch := make(chan string)\n\tgo func() { ch <- \"event\" }()\n\tselect {\n\tcase m := <-ch:\n\t\tfmt.Println(m)\n\tcase <-time.After(time.Second):\n\t\tfmt.Println(\"timeout\")\n\t}\n}",
+    "description": "Go uses a scheduler rather than an event loop; select waits on several channel events."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    launch { println(\"launched\") }\n    println(\"sync\")\n}",
+    "description": "A coroutine dispatcher such as runBlocking's loop schedules resumed coroutines."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let x = 10;\nx += 5;\nx *= 2;\nconsole.log(x);",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30. Assignment is also an expression and returns the assigned value."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let x: number = 10;\nx += 5;\nx *= 2;\nconsole.log(x);",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30."
+  },
+  "python": {
+    "language": "python",
+    "code": "x = 10\nx += 5\nx *= 2\nprint(x)",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 10;\n        x += 5;\n        x *= 2;\n        System.out.println(x);\n    }\n}",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30. Compound assignment includes an implicit narrowing cast, so byte b += 1 compiles."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint x = 10;\nx += 5;\nx *= 2;\nConsole.WriteLine(x);",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int x = 10;\n    x += 5;\n    x *= 2;\n    std::cout << x << '\\n';\n    return 0;\n}",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tx := 10\n\tx += 5\n\tx *= 2\n\tfmt.Println(x)\n}",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30. Assignment is a statement in Go, so it cannot appear inside another expression."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var x = 10\n    x += 5\n    x *= 2\n    println(x)\n}",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var x = 10;\n  x += 5;\n  x *= 2;\n  print(x);\n}",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$x = 10;\n$x += 5;\n$x *= 2;\necho $x, \"\\n\";",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nx=10\n(( x += 5 ))\n(( x *= 2 ))\necho \"$x\"",
+    "description": "Starts at 10, adds 5 and then doubles the result using compound assignment operators, printing 30. Compound assignment works only inside arithmetic evaluation."
+  }
+}

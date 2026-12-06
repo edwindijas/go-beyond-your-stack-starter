@@ -27,7 +27,7 @@ func propSubHasIssue(issues []Issue, path, conceptID, diffID string) bool {
 func TestPropSubConceptsMatchChildren(t *testing.T) {
 	rapid.Check(t, func(t *rapid.T) {
 		entries := genValidCatalogue(12).Draw(t, "catalogue")
-		if issues := Validate(entries); len(issues) != 0 {
+		if issues := ValidateEntries(entries); len(issues) != 0 {
 			t.Fatalf("baseline catalogue invalid: %v", issues)
 		}
 
@@ -69,7 +69,7 @@ func TestPropSubConceptsMatchChildren(t *testing.T) {
 			c.SubConcepts = append(c.SubConcepts, diffID)
 		}
 
-		issues := Validate(mut)
+		issues := ValidateEntries(mut)
 		if !propSubHasIssue(issues, mut[i].Path, c.ID, diffID) {
 			t.Fatalf("op=%s concept=%s diff=%s: no matching issue in %v", op, c.ID, diffID, issues)
 		}

@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function isAdult(age) {\n  return age >= 18;\n}\n\nconsole.log(isAdult(20));",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function isAdult(age: number): boolean {\n  return age >= 18;\n}\n\nconsole.log(isAdult(20));",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided."
+  },
+  "python": {
+    "language": "python",
+    "code": "def is_adult(age):\n    return age >= 18\n\n\nprint(is_adult(20))",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static boolean isAdult(int age) {\n        return age >= 18;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(isAdult(20));\n    }\n}",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static bool IsAdult(int age) => age >= 18;\n\n    static void Main() => Console.WriteLine(IsAdult(20));\n}",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nbool isAdult(int age) {\n    return age >= 18;\n}\n\nint main() {\n    std::cout << std::boolalpha << isAdult(20) << '\\n';\n}",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc isAdult(age int) bool {\n\treturn age >= 18\n}\n\nfunc main() {\n\tfmt.Println(isAdult(20))\n}",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided. A lower-case name keeps the function private to its package, hiding it from other packages as well."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun isAdult(age: Int) = age >= 18\n\nfun main() {\n    println(isAdult(20))\n}",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "bool isAdult(int age) => age >= 18;\n\nvoid main() {\n  print(isAdult(20));\n}",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction isAdult(int $age): bool\n{\n    return $age >= 18;\n}\n\nvar_dump(isAdult(20));",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nis_adult() {\n  (( $1 >= 18 ))\n}\n\nis_adult 20 && echo \"true\"",
+    "description": "Hides the rule age >= 18 behind the name isAdult, so callers use the idea and need not know how it is decided. A Bash function reports its answer through its exit status, which if and && can test directly."
+  }
+}

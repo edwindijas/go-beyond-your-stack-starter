@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import timeit\n\ndata = list(range(100_000))\n\ndef slow():\n    out = []\n    for x in data:\n        if x % 2 == 0:\n            out.append(x * x)\n    return out\n\ndef fast():\n    return [x * x for x in data if x % 2 == 0]   # less interpreter work per item\n\nprint(timeit.timeit(slow, number=50) > timeit.timeit(fast, number=50))  # usually True",
+    "description": "The same result is produced with less per-item interpreter overhead. Always measure before and after optimising."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    const int n = 2000;\n    std::vector<int> m(n * n, 1);\n    long sum = 0;\n    for (int i = 0; i < n; ++i)        // row-major order matches memory layout,\n        for (int j = 0; j < n; ++j)    // so the CPU cache is used efficiently\n            sum += m[i * n + j];\n    std::cout << sum << \"\\n\";\n}",
+    "description": "Walking the matrix in memory order keeps accesses cache-friendly, which often matters more than instruction counts."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tconst n = 2000\n\tm := make([]int, n*n)\n\tfor i := range m {\n\t\tm[i] = 1\n\t}\n\tsum := 0\n\tfor i := 0; i < n; i++ { // row-major order matches memory layout\n\t\tfor j := 0; j < n; j++ {\n\t\t\tsum += m[i*n+j]\n\t\t}\n\t}\n\tfmt.Println(sum)\n}",
+    "description": "Walking the matrix in memory order keeps accesses cache-friendly."
+  }
+}

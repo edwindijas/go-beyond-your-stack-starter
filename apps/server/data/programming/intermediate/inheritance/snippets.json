@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return `${this.name} makes a sound`; }\n}\nclass Dog extends Animal {}\nconsole.log(new Dog(\"Rex\").speak());",
+    "description": "extends builds a subclass, and super calls the parent constructor or method."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return f\"{self.name} makes a sound\"\n\nclass Dog(Animal):\n    pass\n\nprint(Dog(\"Rex\").speak())",
+    "description": "A subclass lists its parent in parentheses and can have several parents."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Animal {\n  constructor(public name: string) {}\n  speak(): string { return `${this.name} makes a sound`; }\n}\nclass Dog extends Animal {}\nconsole.log(new Dog(\"Rex\").speak());",
+    "description": "A subclass inherits typed members from its base class."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return `${this.name} makes a sound`; }\n}\nclass Dog extends Animal {}\nconsole.log(new Dog(\"Rex\").speak());",
+    "description": "Node uses JavaScript prototypal inheritance through class syntax."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Animal {\n        final String name;\n        Animal(String name) { this.name = name; }\n        String speak() { return name + \" makes a sound\"; }\n    }\n    static class Dog extends Animal {\n        Dog(String name) { super(name); }\n    }\n    public static void main(String[] args) {\n        System.out.println(new Dog(\"Rex\").speak());\n    }\n}",
+    "description": "A class extends exactly one superclass."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Animal {\n    public function __construct(protected string $name) {}\n    public function speak(): string { return \"$this->name makes a sound\"; }\n}\nclass Dog extends Animal {}\necho (new Dog(\"Rex\"))->speak();",
+    "description": "extends inherits public and protected members."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(new Dog(\"Rex\").Speak());\n\nclass Animal(string name)\n{\n    public string Speak() => $\"{name} makes a sound\";\n}\nclass Dog(string name) : Animal(name) { }",
+    "description": "A derived class uses a colon and a base constructor call."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nstruct Animal {\n    std::string name;\n    std::string speak() const { return name + \" makes a sound\"; }\n};\nstruct Dog : Animal {};\n\nint main() {\n    Dog d{{\"Rex\"}};\n    std::cout << d.speak() << \"\\n\";\n}",
+    "description": "Public inheritance gives the derived class the base's interface; C++ also allows multiple bases."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Animal {\n  final String name;\n  Animal(this.name);\n  String speak() => '$name makes a sound';\n}\nclass Dog extends Animal {\n  Dog(super.name);\n}\n\nvoid main() => print(Dog('Rex').speak());",
+    "description": "extends creates a subclass; mixins cover code reuse across hierarchies."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Animal struct{ Name string }\n\nfunc (a Animal) Speak() string { return a.Name + \" makes a sound\" }\n\ntype Dog struct{ Animal }\n\nfunc main() {\n\tfmt.Println(Dog{Animal{\"Rex\"}}.Speak())\n}",
+    "description": "Go has no inheritance; embedding a struct promotes its fields and methods instead."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "open class Animal(val name: String) {\n    fun speak() = \"$name makes a sound\"\n}\nclass Dog(name: String) : Animal(name)\n\nfun main() = println(Dog(\"Rex\").speak())",
+    "description": "Classes are final by default, so the parent must be marked open."
+  }
+}

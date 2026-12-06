@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const scores = [90, 80, 70];\nconsole.log(scores.length);",
+    "description": "Counts the elements in a list of three scores and prints 3. length is a writable property, and shortening it deletes the extra elements."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const scores: number[] = [90, 80, 70];\nconsole.log(scores.length);",
+    "description": "Counts the elements in a list of three scores and prints 3."
+  },
+  "python": {
+    "language": "python",
+    "code": "scores = [90, 80, 70]\nprint(len(scores))",
+    "description": "Counts the elements in a list of three scores and prints 3. len works on any sized collection, not only lists."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] scores = {90, 80, 70};\n        System.out.println(scores.length);\n    }\n}",
+    "description": "Counts the elements in a list of three scores and prints 3. Arrays expose length as a field, while List uses the size() method."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] scores = { 90, 80, 70 };\nConsole.WriteLine(scores.Length);",
+    "description": "Counts the elements in a list of three scores and prints 3. Arrays use the Length property, while List uses Count."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> scores{90, 80, 70};\n    std::cout << scores.size() << '\\n';\n    return 0;\n}",
+    "description": "Counts the elements in a list of three scores and prints 3."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tscores := []int{90, 80, 70}\n\tfmt.Println(len(scores))\n}",
+    "description": "Counts the elements in a list of three scores and prints 3. len also gives the length of strings, maps and channels."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val scores = intArrayOf(90, 80, 70)\n    println(scores.size)\n}",
+    "description": "Counts the elements in a list of three scores and prints 3."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var scores = [90, 80, 70];\n  print(scores.length);\n}",
+    "description": "Counts the elements in a list of three scores and prints 3."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$scores = [90, 80, 70];\necho count($scores), \"\\n\";",
+    "description": "Counts the elements in a list of three scores and prints 3."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nscores=(90 80 70)\necho \"${#scores[@]}\"",
+    "description": "Counts the elements in a list of three scores and prints 3. The # inside the braces gives the element count, while ${#scores} alone gives the length of the first element."
+  }
+}

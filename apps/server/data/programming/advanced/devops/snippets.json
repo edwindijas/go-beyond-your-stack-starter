@@ -1,0 +1,7 @@
+{
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# One automated step of a delivery workflow: test, then package, stopping on any failure.\nset -euo pipefail\n\n./run_tests.sh\ntar -czf \"app-$(date +%Y%m%d).tar.gz\" src/\necho \"artifact ready\"",
+    "description": "Automation chains test and package steps and stops at the first failure so a broken build is never shipped."
+  }
+}

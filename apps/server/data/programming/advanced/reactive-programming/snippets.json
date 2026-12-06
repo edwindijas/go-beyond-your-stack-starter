@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def numbers():\n    for n in [1, 2, 3, 4]:\n        await asyncio.sleep(0.01)\n        yield n\n\nasync def main():\n    async for n in numbers():                  # reacts to each value as it arrives\n        if n % 2 == 0:\n            print(\"got\", n * 10)\n\nasyncio.run(main())",
+    "description": "An async generator emits values over time and the loop reacts to each one as it arrives."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { Readable, Transform } = require(\"node:stream\");\n\nReadable.from([1, 2, 3, 4])\n  .pipe(new Transform({\n    objectMode: true,\n    transform(n, _enc, done) { done(null, n % 2 === 0 ? n * 10 : undefined); },\n  }))\n  .on(\"data\", (n) => console.log(\"got\", n));   // reacts to each value as it arrives",
+    "description": "A stream pipeline transforms values as they arrive and the data handler reacts to each one."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nasync IAsyncEnumerable<int> Numbers() {\n    foreach (var n in new[] { 1, 2, 3, 4 }) { await System.Threading.Tasks.Task.Delay(10); yield return n; }\n}\n\nawait foreach (var n in Numbers().Where(n => n % 2 == 0).Select(n => n * 10))   // needs System.Linq.Async\n    Console.WriteLine($\"got {n}\");",
+    "description": "An async sequence emits values over time and the consumer reacts to each one. The Where and Select operators need the System.Linq.Async package."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  Stream.fromIterable([1, 2, 3, 4])\n      .where((n) => n.isEven)\n      .map((n) => n * 10)\n      .listen((n) => print('got $n'));   // reacts to each value as it arrives\n}",
+    "description": "A Stream describes a pipeline over values arriving over time and the listener reacts to each one."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.flow.*\nimport kotlinx.coroutines.runBlocking\n\nfun main() = runBlocking {\n    flowOf(1, 2, 3, 4)\n        .filter { it % 2 == 0 }\n        .map { it * 10 }\n        .collect { println(\"got $it\") }   // reacts to each value as it is emitted\n}",
+    "description": "A Flow describes a pipeline over values emitted over time and the collector reacts to each one. Needs kotlinx-coroutines."
+  }
+}

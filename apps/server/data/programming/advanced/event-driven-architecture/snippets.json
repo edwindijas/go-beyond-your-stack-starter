@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "handlers = {}\n\ndef subscribe(event, fn):\n    handlers.setdefault(event, []).append(fn)\n\ndef publish(event, payload):\n    for fn in handlers.get(event, []):\n        fn(payload)\n\nsubscribe(\"order.placed\", lambda o: print(\"email for\", o[\"id\"]))\nsubscribe(\"order.placed\", lambda o: print(\"stock reserved for\", o[\"id\"]))\npublish(\"order.placed\", {\"id\": 42})",
+    "description": "A small registry maps event names to handlers so the publisher is decoupled from its subscribers."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { EventEmitter } = require(\"node:events\");\n\nconst bus = new EventEmitter();\nbus.on(\"order.placed\", (order) => console.log(\"email for\", order.id));\nbus.on(\"order.placed\", (order) => console.log(\"stock reserved for\", order.id));\nbus.emit(\"order.placed\", { id: 42 });",
+    "description": "The publisher emits an event without knowing which handlers react, and each handler reacts independently."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.*;\nimport java.util.function.Consumer;\n\npublic class Main {\n    static Map<String, List<Consumer<Integer>>> handlers = new HashMap<>();\n\n    static void subscribe(String event, Consumer<Integer> fn) {\n        handlers.computeIfAbsent(event, k -> new ArrayList<>()).add(fn);\n    }\n\n    static void publish(String event, int id) {\n        handlers.getOrDefault(event, List.of()).forEach(fn -> fn.accept(id));\n    }\n\n    public static void main(String[] args) {\n        subscribe(\"order.placed\", id -> System.out.println(\"email for \" + id));\n        subscribe(\"order.placed\", id -> System.out.println(\"stock reserved for \" + id));\n        publish(\"order.placed\", 42);\n    }\n}",
+    "description": "A registry maps event names to consumers so the publisher does not reference its subscribers."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar shop = new Shop();\nshop.OrderPlaced += id => Console.WriteLine($\"email for {id}\");\nshop.OrderPlaced += id => Console.WriteLine($\"stock reserved for {id}\");\nshop.Place(42);\n\nclass Shop {\n    public event Action<int>? OrderPlaced;\n    public void Place(int id) => OrderPlaced?.Invoke(id);\n}",
+    "description": "The event keyword lets subscribers attach handlers while only the owner can raise it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tevents := make(chan int)\n\tdone := make(chan struct{})\n\tgo func() {\n\t\tfor id := range events {\n\t\t\tfmt.Println(\"email for\", id)\n\t\t}\n\t\tclose(done)\n\t}()\n\tevents <- 42\n\tclose(events)\n\t<-done\n}",
+    "description": "A channel carries events to a goroutine that reacts to them, decoupling producer and consumer."
+  }
+}

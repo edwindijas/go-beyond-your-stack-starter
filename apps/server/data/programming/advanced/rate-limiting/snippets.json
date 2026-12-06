@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class TokenBucket {\n  constructor(capacity, refillPerSec) {\n    this.capacity = capacity; this.refill = refillPerSec;\n    this.tokens = capacity; this.last = Date.now();\n  }\n  allow() {\n    const now = Date.now();\n    this.tokens = Math.min(this.capacity, this.tokens + ((now - this.last) / 1000) * this.refill);\n    this.last = now;\n    if (this.tokens >= 1) { this.tokens -= 1; return true; }\n    return false;\n  }\n}\nconst bucket = new TokenBucket(3, 1);\nconsole.log(Array.from({ length: 5 }, () => bucket.allow()));  // [true, true, true, false, false]",
+    "description": "A token bucket allows a burst up to its capacity and then only as many requests as tokens refill over time."
+  },
+  "python": {
+    "language": "python",
+    "code": "import time\n\nclass TokenBucket:\n    def __init__(self, capacity, refill_per_sec):\n        self.capacity, self.refill = capacity, refill_per_sec\n        self.tokens, self.last = capacity, time.monotonic()\n\n    def allow(self):\n        now = time.monotonic()\n        self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.refill)\n        self.last = now\n        if self.tokens >= 1:\n            self.tokens -= 1\n            return True\n        return False\n\nbucket = TokenBucket(capacity=3, refill_per_sec=1)\nprint([bucket.allow() for _ in range(5)])   # [True, True, True, False, False]",
+    "description": "A token bucket allows a burst up to its capacity and then only as many requests as tokens refill over time."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class TokenBucket {\n        private final double capacity, refillPerSec;\n        private double tokens;\n        private long last = System.nanoTime();\n\n        TokenBucket(double capacity, double refillPerSec) { this.capacity = capacity; this.refillPerSec = refillPerSec; this.tokens = capacity; }\n\n        synchronized boolean allow() {\n            long now = System.nanoTime();\n            tokens = Math.min(capacity, tokens + (now - last) / 1e9 * refillPerSec);\n            last = now;\n            if (tokens >= 1) { tokens -= 1; return true; }\n            return false;\n        }\n    }\n\n    public static void main(String[] args) {\n        TokenBucket bucket = new TokenBucket(3, 1);\n        for (int i = 0; i < 5; i++) System.out.println(bucket.allow());   // true true true false false\n    }\n}",
+    "description": "A token bucket allows a burst up to its capacity and then only as many requests as tokens refill over time."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\ntype TokenBucket struct {\n\tcapacity, refill, tokens float64\n\tlast                     time.Time\n}\n\nfunc (b *TokenBucket) Allow() bool {\n\tnow := time.Now()\n\tb.tokens = min(b.capacity, b.tokens+now.Sub(b.last).Seconds()*b.refill)\n\tb.last = now\n\tif b.tokens >= 1 {\n\t\tb.tokens--\n\t\treturn true\n\t}\n\treturn false\n}\n\nfunc main() {\n\tb := &TokenBucket{capacity: 3, refill: 1, tokens: 3, last: time.Now()}\n\tfor i := 0; i < 5; i++ {\n\t\tfmt.Println(b.Allow()) // true true true false false\n\t}\n}",
+    "description": "A token bucket allows a burst up to its capacity and then only as many requests as tokens refill over time. Needs Go 1.21 for the built-in min."
+  }
+}

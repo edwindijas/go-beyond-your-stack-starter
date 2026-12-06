@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const code = \"postMessage([...Array(1e6).keys()].reduce((a, b) => a + b, 0))\";\nconst w = new Worker(URL.createObjectURL(new Blob([code])));\nw.onmessage = (e) => console.log(e.data);",
+    "description": "A worker runs on a separate thread, so computations can execute at the same instant."
+  },
+  "python": {
+    "language": "python",
+    "code": "from multiprocessing import Pool\n\ndef square(n): return n * n\n\nif __name__ == \"__main__\":\n    with Pool(2) as p:\n        print(p.map(square, range(4)))",
+    "description": "Separate processes avoid the GIL and run on different cores."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const code = \"postMessage(42)\";\nconst w = new Worker(URL.createObjectURL(new Blob([code])));\nw.onmessage = (e: MessageEvent<number>) => console.log(e.data);",
+    "description": "TypeScript uses the same Web Worker API with typed messages."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { Worker, isMainThread, parentPort } = require(\"worker_threads\");\nif (isMainThread) {\n  new Worker(__filename).on(\"message\", (m) => console.log(m));\n} else {\n  parentPort.postMessage([...Array(1e6).keys()].reduce((a, b) => a + b, 0));\n}",
+    "description": "worker_threads run JavaScript on separate threads for CPU-bound work."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.stream.IntStream;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(IntStream.rangeClosed(1, 1_000_000).parallel().asLongStream().sum());\n    }\n}",
+    "description": "A parallel stream splits the work across the common fork-join pool."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nlong total = 0;\nParallel.For(1, 1001, i => Interlocked.Add(ref total, i));\nConsole.WriteLine(total);",
+    "description": "Parallel.For distributes iterations across processor cores."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <thread>\n\nint main() {\n    long a = 0, b = 0;\n    std::thread t1([&] { for (int i = 1; i <= 500; i++) a += i; });\n    std::thread t2([&] { for (int i = 501; i <= 1000; i++) b += i; });\n    t1.join(); t2.join();\n    std::cout << a + b << \"\\n\";\n}",
+    "description": "Threads can run on separate cores at the same time."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:isolate';\n\nvoid main() async {\n  print(await Isolate.run(() => List.generate(1000, (i) => i + 1).reduce((a, b) => a + b)));\n}",
+    "description": "An isolate has its own memory and runs in parallel with the main isolate."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\tsums := make([]int, 2)\n\tfor w := 0; w < 2; w++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor i := w*500 + 1; i <= (w+1)*500; i++ {\n\t\t\t\tsums[w] += i\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n\tfmt.Println(sums[0] + sums[1])\n}",
+    "description": "Goroutines can run in parallel on several cores, each summing half the range."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "printf '%s\\n' 1 2 3 4 | xargs -P 2 -I{} sh -c 'echo $(( {} * {} ))'",
+    "description": "Separate processes run on different cores, and xargs -P bounds how many run at once."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    val parts = (0 until 2).map { w -> async(Dispatchers.Default) { (w * 500 + 1..(w + 1) * 500).sum() } }\n    println(parts.awaitAll().sum())\n}",
+    "description": "Dispatchers.Default runs coroutines on a pool of threads in parallel."
+  }
+}

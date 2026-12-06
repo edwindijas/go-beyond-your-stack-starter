@@ -1,0 +1,32 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import hashlib, hmac, os\n\nsalt = os.urandom(16)\nstored = hashlib.scrypt(b\"correct horse\", salt=salt, n=2**14, r=8, p=1)\nattempt = hashlib.scrypt(b\"correct horse\", salt=salt, n=2**14, r=8, p=1)\nprint(hmac.compare_digest(stored, attempt))",
+    "description": "hashlib.scrypt derives a hash from the password and a random salt."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { scryptSync, randomBytes, timingSafeEqual } = require(\"node:crypto\");\nconst salt = randomBytes(16);\nconst stored = scryptSync(\"correct horse\", salt, 32);\nconst attempt = scryptSync(\"correct horse\", salt, 32);\nconsole.log(timingSafeEqual(stored, attempt));",
+    "description": "A salted scrypt hash is stored instead of the password, and verification compares in constant time."
+  },
+  "java": {
+    "language": "java",
+    "code": "import javax.crypto.SecretKeyFactory;\nimport javax.crypto.spec.PBEKeySpec;\nimport java.security.*;\n\npublic class Main {\n    static byte[] hash(char[] pw, byte[] salt) throws Exception {\n        return SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\").generateSecret(new PBEKeySpec(pw, salt, 100_000, 256)).getEncoded();\n    }\n    public static void main(String[] args) throws Exception {\n        byte[] salt = new byte[16]; new SecureRandom().nextBytes(salt);\n        System.out.println(MessageDigest.isEqual(hash(\"correct horse\".toCharArray(), salt), hash(\"correct horse\".toCharArray(), salt)));\n    }\n}",
+    "description": "PBKDF2 derives a key from the password and a random salt."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$hash = password_hash(\"correct horse\", PASSWORD_DEFAULT);\nvar_dump(password_verify(\"correct horse\", $hash), password_verify(\"wrong\", $hash));",
+    "description": "password_hash and password_verify handle salting and comparison."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Security.Cryptography;\n\nvar salt = RandomNumberGenerator.GetBytes(16);\nbyte[] Hash(string pw) => Rfc2898DeriveBytes.Pbkdf2(pw, salt, 100_000, HashAlgorithmName.SHA256, 32);\nConsole.WriteLine(CryptographicOperations.FixedTimeEquals(Hash(\"correct horse\"), Hash(\"correct horse\")));",
+    "description": "Rfc2898DeriveBytes.Pbkdf2 derives a salted hash."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.security.*\nimport javax.crypto.SecretKeyFactory\nimport javax.crypto.spec.PBEKeySpec\n\nfun hash(pw: String, salt: ByteArray) = SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\").generateSecret(PBEKeySpec(pw.toCharArray(), salt, 100_000, 256)).encoded\n\nfun main() {\n    val salt = ByteArray(16).also { SecureRandom().nextBytes(it) }\n    println(MessageDigest.isEqual(hash(\"correct horse\", salt), hash(\"correct horse\", salt)))\n}",
+    "description": "The JDK's PBKDF2 implementation is used from Kotlin."
+  }
+}

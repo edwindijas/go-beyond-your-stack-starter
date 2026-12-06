@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import threading\n\ncount = 0\n\ndef work():\n    global count\n    for _ in range(1_000_000):\n        value = count          # read\n        count = value + 1      # write: another thread may have changed count in between\n\nthreads = [threading.Thread(target=work) for _ in range(2)]\nfor t in threads: t.start()\nfor t in threads: t.join()\nprint(count)   # often less than 2000000",
+    "description": "Two threads read and write count in separate steps, so updates can be lost. The result varies between runs."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int count = 0;\n\n    public static void main(String[] args) throws Exception {\n        Runnable work = () -> { for (int i = 0; i < 100_000; i++) count++; };  // not atomic\n        Thread a = new Thread(work), b = new Thread(work);\n        a.start(); b.start(); a.join(); b.join();\n        System.out.println(count);   // usually less than 200000\n    }\n}",
+    "description": "Two threads update count without synchronisation, so increments overwrite each other and the result varies."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading.Tasks;\n\nint count = 0;\nParallel.For(0, 4, _ => { for (int i = 0; i < 100_000; i++) count++; });   // not atomic\nConsole.WriteLine(count);   // usually less than 400000",
+    "description": "Several tasks update count without synchronisation, so increments overwrite each other and the result varies."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <thread>\n\nint count = 0;   // plain int shared by threads: a data race, undefined behaviour\n\nint main() {\n    auto work = [] { for (int i = 0; i < 100000; ++i) ++count; };\n    std::thread a(work), b(work);\n    a.join(); b.join();\n    std::cout << count << \"\\n\";   // usually less than 200000\n}",
+    "description": "Two threads update a plain int without synchronisation. This is a data race with undefined behaviour and the result varies."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tcount := 0\n\tvar wg sync.WaitGroup\n\tfor g := 0; g < 4; g++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor i := 0; i < 100000; i++ {\n\t\t\t\tcount++ // read-modify-write is not atomic: updates are lost\n\t\t\t}\n\t\t}()\n\t}\n\twg.Wait()\n\tfmt.Println(count) // usually less than 400000; try go run -race\n}",
+    "description": "Several goroutines update count without synchronisation, so increments overwrite each other and the result varies. go run -race reports it."
+  }
+}

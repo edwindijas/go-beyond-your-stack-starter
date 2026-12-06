@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Signup {\n  constructor(mailer) { this.mailer = mailer; }\n  run(email) { this.mailer.send(email, \"Welcome\"); }\n}\nnew Signup({ send: (to, msg) => console.log(to, msg) }).run(\"ada@example.com\");",
+    "description": "The service receives its mailer through the constructor instead of creating one."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Signup:\n    def __init__(self, mailer):\n        self.mailer = mailer\n    def run(self, email):\n        self.mailer.send(email, \"Welcome\")\n\nclass ConsoleMailer:\n    def send(self, to, msg): print(to, msg)\n\nSignup(ConsoleMailer()).run(\"ada@example.com\")",
+    "description": "The class takes a mailer argument, so a test can pass a fake."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Mailer { send(to: string, msg: string): void }\nclass Signup {\n  constructor(private mailer: Mailer) {}\n  run(email: string): void { this.mailer.send(email, \"Welcome\"); }\n}\nnew Signup({ send: (to, msg) => console.log(to, msg) }).run(\"ada@example.com\");",
+    "description": "An interface types the injected dependency."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Signup {\n  constructor(mailer) { this.mailer = mailer; }\n  run(email) { this.mailer.send(email, \"Welcome\"); }\n}\nnew Signup({ send: (to, msg) => console.log(to, msg) }).run(\"ada@example.com\");",
+    "description": "Node code passes dependencies as parameters."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    interface Mailer { void send(String to, String msg); }\n    record Signup(Mailer mailer) { void run(String email) { mailer.send(email, \"Welcome\"); } }\n    public static void main(String[] args) {\n        new Signup((to, msg) -> System.out.println(to + \" \" + msg)).run(\"ada@example.com\");\n    }\n}",
+    "description": "The dependency is an interface supplied through the constructor."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\ninterface Mailer { public function send(string $to, string $msg): void; }\nclass ConsoleMailer implements Mailer { public function send(string $to, string $msg): void { echo \"$to $msg\"; } }\nclass Signup { public function __construct(private Mailer $mailer) {} public function run(string $e): void { $this->mailer->send($e, \"Welcome\"); } }\n(new Signup(new ConsoleMailer()))->run(\"ada@example.com\");",
+    "description": "Constructor injection with an interface type."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nnew Signup(new ConsoleMailer()).Run(\"ada@example.com\");\n\ninterface IMailer { void Send(string to, string msg); }\nclass ConsoleMailer : IMailer { public void Send(string to, string msg) => Console.WriteLine($\"{to} {msg}\"); }\nclass Signup(IMailer mailer) { public void Run(string email) => mailer.Send(email, \"Welcome\"); }",
+    "description": "A constructor takes an interface, and ASP.NET Core also provides a built-in container."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nstruct Mailer { virtual void send(const std::string& to) = 0; virtual ~Mailer() = default; };\nstruct ConsoleMailer : Mailer { void send(const std::string& to) override { std::cout << to << \" Welcome\\n\"; } };\nstruct Signup {\n    Mailer& mailer;\n    void run(const std::string& email) { mailer.send(email); }\n};\n\nint main() {\n    ConsoleMailer m;\n    Signup{m}.run(\"ada@example.com\");\n}",
+    "description": "A reference to an abstract interface is passed in and stored."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "abstract interface class Mailer { void send(String to, String msg); }\nclass ConsoleMailer implements Mailer { @override void send(String to, String msg) => print('$to $msg'); }\nclass Signup {\n  final Mailer mailer;\n  Signup(this.mailer);\n  void run(String email) => mailer.send(email, 'Welcome');\n}\n\nvoid main() => Signup(ConsoleMailer()).run('ada@example.com');",
+    "description": "The class receives an object that implements the Mailer interface."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Mailer interface{ Send(to, msg string) }\ntype ConsoleMailer struct{}\n\nfunc (ConsoleMailer) Send(to, msg string) { fmt.Println(to, msg) }\n\ntype Signup struct{ Mailer Mailer }\n\nfunc (s Signup) Run(email string) { s.Mailer.Send(email, \"Welcome\") }\n\nfunc main() { Signup{ConsoleMailer{}}.Run(\"ada@example.com\") }",
+    "description": "A small interface field is filled when the struct is built."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun interface Mailer { fun send(to: String, msg: String) }\nclass Signup(private val mailer: Mailer) { fun run(email: String) = mailer.send(email, \"Welcome\") }\n\nfun main() = Signup { to, msg -> println(\"$to $msg\") }.run(\"ada@example.com\")",
+    "description": "Constructor injection of an interface."
+  }
+}

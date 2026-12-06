@@ -1,0 +1,42 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let n;\nconsole.log(n);",
+    "description": "Reads a number that was declared but never explicitly assigned. A declared but unassigned let variable holds undefined."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let n: number | undefined;\nconsole.log(n);",
+    "description": "Reads a number that was declared but never explicitly assigned. With strict mode a variable that may be unassigned must include undefined in its type."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int n;\n\n    public static void main(String[] args) {\n        System.out.println(n);\n    }\n}",
+    "description": "Reads a number that was declared but never explicitly assigned. Fields get a default of 0, but a local variable must be assigned before it is read or the compiler rejects it."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int n;\n\n    static void Main() => Console.WriteLine(n);\n}",
+    "description": "Reads a number that was declared but never explicitly assigned. Fields default to 0, while a local variable must be definitely assigned before use."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int n{};\n    std::cout << n << '\\n';\n    return 0;\n}",
+    "description": "Reads a number that was declared but never explicitly assigned. The braces value-initialise n to 0; writing int n; would leave a local variable with an indeterminate value."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar n int\n\tfmt.Println(n)\n}",
+    "description": "Reads a number that was declared but never explicitly assigned. Go gives every variable a zero value, so it is never uninitialised."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  int? n;\n  print(n);\n}",
+    "description": "Reads a number that was declared but never explicitly assigned. Nullable variables start as null; non-nullable ones must be assigned before use."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho \"[${n}]\"",
+    "description": "Reads a number that was declared but never explicitly assigned. An unset variable expands to an empty string unless set -u is active."
+  }
+}

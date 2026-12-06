@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const person = { name: \"Ada\", age: 36 };\nconsole.log(person.name);",
+    "description": "Groups a person's name and age into one value and reads the name from it. An object literal creates the object directly, with no class needed."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const person: { name: string; age: number } = { name: \"Ada\", age: 36 };\nconsole.log(person.name);",
+    "description": "Groups a person's name and age into one value and reads the name from it."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n\nperson = Person(\"Ada\", 36)\nprint(person.name)",
+    "description": "Groups a person's name and age into one value and reads the name from it. Every value in Python is an object, and a class defines the shape of a new one."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Person {\n        String name = \"Ada\";\n        int age = 36;\n    }\n\n    public static void main(String[] args) {\n        Person person = new Person();\n        System.out.println(person.name);\n    }\n}",
+    "description": "Groups a person's name and age into one value and reads the name from it. Fields have default values here to keep the example short; real classes usually take values in a constructor."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Person\n{\n    public string Name = \"Ada\";\n    public int Age = 36;\n}\n\nclass Program\n{\n    static void Main()\n    {\n        var person = new Person();\n        Console.WriteLine(person.Name);\n    }\n}",
+    "description": "Groups a person's name and age into one value and reads the name from it."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nstruct Person {\n    std::string name;\n    int age;\n};\n\nint main() {\n    Person person{\"Ada\", 36};\n    std::cout << person.name << '\\n';\n}",
+    "description": "Groups a person's name and age into one value and reads the name from it. A struct is a class whose members are public by default."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Person struct {\n\tName string\n\tAge  int\n}\n\nfunc main() {\n\tperson := Person{Name: \"Ada\", Age: 36}\n\tfmt.Println(person.Name)\n}",
+    "description": "Groups a person's name and age into one value and reads the name from it. Go has no classes; a struct holds fields, and methods are attached separately."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "data class Person(val name: String, var age: Int)\n\nfun main() {\n    val person = Person(\"Ada\", 36)\n    println(person.name)\n}",
+    "description": "Groups a person's name and age into one value and reads the name from it. A data class generates equals, toString and copy from its constructor properties."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Person {\n  String name;\n  int age;\n\n  Person(this.name, this.age);\n}\n\nvoid main() {\n  var person = Person('Ada', 36);\n  print(person.name);\n}",
+    "description": "Groups a person's name and age into one value and reads the name from it."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nclass Person\n{\n    public function __construct(public string $name, public int $age)\n    {\n    }\n}\n\n$person = new Person(\"Ada\", 36);\necho $person->name, \"\\n\";",
+    "description": "Groups a person's name and age into one value and reads the name from it. Constructor promotion declares and assigns the properties in one place."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ndeclare -A person=([name]=Ada [age]=36)\necho \"${person[name]}\"",
+    "description": "Groups a person's name and age into one value and reads the name from it. Bash has no objects, so an associative array stands in for a record."
+  }
+}

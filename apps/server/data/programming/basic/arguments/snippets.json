@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function area(width, height) {\n  return width * height;\n}\n\nconsole.log(area(3, 4));",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name. JavaScript has no named arguments; passing an object and destructuring it is the usual workaround."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function area(width: number, height: number): number {\n  return width * height;\n}\n\nconsole.log(area(3, 4));",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name."
+  },
+  "python": {
+    "language": "python",
+    "code": "def area(width, height):\n    return width * height\n\n\nprint(area(3, 4))\nprint(area(height=4, width=3))",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name. Keyword arguments can be given in any order."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int area(int width, int height) {\n        return width * height;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(area(3, 4));\n    }\n}",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name. Java has no named arguments, so arguments are matched by position only."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int Area(int width, int height) => width * height;\n\n    static void Main()\n    {\n        Console.WriteLine(Area(3, 4));\n        Console.WriteLine(Area(height: 4, width: 3));\n    }\n}",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint area(int width, int height) {\n    return width * height;\n}\n\nint main() {\n    std::cout << area(3, 4) << '\\n';\n}",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name. C++ has no named arguments, so arguments are matched by position only."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc area(width, height int) int {\n\treturn width * height\n}\n\nfunc main() {\n\tfmt.Println(area(3, 4))\n}",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name. Go has no named arguments, so arguments are matched by position only."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun area(width: Int, height: Int) = width * height\n\nfun main() {\n    println(area(3, 4))\n    println(area(height = 4, width = 3))\n}",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int area({required int width, required int height}) => width * height;\n\nvoid main() {\n  print(area(width: 3, height: 4));\n}",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name. Named parameters are declared in braces and must be passed by name."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction area(int $width, int $height): int\n{\n    return $width * $height;\n}\n\necho area(3, 4), \"\\n\";\necho area(height: 4, width: 3), \"\\n\";",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\narea() {\n  echo $(( $1 * $2 ))\n}\n\narea 3 4",
+    "description": "Passes the values 3 and 4 as arguments to a function, by position and, where supported, by parameter name. Arguments are separated by spaces and read through $1, $2 and so on."
+  }
+}

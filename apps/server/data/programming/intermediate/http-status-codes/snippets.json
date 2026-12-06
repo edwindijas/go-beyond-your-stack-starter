@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const res = new Response(\"missing\", { status: 404, statusText: \"Not Found\" });\nconsole.log(res.status, res.statusText, res.ok);",
+    "description": "Response.ok is true for status codes from 200 to 299."
+  },
+  "python": {
+    "language": "python",
+    "code": "from http import HTTPStatus\n\nprint(HTTPStatus.NOT_FOUND.value, HTTPStatus.NOT_FOUND.phrase)",
+    "description": "http.HTTPStatus is an enum of the standard codes."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const res: Response = new Response(\"missing\", { status: 404 });\nconsole.log(res.status, res.ok);",
+    "description": "A typed Response check."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconsole.log(http.STATUS_CODES[404], http.STATUS_CODES[500]);",
+    "description": "http.STATUS_CODES maps numbers to reason phrases."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int status = 404;\n        System.out.println(status >= 400 && status < 500 ? \"client error\" : \"other\");\n    }\n}",
+    "description": "HttpResponse exposes the numeric status code."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nhttp_response_code(404);\necho http_response_code();",
+    "description": "http_response_code sets the status of the response."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net;\n\nvar s = HttpStatusCode.NotFound;\nConsole.WriteLine($\"{(int)s} {s}\");",
+    "description": "HttpStatusCode is an enum of standard codes."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() => print(HttpStatus.notFound);",
+    "description": "HttpStatus defines integer constants for the codes."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\nfunc main() { fmt.Println(http.StatusNotFound, http.StatusText(http.StatusNotFound)) }",
+    "description": "http.StatusText returns the phrase for a code."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun describe(code: Int) = when (code / 100) { 2 -> \"success\"; 3 -> \"redirect\"; 4 -> \"client error\"; 5 -> \"server error\"; else -> \"other\" }\n\nfun main() = println(describe(404))",
+    "description": "A when expression groups codes by their class."
+  }
+}

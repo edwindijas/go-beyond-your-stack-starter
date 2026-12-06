@@ -1,0 +1,22 @@
+{
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static void change(int[] box) { box[0] = 20; }\n\n    public static void main(String[] args) {\n        int[] value = {10};     // Java has no pointers: a reference to an array is the nearest idea\n        change(value);\n        System.out.println(value[0]); // 20\n    }\n}",
+    "description": "Java has no pointers. A reference to an object lets a method change shared data, but cannot be dereferenced as an address."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint value = 10;\nunsafe {\n    int* p = &value;   // requires <AllowUnsafeBlocks>true</AllowUnsafeBlocks>\n    *p = 20;\n}\nConsole.WriteLine(value); // 20",
+    "description": "Pointers exist only in unsafe code. Normal C# code uses references and ref parameters instead."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int value = 10;\n    int* p = &value;      // p holds the address of value\n    *p = 20;              // write through the pointer\n    std::cout << value << \"\\n\";   // 20\n}",
+    "description": "A pointer stores the address of another variable and dereferencing it reads or writes that variable."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvalue := 10\n\tp := &value // p holds the address of value\n\t*p = 20     // write through the pointer\n\tfmt.Println(value) // 20\n}",
+    "description": "A pointer stores the address of another variable and dereferencing it reads or writes that variable. Go has no pointer arithmetic."
+  }
+}

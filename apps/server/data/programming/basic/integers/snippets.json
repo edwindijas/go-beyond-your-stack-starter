@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const a = 7;\nconst b = 2;\nconsole.log(Math.trunc(a / b), a % b);",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1. JavaScript has no integer type, so the quotient has to be truncated explicitly."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const a: number = 7;\nconst b: number = 2;\nconsole.log(Math.trunc(a / b), a % b);",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1."
+  },
+  "python": {
+    "language": "python",
+    "code": "a = 7\nb = 2\nprint(a // b, a % b)",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1. // is floor division and Python integers never overflow."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 7;\n        int b = 2;\n        System.out.println((a / b) + \" \" + (a % b));\n    }\n}",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1. int arithmetic wraps around on overflow instead of raising an error."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint a = 7;\nint b = 2;\nConsole.WriteLine($\"{a / b} {a % b}\");",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int a = 7;\n    int b = 2;\n    std::cout << a / b << ' ' << a % b << '\\n';\n    return 0;\n}",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta, b := 7, 2\n\tfmt.Println(a/b, a%b)\n}",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1. Dividing two integers gives an integer."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val a = 7\n    val b = 2\n    println(\"${a / b} ${a % b}\")\n}",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var a = 7;\n  var b = 2;\n  print('${a ~/ b} ${a % b}');\n}",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1. ~/ is truncating integer division, while / always gives a double."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$a = 7;\n$b = 2;\necho intdiv($a, $b), ' ', $a % $b, \"\\n\";",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1. / can return a float, so intdiv is used for integer division."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\na=7\nb=2\necho \"$(( a / b )) $(( a % b ))\"",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 7 / 2 AS quotient, 7 % 2 AS remainder;",
+    "description": "Divides 7 by 2 using whole numbers and prints the quotient 3 and the remainder 1. Integer operands divide as integers in PostgreSQL and SQLite, but MySQL returns 3.5 for /."
+  }
+}

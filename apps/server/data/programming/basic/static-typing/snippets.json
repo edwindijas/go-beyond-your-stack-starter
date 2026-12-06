@@ -1,0 +1,52 @@
+{
+  "typescript": {
+    "language": "typescript",
+    "code": "function add(a: number, b: number): number {\n  return a + b;\n}\n\nconsole.log(add(2, 3));",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs. Types are checked at compile time and erased from the generated JavaScript."
+  },
+  "python": {
+    "language": "python",
+    "code": "def add(a: int, b: int) -> int:\n    return a + b\n\n\nprint(add(2, 3))",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs. Annotations are hints for tools such as mypy; the interpreter does not enforce them."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(2, 3));\n    }\n}",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int Add(int a, int b) => a + b;\n\n    static void Main() => Console.WriteLine(Add(2, 3));\n}",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    std::cout << add(2, 3) << '\\n';\n}",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc add(a int, b int) int {\n\treturn a + b\n}\n\nfunc main() {\n\tfmt.Println(add(2, 3))\n}",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs. Parameters and results always need explicit types in a function signature."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun add(a: Int, b: Int): Int = a + b\n\nfun main() {\n    println(add(2, 3))\n}",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int add(int a, int b) => a + b;\n\nvoid main() {\n  print(add(2, 3));\n}",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\ndeclare(strict_types=1);\n\nfunction add(int $a, int $b): int\n{\n    return $a + $b;\n}\n\necho add(2, 3), \"\\n\";",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs. With strict_types, passing a string where an int is declared throws a TypeError instead of converting it."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE totals (a INTEGER NOT NULL, b INTEGER NOT NULL);\nINSERT INTO totals VALUES (2, 3);\nSELECT a + b FROM totals;",
+    "description": "Declares a function whose parameters and result have fixed types, so passing the wrong type is caught before the call runs. Column types are enforced by the database when rows are written, which is static typing of stored data only."
+  }
+}

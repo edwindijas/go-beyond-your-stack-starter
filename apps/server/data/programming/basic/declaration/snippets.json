@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let count;\ncount = 3;\nconsole.log(count);",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards. let creates the binding with the value undefined until it is assigned."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let count: number;\ncount = 3;\nconsole.log(count);",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards."
+  },
+  "python": {
+    "language": "python",
+    "code": "count: int\ncount = 3\nprint(count)",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards. An annotation without a value only records the intended type; it does not create the name until it is assigned."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int count;\n        count = 3;\n        System.out.println(count);\n    }\n}",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint count;\ncount = 3;\nConsole.WriteLine(count);",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int count;\n    count = 3;\n    std::cout << count << '\\n';\n    return 0;\n}",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar count int\n\tcount = 3\n\tfmt.Println(count)\n}",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards. A var declaration gives the variable its zero value immediately."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var count: Int\n    count = 3\n    println(count)\n}",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards. Kotlin needs the explicit type because there is no initial value to infer it from."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  int count;\n  count = 3;\n  print(count);\n}",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ndeclare -i count\ncount=3\necho \"$count\"",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards. declare -i marks the variable as an integer."
+  },
+  "css": {
+    "language": "css",
+    "code": "@property --count {\n  syntax: \"<integer>\";\n  inherits: false;\n  initial-value: 0;\n}\n\n.counter {\n  --count: 3;\n}",
+    "description": "Declares a variable named count first and gives it the value 3 afterwards. @property registers a typed custom property with a default value."
+  }
+}

@@ -77,7 +77,7 @@ func TestPropAllErrorsAreReported(t *testing.T) {
 		}
 
 		loaded, loadIssues := Load(root)
-		all := append(append([]Issue{}, loadIssues...), Validate(loaded)...)
+		all := append(append([]Issue{}, loadIssues...), ValidateEntries(loaded)...)
 		reported := map[string]bool{}
 		for _, is := range all {
 			reported[is.Path] = true

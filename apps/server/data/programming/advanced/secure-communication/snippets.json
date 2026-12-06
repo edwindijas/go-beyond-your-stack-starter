@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import ssl\n\ncontext = ssl.create_default_context()      # verifies certificates and host names by default\nprint(context.verify_mode == ssl.CERT_REQUIRED, context.check_hostname)   # True True\nprint(context.minimum_version)               # modern minimum protocol version",
+    "description": "The default context turns on certificate and host-name verification, which is what makes a TLS connection trustworthy."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const tls = require(\"node:tls\");\n\nconst options = { minVersion: \"TLSv1.2\", rejectUnauthorized: true };   // verify certificates, refuse old protocols\nconsole.log(options, tls.DEFAULT_MIN_VERSION);",
+    "description": "The options set a minimum TLS version and keep certificate verification on, which is what makes the connection trustworthy."
+  },
+  "java": {
+    "language": "java",
+    "code": "import javax.net.ssl.SSLContext;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        SSLContext ctx = SSLContext.getInstance(\"TLSv1.3\");   // modern protocol, default trust store verifies certificates\n        ctx.init(null, null, null);\n        System.out.println(ctx.getProtocol());\n    }\n}",
+    "description": "The context selects a modern protocol and the default trust store verifies server certificates."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/tls\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tcfg := &tls.Config{MinVersion: tls.VersionTLS12} // InsecureSkipVerify stays false: certificates are verified\n\tfmt.Println(cfg.MinVersion == tls.VersionTLS12, cfg.InsecureSkipVerify)\n}",
+    "description": "The config sets a minimum TLS version and leaves certificate verification on, which is what makes the connection trustworthy."
+  }
+}

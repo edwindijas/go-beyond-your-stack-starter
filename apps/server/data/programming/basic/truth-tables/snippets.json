@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "for (const a of [false, true]) {\n  for (const b of [false, true]) {\n    console.log(a, b, a && b);\n  }\n}",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "for (const a of [false, true]) {\n  for (const b of [false, true]) {\n    console.log(a, b, a && b);\n  }\n}",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table."
+  },
+  "python": {
+    "language": "python",
+    "code": "for a in (False, True):\n    for b in (False, True):\n        print(a, b, a and b)",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        for (boolean a : new boolean[] {false, true}) {\n            for (boolean b : new boolean[] {false, true}) {\n                System.out.println(a + \" \" + b + \" \" + (a && b));\n            }\n        }\n    }\n}",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nforeach (var a in new[] { false, true })\n{\n    foreach (var b in new[] { false, true })\n    {\n        Console.WriteLine($\"{a} {b} {a && b}\");\n    }\n}",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    for (bool a : {false, true}) {\n        for (bool b : {false, true}) {\n            std::cout << a << ' ' << b << ' ' << (a && b) << '\\n';\n        }\n    }\n    return 0;\n}",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table. Booleans print as 1 and 0 unless boolalpha is set."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor _, a := range []bool{false, true} {\n\t\tfor _, b := range []bool{false, true} {\n\t\t\tfmt.Println(a, b, a && b)\n\t\t}\n\t}\n}",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    for (a in listOf(false, true)) {\n        for (b in listOf(false, true)) {\n            println(\"$a $b ${a && b}\")\n        }\n    }\n}",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  for (var a in [false, true]) {\n    for (var b in [false, true]) {\n      print('$a $b ${a && b}');\n    }\n  }\n}",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nforeach ([false, true] as $a) {\n    foreach ([false, true] as $b) {\n        echo var_export($a, true), ' ', var_export($b, true), ' ', var_export($a && $b, true), \"\\n\";\n    }\n}",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table. var_export prints true and false as words, because echo would print 1 and an empty string."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nfor a in 0 1; do\n  for b in 0 1; do\n    echo \"$a $b $(( a && b ))\"\n  done\ndone",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table. Bash uses 0 and 1 inside arithmetic, since it has no boolean values."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT a.v AS a, b.v AS b, a.v AND b.v AS a_and_b\nFROM (SELECT 0 AS v UNION SELECT 1) AS a, (SELECT 0 AS v UNION SELECT 1) AS b;",
+    "description": "Prints every combination of two boolean inputs next to the result of AND, which is the rows of a truth table. A cross join of two small tables produces every input combination as rows."
+  }
+}

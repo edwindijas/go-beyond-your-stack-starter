@@ -1,0 +1,12 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE orders (id INT PRIMARY KEY, customer_id INT NOT NULL, placed_at DATE NOT NULL);\n\n-- Without an index, this filter scans every row.\nCREATE INDEX idx_orders_customer_date ON orders (customer_id, placed_at);\n\nSELECT id FROM orders WHERE customer_id = 42 AND placed_at >= DATE '2024-01-01';",
+    "description": "A composite index lets the query find matching rows without a full table scan."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INT, placed_at TEXT)\")\ncon.executemany(\"INSERT INTO orders (customer_id, placed_at) VALUES (?, ?)\", [(i % 100, \"2024-01-01\") for i in range(10_000)])\n\nquery = \"EXPLAIN QUERY PLAN SELECT id FROM orders WHERE customer_id = 42\"\nprint(con.execute(query).fetchall())       # SCAN orders\ncon.execute(\"CREATE INDEX idx_customer ON orders (customer_id)\")\nprint(con.execute(query).fetchall())       # SEARCH orders USING INDEX",
+    "description": "EXPLAIN QUERY PLAN shows the query switching from a full scan to an index search once an index exists."
+  }
+}

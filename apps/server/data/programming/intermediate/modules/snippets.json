@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "import { join } from \"node:path\";\n\nexport const configPath = join(\"etc\", \"app.json\");\nconsole.log(configPath);",
+    "description": "An ES module is a file with its own scope that imports and exports names."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json\nimport os.path as osp\n\nprint(json.dumps({\"path\": osp.join(\"etc\", \"app.json\")}))",
+    "description": "Each .py file is a module, and import binds it to a name."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "import { join } from \"node:path\";\n\nexport const configPath: string = join(\"etc\", \"app.json\");\nconsole.log(configPath);",
+    "description": "Any file with a top-level import or export is a module."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { join } = require(\"node:path\");\nmodule.exports = { configPath: join(\"etc\", \"app.json\") };\nconsole.log(module.exports.configPath);",
+    "description": "Node loads ES modules with import and CommonJS with require."
+  },
+  "java": {
+    "language": "java",
+    "code": "module com.example.app {\n    requires java.logging;\n    exports com.example.app.api;\n}",
+    "description": "A module-info.java file declares which packages a module exports and requires."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nrequire_once __DIR__ . \"/vendor/autoload.php\";",
+    "description": "require loads another PHP file once its path is resolved."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Reflection;\n\nConsole.WriteLine(Assembly.GetExecutingAssembly().GetName().Name);",
+    "description": "An assembly is the compiled unit that other projects reference."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "export module greeting;\nimport <string>;\n\nexport std::string greet(const std::string& name) { return \"Hello, \" + name; }",
+    "description": "C++20 modules replace header inclusion with named module units."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:math' as math;\n\nvoid main() => print(math.max(2, 5));",
+    "description": "Each Dart file is a library, and import or export wires libraries together."
+  },
+  "go": {
+    "language": "go",
+    "code": "module example.com/app\n\ngo 1.23",
+    "description": "A go.mod file defines the module path and its dependencies."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "package com.example.app\n\nimport kotlin.math.max\n\nfun main() = println(max(2, 5))",
+    "description": "A package declaration and imports organise Kotlin files."
+  }
+}

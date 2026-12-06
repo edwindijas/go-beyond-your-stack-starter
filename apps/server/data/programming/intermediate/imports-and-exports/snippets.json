@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "import { basename } from \"node:path\";\n\nexport const greet = (name) => `Hello, ${name}`;\nconsole.log(greet(basename(\"/tmp/ada.txt\", \".txt\")));",
+    "description": "An ES module imports names from another module and exports the ones others may use."
+  },
+  "python": {
+    "language": "python",
+    "code": "from os.path import basename\n\n__all__ = [\"greet\"]\n\ndef greet(name):\n    return f\"Hello, {name}\"\n\nprint(greet(basename(\"/tmp/ada.txt\").removesuffix(\".txt\")))",
+    "description": "Every top-level name in a module is importable, and __all__ narrows the public set."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "import { basename } from \"node:path\";\n\nexport type Greeting = string;\nexport const greet = (name: string): Greeting => `Hello, ${name}`;\nconsole.log(greet(basename(\"/tmp/ada.txt\", \".txt\")));",
+    "description": "TypeScript uses ES module syntax, and types can be exported too."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { basename } from \"node:path\";\n\nexport const greet = (name) => `Hello, ${name}`;\nconsole.log(greet(basename(\"/tmp/ada.txt\", \".txt\")));",
+    "description": "Node supports both ES modules and CommonJS require with module.exports."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.Path;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(Path.of(\"/tmp/ada.txt\").getFileName());\n    }\n}",
+    "description": "import brings in classes from other packages, and public members are exported."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nuse DateTimeImmutable;\n\necho (new DateTimeImmutable(\"2024-01-02\"))->format(\"Y\");",
+    "description": "use imports a namespaced class and require loads another file."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nConsole.WriteLine(Path.GetFileName(\"/tmp/ada.txt\"));",
+    "description": "using imports a namespace, and public types are visible to other assemblies."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <iostream>\n\nint main() {\n    std::cout << std::filesystem::path(\"/tmp/ada.txt\").filename() << \"\\n\";\n}",
+    "description": "#include pulls in declarations, and C++20 modules offer import and export."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:math' show sqrt;\n\ndouble _hidden(double x) => x * 2;\ndouble doubleRoot(double x) => _hidden(sqrt(x));\n\nvoid main() => print(doubleRoot(16));",
+    "description": "import loads a library, and names starting with an underscore stay private."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"path/filepath\"\n)\n\nfunc Greet(name string) string { return \"Hello, \" + name }\n\nfunc main() { fmt.Println(Greet(filepath.Base(\"/tmp/ada.txt\"))) }",
+    "description": "Capitalised identifiers are exported from a package and lowercase ones are not."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlin.math.sqrt\n\nfun doubleRoot(x: Double) = sqrt(x) * 2\n\nfun main() = println(doubleRoot(16.0))",
+    "description": "import brings in names from other packages, and declarations are public by default."
+  }
+}

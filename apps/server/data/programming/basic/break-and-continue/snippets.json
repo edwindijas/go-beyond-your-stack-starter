@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "for (let i = 1; i <= 5; i++) {\n  if (i === 3) continue;\n  if (i === 5) break;\n  console.log(i);\n}",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4. Labels allow break and continue to target an outer loop."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "for (let i = 1; i <= 5; i++) {\n  if (i === 3) continue;\n  if (i === 5) break;\n  console.log(i);\n}",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4."
+  },
+  "python": {
+    "language": "python",
+    "code": "for i in range(1, 6):\n    if i == 3:\n        continue\n    if i == 5:\n        break\n    print(i)",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 5; i++) {\n            if (i == 3) continue;\n            if (i == 5) break;\n            System.out.println(i);\n        }\n    }\n}",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4. break and continue can take a label to affect an outer loop."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nfor (int i = 1; i <= 5; i++)\n{\n    if (i == 3) continue;\n    if (i == 5) break;\n    Console.WriteLine(i);\n}",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    for (int i = 1; i <= 5; i++) {\n        if (i == 3) continue;\n        if (i == 5) break;\n        std::cout << i << '\\n';\n    }\n    return 0;\n}",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 1; i <= 5; i++ {\n\t\tif i == 3 {\n\t\t\tcontinue\n\t\t}\n\t\tif i == 5 {\n\t\t\tbreak\n\t\t}\n\t\tfmt.Println(i)\n\t}\n}",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4. break and continue can take a label to leave an outer loop."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    for (i in 1..5) {\n        if (i == 3) continue\n        if (i == 5) break\n        println(i)\n    }\n}",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  for (var i = 1; i <= 5; i++) {\n    if (i == 3) continue;\n    if (i == 5) break;\n    print(i);\n  }\n}",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfor ($i = 1; $i <= 5; $i++) {\n    if ($i === 3) continue;\n    if ($i === 5) break;\n    echo $i, \"\\n\";\n}",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4. break and continue accept a number to leave several nested loops at once."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nfor i in 1 2 3 4 5; do\n  (( i == 3 )) && continue\n  (( i == 5 )) && break\n  echo \"$i\"\ndone",
+    "description": "Skips the value 3 with continue and stops the loop at 5 with break, so it prints 1, 2 and 4. break and continue accept a number to leave several nested loops at once."
+  }
+}

@@ -291,7 +291,7 @@ func TestGenCatalogueIsValidAndRoundTrips(t *testing.T) {
 		if len(loadIssues) != 0 {
 			t.Fatalf("load issues: %v", loadIssues)
 		}
-		if issues := Validate(loaded); len(issues) != 0 {
+		if issues := ValidateEntries(loaded); len(issues) != 0 {
 			t.Fatalf("generated catalogue is invalid: %v", issues)
 		}
 

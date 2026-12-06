@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(5 > 3, 5 === 3, 5 !== 3);",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true. === and !== compare without type conversion, unlike == and !=."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log(5 > 3, 5 === 3, 5 !== 3);",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(5 > 3, 5 == 3, 5 != 3)",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println((5 > 3) + \" \" + (5 == 3) + \" \" + (5 != 3));\n    }\n}",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine($\"{5 > 3} {5 == 3} {5 != 3}\");",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    std::cout << std::boolalpha << (5 > 3) << ' ' << (5 == 3) << ' ' << (5 != 3) << '\\n';\n    return 0;\n}",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true. Comparisons give a bool, which prints as 1 or 0 unless boolalpha is set."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(5 > 3, 5 == 3, 5 != 3)\n}",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(\"${5 > 3} ${5 == 3} ${5 != 3}\")\n}",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print('${5 > 3} ${5 == 3} ${5 != 3}');\n}",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nvar_dump(5 > 3, 5 === 3, 5 !== 3);",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true. === also compares types, unlike ==."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n(( 5 > 3 )) && echo \"5 > 3\"\n(( 5 == 3 )) || echo \"5 != 3\"",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true. Numeric tests use (( )) or -gt inside [ ], while [[ ]] with == compares strings."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 5 > 3, 5 = 3, 5 <> 3;",
+    "description": "Compares 5 with 3 using greater-than, equal and not-equal, giving true, false, true. Equality is a single = and inequality is <> or !=."
+  }
+}

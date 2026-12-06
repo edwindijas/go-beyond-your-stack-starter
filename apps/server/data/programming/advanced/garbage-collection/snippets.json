@@ -1,0 +1,32 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "// Run with: node --expose-gc file.js\nlet obj = { big: new Array(1e6).fill(0) };\nconst ref = new WeakRef(obj);\nobj = null;\nglobal.gc();\nsetTimeout(() => console.log(ref.deref()), 0);  // usually undefined",
+    "description": "When no references remain the engine may reclaim the object, and WeakRef lets the program observe that. gc() needs the --expose-gc flag."
+  },
+  "python": {
+    "language": "python",
+    "code": "import gc, weakref\n\nclass Node: pass\n\nn = Node()\nref = weakref.ref(n)\ndel n\ngc.collect()\nprint(ref())   # None: the object was reclaimed",
+    "description": "Once no reference remains the collector reclaims the object. A weak reference lets the program observe that without keeping it alive."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.lang.ref.WeakReference;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Object obj = new Object();\n        WeakReference<Object> ref = new WeakReference<>(obj);\n        obj = null;\n        System.gc();          // a hint, not a guarantee\n        Thread.sleep(100);\n        System.out.println(ref.get());  // usually null\n    }\n}",
+    "description": "When no strong reference remains the collector may reclaim the object. A weak reference observes this and System.gc() is only a hint."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar weak = new WeakReference(new object());\nGC.Collect();\nGC.WaitForPendingFinalizers();\nConsole.WriteLine(weak.IsAlive);   // false: the object was reclaimed",
+    "description": "With no strong references left, the collector reclaims the object and a WeakReference reports it is gone."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <memory>\n\nint main() {\n    std::weak_ptr<int> weak;\n    {\n        auto owner = std::make_shared<int>(7);\n        weak = owner;\n    }                                   // last owner gone: freed immediately\n    std::cout << weak.expired() << \"\\n\"; // 1\n}",
+    "description": "C++ has no tracing collector. Reference-counted smart pointers free the object deterministically when the last owner goes away."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"runtime\"\n)\n\nfunc main() {\n\tvar before, after runtime.MemStats\n\truntime.ReadMemStats(&before)\n\t_ = make([]byte, 50<<20)\n\truntime.GC()\n\truntime.ReadMemStats(&after)\n\tfmt.Println(\"collections run:\", after.NumGC-before.NumGC)\n}",
+    "description": "The unreferenced 50 MB slice becomes garbage and runtime.GC() forces a collection that the stats record."
+  }
+}

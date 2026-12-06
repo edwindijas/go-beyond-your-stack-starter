@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const name = prompt(\"Name?\");\nconsole.log(`Hello, ${name}!`);",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output. prompt works only in browsers, so terminal programs use the Node.js version."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const readline = require(\"node:readline\");\n\nconst rl = readline.createInterface({ input: process.stdin, output: process.stdout });\nrl.question(\"Name? \", (name) => {\n  console.log(`Hello, ${name}!`);\n  rl.close();\n});",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output. Input is asynchronous, so the greeting is printed in a callback after the line arrives."
+  },
+  "python": {
+    "language": "python",
+    "code": "name = input(\"Name? \")\nprint(f\"Hello, {name}!\")",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        System.out.print(\"Name? \");\n        String name = scanner.nextLine();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.Write(\"Name? \");\nstring? name = Console.ReadLine();\nConsole.WriteLine($\"Hello, {name}!\");",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::cout << \"Name? \";\n    std::getline(std::cin, name);\n    std::cout << \"Hello, \" << name << \"!\\n\";\n    return 0;\n}",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output. getline reads a whole line, while cin >> name would stop at the first space."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n)\n\nfunc main() {\n\treader := bufio.NewReader(os.Stdin)\n\tfmt.Print(\"Name? \")\n\tname, _ := reader.ReadString('\\n')\n\tfmt.Printf(\"Hello, %s!\\n\", strings.TrimSpace(name))\n}",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output. Go has no readline helper in fmt, so bufio reads the line and strings trims the newline."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    print(\"Name? \")\n    val name = readln()\n    println(\"Hello, $name!\")\n}",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  stdout.write('Name? ');\n  var name = stdin.readLineSync();\n  print('Hello, $name!');\n}",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho \"Name? \";\n$name = trim(fgets(STDIN));\necho \"Hello, $name!\\n\";",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nread -r -p \"Name? \" name\necho \"Hello, $name!\"",
+    "description": "Reads a name from the user and writes a greeting that includes it, which covers both directions of input and output. read -p shows the prompt only when input comes from a terminal."
+  }
+}

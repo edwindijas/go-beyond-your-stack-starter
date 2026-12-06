@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import threading, time\n\na, b = threading.Lock(), threading.Lock()\n\ndef worker(first, second):\n    with first:\n        time.sleep(0.1)\n        if not second.acquire(timeout=1):       # a timeout lets us detect the deadlock\n            print(\"possible deadlock: gave up waiting\")\n            return\n        second.release()\n\nt1 = threading.Thread(target=worker, args=(a, b))\nt2 = threading.Thread(target=worker, args=(b, a))   # opposite lock order\nt1.start(); t2.start(); t1.join(); t2.join()\n# Fix: always acquire locks in the same global order.",
+    "description": "Two threads take two locks in opposite order and wait on each other. The timeout turns a permanent hang into a detectable failure."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static final Object A = new Object(), B = new Object();\n\n    public static void main(String[] args) {\n        new Thread(() -> { synchronized (A) { pause(); synchronized (B) { System.out.println(\"t1\"); } } }).start();\n        new Thread(() -> { synchronized (B) { pause(); synchronized (A) { System.out.println(\"t2\"); } } }).start();\n        // Opposite lock order: this program hangs. Fix: take A then B in both threads.\n    }\n    static void pause() { try { Thread.sleep(100); } catch (InterruptedException e) {} }\n}",
+    "description": "Each thread holds one monitor and waits for the other, so neither proceeds. Locking in one global order removes the cycle."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System.Threading;\n\nclass Program {\n    static readonly object A = new(), B = new();\n\n    static void Main() {\n        var t1 = new Thread(() => { lock (A) { Thread.Sleep(100); lock (B) { } } });\n        var t2 = new Thread(() => { lock (B) { Thread.Sleep(100); lock (A) { } } });\n        t1.Start(); t2.Start();\n        t1.Join(); t2.Join(); // hangs: opposite lock order. Fix: lock A then B in both.\n    }\n}",
+    "description": "Each thread holds one lock and waits for the other. A consistent lock order prevents it."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <chrono>\n#include <mutex>\n#include <thread>\n\nstd::mutex a, b;\n\nint main() {\n    using namespace std::chrono_literals;\n    std::thread t1([] { std::lock_guard l1(a); std::this_thread::sleep_for(100ms); std::lock_guard l2(b); });\n    std::thread t2([] { std::lock_guard l1(b); std::this_thread::sleep_for(100ms); std::lock_guard l2(a); });\n    t1.join(); t2.join();   // deadlocks. Fix: std::scoped_lock lock(a, b) acquires both safely.\n}",
+    "description": "Opposite lock order hangs the program. std::scoped_lock acquires several mutexes without risking deadlock."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"sync\"\n\t\"time\"\n)\n\nfunc main() {\n\tvar a, b sync.Mutex\n\tvar wg sync.WaitGroup\n\twg.Add(2)\n\tgo func() { defer wg.Done(); a.Lock(); time.Sleep(100 * time.Millisecond); b.Lock() }()\n\tgo func() { defer wg.Done(); b.Lock(); time.Sleep(100 * time.Millisecond); a.Lock() }()\n\twg.Wait() // opposite lock order: the runtime reports \"all goroutines are asleep - deadlock!\"\n}",
+    "description": "Opposite lock order leaves both goroutines blocked, and the Go runtime detects that nothing can run and aborts. Fix it with one global lock order."
+  }
+}

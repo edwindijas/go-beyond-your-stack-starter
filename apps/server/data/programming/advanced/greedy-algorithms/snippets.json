@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function makeChange(amount, coins = [25, 10, 5, 1]) {\n  const result = [];\n  for (const coin of coins) {      // always take the largest coin that fits\n    while (amount >= coin) { amount -= coin; result.push(coin); }\n  }\n  return result;\n}\nconsole.log(makeChange(68)); // [25, 25, 10, 5, 1, 1, 1]",
+    "description": "At each step the largest coin that fits is taken without reconsidering. This is optimal for these denominations but not for every coin set."
+  },
+  "python": {
+    "language": "python",
+    "code": "def make_change(amount, coins=(25, 10, 5, 1)):\n    result = []\n    for coin in coins:          # always take the largest coin that fits\n        while amount >= coin:\n            amount -= coin\n            result.append(coin)\n    return result\n\nprint(make_change(68))  # [25, 25, 10, 5, 1, 1, 1]",
+    "description": "At each step the largest coin that fits is taken without reconsidering. This is optimal for these denominations but not for every coin set."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        int amount = 68;\n        List<Integer> result = new ArrayList<>();\n        for (int coin : new int[] {25, 10, 5, 1}) {   // largest coin first\n            while (amount >= coin) { amount -= coin; result.add(coin); }\n        }\n        System.out.println(result); // [25, 25, 10, 5, 1, 1, 1]\n    }\n}",
+    "description": "At each step the largest coin that fits is taken without reconsidering. This is optimal for these denominations but not for every coin set."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    int amount = 68;\n    std::vector<int> result;\n    for (int coin : {25, 10, 5, 1}) {     // largest coin first\n        while (amount >= coin) { amount -= coin; result.push_back(coin); }\n    }\n    for (int c : result) std::cout << c << \" \";\n    std::cout << \"\\n\";                    // 25 25 10 5 1 1 1\n}",
+    "description": "At each step the largest coin that fits is taken without reconsidering. This is optimal for these denominations but not for every coin set."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tamount := 68\n\tvar result []int\n\tfor _, coin := range []int{25, 10, 5, 1} { // largest coin first\n\t\tfor amount >= coin {\n\t\t\tamount -= coin\n\t\t\tresult = append(result, coin)\n\t\t}\n\t}\n\tfmt.Println(result) // [25 25 10 5 1 1 1]\n}",
+    "description": "At each step the largest coin that fits is taken without reconsidering. This is optimal for these denominations but not for every coin set."
+  }
+}

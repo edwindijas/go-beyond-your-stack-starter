@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "# service_users.py: one small service that owns user data and exposes it over HTTP\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nimport json\n\nclass Users(BaseHTTPRequestHandler):\n    def do_GET(self):\n        body = json.dumps({\"id\": 1, \"name\": \"Ada\"}).encode()\n        self.send_response(200)\n        self.send_header(\"Content-Type\", \"application/json\")\n        self.end_headers()\n        self.wfile.write(body)\n\nHTTPServer((\"127.0.0.1\", 8081), Users).serve_forever()",
+    "description": "Each microservice is a small separately deployed process that owns its data and offers it through a network API."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "// service-users.js: one small service that owns user data and exposes it over HTTP\nconst http = require(\"node:http\");\n\nhttp.createServer((req, res) => {\n  res.setHeader(\"Content-Type\", \"application/json\");\n  res.end(JSON.stringify({ id: 1, name: \"Ada\" }));\n}).listen(8081, \"127.0.0.1\");",
+    "description": "Each microservice is a small separately deployed process that owns its data and offers it through a network API."
+  },
+  "java": {
+    "language": "java",
+    "code": "// users service: one small deployable that owns user data and exposes it over HTTP\nimport com.sun.net.httpserver.HttpServer;\nimport java.net.InetSocketAddress;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        HttpServer server = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 8081), 0);\n        server.createContext(\"/users/1\", ex -> {\n            byte[] body = \"{\\\"id\\\":1,\\\"name\\\":\\\"Ada\\\"}\".getBytes();\n            ex.getResponseHeaders().add(\"Content-Type\", \"application/json\");\n            ex.sendResponseHeaders(200, body.length);\n            ex.getResponseBody().write(body);\n            ex.close();\n        });\n        server.start();\n    }\n}",
+    "description": "Each microservice is a small separately deployed process that owns its data and offers it through a network API."
+  },
+  "go": {
+    "language": "go",
+    "code": "// users service: one small deployable that owns user data and exposes it over HTTP\npackage main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\nfunc main() {\n\thttp.HandleFunc(\"/users/1\", func(w http.ResponseWriter, r *http.Request) {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tjson.NewEncoder(w).Encode(map[string]any{\"id\": 1, \"name\": \"Ada\"})\n\t})\n\thttp.ListenAndServe(\"127.0.0.1:8081\", nil)\n}",
+    "description": "Each microservice is a small separately deployed process that owns its data and offers it through a network API."
+  }
+}

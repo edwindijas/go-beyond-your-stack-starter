@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Money:                                 # value object: equal by value, immutable\n    amount: int\n    currency: str\n    def __add__(self, other):\n        if self.currency != other.currency: raise ValueError(\"currency mismatch\")\n        return Money(self.amount + other.amount, self.currency)\n\nclass Order:                                 # entity: identity matters, guards its invariants\n    def __init__(self, order_id):\n        self.order_id, self._lines = order_id, []\n    def add_line(self, price):\n        self._lines.append(price)\n    def total(self):\n        return sum(self._lines[1:], self._lines[0])\n\norder = Order(\"o-1\")\norder.add_line(Money(500, \"EUR\")); order.add_line(Money(250, \"EUR\"))\nprint(order.total())  # Money(amount=750, currency='EUR')",
+    "description": "Money is a value object compared by value, and Order is an entity identified by its ID that owns the business rules in domain language."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.List;\n\npublic class Main {\n    record Money(long amount, String currency) {          // value object\n        Money plus(Money o) {\n            if (!currency.equals(o.currency)) throw new IllegalArgumentException(\"currency mismatch\");\n            return new Money(amount + o.amount, currency);\n        }\n    }\n\n    static class Order {                                  // entity with identity\n        private final String id;\n        private final List<Money> lines = new ArrayList<>();\n        Order(String id) { this.id = id; }\n        void addLine(Money price) { lines.add(price); }\n        Money total() { return lines.stream().reduce(Money::plus).orElseThrow(); }\n    }\n\n    public static void main(String[] args) {\n        Order order = new Order(\"o-1\");\n        order.addLine(new Money(500, \"EUR\")); order.addLine(new Money(250, \"EUR\"));\n        System.out.println(order.total()); // Money[amount=750, currency=EUR]\n    }\n}",
+    "description": "A record models the value object and a class with an ID models the entity that enforces the rules."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "data class Money(val amount: Long, val currency: String) {   // value object\n    operator fun plus(o: Money): Money {\n        require(currency == o.currency) { \"currency mismatch\" }\n        return Money(amount + o.amount, currency)\n    }\n}\n\nclass Order(val id: String) {                                  // entity with identity\n    private val lines = mutableListOf<Money>()\n    fun addLine(price: Money) { lines += price }\n    fun total(): Money = lines.reduce { a, b -> a + b }\n}\n\nfun main() {\n    val order = Order(\"o-1\").apply { addLine(Money(500, \"EUR\")); addLine(Money(250, \"EUR\")) }\n    println(order.total()) // Money(amount=750, currency=EUR)\n}",
+    "description": "A data class models the value object and a class with an ID models the entity that enforces the rules."
+  }
+}

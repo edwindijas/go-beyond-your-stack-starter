@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let sum = 0;\nfor (let i = 1; i <= 5; i++) {\n  sum += i;\n}\nconsole.log(sum);",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let sum: number = 0;\nfor (let i = 1; i <= 5; i++) {\n  sum += i;\n}\nconsole.log(sum);",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15."
+  },
+  "python": {
+    "language": "python",
+    "code": "total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15. range(1, 6) stops before 6, and the loop variable is a name in the surrounding scope."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int sum = 0;\n        for (int i = 1; i <= 5; i++) {\n            sum += i;\n        }\n        System.out.println(sum);\n    }\n}",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint sum = 0;\nfor (int i = 1; i <= 5; i++)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int sum = 0;\n    for (int i = 1; i <= 5; i++) {\n        sum += i;\n    }\n    std::cout << sum << '\\n';\n    return 0;\n}",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tsum := 0\n\tfor i := 1; i <= 5; i++ {\n\t\tsum += i\n\t}\n\tfmt.Println(sum)\n}",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15. for is Go's only loop keyword and covers every loop form."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var sum = 0\n    for (i in 1..5) {\n        sum += i\n    }\n    println(sum)\n}",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15. 1..5 is an inclusive range."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var sum = 0;\n  for (var i = 1; i <= 5; i++) {\n    sum += i;\n  }\n  print(sum);\n}",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$sum = 0;\nfor ($i = 1; $i <= 5; $i++) {\n    $sum += $i;\n}\necho $sum, \"\\n\";",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nsum=0\nfor i in 1 2 3 4 5; do\n  (( sum += i ))\ndone\necho \"$sum\"",
+    "description": "Repeats one step five times to add the numbers 1 to 5 into a running total of 15. The for loop iterates over a list of words, not a counter, unless the C-style (( )) form is used."
+  }
+}

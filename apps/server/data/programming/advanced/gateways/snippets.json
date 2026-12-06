@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from http.server import BaseHTTPRequestHandler, HTTPServer\n\nROUTES = {\"/users\": \"user-service\", \"/orders\": \"order-service\"}\n\nclass Gateway(BaseHTTPRequestHandler):\n    def do_GET(self):\n        backend = ROUTES.get(self.path)\n        self.send_response(200 if backend else 404)\n        self.end_headers()\n        self.wfile.write((backend or \"no route\").encode())\n\nHTTPServer((\"127.0.0.1\", 8080), Gateway).serve_forever()",
+    "description": "The gateway is the single entry point and routes each path to a backend. Here it only reports the chosen service instead of forwarding."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\n\nconst routes = { \"/users\": \"user-service\", \"/orders\": \"order-service\" };\n\nhttp.createServer((req, res) => {\n  const backend = routes[req.url];\n  res.statusCode = backend ? 200 : 404;\n  res.end(backend ?? \"no route\");\n}).listen(8080, \"127.0.0.1\");",
+    "description": "The gateway is the single entry point and routes each path to a backend. Here it only reports the chosen service instead of forwarding."
+  },
+  "java": {
+    "language": "java",
+    "code": "import com.sun.net.httpserver.HttpServer;\nimport java.net.InetSocketAddress;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Map<String, String> routes = Map.of(\"/users\", \"user-service\", \"/orders\", \"order-service\");\n        HttpServer server = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 8080), 0);\n        server.createContext(\"/\", ex -> {\n            String backend = routes.get(ex.getRequestURI().getPath());\n            byte[] body = (backend == null ? \"no route\" : backend).getBytes();\n            ex.sendResponseHeaders(backend == null ? 404 : 200, body.length);\n            ex.getResponseBody().write(body);\n            ex.close();\n        });\n        server.start();\n    }\n}",
+    "description": "The gateway is the single entry point and routes each path to a backend. Here it only reports the chosen service instead of forwarding."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\nvar routes = map[string]string{\"/users\": \"user-service\", \"/orders\": \"order-service\"}\n\nfunc main() {\n\thttp.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) {\n\t\tbackend, ok := routes[r.URL.Path]\n\t\tif !ok {\n\t\t\thttp.NotFound(w, r)\n\t\t\treturn\n\t\t}\n\t\tfmt.Fprint(w, backend)\n\t})\n\thttp.ListenAndServe(\"127.0.0.1:8080\", nil)\n}",
+    "description": "The gateway is the single entry point and routes each path to a backend. Here it only reports the chosen service instead of forwarding."
+  }
+}

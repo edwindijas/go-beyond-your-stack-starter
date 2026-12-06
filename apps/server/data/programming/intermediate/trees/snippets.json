@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const tree = { value: \"root\", children: [{ value: \"a\", children: [] }, { value: \"b\", children: [] }] };\nconst walk = (n, depth = 0) => { console.log(\" \".repeat(depth) + n.value); n.children.forEach((c) => walk(c, depth + 1)); };\nwalk(tree);",
+    "description": "A tree node holds a value and an array of child nodes."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Node:\n    def __init__(self, value, children=()):\n        self.value, self.children = value, list(children)\n\ndef walk(n, depth=0):\n    print(\" \" * depth + n.value)\n    for c in n.children:\n        walk(c, depth + 1)\n\nwalk(Node(\"root\", [Node(\"a\"), Node(\"b\")]))",
+    "description": "A node class holds its children in a list."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface TreeNode { value: string; children: TreeNode[] }\nconst tree: TreeNode = { value: \"root\", children: [{ value: \"a\", children: [] }, { value: \"b\", children: [] }] };\nconst walk = (n: TreeNode, depth = 0): void => { console.log(\" \".repeat(depth) + n.value); n.children.forEach((c) => walk(c, depth + 1)); };\nwalk(tree);",
+    "description": "A recursive interface describes the tree node."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const tree = { value: \"root\", children: [{ value: \"a\", children: [] }, { value: \"b\", children: [] }] };\nconst walk = (n, depth = 0) => { console.log(\" \".repeat(depth) + n.value); n.children.forEach((c) => walk(c, depth + 1)); };\nwalk(tree);",
+    "description": "Node uses JavaScript objects for trees."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    record Node(String value, List<Node> children) {}\n    static void walk(Node n, int d) {\n        System.out.println(\" \".repeat(d) + n.value());\n        n.children().forEach(c -> walk(c, d + 1));\n    }\n    public static void main(String[] args) {\n        walk(new Node(\"root\", List.of(new Node(\"a\", List.of()), new Node(\"b\", List.of()))), 0);\n    }\n}",
+    "description": "A node record holds a list of children."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Node { public function __construct(public string $value, public array $children = []) {} }\nfunction walk(Node $n, int $d = 0): void { echo str_repeat(\" \", $d) . $n->value . \"\\n\"; foreach ($n->children as $c) walk($c, $d + 1); }\nwalk(new Node(\"root\", [new Node(\"a\"), new Node(\"b\")]));",
+    "description": "A recursive function walks the child nodes."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nWalk(new Node(\"root\", [new Node(\"a\", []), new Node(\"b\", [])]), 0);\n\nstatic void Walk(Node n, int d)\n{\n    Console.WriteLine(new string(' ', d) + n.Value);\n    foreach (var c in n.Children) Walk(c, d + 1);\n}\nrecord Node(string Value, List<Node> Children);",
+    "description": "A record with a child list and a recursive walk."
+  },
+  "html": {
+    "language": "html",
+    "code": "<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>",
+    "description": "The DOM is a tree, and nested HTML elements form its parent-child structure."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\n\nstruct Node { std::string value; std::vector<Node> children; };\n\nvoid walk(const Node& n, int d = 0) {\n    std::cout << std::string(d, ' ') << n.value << \"\\n\";\n    for (const auto& c : n.children) walk(c, d + 1);\n}\n\nint main() { walk({\"root\", {{\"a\", {}}, {\"b\", {}}}}); }",
+    "description": "A struct holds child nodes in a vector."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Node {\n  final String value;\n  final List<Node> children;\n  Node(this.value, [this.children = const []]);\n}\n\nvoid walk(Node n, [int d = 0]) {\n  print('${' ' * d}${n.value}');\n  for (final c in n.children) walk(c, d + 1);\n}\n\nvoid main() => walk(Node('root', [Node('a'), Node('b')]));",
+    "description": "A node class with a list of children and a recursive function."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\ntype Node struct {\n\tValue    string\n\tChildren []*Node\n}\n\nfunc walk(n *Node, d int) {\n\tfmt.Println(strings.Repeat(\" \", d) + n.Value)\n\tfor _, c := range n.Children {\n\t\twalk(c, d+1)\n\t}\n}\n\nfunc main() {\n\twalk(&Node{\"root\", []*Node{{\"a\", nil}, {\"b\", nil}}}, 0)\n}",
+    "description": "A struct with a slice of child pointers."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "find . -maxdepth 2 -type d",
+    "description": "The filesystem is a tree, and find walks it from a root directory."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "data class Node(val value: String, val children: List<Node> = emptyList())\n\nfun walk(n: Node, d: Int = 0) {\n    println(\" \".repeat(d) + n.value)\n    n.children.forEach { walk(it, d + 1) }\n}\n\nfun main() = walk(Node(\"root\", listOf(Node(\"a\"), Node(\"b\"))))",
+    "description": "A data class with a list of children."
+  }
+}

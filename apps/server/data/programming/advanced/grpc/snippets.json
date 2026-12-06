@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "# Requires: pip install grpcio grpcio-tools, and hello_pb2 / hello_pb2_grpc generated from hello.proto\n#   service Greeter { rpc SayHello (HelloRequest) returns (HelloReply); }\nfrom concurrent import futures\nimport grpc\nimport hello_pb2, hello_pb2_grpc\n\nclass Greeter(hello_pb2_grpc.GreeterServicer):\n    def SayHello(self, request, context):\n        return hello_pb2.HelloReply(message=\"Hello, \" + request.name)\n\nserver = grpc.server(futures.ThreadPoolExecutor(max_workers=4))\nhello_pb2_grpc.add_GreeterServicer_to_server(Greeter(), server)\nserver.add_insecure_port(\"127.0.0.1:50051\")\nserver.start()\nserver.wait_for_termination()",
+    "description": "A .proto file defines the contract and the generated base class is subclassed to implement the method. Needs generated code."
+  },
+  "java": {
+    "language": "java",
+    "code": "// Requires: grpc-java with classes generated from hello.proto\n//   service Greeter { rpc SayHello (HelloRequest) returns (HelloReply); }\nimport io.grpc.Server;\nimport io.grpc.ServerBuilder;\nimport io.grpc.stub.StreamObserver;\n\npublic class Main {\n    static class GreeterImpl extends GreeterGrpc.GreeterImplBase {\n        @Override\n        public void sayHello(HelloRequest req, StreamObserver<HelloReply> out) {\n            out.onNext(HelloReply.newBuilder().setMessage(\"Hello, \" + req.getName()).build());\n            out.onCompleted();\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        Server server = ServerBuilder.forPort(50051).addService(new GreeterImpl()).build().start();\n        server.awaitTermination();\n    }\n}",
+    "description": "A .proto file defines the contract and the generated base class is extended to implement the method. Needs generated code."
+  },
+  "go": {
+    "language": "go",
+    "code": "// hello.proto (contract shared by client and server):\n//   service Greeter { rpc SayHello (HelloRequest) returns (HelloReply); }\n//   message HelloRequest { string name = 1; }\n//   message HelloReply   { string message = 1; }\n//\n// Requires: protoc plus google.golang.org/grpc generated code in package pb.\npackage main\n\nimport (\n\t\"context\"\n\t\"net\"\n\n\t\"google.golang.org/grpc\"\n\tpb \"example.test/hello/pb\"\n)\n\ntype server struct{ pb.UnimplementedGreeterServer }\n\nfunc (server) SayHello(_ context.Context, r *pb.HelloRequest) (*pb.HelloReply, error) {\n\treturn &pb.HelloReply{Message: \"Hello, \" + r.Name}, nil\n}\n\nfunc main() {\n\tlis, _ := net.Listen(\"tcp\", \"127.0.0.1:50051\")\n\ts := grpc.NewServer()\n\tpb.RegisterGreeterServer(s, server{})\n\ts.Serve(lis)\n}",
+    "description": "A .proto file defines the service contract, generated code supplies the interface and the server implements the method. Needs protoc-generated code."
+  }
+}

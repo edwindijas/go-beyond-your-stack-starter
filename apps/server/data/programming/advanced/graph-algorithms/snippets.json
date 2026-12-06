@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const graph = { A: [\"B\", \"C\"], B: [\"D\"], C: [\"D\"], D: [] };\n\nfunction bfs(start) {\n  const seen = new Set([start]);\n  const queue = [start];\n  const order = [];\n  while (queue.length) {\n    const node = queue.shift();\n    order.push(node);\n    for (const next of graph[node]) {\n      if (!seen.has(next)) { seen.add(next); queue.push(next); }\n    }\n  }\n  return order;\n}\nconsole.log(bfs(\"A\")); // [ 'A', 'B', 'C', 'D' ]",
+    "description": "An adjacency object stores the graph and a queue drives breadth-first traversal, visiting each node once."
+  },
+  "python": {
+    "language": "python",
+    "code": "from collections import deque\n\ngraph = {\"A\": [\"B\", \"C\"], \"B\": [\"D\"], \"C\": [\"D\"], \"D\": []}\n\ndef bfs(start):\n    seen, queue, order = {start}, deque([start]), []\n    while queue:\n        node = queue.popleft()\n        order.append(node)\n        for nxt in graph[node]:\n            if nxt not in seen:\n                seen.add(nxt)\n                queue.append(nxt)\n    return order\n\nprint(bfs(\"A\"))  # ['A', 'B', 'C', 'D']",
+    "description": "An adjacency dictionary stores the graph and a queue drives breadth-first traversal, visiting each node once."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, List<String>> graph = Map.of(\n            \"A\", List.of(\"B\", \"C\"), \"B\", List.of(\"D\"), \"C\", List.of(\"D\"), \"D\", List.of());\n        Set<String> seen = new HashSet<>(Set.of(\"A\"));\n        Deque<String> queue = new ArrayDeque<>(List.of(\"A\"));\n        List<String> order = new ArrayList<>();\n        while (!queue.isEmpty()) {\n            String node = queue.poll();\n            order.add(node);\n            for (String next : graph.get(node)) {\n                if (seen.add(next)) queue.add(next);\n            }\n        }\n        System.out.println(order); // [A, B, C, D]\n    }\n}",
+    "description": "An adjacency map stores the graph and a queue drives breadth-first traversal, visiting each node once."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <map>\n#include <queue>\n#include <set>\n#include <string>\n#include <vector>\n\nint main() {\n    std::map<std::string, std::vector<std::string>> graph{\n        {\"A\", {\"B\", \"C\"}}, {\"B\", {\"D\"}}, {\"C\", {\"D\"}}, {\"D\", {}}};\n    std::set<std::string> seen{\"A\"};\n    std::queue<std::string> queue;\n    queue.push(\"A\");\n    while (!queue.empty()) {\n        auto node = queue.front();\n        queue.pop();\n        std::cout << node << \" \";\n        for (auto& next : graph[node])\n            if (seen.insert(next).second) queue.push(next);\n    }\n    std::cout << \"\\n\"; // A B C D\n}",
+    "description": "An adjacency map stores the graph and a queue drives breadth-first traversal, visiting each node once."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tgraph := map[string][]string{\"A\": {\"B\", \"C\"}, \"B\": {\"D\"}, \"C\": {\"D\"}, \"D\": {}}\n\tseen := map[string]bool{\"A\": true}\n\tqueue := []string{\"A\"}\n\tvar order []string\n\tfor len(queue) > 0 {\n\t\tnode := queue[0]\n\t\tqueue = queue[1:]\n\t\torder = append(order, node)\n\t\tfor _, next := range graph[node] {\n\t\t\tif !seen[next] {\n\t\t\t\tseen[next] = true\n\t\t\t\tqueue = append(queue, next)\n\t\t\t}\n\t\t}\n\t}\n\tfmt.Println(order) // [A B C D]\n}",
+    "description": "An adjacency map stores the graph and a slice queue drives breadth-first traversal, visiting each node once."
+  }
+}

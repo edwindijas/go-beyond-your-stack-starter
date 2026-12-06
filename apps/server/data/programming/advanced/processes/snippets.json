@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import os\nfrom multiprocessing import Process\n\ndef child():\n    print(\"child pid\", os.getpid())\n\nif __name__ == \"__main__\":\n    p = Process(target=child)\n    p.start()\n    p.join()\n    print(\"parent pid\", os.getpid())",
+    "description": "The child runs as a separate operating-system process with its own pid and memory, and the parent waits for it."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { spawnSync } = require(\"node:child_process\");\n\nconst child = spawnSync(process.execPath, [\"-e\", \"console.log('child pid', process.pid)\"]);\nprocess.stdout.write(child.stdout);\nconsole.log(\"parent pid\", process.pid);",
+    "description": "The child runs as a separate operating-system process with its own pid, and the parent waits for it."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) throws Exception {\n        Process child = new ProcessBuilder(\"echo\", \"hello from child\").inheritIO().start();\n        System.out.println(\"child pid \" + child.pid());\n        child.waitFor();\n        System.out.println(\"parent pid \" + ProcessHandle.current().pid());\n    }\n}",
+    "description": "ProcessBuilder starts a separate operating-system process with its own pid, and waitFor blocks until it ends."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"os/exec\"\n)\n\nfunc main() {\n\tout, _ := exec.Command(os.Args[0], \"-test.run=NONE\").CombinedOutput() // runs this binary again as a child process\n\tfmt.Println(\"child exit output bytes:\", len(out))\n\tfmt.Println(\"parent pid\", os.Getpid())\n}",
+    "description": "exec.Command starts a separate operating-system process with its own pid, and the parent waits for it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n( echo \"child pid $BASHPID\" ) &    # a subshell running as a separate background process\nwait                              # parent waits for the child\necho \"parent pid $$\"",
+    "description": "The subshell runs as a separate process with its own pid, and wait blocks until it finishes."
+  }
+}

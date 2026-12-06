@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from concurrent.futures import ThreadPoolExecutor\nimport threading\n\ndef task(n):\n    return f\"task {n} on {threading.current_thread().name}\"\n\nwith ThreadPoolExecutor(max_workers=3) as pool:      # 3 reusable worker threads\n    for line in pool.map(task, range(6)):\n        print(line)",
+    "description": "A fixed number of worker threads are reused for all submitted tasks instead of starting one thread per task."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.ExecutorService;\nimport java.util.concurrent.Executors;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ExecutorService pool = Executors.newFixedThreadPool(3);     // 3 reusable worker threads\n        for (int task = 0; task < 6; task++) {\n            final int id = task;\n            pool.submit(() -> System.out.println(\"task \" + id + \" on \" + Thread.currentThread().getName()));\n        }\n        pool.shutdown();\n        pool.awaitTermination(5, java.util.concurrent.TimeUnit.SECONDS);\n    }\n}",
+    "description": "A fixed number of worker threads are reused for all submitted tasks instead of starting one thread per task."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading;\n\nThreadPool.SetMaxThreads(3, 3);                    // bound the pool to 3 worker threads\nusing var done = new CountdownEvent(6);\nfor (int task = 0; task < 6; task++) {\n    int id = task;\n    ThreadPool.QueueUserWorkItem(_ => {\n        Console.WriteLine($\"task {id} on thread {Environment.CurrentManagedThreadId}\");\n        done.Signal();\n    });\n}\ndone.Wait();",
+    "description": "The runtime pool reuses a bounded set of worker threads for all queued tasks."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <condition_variable>\n#include <functional>\n#include <iostream>\n#include <mutex>\n#include <queue>\n#include <thread>\n#include <vector>\n\nint main() {\n    std::queue<std::function<void()>> tasks;\n    std::mutex m;\n    std::condition_variable cv;\n    bool done = false;\n\n    std::vector<std::thread> workers;                    // 3 reusable threads\n    for (int w = 0; w < 3; ++w)\n        workers.emplace_back([&] {\n            for (;;) {\n                std::function<void()> task;\n                {\n                    std::unique_lock<std::mutex> lock(m);\n                    cv.wait(lock, [&] { return done || !tasks.empty(); });\n                    if (tasks.empty()) return;\n                    task = std::move(tasks.front());\n                    tasks.pop();\n                }\n                task();\n            }\n        });\n\n    for (int t = 0; t < 6; ++t) {\n        std::lock_guard<std::mutex> lock(m);\n        tasks.push([t] { std::cout << \"task \" << t << \"\\n\"; });\n        cv.notify_one();\n    }\n    { std::lock_guard<std::mutex> lock(m); done = true; }\n    cv.notify_all();\n    for (auto& w : workers) w.join();\n}",
+    "description": "Worker threads are reused to take tasks from a shared queue. The standard library has no pool type, so it is built from a mutex, condition variable and queue."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\ttasks := make(chan int)\n\tvar wg sync.WaitGroup\n\tfor w := 1; w <= 3; w++ { // 3 reusable workers\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfor t := range tasks {\n\t\t\t\tfmt.Printf(\"task %d on worker %d\\n\", t, w)\n\t\t\t}\n\t\t}()\n\t}\n\tfor t := 0; t < 6; t++ {\n\t\ttasks <- t\n\t}\n\tclose(tasks)\n\twg.Wait()\n}",
+    "description": "A fixed number of workers read tasks from a channel and are reused for all tasks. Go has no built-in pool type, so the pattern is built from goroutines and a channel."
+  }
+}

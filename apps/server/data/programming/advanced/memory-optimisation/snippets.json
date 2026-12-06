@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import sys\n\nclass Point:\n    def __init__(self, x, y): self.x, self.y = x, y\n\nclass SlotPoint:\n    __slots__ = (\"x\", \"y\")             # no per-instance dict\n    def __init__(self, x, y): self.x, self.y = x, y\n\nprint(sys.getsizeof(Point(1, 2).__dict__), \"bytes saved per instance with __slots__\")\nsquares = (n * n for n in range(1_000_000))   # generator keeps one value in memory\nprint(sum(squares))",
+    "description": "__slots__ removes the per-instance dictionary and a generator avoids building a million-element list."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction numbers() {\n    for ($i = 1; $i <= 1000000; $i++) {\n        yield $i * $i;     // one value at a time\n    }\n}\n$sum = 0;\nforeach (numbers() as $n) { $sum += $n; }\necho $sum, \"\\n\";",
+    "description": "A generator produces values one at a time, so a million-element array never exists in memory."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] data = new int[1000];\nSpan<int> window = data.AsSpan(10, 20);   // view over part of the array, no copy\nwindow.Fill(7);\nConsole.WriteLine(data[10]);              // 7: the span shares the array's memory",
+    "description": "Span<T> views part of an array without copying or allocating."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <string_view>\n#include <vector>\n\nint main() {\n    std::vector<int> v;\n    v.reserve(1000);                    // one allocation instead of many\n    for (int i = 0; i < 1000; ++i) v.push_back(i);\n\n    std::string text = \"hello world\";\n    std::string_view word(text.data(), 5);   // view, no copy\n    std::cout << v.size() << \" \" << word << \"\\n\";\n}",
+    "description": "reserve avoids repeated reallocation and string_view refers to existing text without copying it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\twords := make([]string, 0, 1000) // preallocate capacity, one allocation\n\tfor i := 0; i < 1000; i++ {\n\t\twords = append(words, \"w\")\n\t}\n\thead := words[:10:10] // reslice; the full-slice form caps capacity\n\tfmt.Println(len(words), len(head))\n}",
+    "description": "Preallocating capacity avoids repeated growth and reslicing shares the backing array instead of copying."
+  }
+}

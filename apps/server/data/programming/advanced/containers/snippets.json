@@ -1,0 +1,7 @@
+{
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Run a throwaway container: isolated filesystem and process space, shared host kernel.\n# Requires Docker and a locally available alpine image.\ndocker run --rm alpine:3 sh -c 'echo \"pid inside container: $$\"; hostname'",
+    "description": "The container sees its own hostname and process IDs while sharing the host kernel. --rm removes it on exit."
+  }
+}

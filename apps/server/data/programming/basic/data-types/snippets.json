@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const age = 30;\nconst price = 9.99;\nconst name = \"Ada\";\nconst active = true;\nconsole.log(age, price, name, active);",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const age: number = 30;\nconst price: number = 9.99;\nconst name: string = \"Ada\";\nconst active: boolean = true;\nconsole.log(age, price, name, active);",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them."
+  },
+  "python": {
+    "language": "python",
+    "code": "age = 30\nprice = 9.99\nname = \"Ada\"\nactive = True\nprint(age, price, name, active)",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them. Python infers each type from the value, and integers have unlimited size."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int age = 30;\n        double price = 9.99;\n        String name = \"Ada\";\n        boolean active = true;\n        System.out.println(age + \" \" + price + \" \" + name + \" \" + active);\n    }\n}",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint age = 30;\ndouble price = 9.99;\nstring name = \"Ada\";\nbool active = true;\nConsole.WriteLine($\"{age} {price} {name} {active}\");",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    int age = 30;\n    double price = 9.99;\n    std::string name = \"Ada\";\n    bool active = true;\n    std::cout << age << ' ' << price << ' ' << name << ' ' << active << '\\n';\n    return 0;\n}",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tage := 30\n\tprice := 9.99\n\tname := \"Ada\"\n\tactive := true\n\tfmt.Println(age, price, name, active)\n}",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val age = 30\n    val price = 9.99\n    val name = \"Ada\"\n    val active = true\n    println(\"$age $price $name $active\")\n}",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var age = 30;\n  var price = 9.99;\n  var name = 'Ada';\n  var active = true;\n  print('$age $price $name $active');\n}",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$age = 30;\n$price = 9.99;\n$name = \"Ada\";\n$active = true;\nvar_dump($age, $price, $name, $active);",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them. var_dump shows each value with its runtime type."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nage=30\nprice=9.99\nname=\"Ada\"\nactive=true\necho \"$age $price $name $active\"",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them. Every Bash value is a string; arithmetic contexts interpret digits as numbers and true is only text."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 30 AS age, 9.99 AS price, 'Ada' AS name, TRUE AS active;",
+    "description": "Creates an integer, a decimal, a text value and a true/false value and prints them. Column values carry a type, and booleans are available in PostgreSQL and MySQL but not in every dialect."
+  }
+}

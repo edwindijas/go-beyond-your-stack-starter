@@ -1,0 +1,47 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const read = new Request(\"http://127.0.0.1/users/1\");\nconst create = new Request(\"http://127.0.0.1/users\", { method: \"POST\", body: JSON.stringify({ name: \"Ada\" }) });\nconst remove = new Request(\"http://127.0.0.1/users/1\", { method: \"DELETE\" });\nconsole.log(read.method, create.method, remove.method);",
+    "description": "The method option chooses the verb; requests are built here but not sent."
+  },
+  "python": {
+    "language": "python",
+    "code": "from urllib.request import Request\n\nfor m in (\"GET\", \"POST\", \"DELETE\"):\n    print(Request(\"http://127.0.0.1/users\", method=m).get_method())",
+    "description": "urllib.request.Request holds the method without sending anything."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const create: Request = new Request(\"http://127.0.0.1/users\", { method: \"POST\", body: \"{}\" });\nconsole.log(create.method);",
+    "description": "Request objects carry a typed method string."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconst req = http.request({ host: \"127.0.0.1\", port: 8080, method: \"PUT\", path: \"/users/1\" });\nconsole.log(req.method);\nreq.destroy();",
+    "description": "http.request takes a method option."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.URI;\nimport java.net.http.HttpRequest;\n\npublic class Main {\n    public static void main(String[] args) {\n        HttpRequest r = HttpRequest.newBuilder(URI.create(\"http://127.0.0.1/users\")).POST(HttpRequest.BodyPublishers.ofString(\"{}\")).build();\n        System.out.println(r.method());\n    }\n}",
+    "description": "HttpRequest.Builder offers a method per verb."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nswitch ($_SERVER[\"REQUEST_METHOD\"] ?? \"GET\") {\n    case \"GET\": echo \"read\"; break;\n    case \"POST\": echo \"create\"; break;\n    case \"DELETE\": echo \"remove\"; break;\n}",
+    "description": "$_SERVER[\"REQUEST_METHOD\"] tells the script which verb the request used."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net.Http;\n\nvar r = new HttpRequestMessage(HttpMethod.Post, \"http://127.0.0.1/users\");\nConsole.WriteLine(r.Method);",
+    "description": "HttpMethod values name the verb on a request message."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\nfunc main() {\n\tr, _ := http.NewRequest(http.MethodDelete, \"http://127.0.0.1/users/1\", nil)\n\tfmt.Println(r.Method)\n}",
+    "description": "http.NewRequest takes the method as its first argument."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.URI\nimport java.net.http.HttpRequest\n\nfun main() = println(HttpRequest.newBuilder(URI(\"http://127.0.0.1/users/1\")).DELETE().build().method())",
+    "description": "java.net.http builds the request."
+  }
+}

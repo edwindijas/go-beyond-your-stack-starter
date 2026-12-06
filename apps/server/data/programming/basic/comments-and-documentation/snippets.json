@@ -1,0 +1,72 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "// Returns the sum of two numbers.\n/**\n * Adds two numbers.\n * @param {number} a\n * @param {number} b\n */\nfunction add(a, b) {\n  return a + b;\n}",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read. JSDoc comments start with /** and are read by editors and tools, but the engine ignores them."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "// Returns the sum of two numbers.\n/**\n * Adds two numbers.\n */\nfunction add(a: number, b: number): number {\n  return a + b;\n}",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read."
+  },
+  "python": {
+    "language": "python",
+    "code": "# Returns the sum of two numbers.\ndef add(a, b):\n    \"\"\"Add two numbers.\"\"\"\n    return a + b",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read. A docstring is a string literal inside the function that help() and documentation tools read at runtime."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    // Returns the sum of two numbers.\n    /**\n     * Adds two numbers.\n     */\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(add(2, 3));\n    }\n}",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read. Javadoc comments start with /** and are turned into API documentation by the javadoc tool."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    // Returns the sum of two numbers.\n    /// <summary>Adds two numbers.</summary>\n    static int Add(int a, int b) => a + b;\n\n    static void Main() => Console.WriteLine(Add(2, 3));\n}",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read. Triple-slash comments hold XML that documentation tools read."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\n// Returns the sum of two numbers.\n/** Adds two numbers. */\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    std::cout << add(2, 3) << '\\n';\n}",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\n// Add returns the sum of two numbers.\nfunc Add(a, b int) int {\n\treturn a + b\n}\n\nfunc main() {\n\tfmt.Println(Add(2, 3))\n}",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read. A comment directly above an exported name that starts with the name becomes its documentation in go doc."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "// Returns the sum of two numbers.\n/** Adds two numbers. */\nfun add(a: Int, b: Int): Int = a + b\n\nfun main() {\n    println(add(2, 3))\n}",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "// Returns the sum of two numbers.\n/// Adds two numbers.\nint add(int a, int b) => a + b;\n\nvoid main() {\n  print(add(2, 3));\n}",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n// Returns the sum of two numbers.\n/**\n * Adds two numbers.\n */\nfunction add(int $a, int $b): int\n{\n    return $a + $b;\n}\n\necho add(2, 3), \"\\n\";",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Returns the sum of two numbers.\nadd() {\n  echo $(( $1 + $2 ))\n}\n\nadd 2 3",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read. Bash has only line comments starting with #."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "-- Adds two numbers.\nSELECT 2 + 3 AS total; /* block comment */",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read. Line comments start with -- and block comments use /* */."
+  },
+  "css": {
+    "language": "css",
+    "code": "/* Sets the page text colour. */\nbody {\n  color: #222;\n}",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read. CSS has only block comments, and // is not a comment."
+  },
+  "html": {
+    "language": "html",
+    "code": "<!-- Page heading -->\n<h1>Welcome</h1>",
+    "description": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read. HTML comments sit between <!-- and -->, and they are still sent to the browser."
+  }
+}

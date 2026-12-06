@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const person = { name: \"Ada\", age: 36 };\nperson.age = 37;\nconsole.log(person.name, person.age);",
+    "description": "Reads a person's name and then changes the age property before printing both. Properties can be added or deleted at any time, and person['age'] is an equivalent bracket form."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const person: { name: string; age: number } = { name: \"Ada\", age: 36 };\nperson.age = 37;\nconsole.log(person.name, person.age);",
+    "description": "Reads a person's name and then changes the age property before printing both."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n\nperson = Person(\"Ada\", 36)\nperson.age = 37\nprint(person.name, person.age)",
+    "description": "Reads a person's name and then changes the age property before printing both. Attributes are stored in a dictionary and can be added to an instance at any time unless __slots__ is used."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Person {\n        String name = \"Ada\";\n        int age = 36;\n    }\n\n    public static void main(String[] args) {\n        Person person = new Person();\n        person.age = 37;\n        System.out.println(person.name + \" \" + person.age);\n    }\n}",
+    "description": "Reads a person's name and then changes the age property before printing both."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Person\n{\n    public string Name { get; set; } = \"Ada\";\n    public int Age { get; set; } = 36;\n}\n\nclass Program\n{\n    static void Main()\n    {\n        var person = new Person();\n        person.Age = 37;\n        Console.WriteLine($\"{person.Name} {person.Age}\");\n    }\n}",
+    "description": "Reads a person's name and then changes the age property before printing both. Auto-implemented properties expose the fields through get and set accessors, which can later add validation."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nstruct Person {\n    std::string name;\n    int age;\n};\n\nint main() {\n    Person person{\"Ada\", 36};\n    person.age = 37;\n    std::cout << person.name << ' ' << person.age << '\\n';\n}",
+    "description": "Reads a person's name and then changes the age property before printing both."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Person struct {\n\tName string\n\tAge  int\n}\n\nfunc main() {\n\tperson := Person{Name: \"Ada\", Age: 36}\n\tperson.Age = 37\n\tfmt.Println(person.Name, person.Age)\n}",
+    "description": "Reads a person's name and then changes the age property before printing both. An exported field starts with a capital letter, which lets other packages read and change it."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Person(val name: String, var age: Int)\n\nfun main() {\n    val person = Person(\"Ada\", 36)\n    person.age = 37\n    println(\"${person.name} ${person.age}\")\n}",
+    "description": "Reads a person's name and then changes the age property before printing both. val makes name read-only and var lets age change."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Person {\n  String name;\n  int age;\n\n  Person(this.name, this.age);\n}\n\nvoid main() {\n  var person = Person('Ada', 36);\n  person.age = 37;\n  print('${person.name} ${person.age}');\n}",
+    "description": "Reads a person's name and then changes the age property before printing both."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nclass Person\n{\n    public function __construct(public string $name, public int $age)\n    {\n    }\n}\n\n$person = new Person(\"Ada\", 36);\n$person->age = 37;\necho \"$person->name $person->age\\n\";",
+    "description": "Reads a person's name and then changes the age property before printing both. The arrow operator reads properties, and the dollar sign appears only on the variable."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ndeclare -A person=([name]=Ada [age]=36)\nperson[age]=37\necho \"${person[name]} ${person[age]}\"",
+    "description": "Reads a person's name and then changes the age property before printing both."
+  }
+}

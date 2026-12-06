@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "class Circle:\n    def __init__(self, r): self.r = r\n    def area(self): return 3.14159 * self.r ** 2\n\nclass Square:                                  # new shape added without editing total_area\n    def __init__(self, s): self.s = s\n    def area(self): return self.s ** 2\n\ndef total_area(shapes):                        # closed for modification\n    return sum(s.area() for s in shapes)\n\nprint(total_area([Circle(1), Square(2)]))",
+    "description": "A new shape type extends the program without editing total_area, which depends only on the area() behaviour."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Shape { area(): number; }\nclass Circle implements Shape { constructor(private r: number) {} area() { return Math.PI * this.r ** 2; } }\nclass Square implements Shape { constructor(private s: number) {} area() { return this.s ** 2; } } // added without editing total()\n\nconst total = (shapes: Shape[]) => shapes.reduce((sum, s) => sum + s.area(), 0);  // closed for modification\nconsole.log(total([new Circle(1), new Square(2)]));",
+    "description": "A new Shape implementation extends the program without editing total(), which depends only on the interface."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\ninterface Shape { double area(); }\nrecord Circle(double r) implements Shape { public double area() { return Math.PI * r * r; } }\nrecord Square(double s) implements Shape { public double area() { return s * s; } }  // added without editing total()\n\npublic class Main {\n    static double total(List<Shape> shapes) {            // closed for modification\n        return shapes.stream().mapToDouble(Shape::area).sum();\n    }\n\n    public static void main(String[] args) {\n        System.out.println(total(List.of(new Circle(1), new Square(2))));\n    }\n}",
+    "description": "A new Shape implementation extends the program without editing total(), which depends only on the interface."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nIShape[] shapes = { new Circle(1), new Square(2) };   // Square added without editing Total\nConsole.WriteLine(Total(shapes));\n\nstatic double Total(IShape[] shapes) => shapes.Sum(s => s.Area());   // closed for modification\n\ninterface IShape { double Area(); }\nrecord Circle(double R) : IShape { public double Area() => Math.PI * R * R; }\nrecord Square(double S) : IShape { public double Area() => S * S; }",
+    "description": "A new IShape implementation extends the program without editing Total, which depends only on the interface."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\ntype Shape interface{ Area() float64 }\ntype Circle struct{ R float64 }\ntype Square struct{ S float64 } // added without editing Total\n\nfunc (c Circle) Area() float64 { return math.Pi * c.R * c.R }\nfunc (s Square) Area() float64 { return s.S * s.S }\n\nfunc Total(shapes []Shape) (sum float64) { // closed for modification\n\tfor _, s := range shapes {\n\t\tsum += s.Area()\n\t}\n\treturn\n}\n\nfunc main() { fmt.Println(Total([]Shape{Circle{1}, Square{2}})) }",
+    "description": "A new type with an Area method extends the program without editing Total, which depends only on the interface."
+  }
+}

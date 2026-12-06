@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const h = new Headers({ \"Content-Type\": \"application/json\" });\nh.set(\"Authorization\", \"Bearer token-for-demo\");\nconsole.log(h.get(\"content-type\"), [...h.keys()]);",
+    "description": "The Headers class stores names case-insensitively."
+  },
+  "python": {
+    "language": "python",
+    "code": "from urllib.request import Request\n\nr = Request(\"http://127.0.0.1/\", headers={\"Accept\": \"application/json\"})\nprint(r.get_header(\"Accept\"))",
+    "description": "Request headers are stored by name and read case-insensitively."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const h: Headers = new Headers({ Accept: \"application/json\" });\nconsole.log(h.get(\"accept\"));",
+    "description": "A typed Headers object."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconst server = http.createServer((req, res) => { res.setHeader(\"X-Demo\", \"1\"); res.end(req.headers[\"user-agent\"] ?? \"\"); });\nserver.listen(0, \"127.0.0.1\", async () => {\n  const r = await fetch(`http://127.0.0.1:${server.address().port}`);\n  console.log(r.headers.get(\"x-demo\"));\n  server.close();\n});",
+    "description": "res.setHeader writes a response header and req.headers holds the lower-cased request headers."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.URI;\nimport java.net.http.HttpRequest;\n\npublic class Main {\n    public static void main(String[] args) {\n        HttpRequest r = HttpRequest.newBuilder(URI.create(\"http://127.0.0.1/\")).header(\"Accept\", \"application/json\").build();\n        System.out.println(r.headers().map());\n    }\n}",
+    "description": "HttpRequest.Builder.header sets a request header."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nheader(\"X-Demo: 1\");\nheader(\"Content-Type: application/json\");\nprint_r(headers_list());",
+    "description": "header() adds a response header and getallheaders() reads request headers."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net.Http;\n\nvar c = new HttpClient();\nc.DefaultRequestHeaders.Add(\"Accept\", \"application/json\");\nConsole.WriteLine(c.DefaultRequestHeaders);",
+    "description": "DefaultRequestHeaders sets headers for every request of a client."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final h = ContentType.json;\n  print('${HttpHeaders.contentTypeHeader}: $h');\n}",
+    "description": "HttpHeaders constants name the standard headers."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\nfunc main() {\n\th := http.Header{}\n\th.Set(\"content-type\", \"application/json\")\n\tfmt.Println(h.Get(\"Content-Type\"), h)\n}",
+    "description": "http.Header is a map with canonicalised keys."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.URI\nimport java.net.http.HttpRequest\n\nfun main() = println(HttpRequest.newBuilder(URI(\"http://127.0.0.1/\")).header(\"Accept\", \"application/json\").build().headers().map())",
+    "description": "The JDK HttpRequest builder adds headers."
+  }
+}

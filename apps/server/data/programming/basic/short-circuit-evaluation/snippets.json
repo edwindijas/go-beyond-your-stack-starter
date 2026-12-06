@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const x = 0;\nconsole.log(x !== 0 && 10 / x > 1);",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false. The right operand is skipped entirely, so JavaScript never even computes 10 / 0, which would give Infinity anyway."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const x: number = 0;\nconsole.log(x !== 0 && 10 / x > 1);",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false."
+  },
+  "python": {
+    "language": "python",
+    "code": "x = 0\nprint(x != 0 and 10 / x > 1)",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false. and and or return an operand, so the result is False here because the first test fails."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 0;\n        System.out.println(x != 0 && 10 / x > 1);\n    }\n}",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false. Non-short-circuit & and | always evaluate both sides."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint x = 0;\nConsole.WriteLine(x != 0 && 10 / x > 1);",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int x = 0;\n    std::cout << std::boolalpha << (x != 0 && 10 / x > 1) << '\\n';\n    return 0;\n}",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tx := 0\n\tfmt.Println(x != 0 && 10/x > 1)\n}",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val x = 0\n    println(x != 0 && 10 / x > 1)\n}",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var x = 0;\n  print(x != 0 && 10 / x > 1);\n}",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$x = 0;\nvar_dump($x !== 0 && 10 / $x > 1);",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nx=0\nif [[ $x -ne 0 && $(( 10 / x )) -gt 1 ]]; then echo true; else echo false; fi",
+    "description": "Guards a division with a zero check using &&, so the division is never evaluated when x is 0 and the result is false. In [[ ]] the right side runs only when the left side succeeds."
+  }
+}

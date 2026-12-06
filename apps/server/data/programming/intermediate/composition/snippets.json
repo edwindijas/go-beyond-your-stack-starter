@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Engine { start() { return \"vroom\"; } }\nclass Car {\n  engine = new Engine();\n  start() { return this.engine.start(); }\n}\nconsole.log(new Car().start());",
+    "description": "A Car has an Engine and delegates to it instead of inheriting from it."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Engine:\n    def start(self): return \"vroom\"\n\nclass Car:\n    def __init__(self):\n        self.engine = Engine()\n    def start(self):\n        return self.engine.start()\n\nprint(Car().start())",
+    "description": "The Car holds an Engine object and forwards calls to it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Engine { start(): string { return \"vroom\"; } }\nclass Car {\n  constructor(private engine: Engine) {}\n  start(): string { return this.engine.start(); }\n}\nconsole.log(new Car(new Engine()).start());",
+    "description": "The Car receives an Engine through its constructor."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Engine { start() { return \"vroom\"; } }\nclass Car {\n  engine = new Engine();\n  start() { return this.engine.start(); }\n}\nconsole.log(new Car().start());",
+    "description": "Node uses JavaScript composition."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Engine { String start() { return \"vroom\"; } }\n    static class Car {\n        private final Engine engine = new Engine();\n        String start() { return engine.start(); }\n    }\n    public static void main(String[] args) {\n        System.out.println(new Car().start());\n    }\n}",
+    "description": "Car holds a reference to Engine and delegates."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Engine { public function start(): string { return \"vroom\"; } }\nclass Car {\n    public function __construct(private Engine $engine) {}\n    public function start(): string { return $this->engine->start(); }\n}\necho (new Car(new Engine()))->start();",
+    "description": "The Car composes an Engine passed to its constructor."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(new Car(new Engine()).Start());\n\nclass Engine { public string Start() => \"vroom\"; }\nclass Car(Engine engine) { public string Start() => engine.Start(); }",
+    "description": "A field of another class type composes behaviour."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nstruct Engine { const char* start() const { return \"vroom\"; } };\nstruct Car {\n    Engine engine;\n    const char* start() const { return engine.start(); }\n};\n\nint main() { std::cout << Car{}.start() << \"\\n\"; }",
+    "description": "A member object is part of the containing object and is destroyed with it."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Engine { String start() => 'vroom'; }\nclass Car {\n  final Engine engine;\n  Car(this.engine);\n  String start() => engine.start();\n}\n\nvoid main() => print(Car(Engine()).start());",
+    "description": "The Car owns an Engine instance and forwards calls."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Engine struct{}\n\nfunc (Engine) Start() string { return \"vroom\" }\n\ntype Car struct{ Engine }\n\nfunc main() {\n\tfmt.Println(Car{}.Start())\n}",
+    "description": "Embedding a struct composes behaviour and promotes its methods; Go favours this over inheritance."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "interface Starter { fun start(): String }\nclass Engine : Starter { override fun start() = \"vroom\" }\nclass Car(engine: Engine) : Starter by engine\n\nfun main() = println(Car(Engine()).start())",
+    "description": "The by keyword delegates an interface to a composed object."
+  }
+}

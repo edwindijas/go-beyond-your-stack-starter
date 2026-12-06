@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "ALTER TABLE users ADD COLUMN email TEXT;\nCREATE INDEX idx_users_email ON users (email);",
+    "description": "A migration changes the schema in a controlled, repeatable step."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (id INTEGER PRIMARY KEY)\")\nif db.execute(\"PRAGMA user_version\").fetchone()[0] < 1:\n    db.execute(\"ALTER TABLE users ADD COLUMN email TEXT\")\n    db.execute(\"PRAGMA user_version = 1\")\nprint(db.execute(\"PRAGMA table_info(users)\").fetchall())",
+    "description": "PRAGMA user_version records which migrations have run."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(\"CREATE TABLE users (id INTEGER PRIMARY KEY); ALTER TABLE users ADD COLUMN email TEXT\");\nconsole.log(db.prepare(\"PRAGMA table_info(users)\").all());",
+    "description": "A migration script applies a schema change once."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE users (id INTEGER PRIMARY KEY)\");\n$db->exec(\"ALTER TABLE users ADD COLUMN email TEXT\");\nprint_r($db->query(\"PRAGMA table_info(users)\")->fetchAll(PDO::FETCH_ASSOC));",
+    "description": "A migration is a versioned schema change run through PDO."
+  }
+}

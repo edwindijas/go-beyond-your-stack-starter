@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(\"Hello, world!\");",
+    "description": "Writes the line Hello, world! to the console. console.log writes to the browser developer console or to the terminal under Node.js."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log(\"Hello, world!\");",
+    "description": "Writes the line Hello, world! to the console."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "process.stdout.write(\"Hello, world!\\n\");",
+    "description": "Writes the line Hello, world! to the console. process.stdout.write sends text to standard output without adding a newline."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(\"Hello, world!\")",
+    "description": "Writes the line Hello, world! to the console."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, world!\");\n    }\n}",
+    "description": "Writes the line Hello, world! to the console."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(\"Hello, world!\");",
+    "description": "Writes the line Hello, world! to the console."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, world!\" << '\\n';\n    return 0;\n}",
+    "description": "Writes the line Hello, world! to the console. The stream operator << chains values, and '\\n' ends the line without flushing the way std::endl does."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hello, world!\")\n}",
+    "description": "Writes the line Hello, world! to the console."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(\"Hello, world!\")\n}",
+    "description": "Writes the line Hello, world! to the console."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print('Hello, world!');\n}",
+    "description": "Writes the line Hello, world! to the console."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho \"Hello, world!\\n\";",
+    "description": "Writes the line Hello, world! to the console. echo is a language construct rather than a function."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho \"Hello, world!\"",
+    "description": "Writes the line Hello, world! to the console."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 'Hello, world!';",
+    "description": "Writes the line Hello, world! to the console. A query has no console, so the SELECT result is shown by the client program."
+  }
+}

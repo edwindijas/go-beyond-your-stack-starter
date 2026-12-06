@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const registry = new Map();   // service name -> Set of live instance addresses\n\nconst register = (name, address) => {\n  if (!registry.has(name)) registry.set(name, new Set());\n  registry.get(name).add(address);\n};\nconst resolve = (name) => {\n  const instances = [...(registry.get(name) ?? [])];\n  if (instances.length === 0) throw new Error(`no instance of ${name}`);\n  return instances[Math.floor(Math.random() * instances.length)];\n};\n\nregister(\"orders\", \"10.0.0.5:8080\");\nregister(\"orders\", \"10.0.0.6:8080\");\nconsole.log(resolve(\"orders\"));",
+    "description": "Instances register their addresses under a service name and clients look the name up instead of hard-coding addresses. Real registries add health checks and expiry."
+  },
+  "python": {
+    "language": "python",
+    "code": "import random\n\nregistry = {}   # service name -> set of live instance addresses\n\ndef register(name, address):\n    registry.setdefault(name, set()).add(address)\n\ndef deregister(name, address):\n    registry.get(name, set()).discard(address)\n\ndef resolve(name):\n    instances = registry.get(name)\n    if not instances:\n        raise LookupError(f\"no instance of {name}\")\n    return random.choice(sorted(instances))\n\nregister(\"orders\", \"10.0.0.5:8080\")\nregister(\"orders\", \"10.0.0.6:8080\")\nprint(resolve(\"orders\"))\nderegister(\"orders\", \"10.0.0.5:8080\")\nprint(resolve(\"orders\"))   # only the remaining instance",
+    "description": "Instances register their addresses under a service name and clients look the name up instead of hard-coding addresses. Real registries add health checks and expiry."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\nimport java.util.Map;\nimport java.util.concurrent.ConcurrentHashMap;\nimport java.util.concurrent.CopyOnWriteArrayList;\n\npublic class Main {\n    static final Map<String, List<String>> registry = new ConcurrentHashMap<>();\n\n    static void register(String name, String address) {\n        registry.computeIfAbsent(name, k -> new CopyOnWriteArrayList<>()).add(address);\n    }\n\n    static String resolve(String name) {\n        List<String> instances = registry.getOrDefault(name, List.of());\n        if (instances.isEmpty()) throw new IllegalStateException(\"no instance of \" + name);\n        return instances.get(0);\n    }\n\n    public static void main(String[] args) {\n        register(\"orders\", \"10.0.0.5:8080\");\n        System.out.println(resolve(\"orders\"));\n    }\n}",
+    "description": "Instances register their addresses under a service name and clients look the name up instead of hard-coding addresses. Real registries add health checks and expiry."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\ntype Registry struct {\n\tmu        sync.Mutex\n\tinstances map[string][]string\n}\n\nfunc (r *Registry) Register(name, addr string) {\n\tr.mu.Lock()\n\tdefer r.mu.Unlock()\n\tr.instances[name] = append(r.instances[name], addr)\n}\n\nfunc (r *Registry) Resolve(name string) (string, error) {\n\tr.mu.Lock()\n\tdefer r.mu.Unlock()\n\tif len(r.instances[name]) == 0 {\n\t\treturn \"\", fmt.Errorf(\"no instance of %s\", name)\n\t}\n\treturn r.instances[name][0], nil\n}\n\nfunc main() {\n\treg := &Registry{instances: map[string][]string{}}\n\treg.Register(\"orders\", \"10.0.0.5:8080\")\n\tfmt.Println(reg.Resolve(\"orders\"))\n}",
+    "description": "Instances register their addresses under a service name and clients look the name up instead of hard-coding addresses. Real registries add health checks and expiry."
+  }
+}

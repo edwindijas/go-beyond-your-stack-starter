@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const add = (a, b) => a + b;\nconst result = add(2, 3);\nconsole.log(result);",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable. The function is an arrow function stored in a constant, which is called the same way as a declared function."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const add = (a: number, b: number): number => a + b;\nconst result = add(2, 3);\nconsole.log(result);",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable."
+  },
+  "python": {
+    "language": "python",
+    "code": "def add(a, b):\n    return a + b\n\n\nresult = add(2, 3)\nprint(result)",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable. Parentheses are required to call a function; naming it without them only refers to the function object."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        int result = add(2, 3);\n        System.out.println(result);\n    }\n}",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int Add(int a, int b) => a + b;\n\n    static void Main()\n    {\n        int result = Add(2, 3);\n        Console.WriteLine(result);\n    }\n}",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    int result = add(2, 3);\n    std::cout << result << '\\n';\n}",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc add(a, b int) int {\n\treturn a + b\n}\n\nfunc main() {\n\tresult := add(2, 3)\n\tfmt.Println(result)\n}",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun add(a: Int, b: Int) = a + b\n\nfun main() {\n    val result = add(2, 3)\n    println(result)\n}",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int add(int a, int b) => a + b;\n\nvoid main() {\n  var result = add(2, 3);\n  print(result);\n}",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction add(int $a, int $b): int\n{\n    return $a + $b;\n}\n\n$result = add(2, 3);\necho $result, \"\\n\";",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nadd() {\n  echo $(( $1 + $2 ))\n}\n\nresult=$(add 2 3)\necho \"$result\"",
+    "description": "Calls a function with the values 2 and 3 and stores the value it returns in a variable. Arguments follow the function name without parentheses or commas, and the result is captured with command substitution."
+  }
+}

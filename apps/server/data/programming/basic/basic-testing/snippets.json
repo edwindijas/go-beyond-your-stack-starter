@@ -1,0 +1,57 @@
+{
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const assert = require(\"node:assert\");\n\nfunction add(a, b) {\n  return a + b;\n}\n\nassert.strictEqual(add(2, 3), 5);\nconsole.log(\"pass\");",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not. node:assert is built in, and node --test offers a full test runner."
+  },
+  "python": {
+    "language": "python",
+    "code": "def add(a, b):\n    return a + b\n\n\nassert add(2, 3) == 5\nprint(\"pass\")",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not. assert raises AssertionError when the condition is false, unless Python runs with the -O option."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int add(int a, int b) {\n        return a + b;\n    }\n\n    public static void main(String[] args) {\n        if (add(2, 3) != 5) {\n            throw new AssertionError(\"add(2, 3) should be 5\");\n        }\n        System.out.println(\"pass\");\n    }\n}",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not. The built-in assert keyword is disabled by default, so the example throws explicitly."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int Add(int a, int b) => a + b;\n\n    static void Main()\n    {\n        if (Add(2, 3) != 5)\n        {\n            throw new Exception(\"Add(2, 3) should be 5\");\n        }\n        Console.WriteLine(\"pass\");\n    }\n}",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <cassert>\n#include <iostream>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    assert(add(2, 3) == 5);\n    std::cout << \"pass\\n\";\n}",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not. assert is removed when NDEBUG is defined, which release builds usually do."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"testing\"\n\nfunc add(a, b int) int {\n\treturn a + b\n}\n\nfunc TestAdd(t *testing.T) {\n\tif got := add(2, 3); got != 5 {\n\t\tt.Errorf(\"add(2, 3) = %d, want 5\", got)\n\t}\n}",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not. Go tests live in files ending in _test.go and run with go test rather than go run."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun add(a: Int, b: Int) = a + b\n\nfun main() {\n    check(add(2, 3) == 5) { \"add(2, 3) should be 5\" }\n    println(\"pass\")\n}",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not. check throws IllegalStateException when the condition is false."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int add(int a, int b) => a + b;\n\nvoid main() {\n  if (add(2, 3) != 5) {\n    throw StateError('add(2, 3) should be 5');\n  }\n  print('pass');\n}",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction add(int $a, int $b): int\n{\n    return $a + $b;\n}\n\nif (add(2, 3) !== 5) {\n    throw new RuntimeException(\"add(2, 3) should be 5\");\n}\necho \"pass\\n\";",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nadd() {\n  echo $(( $1 + $2 ))\n}\n\nif [[ \"$(add 2 3)\" != \"5\" ]]; then\n  echo \"fail: add 2 3 should be 5\" >&2\n  exit 1\nfi\necho \"pass\"",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not. A non-zero exit status is how a script tells its caller that a check failed."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT CASE WHEN 2 + 3 = 5 THEN 'pass' ELSE 'fail' END AS result;",
+    "description": "Checks one expected result, add(2, 3) equals 5, and reports pass when the code behaves as expected or fails loudly when it does not. A query can only report the result of a check, so something outside SQL has to act on a fail."
+  }
+}

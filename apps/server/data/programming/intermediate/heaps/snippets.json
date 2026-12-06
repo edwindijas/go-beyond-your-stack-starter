@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const heap = [5, 1, 3];\nheap.sort((a, b) => a - b);\nconsole.log(heap.shift());",
+    "description": "JavaScript has no heap, so a simple array and sort stand in for a small priority queue."
+  },
+  "python": {
+    "language": "python",
+    "code": "import heapq\n\nheap = [5, 1, 3]\nheapq.heapify(heap)\nprint(heapq.heappop(heap))",
+    "description": "heapq maintains a min-heap inside a plain list."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const heap: number[] = [5, 1, 3];\nheap.sort((a, b) => a - b);\nconsole.log(heap.shift());",
+    "description": "A sorted typed array stands in for a heap."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.PriorityQueue;\n\npublic class Main {\n    public static void main(String[] args) {\n        PriorityQueue<Integer> heap = new PriorityQueue<>(java.util.List.of(5, 1, 3));\n        System.out.println(heap.poll());\n    }\n}",
+    "description": "PriorityQueue is a binary min-heap by default."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$heap = new SplMinHeap();\nforeach ([5, 1, 3] as $n) $heap->insert($n);\necho $heap->extract();",
+    "description": "SplMinHeap is PHP's built-in heap class."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar heap = new PriorityQueue<int, int>();\nforeach (var n in new[] { 5, 1, 3 }) heap.Enqueue(n, n);\nConsole.WriteLine(heap.Dequeue());",
+    "description": "PriorityQueue<TElement,TPriority> is a min-heap."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <queue>\n\nint main() {\n    std::priority_queue<int> heap;\n    for (int n : {5, 1, 3}) heap.push(n);\n    std::cout << heap.top() << \"\\n\";\n}",
+    "description": "std::priority_queue is a max-heap by default."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final heap = [5, 1, 3]..sort();\n  print(heap.removeAt(0));\n}",
+    "description": "Dart has no heap in its core libraries, so a sorted list stands in for one."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"container/heap\"\n\t\"fmt\"\n)\n\ntype IntHeap []int\n\nfunc (h IntHeap) Len() int           { return len(h) }\nfunc (h IntHeap) Less(i, j int) bool { return h[i] < h[j] }\nfunc (h IntHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }\nfunc (h *IntHeap) Push(x any)        { *h = append(*h, x.(int)) }\nfunc (h *IntHeap) Pop() any {\n\told := *h\n\tn := len(old)\n\tx := old[n-1]\n\t*h = old[:n-1]\n\treturn x\n}\n\nfunc main() {\n\th := &IntHeap{5, 1, 3}\n\theap.Init(h)\n\tfmt.Println(heap.Pop(h))\n}",
+    "description": "container/heap manages a heap on a user-defined slice type."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.util.PriorityQueue\n\nfun main() {\n    val heap = PriorityQueue(listOf(5, 1, 3))\n    println(heap.poll())\n}",
+    "description": "PriorityQueue from the Java library is the heap."
+  }
+}

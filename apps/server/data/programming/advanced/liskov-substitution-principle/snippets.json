@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "class Bird:\n    def move(self): return \"moves\"\n\nclass Sparrow(Bird):\n    def move(self): return \"flies\"\n\nclass Penguin(Bird):\n    def move(self): return \"swims\"    # honours the contract: move() returns text\n\ndef describe(bird: Bird):\n    return bird.move()               # works for every subtype\n\nprint([describe(b) for b in (Sparrow(), Penguin())])",
+    "description": "Every subtype honours the move() contract, so code written for Bird works with any subclass. A Penguin.fly() method would break this."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "abstract class Bird { abstract move(): string; }\nclass Sparrow extends Bird { move() { return \"flies\"; } }\nclass Penguin extends Bird { move() { return \"swims\"; } }   // honours the contract\n\nconst describe = (bird: Bird) => bird.move();               // works for every subtype\nconsole.log(describe(new Sparrow()), describe(new Penguin()));",
+    "description": "Every subtype honours the move() contract, so code written for Bird works with any subclass."
+  },
+  "java": {
+    "language": "java",
+    "code": "abstract class Bird { abstract String move(); }\nclass Sparrow extends Bird { String move() { return \"flies\"; } }\nclass Penguin extends Bird { String move() { return \"swims\"; } } // honours the contract\n\npublic class Main {\n    static String describe(Bird bird) { return bird.move(); }   // works for every subtype\n\n    public static void main(String[] args) {\n        System.out.println(describe(new Sparrow()) + \", \" + describe(new Penguin()));\n    }\n}",
+    "description": "Every subtype honours the move() contract, so code written for Bird works with any subclass."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nstruct Bird { virtual const char* move() const = 0; virtual ~Bird() = default; };\nstruct Sparrow : Bird { const char* move() const override { return \"flies\"; } };\nstruct Penguin : Bird { const char* move() const override { return \"swims\"; } };\n\nvoid describe(const Bird& b) { std::cout << b.move() << \"\\n\"; }  // works for every subtype\n\nint main() {\n    describe(Sparrow{});\n    describe(Penguin{});\n}",
+    "description": "Every subtype honours the move() contract, so code written for Bird works with any subclass."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Mover interface{ Move() string }\ntype Sparrow struct{}\ntype Penguin struct{}\n\nfunc (Sparrow) Move() string { return \"flies\" }\nfunc (Penguin) Move() string { return \"swims\" }\n\nfunc describe(m Mover) string { return m.Move() } // works for every implementation\n\nfunc main() { fmt.Println(describe(Sparrow{}), describe(Penguin{})) }",
+    "description": "Any type implementing Move() can replace another where a Mover is expected, provided it honours the behaviour contract."
+  }
+}

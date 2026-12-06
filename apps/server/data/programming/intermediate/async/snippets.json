@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nwait(50).then(() => console.log(\"later\"));\nconsole.log(\"now\");",
+    "description": "The result arrives later through a promise while other code keeps running."
+  },
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def main():\n    task = asyncio.create_task(asyncio.sleep(0.05, \"later\"))\n    print(\"now\")\n    print(await task)\n\nasyncio.run(main())",
+    "description": "A coroutine pauses at await so other tasks can run."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const wait = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));\nwait(50).then(() => console.log(\"later\"));\nconsole.log(\"now\");",
+    "description": "Promise<T> types the eventual value."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const wait = (ms) => new Promise((r) => setTimeout(r, ms));\nwait(50).then(() => console.log(\"later\"));\nconsole.log(\"now\");",
+    "description": "Node's asynchronous APIs complete through the event loop."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.CompletableFuture;\n\npublic class Main {\n    public static void main(String[] args) {\n        var f = CompletableFuture.supplyAsync(() -> \"later\");\n        System.out.println(\"now\");\n        System.out.println(f.join());\n    }\n}",
+    "description": "CompletableFuture runs a supplier asynchronously."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading.Tasks;\n\nvar t = Later();\nConsole.WriteLine(\"now\");\nConsole.WriteLine(await t);\n\nstatic async Task<string> Later() { await Task.Delay(50); return \"later\"; }",
+    "description": "An async method returns a Task and lets the caller continue."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <future>\n#include <iostream>\n\nint main() {\n    auto f = std::async(std::launch::async, [] { return 42; });\n    std::cout << \"now\\n\" << f.get() << \"\\n\";\n}",
+    "description": "A future holds a value that is computed on another thread."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "Future<String> later() => Future.delayed(const Duration(milliseconds: 50), () => 'later');\n\nvoid main() {\n  later().then(print);\n  print('now');\n}",
+    "description": "A Future completes later, and then registers a callback."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tch := make(chan string)\n\tgo func() { time.Sleep(50 * time.Millisecond); ch <- \"later\" }()\n\tfmt.Println(\"now\")\n\tfmt.Println(<-ch)\n}",
+    "description": "A goroutine and a channel deliver a result later."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    val d = async { delay(50); \"later\" }\n    println(\"now\")\n    println(d.await())\n}",
+    "description": "async returns a Deferred whose await gives the result."
+  }
+}

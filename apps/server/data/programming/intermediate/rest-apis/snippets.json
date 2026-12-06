@@ -1,0 +1,42 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const res = await fetch(\"http://127.0.0.1:8080/users/1\");\nconsole.log(res.status, await res.json());",
+    "description": "A client reads a resource with GET and creates one with POST."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json, threading, urllib.request\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nclass H(BaseHTTPRequestHandler):\n    def do_GET(self):\n        ok = self.path == \"/users/1\"\n        self.send_response(200 if ok else 404); self.send_header(\"Content-Type\", \"application/json\"); self.end_headers()\n        self.wfile.write(json.dumps({\"id\": 1, \"name\": \"Ada\"} if ok else {\"error\": \"not found\"}).encode())\n\nsrv = HTTPServer((\"127.0.0.1\", 0), H)\nthreading.Thread(target=srv.serve_forever, daemon=True).start()\nprint(json.load(urllib.request.urlopen(f\"http://127.0.0.1:{srv.server_port}/users/1\")))",
+    "description": "http.server routes on method and path and returns JSON."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconst users = new Map([[1, { id: 1, name: \"Ada\" }]]);\nconst server = http.createServer((req, res) => {\n  const m = req.url.match(/^\\/users\\/(\\d+)$/);\n  const user = m && users.get(Number(m[1]));\n  res.writeHead(req.method === \"GET\" && user ? 200 : 404, { \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify(user ?? { error: \"not found\" }));\n}).listen(0, \"127.0.0.1\", async () => {\n  const r = await fetch(`http://127.0.0.1:${server.address().port}/users/1`);\n  console.log(r.status, await r.json());\n  server.close();\n});",
+    "description": "Resources live at URLs and the HTTP method states the action."
+  },
+  "java": {
+    "language": "java",
+    "code": "import com.sun.net.httpserver.HttpServer;\nimport java.net.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        HttpServer s = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 0), 0);\n        s.createContext(\"/users/1\", e -> {\n            byte[] b = \"{\\\"id\\\":1,\\\"name\\\":\\\"Ada\\\"}\".getBytes();\n            int status = e.getRequestMethod().equals(\"GET\") ? 200 : 405;\n            e.getResponseHeaders().add(\"Content-Type\", \"application/json\");\n            e.sendResponseHeaders(status, b.length); e.getResponseBody().write(b); e.close();\n        });\n        s.start();\n        System.out.println(s.getAddress().getPort() > 0);\n        s.stop(0);\n    }\n}",
+    "description": "HttpServer contexts map paths to handlers that check the method."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$path = parse_url($_SERVER[\"REQUEST_URI\"] ?? \"/users/1\", PHP_URL_PATH);\n$method = $_SERVER[\"REQUEST_METHOD\"] ?? \"GET\";\nheader(\"Content-Type: application/json\");\nif ($method === \"GET\" && $path === \"/users/1\") { echo json_encode([\"id\" => 1, \"name\" => \"Ada\"]); }\nelse { http_response_code(404); echo json_encode([\"error\" => \"not found\"]); }",
+    "description": "A front controller routes on method and URI path."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "var app = WebApplication.CreateBuilder().Build();\napp.MapGet(\"/users/{id:int}\", (int id) => Results.Ok(new { id, name = \"Ada\" }));\napp.Run(\"http://127.0.0.1:8080\");",
+    "description": "A minimal API maps a method and route to a handler."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"GET /users/{id}\", func(w http.ResponseWriter, r *http.Request) {\n\t\tjson.NewEncoder(w).Encode(map[string]string{\"id\": r.PathValue(\"id\"), \"name\": \"Ada\"})\n\t})\n\trec := httptest.NewRecorder()\n\tmux.ServeHTTP(rec, httptest.NewRequest(\"GET\", \"/users/1\", nil))\n\tfmt.Println(rec.Code, rec.Body.String())\n}",
+    "description": "The ServeMux matches the method and path pattern."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import com.sun.net.httpserver.HttpServer\nimport java.net.InetSocketAddress\n\nfun main() {\n    val s = HttpServer.create(InetSocketAddress(\"127.0.0.1\", 0), 0)\n    s.createContext(\"/users/1\") { e -> val b = \"\"\"{\"id\":1}\"\"\".toByteArray(); e.sendResponseHeaders(200, b.size.toLong()); e.responseBody.write(b); e.close() }\n    s.start(); println(s.address.port > 0); s.stop(0)\n}",
+    "description": "The JDK HttpServer can host a small REST handler from Kotlin."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function area(width, height = 1) {\n  return width * height;\n}\n\nconsole.log(area(3, 4), area(3));",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function area(width: number, height: number = 1): number {\n  return width * height;\n}\n\nconsole.log(area(3, 4), area(3));",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1."
+  },
+  "python": {
+    "language": "python",
+    "code": "def area(width, height=1):\n    return width * height\n\n\nprint(area(3, 4), area(3))",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1. Default values are evaluated once, when the function is defined, so mutable defaults are shared between calls."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int area(int width, int height) {\n        return width * height;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(area(3, 4));\n    }\n}",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1. Java has no default parameter values; overloaded methods are used instead."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int Area(int width, int height = 1) => width * height;\n\n    static void Main() => Console.WriteLine($\"{Area(3, 4)} {Area(3)}\");\n}",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint area(int width, int height = 1) {\n    return width * height;\n}\n\nint main() {\n    std::cout << area(3, 4) << ' ' << area(3) << '\\n';\n}",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc area(width, height int) int {\n\treturn width * height\n}\n\nfunc main() {\n\tfmt.Println(area(3, 4))\n}",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1. Go has no default parameter values or overloading, so every call passes every argument."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun area(width: Int, height: Int = 1) = width * height\n\nfun main() {\n    println(\"${area(3, 4)} ${area(3)}\")\n}",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int area(int width, [int height = 1]) => width * height;\n\nvoid main() {\n  print('${area(3, 4)} ${area(3)}');\n}",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1. Square brackets make a positional parameter optional."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction area(int $width, int $height = 1): int\n{\n    return $width * $height;\n}\n\necho area(3, 4), ' ', area(3), \"\\n\";",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\narea() {\n  local width=$1\n  local height=${2:-1}\n  echo $(( width * height ))\n}\n\narea 3 4\narea 3",
+    "description": "Declares a function with two parameters, width and height, and where the language allows it gives height a default of 1. Parameters are positional variables, and ${2:-1} supplies a default when the second one is missing."
+  }
+}

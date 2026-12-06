@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let balance = 100;\nbalance = balance - 30;\nconsole.log(balance);",
+    "description": "Computes a new value from the current balance and stores it back in the same variable."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let balance: number = 100;\nbalance = balance - 30;\nconsole.log(balance);",
+    "description": "Computes a new value from the current balance and stores it back in the same variable."
+  },
+  "python": {
+    "language": "python",
+    "code": "balance = 100\nbalance = balance - 30\nprint(balance)",
+    "description": "Computes a new value from the current balance and stores it back in the same variable. Assignment binds the name to the new value; it is a statement, not an expression."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int balance = 100;\n        balance = balance - 30;\n        System.out.println(balance);\n    }\n}",
+    "description": "Computes a new value from the current balance and stores it back in the same variable."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint balance = 100;\nbalance = balance - 30;\nConsole.WriteLine(balance);",
+    "description": "Computes a new value from the current balance and stores it back in the same variable."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int balance = 100;\n    balance = balance - 30;\n    std::cout << balance << '\\n';\n    return 0;\n}",
+    "description": "Computes a new value from the current balance and stores it back in the same variable."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tbalance := 100\n\tbalance = balance - 30\n\tfmt.Println(balance)\n}",
+    "description": "Computes a new value from the current balance and stores it back in the same variable. Assignment is a statement in Go and cannot be used inside another expression."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var balance = 100\n    balance = balance - 30\n    println(balance)\n}",
+    "description": "Computes a new value from the current balance and stores it back in the same variable."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var balance = 100;\n  balance = balance - 30;\n  print(balance);\n}",
+    "description": "Computes a new value from the current balance and stores it back in the same variable."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$balance = 100;\n$balance = $balance - 30;\necho $balance, \"\\n\";",
+    "description": "Computes a new value from the current balance and stores it back in the same variable."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nbalance=100\nbalance=$(( balance - 30 ))\necho \"$balance\"",
+    "description": "Computes a new value from the current balance and stores it back in the same variable. Arithmetic must be wrapped in $(( )), because plain assignment stores text."
+  }
+}

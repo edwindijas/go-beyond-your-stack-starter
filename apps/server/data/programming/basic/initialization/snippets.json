@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let total = 0;\nconsole.log(total);",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let total: number = 0;\nconsole.log(total);",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  },
+  "python": {
+    "language": "python",
+    "code": "total = 0\nprint(total)",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int total = 0;\n        System.out.println(total);\n    }\n}",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint total = 0;\nConsole.WriteLine(total);",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int total = 0;\n    std::cout << total << '\\n';\n    return 0;\n}",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it. Initialising at the point of declaration avoids reading an indeterminate value."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttotal := 0\n\tfmt.Println(total)\n}",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it. The short declaration form always initialises the variable."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var total = 0\n    println(total)\n}",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var total = 0;\n  print(total);\n}",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$total = 0;\necho $total, \"\\n\";",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ntotal=0\necho \"$total\"",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  },
+  "css": {
+    "language": "css",
+    "code": ":root {\n  --total: \"0\";\n}\n\n.sum::after {\n  content: var(--total);\n}",
+    "description": "Gives a variable named total its first value, 0, in the same statement that creates it."
+  }
+}

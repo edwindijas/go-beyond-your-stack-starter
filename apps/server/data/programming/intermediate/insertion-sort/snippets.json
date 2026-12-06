@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function insertionSort(a) {\n  for (let i = 1; i < a.length; i++) {\n    const x = a[i];\n    let j = i - 1;\n    while (j >= 0 && a[j] > x) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = x;\n  }\n  return a;\n}\nconsole.log(insertionSort([5, 2, 9, 1]));",
+    "description": "Each element is shifted left into its place within the sorted prefix."
+  },
+  "python": {
+    "language": "python",
+    "code": "def insertion_sort(a):\n    for i in range(1, len(a)):\n        x, j = a[i], i - 1\n        while j >= 0 and a[j] > x:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = x\n    return a\n\nprint(insertion_sort([5, 2, 9, 1]))",
+    "description": "Elements shift right until the insertion point is found."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function insertionSort(a: number[]): number[] {\n  for (let i = 1; i < a.length; i++) {\n    const x = a[i];\n    let j = i - 1;\n    while (j >= 0 && a[j] > x) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = x;\n  }\n  return a;\n}\nconsole.log(insertionSort([5, 2, 9, 1]));",
+    "description": "The same algorithm with typed parameters."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function insertionSort(a) {\n  for (let i = 1; i < a.length; i++) {\n    const x = a[i];\n    let j = i - 1;\n    while (j >= 0 && a[j] > x) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = x;\n  }\n  return a;\n}\nconsole.log(insertionSort([5, 2, 9, 1]));",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Arrays;\n\npublic class Main {\n    static void insertionSort(int[] a) {\n        for (int i = 1; i < a.length; i++) {\n            int x = a[i], j = i - 1;\n            while (j >= 0 && a[j] > x) { a[j + 1] = a[j]; j--; }\n            a[j + 1] = x;\n        }\n    }\n    public static void main(String[] args) {\n        int[] a = {5, 2, 9, 1};\n        insertionSort(a);\n        System.out.println(Arrays.toString(a));\n    }\n}",
+    "description": "An in-place insertion sort on an int array."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction insertionSort(array &$a): void {\n    for ($i = 1; $i < count($a); $i++) {\n        $x = $a[$i];\n        for ($j = $i - 1; $j >= 0 && $a[$j] > $x; $j--) $a[$j + 1] = $a[$j];\n        $a[$j + 1] = $x;\n    }\n}\n$a = [5, 2, 9, 1];\ninsertionSort($a);\necho implode(\",\", $a);",
+    "description": "Sorted in place through a reference."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] a = [5, 2, 9, 1];\nfor (int i = 1; i < a.Length; i++)\n{\n    int x = a[i], j = i - 1;\n    while (j >= 0 && a[j] > x) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = x;\n}\nConsole.WriteLine(string.Join(\",\", a));",
+    "description": "An in-place insertion sort on an array."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> a{5, 2, 9, 1};\n    for (auto it = a.begin(); it != a.end(); ++it)\n        std::rotate(std::upper_bound(a.begin(), it, *it), it, it + 1);\n    for (int n : a) std::cout << n << \" \";\n}",
+    "description": "std::rotate moves each new element into the sorted prefix."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void insertionSort(List<int> a) {\n  for (var i = 1; i < a.length; i++) {\n    final x = a[i];\n    var j = i - 1;\n    while (j >= 0 && a[j] > x) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = x;\n  }\n}\n\nvoid main() {\n  final a = [5, 2, 9, 1];\n  insertionSort(a);\n  print(a);\n}",
+    "description": "Shift larger elements right and drop the value in place."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc insertionSort(a []int) {\n\tfor i := 1; i < len(a); i++ {\n\t\tx, j := a[i], i-1\n\t\tfor ; j >= 0 && a[j] > x; j-- {\n\t\t\ta[j+1] = a[j]\n\t\t}\n\t\ta[j+1] = x\n\t}\n}\n\nfunc main() {\n\ta := []int{5, 2, 9, 1}\n\tinsertionSort(a)\n\tfmt.Println(a)\n}",
+    "description": "The slice is sorted in place."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun insertionSort(a: IntArray) {\n    for (i in 1 until a.size) {\n        val x = a[i]\n        var j = i - 1\n        while (j >= 0 && a[j] > x) { a[j + 1] = a[j]; j-- }\n        a[j + 1] = x\n    }\n}\n\nfun main() {\n    val a = intArrayOf(5, 2, 9, 1)\n    insertionSort(a)\n    println(a.toList())\n}",
+    "description": "An in-place insertion sort on an IntArray."
+  }
+}

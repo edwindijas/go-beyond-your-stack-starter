@@ -1,0 +1,47 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const res = await fetch(\"http://127.0.0.1:8080/\");\nconsole.log(res.status, await res.text());",
+    "description": "fetch sends an HTTP request and resolves with a Response."
+  },
+  "python": {
+    "language": "python",
+    "code": "import threading, urllib.request\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nclass H(BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200); self.end_headers(); self.wfile.write(b\"hello\")\n\nsrv = HTTPServer((\"127.0.0.1\", 0), H)\nthreading.Thread(target=srv.serve_forever, daemon=True).start()\nr = urllib.request.urlopen(f\"http://127.0.0.1:{srv.server_port}/\")\nprint(r.status, r.read().decode())",
+    "description": "http.server and urllib exchange HTTP messages over loopback."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconst server = http.createServer((req, res) => res.end(\"hello\")).listen(0, \"127.0.0.1\", async () => {\n  const r = await fetch(`http://127.0.0.1:${server.address().port}/`);\n  console.log(r.status, await r.text());\n  server.close();\n});",
+    "description": "A server answers a request, and the client reads the status and body."
+  },
+  "java": {
+    "language": "java",
+    "code": "import com.sun.net.httpserver.HttpServer;\nimport java.net.*;\nimport java.net.http.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        HttpServer s = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 0), 0);\n        s.createContext(\"/\", e -> { byte[] b = \"hello\".getBytes(); e.sendResponseHeaders(200, b.length); e.getResponseBody().write(b); e.close(); });\n        s.start();\n        var r = HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create(\"http://127.0.0.1:\" + s.getAddress().getPort() + \"/\")).build(), HttpResponse.BodyHandlers.ofString());\n        System.out.println(r.statusCode() + \" \" + r.body());\n        s.stop(0);\n    }\n}",
+    "description": "The JDK has an HTTP server and a client in the standard library."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nhttp_response_code(200);\nheader(\"Content-Type: text/plain\");\necho \"hello from \", $_SERVER[\"REQUEST_METHOD\"] ?? \"CLI\";",
+    "description": "PHP handles one HTTP request per script run, exposing it through superglobals."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net.Http;\n\nusing var client = new HttpClient();\nvar res = await client.GetAsync(\"http://127.0.0.1:8080/\");\nConsole.WriteLine($\"{(int)res.StatusCode} {await res.Content.ReadAsStringAsync()}\");",
+    "description": "HttpClient sends requests, and a minimal API hosts the server."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\nimport 'dart:io';\n\nFuture<void> main() async {\n  final srv = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);\n  srv.listen((r) { r.response.write('hello'); r.response.close(); });\n  final res = await (await HttpClient().get('127.0.0.1', srv.port, '/')).close();\n  print('${res.statusCode} ${await utf8.decodeStream(res)}');\n  await srv.close();\n}",
+    "description": "HttpServer and HttpClient from dart:io talk over loopback."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n)\n\nfunc main() {\n\tsrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, \"hello\") }))\n\tdefer srv.Close()\n\tres, _ := http.Get(srv.URL)\n\tbody, _ := io.ReadAll(res.Body)\n\tfmt.Println(res.StatusCode, string(body))\n}",
+    "description": "net/http provides both server and client."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "curl -s -i http://127.0.0.1:8080/",
+    "description": "curl sends an HTTP request and prints the response."
+  }
+}

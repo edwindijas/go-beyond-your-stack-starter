@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "class UserRepository:                  # data layer\n    def find(self, id): return {\"id\": id, \"name\": \"Ada\"}\n\nclass UserService:                     # business layer\n    def __init__(self, repo): self.repo = repo\n    def display_name(self, id): return self.repo.find(id)[\"name\"].upper()\n\nclass UserController:                  # presentation layer\n    def __init__(self, service): self.service = service\n    def get(self, id): return f\"Hello, {self.service.display_name(id)}\"\n\nprint(UserController(UserService(UserRepository())).get(1))",
+    "description": "Each layer only calls the one below it: presentation, then business logic, then data access."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class UserRepository {                       // data layer\n  findName(id: number) { return \"Ada\"; }\n}\nclass UserService {                          // business layer\n  constructor(private repo: UserRepository) {}\n  displayName(id: number) { return this.repo.findName(id).toUpperCase(); }\n}\nclass UserController {                       // presentation layer\n  constructor(private service: UserService) {}\n  get(id: number) { return `Hello, ${this.service.displayName(id)}`; }\n}\nconsole.log(new UserController(new UserService(new UserRepository())).get(1));",
+    "description": "Each layer only calls the one below it: presentation, then business logic, then data access."
+  },
+  "java": {
+    "language": "java",
+    "code": "class UserRepository {                       // data layer\n    String findName(int id) { return \"Ada\"; }\n}\n\nclass UserService {                          // business layer\n    private final UserRepository repo;\n    UserService(UserRepository repo) { this.repo = repo; }\n    String displayName(int id) { return repo.findName(id).toUpperCase(); }\n}\n\nclass UserController {                       // presentation layer\n    private final UserService service;\n    UserController(UserService service) { this.service = service; }\n    String get(int id) { return \"Hello, \" + service.displayName(id); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new UserController(new UserService(new UserRepository())).get(1));\n    }\n}",
+    "description": "Each layer only calls the one below it: presentation, then business logic, then data access."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\ntype UserRepository struct{}                  // data layer\nfunc (UserRepository) FindName(id int) string { return \"Ada\" }\n\ntype UserService struct{ repo UserRepository } // business layer\nfunc (s UserService) DisplayName(id int) string { return strings.ToUpper(s.repo.FindName(id)) }\n\ntype UserController struct{ service UserService } // presentation layer\nfunc (c UserController) Get(id int) string { return \"Hello, \" + c.service.DisplayName(id) }\n\nfunc main() {\n\tfmt.Println(UserController{UserService{UserRepository{}}}.Get(1))\n}",
+    "description": "Each layer only calls the one below it: presentation, then business logic, then data access. In a real project each layer would be its own package."
+  }
+}

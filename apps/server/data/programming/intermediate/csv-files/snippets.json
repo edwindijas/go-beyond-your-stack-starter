@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import csv, io\n\nrows = list(csv.reader(io.StringIO(\"name,age\\nAda,36\\nAlan,41\\n\")))\nprint(rows)",
+    "description": "The csv module handles quoting and delimiters."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const rows = \"name,age\\nAda,36\\nAlan,41\\n\".trim().split(\"\\n\").map((l) => l.split(\",\"));\nconsole.log(rows);",
+    "description": "A simple CSV is split on lines and commas; quoted fields need a parser library."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Arrays;\n\npublic class Main {\n    public static void main(String[] args) {\n        for (String line : \"name,age\\nAda,36\\nAlan,41\".split(\"\\n\")) System.out.println(Arrays.toString(line.split(\",\")));\n    }\n}",
+    "description": "The JDK has no CSV parser, so lines are split manually or a library is used."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$rows = array_map('str_getcsv', explode(\"\\n\", trim(\"name,age\\nAda,36\\nAlan,41\")));\nprint_r($rows);",
+    "description": "str_getcsv parses one CSV line into fields."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nvar rows = \"name,age\\nAda,36\\nAlan,41\".Split('\\n').Select(l => l.Split(','));\nforeach (var r in rows) Console.WriteLine(string.Join(\"|\", r));",
+    "description": "Simple CSV lines are split on commas, and libraries handle quoted fields."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::istringstream in(\"name,age\\nAda,36\\nAlan,41\\n\");\n    for (std::string line, f; std::getline(in, line);) {\n        std::istringstream row(line);\n        while (std::getline(row, f, ',')) std::cout << f << \"|\";\n        std::cout << \"\\n\";\n    }\n}",
+    "description": "std::getline with a comma delimiter splits fields."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\n\nvoid main() {\n  final rows = const LineSplitter().convert('name,age\\nAda,36\\nAlan,41').map((l) => l.split(','));\n  print(rows.toList());\n}",
+    "description": "LineSplitter and split divide the text into rows and fields."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/csv\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\trows, _ := csv.NewReader(strings.NewReader(\"name,age\\nAda,36\\nAlan,41\\n\")).ReadAll()\n\tfmt.Println(rows)\n}",
+    "description": "encoding/csv reads records and handles quoting."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "printf 'name,age\\nAda,36\\nAlan,41\\n' | while IFS=, read -r name age; do echo \"$name|$age\"; done",
+    "description": "IFS=\",\" makes read split each line into fields."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val rows = \"name,age\\nAda,36\\nAlan,41\".lines().map { it.split(\",\") }\n    println(rows)\n}",
+    "description": "lines and split turn text into rows of fields."
+  }
+}

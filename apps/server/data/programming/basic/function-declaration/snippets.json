@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function square(n) {\n  return n * n;\n}\n\nconsole.log(square(4));",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16. Function declarations are hoisted, so square could be called before the line that defines it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function square(n: number): number {\n  return n * n;\n}\n\nconsole.log(square(4));",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16."
+  },
+  "python": {
+    "language": "python",
+    "code": "def square(n):\n    return n * n\n\n\nprint(square(4))",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int square(int n) {\n        return n * n;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(square(4));\n    }\n}",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int Square(int n)\n    {\n        return n * n;\n    }\n\n    static void Main() => Console.WriteLine(Square(4));\n}",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint square(int n);\n\nint main() {\n    std::cout << square(4) << '\\n';\n}\n\nint square(int n) {\n    return n * n;\n}",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16. The prototype before main declares the function so it can be called before its definition appears."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc square(n int) int {\n\treturn n * n\n}\n\nfunc main() {\n\tfmt.Println(square(4))\n}",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16. Parameter and result types come after the names."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun square(n: Int): Int {\n    return n * n\n}\n\nfun main() {\n    println(square(4))\n}",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int square(int n) {\n  return n * n;\n}\n\nvoid main() {\n  print(square(4));\n}",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfunction square(int $n): int\n{\n    return $n * $n;\n}\n\necho square(4), \"\\n\";",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nsquare() {\n  echo $(( $1 * $1 ))\n}\n\nsquare 4",
+    "description": "Declares a function named square with one parameter and then calls it with 4 to print 16. Bash functions are declared without a parameter list, and the call looks like a command."
+  }
+}

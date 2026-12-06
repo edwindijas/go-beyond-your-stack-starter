@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let total = 0;\n{\n  const bonus = 5;\n  total += bonus;\n}\nconsole.log(total);",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus. let and const are block scoped, unlike var, which is function scoped."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let total = 0;\n{\n  const bonus = 5;\n  total += bonus;\n}\nconsole.log(total);",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus."
+  },
+  "python": {
+    "language": "python",
+    "code": "total = 0\nif True:\n    bonus = 5\n    total += bonus\nprint(total)",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus. Python has no block scope, so bonus would still exist after the if block; only functions, classes and modules create scopes."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int total = 0;\n        {\n            int bonus = 5;\n            total += bonus;\n        }\n        System.out.println(total);\n    }\n}",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint total = 0;\n{\n    int bonus = 5;\n    total += bonus;\n}\nConsole.WriteLine(total);",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int total = 0;\n    {\n        int bonus = 5;\n        total += bonus;\n    }\n    std::cout << total << '\\n';\n    return 0;\n}",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttotal := 0\n\t{\n\t\tbonus := 5\n\t\ttotal += bonus\n\t}\n\tfmt.Println(total)\n}",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var total = 0\n    run {\n        val bonus = 5\n        total += bonus\n    }\n    println(total)\n}",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus. run creates a lambda scope, since Kotlin has no free-standing blocks."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var total = 0;\n  {\n    var bonus = 5;\n    total += bonus;\n  }\n  print(total);\n}",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ntotal=0\nadd_bonus() {\n  local bonus=5\n  total=$(( total + bonus ))\n}\nadd_bonus\necho \"$total\"",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus. Variables are global unless declared local inside a function."
+  },
+  "css": {
+    "language": "css",
+    "code": ":root {\n  --label: \"outer\";\n}\n\n.card {\n  --label: \"inner\";\n}\n\n.card::after {\n  content: var(--label);\n}",
+    "description": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus. A custom property is visible to the element that sets it and to its descendants, so the .card value overrides the :root value only inside .card."
+  }
+}

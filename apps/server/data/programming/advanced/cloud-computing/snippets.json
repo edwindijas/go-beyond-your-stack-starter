@@ -1,0 +1,7 @@
+{
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Illustrative only: provisioning is a request to a provider's CLI, not a local operation.\n# Requires an installed and configured provider CLI (here the AWS CLI) with valid credentials.\naws ec2 describe-instances --query 'Reservations[].Instances[].InstanceId' --output text",
+    "description": "Cloud resources are managed through the provider's API, usually via its CLI. This read-only call lists instance IDs and needs configured credentials."
+  }
+}

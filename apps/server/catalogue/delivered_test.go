@@ -48,7 +48,7 @@ func readRequiredIDs(t *testing.T) []string {
 func loadDelivered(t *testing.T) ([]Entry, []Issue) {
 	t.Helper()
 	entries, loadIssues := Load(deliveredRoot)
-	return entries, append(loadIssues, Validate(entries)...)
+	return entries, append(loadIssues, ValidateEntries(entries)...)
 }
 
 func TestRequiredIDsFileWellFormed(t *testing.T) {

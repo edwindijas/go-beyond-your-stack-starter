@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "class Invoice:                              # one reason to change: invoice data and totals\n    def __init__(self, items): self.items = items\n    def total(self): return sum(price for _, price in self.items)\n\nclass InvoicePrinter:                       # one reason to change: how an invoice looks\n    def render(self, invoice):\n        lines = [f\"{name}: {price}\" for name, price in invoice.items]\n        return \"\\n\".join(lines + [f\"Total: {invoice.total()}\"])\n\nprint(InvoicePrinter().render(Invoice([(\"book\", 12), (\"pen\", 3)])))",
+    "description": "Totals and formatting are separate classes, so a change to the layout never touches the calculation."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Invoice {                                 // one reason to change: invoice data and totals\n  constructor(public items: [string, number][]) {}\n  total() { return this.items.reduce((sum, [, price]) => sum + price, 0); }\n}\n\nclass InvoicePrinter {                          // one reason to change: how an invoice looks\n  render(invoice: Invoice) {\n    const lines = invoice.items.map(([name, price]) => `${name}: ${price}`);\n    return [...lines, `Total: ${invoice.total()}`].join(\"\\n\");\n  }\n}\n\nconsole.log(new InvoicePrinter().render(new Invoice([[\"book\", 12], [\"pen\", 3]])));",
+    "description": "Totals and formatting are separate classes, so a change to the layout never touches the calculation."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\nimport java.util.Map;\n\nrecord Invoice(List<Map.Entry<String, Integer>> items) {      // one reason to change: invoice data and totals\n    int total() { return items.stream().mapToInt(Map.Entry::getValue).sum(); }\n}\n\nclass InvoicePrinter {                                        // one reason to change: how an invoice looks\n    String render(Invoice invoice) {\n        StringBuilder sb = new StringBuilder();\n        invoice.items().forEach(e -> sb.append(e.getKey()).append(\": \").append(e.getValue()).append('\\n'));\n        return sb.append(\"Total: \").append(invoice.total()).toString();\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new InvoicePrinter().render(new Invoice(List.of(Map.entry(\"book\", 12), Map.entry(\"pen\", 3)))));\n    }\n}",
+    "description": "Totals and formatting are separate classes, so a change to the layout never touches the calculation."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nvar invoice = new Invoice(new[] { (\"book\", 12), (\"pen\", 3) });\nConsole.WriteLine(new InvoicePrinter().Render(invoice));\n\nrecord Invoice((string Name, int Price)[] Items) {          // one reason to change: invoice data and totals\n    public int Total() => Items.Sum(i => i.Price);\n}\n\nclass InvoicePrinter {                                      // one reason to change: how an invoice looks\n    public string Render(Invoice invoice) =>\n        string.Join(\"\\n\", invoice.Items.Select(i => $\"{i.Name}: {i.Price}\").Append($\"Total: {invoice.Total()}\"));\n}",
+    "description": "Totals and formatting are separate classes, so a change to the layout never touches the calculation."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\ntype Item struct {\n\tName  string\n\tPrice int\n}\n\ntype Invoice struct{ Items []Item } // one reason to change: invoice data and totals\n\nfunc (i Invoice) Total() (sum int) {\n\tfor _, it := range i.Items {\n\t\tsum += it.Price\n\t}\n\treturn\n}\n\ntype InvoicePrinter struct{} // one reason to change: how an invoice looks\n\nfunc (InvoicePrinter) Render(inv Invoice) string {\n\tvar b strings.Builder\n\tfor _, it := range inv.Items {\n\t\tfmt.Fprintf(&b, \"%s: %d\\n\", it.Name, it.Price)\n\t}\n\tfmt.Fprintf(&b, \"Total: %d\", inv.Total())\n\treturn b.String()\n}\n\nfunc main() {\n\tfmt.Println(InvoicePrinter{}.Render(Invoice{[]Item{{\"book\", 12}, {\"pen\", 3}}}))\n}",
+    "description": "Totals and formatting are separate types, so a change to the layout never touches the calculation."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from http.server import BaseHTTPRequestHandler, HTTPServer\nfrom urllib.request import urlopen\n\nclass Proxy(BaseHTTPRequestHandler):\n    def do_GET(self):\n        with urlopen(\"http://127.0.0.1:9000\" + self.path) as upstream:   # forward to the hidden backend\n            body = upstream.read()\n            self.send_response(upstream.status)\n        self.end_headers()\n        self.wfile.write(body)                                           # relay the response\n\nHTTPServer((\"127.0.0.1\", 8080), Proxy).serve_forever()",
+    "description": "The reverse proxy accepts client requests and forwards them to a hidden backend server on localhost, then relays the response."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\n\nhttp.createServer((clientReq, clientRes) => {\n  const upstream = http.request(\n    { host: \"127.0.0.1\", port: 9000, path: clientReq.url, method: clientReq.method, headers: clientReq.headers },\n    (upstreamRes) => {\n      clientRes.writeHead(upstreamRes.statusCode, upstreamRes.headers);\n      upstreamRes.pipe(clientRes);                 // relay the backend response\n    });\n  clientReq.pipe(upstream);                         // forward the client request\n}).listen(8080, \"127.0.0.1\");",
+    "description": "The reverse proxy accepts client requests and forwards them to a hidden backend server, then relays the response."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"net/http\"\n\t\"net/http/httputil\"\n\t\"net/url\"\n)\n\nfunc main() {\n\tbackend, _ := url.Parse(\"http://127.0.0.1:9000\")\n\tproxy := httputil.NewSingleHostReverseProxy(backend)   // clients talk to the proxy, never the backend\n\thttp.ListenAndServe(\"127.0.0.1:8080\", proxy)\n}",
+    "description": "The reverse proxy accepts client requests and forwards them to a hidden backend server, then relays the response."
+  }
+}

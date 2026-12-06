@@ -1,0 +1,52 @@
+{
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const readline = require(\"node:readline\");\n\nconst rl = readline.createInterface({ input: process.stdin });\nrl.on(\"line\", (line) => {\n  console.log(`Got: ${line}`);\n  rl.close();\n});",
+    "description": "Reads one line from standard input and prints it back with a prefix. Input arrives asynchronously through events, so the work happens inside a callback."
+  },
+  "python": {
+    "language": "python",
+    "code": "line = input()\nprint(f\"Got: {line}\")",
+    "description": "Reads one line from standard input and prints it back with a prefix. input raises EOFError when standard input is closed."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String line = scanner.nextLine();\n        System.out.println(\"Got: \" + line);\n    }\n}",
+    "description": "Reads one line from standard input and prints it back with a prefix. Scanner.nextLine throws NoSuchElementException at end of input."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstring? line = Console.ReadLine();\nConsole.WriteLine($\"Got: {line}\");",
+    "description": "Reads one line from standard input and prints it back with a prefix. ReadLine returns null at end of input, which is why the variable is a nullable string."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string line;\n    std::getline(std::cin, line);\n    std::cout << \"Got: \" << line << '\\n';\n    return 0;\n}",
+    "description": "Reads one line from standard input and prints it back with a prefix."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\treader := bufio.NewReader(os.Stdin)\n\tline, _ := reader.ReadString('\\n')\n\tfmt.Print(\"Got: \", line)\n}",
+    "description": "Reads one line from standard input and prints it back with a prefix. ReadString keeps the trailing newline and returns an error at end of input, which this short example ignores."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val line = readln()\n    println(\"Got: $line\")\n}",
+    "description": "Reads one line from standard input and prints it back with a prefix."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  var line = stdin.readLineSync();\n  print('Got: $line');\n}",
+    "description": "Reads one line from standard input and prints it back with a prefix."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$line = trim(fgets(STDIN));\necho \"Got: $line\\n\";",
+    "description": "Reads one line from standard input and prints it back with a prefix. fgets returns false at end of input, which trim would turn into an empty string."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nread -r line\necho \"Got: $line\"",
+    "description": "Reads one line from standard input and prints it back with a prefix. read -r keeps backslashes literal, and the line is stored without its newline."
+  }
+}

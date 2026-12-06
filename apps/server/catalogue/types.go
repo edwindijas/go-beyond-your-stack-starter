@@ -24,11 +24,23 @@ type Entry struct {
 	Concept Concept
 }
 
-// Issue is one validation error.
+// Severity classifies an Issue. The zero value is treated as an error.
+type Severity string
+
+const (
+	SeverityError   Severity = "error"
+	SeverityWarning Severity = "warning"
+)
+
+// Issue is one validation finding.
 type Issue struct {
-	Path    string // file path; empty for catalogue-wide issues
-	Message string
+	Path     string // file path; empty for catalogue-wide issues
+	Message  string
+	Severity Severity // zero value ("") is treated as SeverityError
 }
+
+// IsError reports whether the issue counts as an error (anything but a warning).
+func (i Issue) IsError() bool { return i.Severity != SeverityWarning }
 
 // Summary holds catalogue counts.
 type Summary struct {

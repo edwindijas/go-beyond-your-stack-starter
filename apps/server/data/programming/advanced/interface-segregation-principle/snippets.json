@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from typing import Protocol\n\nclass Readable(Protocol):\n    def read(self) -> str: ...\n\nclass Report:\n    def read(self): return \"quarterly report\"\n\ndef show(source: Readable):      # asks only for what it uses\n    print(source.read())\n\nshow(Report())",
+    "description": "A narrow Protocol states exactly what show() needs, so Report does not have to provide anything else."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Readable { read(): string; }\ninterface Writable { write(text: string): void; }\n\nclass Report implements Readable {          // not forced to implement write()\n  read() { return \"quarterly report\"; }\n}\nclass Log implements Readable, Writable {\n  private lines: string[] = [];\n  read() { return this.lines.join(\"\\n\"); }\n  write(text: string) { this.lines.push(text); }\n}\nconsole.log(new Report().read());",
+    "description": "Small role interfaces mean a class implements only what it needs, so Report is not forced to provide write()."
+  },
+  "java": {
+    "language": "java",
+    "code": "interface Readable { String read(); }\ninterface Writable { void write(String text); }\n\nclass Report implements Readable {          // not forced to implement write()\n    public String read() { return \"quarterly report\"; }\n}\n\nclass Log implements Readable, Writable {\n    private final StringBuilder lines = new StringBuilder();\n    public String read() { return lines.toString(); }\n    public void write(String text) { lines.append(text).append('\\n'); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(new Report().read());\n    }\n}",
+    "description": "Small role interfaces mean a class implements only what it needs, so Report is not forced to provide write()."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ninterface IReadable { string Read(); }\ninterface IWritable { void Write(string text); }\n\nclass Report : IReadable {                  // not forced to implement Write()\n    public string Read() => \"quarterly report\";\n}\n\nConsole.WriteLine(new Report().Read());",
+    "description": "Small role interfaces mean a class implements only what it needs."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Reader interface{ Read() string }\ntype Writer interface{ Write(text string) }\n\ntype Report struct{}\n\nfunc (Report) Read() string { return \"quarterly report\" }\n\nfunc show(r Reader) { fmt.Println(r.Read()) } // asks only for what it uses\n\nfunc main() { show(Report{}) }",
+    "description": "Go interfaces are small and satisfied implicitly, so show() depends only on Read() and Report needs no Write()."
+  }
+}

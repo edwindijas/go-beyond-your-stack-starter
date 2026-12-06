@@ -1,0 +1,47 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import json, tempfile, pathlib\n\nf = pathlib.Path(tempfile.gettempdir()) / \"data.json\"\nwith open(f, \"w\") as out:\n    json.dump({\"name\": \"Ada\", \"langs\": [\"go\"]}, out, indent=2)\nprint(json.load(open(f)))",
+    "description": "json.dump writes and json.load reads a file."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\"), os = require(\"os\"), path = require(\"path\");\nconst f = path.join(os.tmpdir(), \"data.json\");\nfs.writeFileSync(f, JSON.stringify({ name: \"Ada\", langs: [\"go\"] }, null, 2));\nconsole.log(JSON.parse(fs.readFileSync(f, \"utf8\")));",
+    "description": "JSON.stringify and JSON.parse convert between objects and text that fs writes and reads."
+  },
+  "java": {
+    "language": "java",
+    "code": "import com.fasterxml.jackson.databind.ObjectMapper;\nimport java.io.File;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        var f = File.createTempFile(\"data\", \".json\");\n        var m = new ObjectMapper();\n        m.writeValue(f, Map.of(\"name\", \"Ada\"));\n        System.out.println(m.readValue(f, Map.class));\n    }\n}",
+    "description": "The JDK has no JSON parser, so a library such as Jackson reads and writes JSON files."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$f = sys_get_temp_dir() . \"/data.json\";\nfile_put_contents($f, json_encode([\"name\" => \"Ada\", \"langs\" => [\"go\"]], JSON_PRETTY_PRINT));\nprint_r(json_decode(file_get_contents($f), true));",
+    "description": "json_encode and json_decode convert between arrays and JSON text."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\nusing System.Text.Json;\n\nvar f = Path.GetTempFileName();\nFile.WriteAllText(f, JsonSerializer.Serialize(new { name = \"Ada\" }));\nConsole.WriteLine(File.ReadAllText(f));",
+    "description": "System.Text.Json serialises to and from a file."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\nimport 'dart:io';\n\nvoid main() {\n  final f = File('${Directory.systemTemp.path}/data.json')..writeAsStringSync(jsonEncode({'name': 'Ada'}));\n  print(jsonDecode(f.readAsStringSync()));\n}",
+    "description": "dart:convert encodes and decodes JSON text stored in a file."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tf := filepath.Join(os.TempDir(), \"data.json\")\n\tb, _ := json.Marshal(map[string]string{\"name\": \"Ada\"})\n\tos.WriteFile(f, b, 0o644)\n\tvar out map[string]string\n\tdata, _ := os.ReadFile(f)\n\tjson.Unmarshal(data, &out)\n\tfmt.Println(out)\n}",
+    "description": "encoding/json marshals structs and maps to bytes written with os.WriteFile."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "f=$(mktemp)\necho '{\"name\":\"Ada\"}' > \"$f\"\njq -r .name \"$f\"",
+    "description": "jq reads and filters a JSON file from the command line."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.io.File\nimport kotlinx.serialization.*\nimport kotlinx.serialization.json.*\n\n@Serializable data class User(val name: String)\n\nfun main() {\n    val f = File.createTempFile(\"data\", \".json\")\n    f.writeText(Json.encodeToString(User(\"Ada\")))\n    println(Json.decodeFromString<User>(f.readText()))\n}",
+    "description": "kotlinx.serialization encodes values to JSON text saved with writeText."
+  }
+}

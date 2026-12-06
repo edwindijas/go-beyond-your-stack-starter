@@ -1,0 +1,7 @@
+{
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Minimal pipeline: every change must pass each stage before the next one runs.\nset -euo pipefail\n\necho \"stage 1: lint\";  bash -n deploy.sh\necho \"stage 2: test\";  ./run_tests.sh\necho \"stage 3: build\"; ./build.sh\necho \"stage 4: release\"; ./release.sh",
+    "description": "Each stage runs only if the previous one succeeded, because set -e stops the script at the first failing command."
+  }
+}

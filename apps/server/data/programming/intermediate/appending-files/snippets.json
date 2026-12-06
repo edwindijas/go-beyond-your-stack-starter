@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import tempfile, pathlib\n\npath = pathlib.Path(tempfile.gettempdir()) / \"log.txt\"\npath.write_text(\"first\\n\")\nwith open(path, \"a\", encoding=\"utf-8\") as f:\n    f.write(\"second\\n\")\nprint(path.read_text())",
+    "description": "Mode \"a\" opens the file for appending."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\"), os = require(\"os\"), path = require(\"path\");\nconst file = path.join(os.tmpdir(), \"log.txt\");\nfs.writeFileSync(file, \"first\\n\");\nfs.appendFileSync(file, \"second\\n\");\nconsole.log(fs.readFileSync(file, \"utf8\"));",
+    "description": "appendFileSync adds data to the end of the file."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path file = Files.createTempFile(\"log\", \".txt\");\n        Files.writeString(file, \"first\\n\");\n        Files.writeString(file, \"second\\n\", StandardOpenOption.APPEND);\n        System.out.print(Files.readString(file));\n    }\n}",
+    "description": "StandardOpenOption.APPEND adds data after the existing contents."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$file = sys_get_temp_dir() . \"/log.txt\";\nfile_put_contents($file, \"first\\n\");\nfile_put_contents($file, \"second\\n\", FILE_APPEND);\necho file_get_contents($file);",
+    "description": "The FILE_APPEND flag adds to the end of the file."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar file = Path.Combine(Path.GetTempPath(), \"log.txt\");\nFile.WriteAllText(file, \"first\\n\");\nFile.AppendAllText(file, \"second\\n\");\nConsole.Write(File.ReadAllText(file));",
+    "description": "File.AppendAllText adds text to the end of a file."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <fstream>\n#include <iostream>\n\nint main() {\n    auto file = std::filesystem::temp_directory_path() / \"log.txt\";\n    std::ofstream(file) << \"first\\n\";\n    std::ofstream(file, std::ios::app) << \"second\\n\";\n    std::cout << std::ifstream(file).rdbuf();\n}",
+    "description": "std::ios::app positions every write at the end of the file."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final file = File('${Directory.systemTemp.path}/log.txt');\n  file.writeAsStringSync('first\\n');\n  file.writeAsStringSync('second\\n', mode: FileMode.append);\n  print(file.readAsStringSync());\n}",
+    "description": "FileMode.append keeps the existing contents."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tfile := filepath.Join(os.TempDir(), \"log.txt\")\n\tos.WriteFile(file, []byte(\"first\\n\"), 0o644)\n\tf, _ := os.OpenFile(file, os.O_APPEND|os.O_WRONLY, 0o644)\n\tf.WriteString(\"second\\n\")\n\tf.Close()\n\tdata, _ := os.ReadFile(file)\n\tfmt.Print(string(data))\n}",
+    "description": "Opening with O_APPEND adds each write to the end."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "file=$(mktemp)\necho \"first\" > \"$file\"\necho \"second\" >> \"$file\"\ncat \"$file\"",
+    "description": "The >> operator appends instead of truncating."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.io.File\n\nfun main() {\n    val file = File.createTempFile(\"log\", \".txt\")\n    file.writeText(\"first\\n\")\n    file.appendText(\"second\\n\")\n    print(file.readText())\n}",
+    "description": "appendText adds to the end of the file."
+  }
+}

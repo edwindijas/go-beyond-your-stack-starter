@@ -1,0 +1,32 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from multiprocessing import Pool\n\ndef square(n):\n    return n * n\n\nif __name__ == \"__main__\":\n    with Pool(4) as pool:                      # separate processes run on separate cores\n        print(pool.map(square, range(8)))",
+    "description": "The work is split across worker processes that can run on separate cores at the same time."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { Worker, isMainThread, parentPort, workerData } = require(\"node:worker_threads\");\n\nif (isMainThread) {\n  for (let n = 0; n < 4; n++) {\n    new Worker(__filename, { workerData: n }).on(\"message\", (r) => console.log(r));\n  }\n} else {\n  parentPort.postMessage(workerData * workerData);   // runs on its own thread\n}",
+    "description": "Each worker thread runs a copy of the script on its own thread, and results come back as messages."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.stream.IntStream;\n\npublic class Main {\n    public static void main(String[] args) {\n        int[] squares = IntStream.range(0, 8).parallel().map(n -> n * n).toArray();  // runs on the common fork-join pool\n        System.out.println(java.util.Arrays.toString(squares));\n    }\n}",
+    "description": "A parallel stream splits the work across the common fork-join pool so it can run on several cores."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nvar squares = Enumerable.Range(0, 8).AsParallel().AsOrdered().Select(n => n * n).ToArray();\nConsole.WriteLine(string.Join(\",\", squares));",
+    "description": "PLINQ splits the work across the thread pool so it can run on several cores."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <future>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<std::future<int>> jobs;\n    for (int n = 0; n < 8; ++n)\n        jobs.push_back(std::async(std::launch::async, [n] { return n * n; }));   // each on its own thread\n    for (auto& job : jobs) std::cout << job.get() << \" \";\n    std::cout << \"\\n\";\n}",
+    "description": "std::async with the async policy starts each job on its own thread and get() collects the result."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tresults := make([]int, 8)\n\tvar wg sync.WaitGroup\n\tfor i := range results {\n\t\twg.Add(1)\n\t\tgo func() {                           // goroutines may run on separate cores\n\t\t\tdefer wg.Done()\n\t\t\tresults[i] = i * i\n\t\t}()\n\t}\n\twg.Wait()\n\tfmt.Println(results)\n}",
+    "description": "The work is split across goroutines that the runtime can run on separate cores at the same time."
+  }
+}

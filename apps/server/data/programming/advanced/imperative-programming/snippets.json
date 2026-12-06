@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const numbers = [3, 8, 5, 12];\nlet largest = numbers[0];\nfor (let i = 1; i < numbers.length; i++) {   // explicit steps that change state\n  if (numbers[i] > largest) largest = numbers[i];\n}\nconsole.log(largest); // 12",
+    "description": "The program is a sequence of statements that update a variable step by step until the answer is reached."
+  },
+  "python": {
+    "language": "python",
+    "code": "numbers = [3, 8, 5, 12]\nlargest = numbers[0]\nfor n in numbers[1:]:       # explicit steps that change state\n    if n > largest:\n        largest = n\nprint(largest)  # 12",
+    "description": "The program is a sequence of statements that update a variable step by step until the answer is reached."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] numbers = {3, 8, 5, 12};\n        int largest = numbers[0];\n        for (int i = 1; i < numbers.length; i++) {   // explicit steps that change state\n            if (numbers[i] > largest) largest = numbers[i];\n        }\n        System.out.println(largest); // 12\n    }\n}",
+    "description": "The program is a sequence of statements that update a variable step by step until the answer is reached."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnumbers := []int{3, 8, 5, 12}\n\tlargest := numbers[0]\n\tfor _, n := range numbers[1:] { // explicit steps that change state\n\t\tif n > largest {\n\t\t\tlargest = n\n\t\t}\n\t}\n\tfmt.Println(largest) // 12\n}",
+    "description": "The program is a sequence of statements that update a variable step by step until the answer is reached."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nnumbers=(3 8 5 12)\nlargest=${numbers[0]}\nfor n in \"${numbers[@]:1}\"; do      # explicit steps that change state\n  if (( n > largest )); then largest=$n; fi\ndone\necho \"$largest\"   # 12",
+    "description": "The script is a sequence of commands that update a variable step by step until the answer is reached."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function greet(name = \"world\") {\n  return `Hello, ${name}`;\n}\nconsole.log(greet(), greet(\"Ada\"));",
+    "description": "A parameter default applies when the argument is undefined."
+  },
+  "python": {
+    "language": "python",
+    "code": "def greet(name=\"world\"):\n    return f\"Hello, {name}\"\n\nprint(greet(), greet(\"Ada\"))",
+    "description": "Defaults are evaluated once at definition time, so mutable defaults are a known pitfall."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function greet(name: string = \"world\"): string {\n  return `Hello, ${name}`;\n}\nconsole.log(greet(), greet(\"Ada\"));",
+    "description": "A typed parameter with a default value."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function greet(name = \"world\") {\n  return `Hello, ${name}`;\n}\nconsole.log(greet());",
+    "description": "Default parameters work as in JavaScript."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static String greet() { return greet(\"world\"); }\n    static String greet(String name) { return \"Hello, \" + name; }\n    public static void main(String[] args) {\n        System.out.println(greet() + \" \" + greet(\"Ada\"));\n    }\n}",
+    "description": "Java has no default parameters, so overloads supply the default."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction greet(string $name = \"world\"): string {\n    return \"Hello, $name\";\n}\necho greet(), greet(\"Ada\");",
+    "description": "Defaults can be given in the parameter list, and named arguments can skip them."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic string Greet(string name = \"world\") => $\"Hello, {name}\";\nConsole.WriteLine(Greet() + \" \" + Greet(\"Ada\"));",
+    "description": "Optional parameters need a compile-time constant default value."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nstd::string greet(const std::string& name = \"world\") { return \"Hello, \" + name; }\n\nint main() {\n    std::cout << greet() << \" \" << greet(\"Ada\") << \"\\n\";\n}",
+    "description": "Defaults are given in the declaration and filled in at the call site."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "String greet({String name = 'world'}) => 'Hello, $name';\n\nvoid main() {\n  print(greet());\n  print(greet(name: 'Ada'));\n}",
+    "description": "Optional named parameters can have defaults."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc greet(name ...string) string {\n\tn := \"world\"\n\tif len(name) > 0 {\n\t\tn = name[0]\n\t}\n\treturn \"Hello, \" + n\n}\n\nfunc main() {\n\tfmt.Println(greet(), greet(\"Ada\"))\n}",
+    "description": "Go has no default parameters; an options struct or variadic arguments is the usual workaround."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "greet() {\n  echo \"Hello, ${1:-world}\"\n}\ngreet\ngreet Ada",
+    "description": "The ${1:-default} expansion supplies a fallback for a missing argument."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun greet(name: String = \"world\") = \"Hello, $name\"\n\nfun main() {\n    println(greet())\n    println(greet(name = \"Ada\"))\n}",
+    "description": "Default values can be combined with named arguments."
+  }
+}

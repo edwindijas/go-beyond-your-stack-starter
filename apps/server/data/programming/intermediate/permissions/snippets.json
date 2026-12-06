@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import os, stat, tempfile\n\nf = tempfile.NamedTemporaryFile(delete=False).name\nos.chmod(f, 0o600)\nprint(oct(stat.S_IMODE(os.stat(f).st_mode)))",
+    "description": "os.chmod sets the permission bits of a file."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\"), os = require(\"os\"), path = require(\"path\");\nconst f = path.join(os.tmpdir(), \"perm.txt\");\nfs.writeFileSync(f, \"x\");\nfs.chmodSync(f, 0o600);\nconsole.log((fs.statSync(f).mode & 0o777).toString(8));",
+    "description": "chmodSync sets the mode, and statSync reads it back."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.*;\nimport java.nio.file.attribute.PosixFilePermissions;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path f = Files.createTempFile(\"perm\", \".txt\");\n        Files.setPosixFilePermissions(f, PosixFilePermissions.fromString(\"rw-------\"));\n        System.out.println(PosixFilePermissions.toString(Files.getPosixFilePermissions(f)));\n    }\n}",
+    "description": "PosixFilePermissions sets owner-only access on POSIX systems."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$f = tempnam(sys_get_temp_dir(), \"perm\");\nchmod($f, 0600);\necho substr(sprintf(\"%o\", fileperms($f)), -3);",
+    "description": "chmod and fileperms change and read the mode."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar f = Path.GetTempFileName();\nif (!OperatingSystem.IsWindows())\n{\n    File.SetUnixFileMode(f, UnixFileMode.UserRead | UnixFileMode.UserWrite);\n    Console.WriteLine(File.GetUnixFileMode(f));\n}",
+    "description": "File.SetUnixFileMode sets permissions on Unix-like systems."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <fstream>\n#include <iostream>\nnamespace fs = std::filesystem;\n\nint main() {\n    auto f = fs::temp_directory_path() / \"perm.txt\";\n    std::ofstream(f) << \"x\";\n    fs::permissions(f, fs::perms::owner_read | fs::perms::owner_write, fs::perm_options::replace);\n    std::cout << (fs::status(f).permissions() == (fs::perms::owner_read | fs::perms::owner_write)) << \"\\n\";\n}",
+    "description": "std::filesystem::permissions replaces the permission bits."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final f = File('${Directory.systemTemp.path}/perm.txt')..writeAsStringSync('x');\n  print(f.statSync().modeString());\n}",
+    "description": "Dart reads the mode through FileStat, while changing it needs a process call."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tf := filepath.Join(os.TempDir(), \"perm.txt\")\n\tos.WriteFile(f, []byte(\"x\"), 0o644)\n\tos.Chmod(f, 0o600)\n\tinfo, _ := os.Stat(f)\n\tfmt.Println(info.Mode().Perm())\n}",
+    "description": "os.Chmod sets the mode and Stat reads it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "f=$(mktemp)\nchmod 600 \"$f\"\nls -l \"$f\" | cut -c1-10",
+    "description": "chmod changes the mode bits and ls -l shows them."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.io.File\n\nfun main() {\n    val f = File.createTempFile(\"perm\", \".txt\")\n    f.setReadable(false, false); f.setReadable(true, true)\n    println(\"${f.canRead()} ${f.canWrite()}\")\n}",
+    "description": "File setReadable and setWritable restrict access, with owner-only flags."
+  }
+}

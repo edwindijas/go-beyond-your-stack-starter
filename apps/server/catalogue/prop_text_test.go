@@ -69,7 +69,7 @@ func TestPropText_TextContentRules(t *testing.T) {
 		entries[idx].Concept.Description = desc
 		entries[idx].Concept.LearningObjectives = []string{obj}
 
-		issues := Validate(entries)
+		issues := ValidateEntries(entries)
 
 		descIssues := propTextIssuesFor(issues, "description")
 		if descOK && len(descIssues) != 0 {

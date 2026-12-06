@@ -1,0 +1,7 @@
+{
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Build an image from a Dockerfile in a temp directory, then run it as a container.\n# Requires Docker.\nset -euo pipefail\ncd \"$(mktemp -d)\"\nprintf 'FROM alpine:3\\nCMD [\"echo\", \"hello from a container\"]\\n' > Dockerfile\ndocker build -q -t demo:1 .\ndocker run --rm demo:1",
+    "description": "docker build turns a Dockerfile into an image and docker run starts a container from it. --rm cleans up afterwards."
+  }
+}

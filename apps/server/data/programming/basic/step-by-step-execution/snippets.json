@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let x = 1;\nconsole.log(x);\nx = x + 2;\nconsole.log(x);\nx = x * 3;\nconsole.log(x);",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let x: number = 1;\nconsole.log(x);\nx = x + 2;\nconsole.log(x);\nx = x * 3;\nconsole.log(x);",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "python": {
+    "language": "python",
+    "code": "x = 1\nprint(x)\nx = x + 2\nprint(x)\nx = x * 3\nprint(x)",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int x = 1;\n        System.out.println(x);\n        x = x + 2;\n        System.out.println(x);\n        x = x * 3;\n        System.out.println(x);\n    }\n}",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint x = 1;\nConsole.WriteLine(x);\nx = x + 2;\nConsole.WriteLine(x);\nx = x * 3;\nConsole.WriteLine(x);",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int x = 1;\n    std::cout << x << '\\n';\n    x = x + 2;\n    std::cout << x << '\\n';\n    x = x * 3;\n    std::cout << x << '\\n';\n    return 0;\n}",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tx := 1\n\tfmt.Println(x)\n\tx = x + 2\n\tfmt.Println(x)\n\tx = x * 3\n\tfmt.Println(x)\n}",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var x = 1\n    println(x)\n    x = x + 2\n    println(x)\n    x = x * 3\n    println(x)\n}",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var x = 1;\n  print(x);\n  x = x + 2;\n  print(x);\n  x = x * 3;\n  print(x);\n}",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$x = 1;\necho $x, \"\\n\";\n$x = $x + 2;\necho $x, \"\\n\";\n$x = $x * 3;\necho $x, \"\\n\";",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9)."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nx=1\necho \"$x\"\nx=$(( x + 2 ))\necho \"$x\"\nx=$(( x * 3 ))\necho \"$x\"",
+    "description": "Changes one variable in three steps and prints it after each step, so each line shows the program state as it was at that point (1, 3, 9). Running the script with bash -x also prints every command as it executes, which makes the steps visible."
+  }
+}

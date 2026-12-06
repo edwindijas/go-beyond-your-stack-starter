@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const width = 3;\nconst height = 4;\nconst area = width * height;\nif (area > 10) {\n  console.log(\"large\", area);\n} else {\n  console.log(\"small\", area);\n}",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const width: number = 3;\nconst height: number = 4;\nconst area: number = width * height;\nif (area > 10) {\n  console.log(\"large\", area);\n} else {\n  console.log(\"small\", area);\n}",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "python": {
+    "language": "python",
+    "code": "width = 3\nheight = 4\narea = width * height\nif area > 10:\n    print(\"large\", area)\nelse:\n    print(\"small\", area)",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int width = 3;\n        int height = 4;\n        int area = width * height;\n        if (area > 10) {\n            System.out.println(\"large \" + area);\n        } else {\n            System.out.println(\"small \" + area);\n        }\n    }\n}",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint width = 3;\nint height = 4;\nint area = width * height;\nif (area > 10)\n{\n    Console.WriteLine($\"large {area}\");\n}\nelse\n{\n    Console.WriteLine($\"small {area}\");\n}",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int width = 3;\n    int height = 4;\n    int area = width * height;\n    if (area > 10) {\n        std::cout << \"large \" << area << '\\n';\n    } else {\n        std::cout << \"small \" << area << '\\n';\n    }\n    return 0;\n}",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\twidth := 3\n\theight := 4\n\tarea := width * height\n\tif area > 10 {\n\t\tfmt.Println(\"large\", area)\n\t} else {\n\t\tfmt.Println(\"small\", area)\n\t}\n}",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val width = 3\n    val height = 4\n    val area = width * height\n    if (area > 10) {\n        println(\"large $area\")\n    } else {\n        println(\"small $area\")\n    }\n}",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var width = 3;\n  var height = 4;\n  var area = width * height;\n  if (area > 10) {\n    print('large $area');\n  } else {\n    print('small $area');\n  }\n}",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$width = 3;\n$height = 4;\n$area = $width * $height;\nif ($area > 10) {\n    echo \"large $area\\n\";\n} else {\n    echo \"small $area\\n\";\n}",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nwidth=3\nheight=4\narea=$(( width * height ))\nif (( area > 10 )); then\n  echo \"large $area\"\nelse\n  echo \"small $area\"\nfi",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print. Bash decides everything with commands and exit statuses, even conditions."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 3 * 4 AS area, CASE WHEN 3 * 4 > 10 THEN 'large' ELSE 'small' END AS size;",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print. A query describes the result it wants, and the database decides how to compute it."
+  },
+  "html": {
+    "language": "html",
+    "code": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <title>Area</title>\n  </head>\n  <body>\n    <p>3 x 4 = 12</p>\n  </body>\n</html>",
+    "description": "Uses the basic building blocks together: variables hold values, an expression computes an area and a condition chooses what to print. HTML is a markup language with no variables or conditions, so the page can only contain the finished text."
+  }
+}

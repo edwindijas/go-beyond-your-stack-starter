@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import ssl\n\n# This builds a client-side context only and opens no connection.\ncontext = ssl.create_default_context()\nprint(\"verify certificates:\", context.verify_mode == ssl.CERT_REQUIRED)\nprint(\"check host name:\", context.check_hostname)\nprint(\"minimum version:\", context.minimum_version)",
+    "description": "A default TLS context verifies the server certificate chain and host name and refuses old protocol versions. No connection is opened."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const tls = require(\"node:tls\");\n\nconsole.log(\"min version:\", tls.DEFAULT_MIN_VERSION);\nconsole.log(\"max version:\", tls.DEFAULT_MAX_VERSION);\n// tls.connect() verifies the server certificate unless rejectUnauthorized is set to false",
+    "description": "Node.js reports its default TLS version range and verifies server certificates by default. No connection is opened."
+  },
+  "java": {
+    "language": "java",
+    "code": "import javax.net.ssl.SSLContext;\nimport javax.net.ssl.SSLParameters;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        SSLContext ctx = SSLContext.getDefault();            // default trust store verifies server certificates\n        SSLParameters params = ctx.getDefaultSSLParameters();\n        System.out.println(String.join(\",\", params.getProtocols()));   // enabled protocol versions\n    }\n}",
+    "description": "The default context verifies server certificates against the trust store and lists the enabled TLS versions. No connection is opened."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/tls\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tcfg := &tls.Config{MinVersion: tls.VersionTLS13} // verification stays on because InsecureSkipVerify is false\n\tfmt.Println(\"min version TLS 1.3:\", cfg.MinVersion == tls.VersionTLS13)\n\tfmt.Println(\"skip verify:\", cfg.InsecureSkipVerify)\n}",
+    "description": "The config requires TLS 1.3 and leaves server certificate verification on. No connection is opened."
+  }
+}

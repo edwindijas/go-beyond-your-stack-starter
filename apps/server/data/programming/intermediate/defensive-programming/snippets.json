@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function divide(a, b) {\n  if (typeof a !== \"number\" || typeof b !== \"number\") throw new TypeError(\"numbers required\");\n  if (b === 0) throw new RangeError(\"division by zero\");\n  return a / b;\n}\nconsole.log(divide(6, 3));",
+    "description": "Arguments are validated before use so faults surface early."
+  },
+  "python": {
+    "language": "python",
+    "code": "def divide(a, b):\n    if b == 0:\n        raise ValueError(\"division by zero\")\n    return a / b\n\nprint(divide(6, 3))",
+    "description": "Inputs are checked at the top of the function and a clear error is raised."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function divide(a: number, b: number): number {\n  if (b === 0) throw new RangeError(\"division by zero\");\n  return a / b;\n}\nconsole.log(divide(6, 3));",
+    "description": "Types reject many bad calls at compile time, and a runtime check covers the rest."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function divide(a, b) {\n  if (typeof a !== \"number\" || typeof b !== \"number\") throw new TypeError(\"numbers required\");\n  if (b === 0) throw new RangeError(\"division by zero\");\n  return a / b;\n}\nconsole.log(divide(6, 3));",
+    "description": "Node code validates input at module boundaries."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Objects;\n\npublic class Main {\n    static double divide(Integer a, int b) {\n        Objects.requireNonNull(a, \"a\");\n        if (b == 0) throw new IllegalArgumentException(\"division by zero\");\n        return (double) a / b;\n    }\n    public static void main(String[] args) { System.out.println(divide(6, 3)); }\n}",
+    "description": "Objects.requireNonNull and explicit checks fail fast."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\ndeclare(strict_types=1);\nfunction divide(int $a, int $b): float {\n    if ($b === 0) throw new DivisionByZeroError(\"division by zero\");\n    return $a / $b;\n}\necho divide(6, 3);",
+    "description": "Type declarations and explicit checks reject bad input."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic double Divide(int a, int b)\n{\n    if (b == 0) throw new ArgumentException(\"division by zero\", nameof(b));\n    return (double)a / b;\n}\nConsole.WriteLine(Divide(6, 3));",
+    "description": "ArgumentNullException.ThrowIfNull and explicit guards reject invalid arguments."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <stdexcept>\n\ndouble divide(int a, int b) {\n    if (b == 0) throw std::invalid_argument(\"division by zero\");\n    return static_cast<double>(a) / b;\n}\n\nint main() { std::cout << divide(6, 3) << \"\\n\"; }",
+    "description": "const and explicit checks limit what a function can break."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "double divide(int a, int b) {\n  if (b == 0) throw ArgumentError.value(b, 'b', 'must not be zero');\n  return a / b;\n}\n\nvoid main() => print(divide(6, 3));",
+    "description": "Sound null safety removes null faults, and explicit checks handle the remaining ones."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc divide(a, b int) (float64, error) {\n\tif b == 0 {\n\t\treturn 0, errors.New(\"division by zero\")\n\t}\n\treturn float64(a) / float64(b), nil\n}\n\nfunc main() { fmt.Println(divide(6, 3)) }",
+    "description": "Functions validate inputs and return an error instead of continuing with bad data."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "set -euo pipefail\ndivide() {\n  (( $2 != 0 )) || { echo \"division by zero\" >&2; return 1; }\n  echo $(( $1 / $2 ))\n}\ndivide 6 3",
+    "description": "set -euo pipefail makes unset variables and failures stop the script."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun divide(a: Int, b: Int): Double {\n    require(b != 0) { \"division by zero\" }\n    return a.toDouble() / b\n}\n\nfun main() = println(divide(6, 3))",
+    "description": "require validates arguments, and the type system rules out null."
+  }
+}

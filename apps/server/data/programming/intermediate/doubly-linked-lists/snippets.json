@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Node { constructor(v) { this.value = v; this.prev = null; this.next = null; } }\nconst a = new Node(1), b = new Node(2);\na.next = b; b.prev = a;\nconsole.log(a.next.value, b.prev.value);",
+    "description": "Each node links to both neighbours so traversal works in both directions."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Node:\n    def __init__(self, value):\n        self.value, self.prev, self.next = value, None, None\n\na, b = Node(1), Node(2)\na.next, b.prev = b, a\nprint(a.next.value, b.prev.value)",
+    "description": "Each node stores prev and next references."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class DNode { prev: DNode | null = null; next: DNode | null = null; constructor(public value: number) {} }\nconst a = new DNode(1), b = new DNode(2);\na.next = b; b.prev = a;\nconsole.log(a.next.value, b.prev.value);",
+    "description": "Typed prev and next links."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Node { constructor(v) { this.value = v; this.prev = null; this.next = null; } }\nconst a = new Node(1), b = new Node(2);\na.next = b; b.prev = a;\nconsole.log(a.next.value, b.prev.value);",
+    "description": "Node uses JavaScript objects for nodes."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.LinkedList;\n\npublic class Main {\n    public static void main(String[] args) {\n        LinkedList<Integer> l = new LinkedList<>();\n        l.addLast(2); l.addFirst(1);\n        System.out.println(l.getFirst() + \" \" + l.getLast());\n    }\n}",
+    "description": "java.util.LinkedList is a doubly linked list."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Node { public ?Node $prev = null; public ?Node $next = null; public function __construct(public int $value) {} }\n$a = new Node(1); $b = new Node(2);\n$a->next = $b; $b->prev = $a;\necho $a->next->value, $b->prev->value;",
+    "description": "Nodes hold references in both directions."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar l = new LinkedList<int>();\nl.AddLast(2); l.AddFirst(1);\nConsole.WriteLine($\"{l.First!.Value} {l.Last!.Value} {l.Last.Previous!.Value}\");",
+    "description": "LinkedList<T> is a doubly linked list of LinkedListNode<T>."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <list>\n\nint main() {\n    std::list<int> l;\n    l.push_back(2); l.push_front(1);\n    std::cout << l.front() << \" \" << l.back() << \"\\n\";\n}",
+    "description": "std::list is a doubly linked list."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Node {\n  final int value;\n  Node? prev, next;\n  Node(this.value);\n}\n\nvoid main() {\n  final a = Node(1), b = Node(2);\n  a.next = b; b.prev = a;\n  print('${a.next!.value} ${b.prev!.value}');\n}",
+    "description": "LinkedList in dart:collection links entries through LinkedListEntry; a plain node class shows the idea."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"container/list\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tl := list.New()\n\tl.PushBack(2)\n\tl.PushFront(1)\n\tfmt.Println(l.Front().Value, l.Back().Value, l.Back().Prev().Value)\n}",
+    "description": "container/list provides a doubly linked list, and nodes expose Prev and Next."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Node(val value: Int) { var prev: Node? = null; var next: Node? = null }\n\nfun main() {\n    val a = Node(1); val b = Node(2)\n    a.next = b; b.prev = a\n    println(\"${a.next!!.value} ${b.prev!!.value}\")\n}",
+    "description": "A node class with mutable prev and next references."
+  }
+}

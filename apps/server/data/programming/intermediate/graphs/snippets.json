@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const g = new Map([[\"a\", [\"b\", \"c\"]], [\"b\", [\"d\"]], [\"c\", [\"d\"]], [\"d\", []]]);\nconst seen = [\"a\"];\nfor (const v of seen) for (const w of g.get(v)) if (!seen.includes(w)) seen.push(w);\nconsole.log(seen);",
+    "description": "An adjacency list stores each vertex's neighbours, and breadth-first search visits them level by level."
+  },
+  "python": {
+    "language": "python",
+    "code": "from collections import deque\n\ng = {\"a\": [\"b\", \"c\"], \"b\": [\"d\"], \"c\": [\"d\"], \"d\": []}\nseen, q = [\"a\"], deque(\"a\")\nwhile q:\n    for w in g[q.popleft()]:\n        if w not in seen:\n            seen.append(w); q.append(w)\nprint(seen)",
+    "description": "A dict of lists and a deque give breadth-first search."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const g: Record<string, string[]> = { a: [\"b\", \"c\"], b: [\"d\"], c: [\"d\"], d: [] };\nconst seen: string[] = [\"a\"];\nfor (const v of seen) for (const w of g[v]) if (!seen.includes(w)) seen.push(w);\nconsole.log(seen);",
+    "description": "A typed adjacency list."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const g = new Map([[\"a\", [\"b\", \"c\"]], [\"b\", [\"d\"]], [\"c\", [\"d\"]], [\"d\", []]]);\nconst seen = [\"a\"];\nfor (const v of seen) for (const w of g.get(v)) if (!seen.includes(w)) seen.push(w);\nconsole.log(seen);",
+    "description": "Node uses JavaScript maps."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, List<String>> g = Map.of(\"a\", List.of(\"b\", \"c\"), \"b\", List.of(\"d\"), \"c\", List.of(\"d\"), \"d\", List.of());\n        List<String> seen = new ArrayList<>(List.of(\"a\"));\n        for (int i = 0; i < seen.size(); i++)\n            for (String w : g.get(seen.get(i))) if (!seen.contains(w)) seen.add(w);\n        System.out.println(seen);\n    }\n}",
+    "description": "A map from vertex to neighbour list with a queue for traversal."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$g = [\"a\" => [\"b\", \"c\"], \"b\" => [\"d\"], \"c\" => [\"d\"], \"d\" => []];\n$seen = [\"a\"];\nfor ($i = 0; $i < count($seen); $i++)\n    foreach ($g[$seen[$i]] as $w) if (!in_array($w, $seen)) $seen[] = $w;\necho implode(\",\", $seen);",
+    "description": "An associative array holds the adjacency list."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar g = new Dictionary<string, string[]> { [\"a\"] = [\"b\", \"c\"], [\"b\"] = [\"d\"], [\"c\"] = [\"d\"], [\"d\"] = [] };\nvar seen = new List<string> { \"a\" };\nfor (int i = 0; i < seen.Count; i++)\n    foreach (var w in g[seen[i]]) if (!seen.Contains(w)) seen.Add(w);\nConsole.WriteLine(string.Join(\",\", seen));",
+    "description": "A dictionary adjacency list and breadth-first traversal."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <queue>\n#include <string>\n#include <unordered_map>\n#include <unordered_set>\n#include <vector>\n\nint main() {\n    std::unordered_map<std::string, std::vector<std::string>> g{{\"a\", {\"b\", \"c\"}}, {\"b\", {\"d\"}}, {\"c\", {\"d\"}}, {\"d\", {}}};\n    std::unordered_set<std::string> seen{\"a\"};\n    std::queue<std::string> q;\n    q.push(\"a\");\n    while (!q.empty()) {\n        auto v = q.front(); q.pop();\n        for (auto& w : g[v]) if (seen.insert(w).second) q.push(w);\n    }\n    std::cout << seen.size() << \"\\n\";\n}",
+    "description": "An unordered_map of vectors and a queue implement BFS."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final g = {'a': ['b', 'c'], 'b': ['d'], 'c': ['d'], 'd': <String>[]};\n  final seen = ['a'];\n  for (var i = 0; i < seen.length; i++) {\n    for (final w in g[seen[i]]!) { if (!seen.contains(w)) seen.add(w); }\n  }\n  print(seen);\n}",
+    "description": "A map from vertex to neighbours and an index loop for BFS."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tg := map[string][]string{\"a\": {\"b\", \"c\"}, \"b\": {\"d\"}, \"c\": {\"d\"}, \"d\": nil}\n\tseen := []string{\"a\"}\n\thas := map[string]bool{\"a\": true}\n\tfor i := 0; i < len(seen); i++ {\n\t\tfor _, w := range g[seen[i]] {\n\t\t\tif !has[w] {\n\t\t\t\thas[w] = true\n\t\t\t\tseen = append(seen, w)\n\t\t\t}\n\t\t}\n\t}\n\tfmt.Println(seen)\n}",
+    "description": "A map of slices holds the adjacency list."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val g = mapOf(\"a\" to listOf(\"b\", \"c\"), \"b\" to listOf(\"d\"), \"c\" to listOf(\"d\"), \"d\" to emptyList())\n    val seen = mutableListOf(\"a\")\n    var i = 0\n    while (i < seen.size) { g.getValue(seen[i++]).filter { it !in seen }.forEach { seen += it } }\n    println(seen)\n}",
+    "description": "A map of lists and a growing visited list implement BFS."
+  }
+}

@@ -1,0 +1,4228 @@
+{
+  "bash": {
+    "cpp": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.37,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.24,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.9,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.31,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": "bash.error-handling-options",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.93,
+          "type_system": 0.19,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.37,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.79,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.3,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": "bash.error-handling-options",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.93,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.32,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.97,
+          "type_system": 0.87,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "bash.error-handling-options",
+        "target": "javascript.promises",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.14,
+          "semantics": 0.2,
+          "behaviour": 0.14,
+          "memory": 0.97,
+          "type_system": 0.87,
+          "runtime": 0.4
+        },
+        "overall_similarity": 0.43,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.93,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.32,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.97,
+          "type_system": 0.87,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.93,
+          "type_system": 0.64,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.43,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "bash.error-handling-options",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.26,
+          "behaviour": 0.22,
+          "memory": 0.93,
+          "type_system": 0.73,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.44,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "bash.error-handling-options",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "bash.error-handling-options",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "cpp": {
+    "bash": [
+      {
+        "source": "cpp.exceptions",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.37,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.24,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "cpp.exceptions",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.4,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.53,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "cpp.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "cpp.exceptions",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 0.96,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.51,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "cpp.exceptions",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.52,
+          "type_system": 1,
+          "runtime": 0.79
+        },
+        "overall_similarity": 0.62,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "cpp.exceptions",
+        "target": "go.defer",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.08,
+          "behaviour": 0.01,
+          "memory": 0.64,
+          "type_system": 1,
+          "runtime": 0.68
+        },
+        "overall_similarity": 0.42,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "cpp.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "cpp.exceptions",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.52,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "cpp.exceptions",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.32,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.41,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "cpp.exceptions",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.52,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "cpp.exceptions",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.32,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.41,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "cpp.exceptions",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "cpp.exceptions",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.41,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "cpp.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "cpp.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "csharp": {
+    "bash": [
+      {
+        "source": "csharp.exceptions",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.9,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.32,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "csharp.exceptions",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.4,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.53,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "csharp.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "csharp.exceptions",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.96,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "csharp.exceptions",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.88,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "csharp.exceptions",
+        "target": "go.defer",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.08,
+          "behaviour": 0.01,
+          "memory": 0.91,
+          "type_system": 1,
+          "runtime": 0.23
+        },
+        "overall_similarity": 0.4,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "csharp.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "csharp.exceptions",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 1,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "csharp.exceptions",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.92,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "csharp.exceptions",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 1,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "csharp.exceptions",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.92,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "csharp.exceptions",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "csharp.exceptions",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "csharp.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "csharp.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "css": {
+    "bash": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "dart": {
+    "bash": [
+      {
+        "source": "dart.exceptions",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.93,
+          "type_system": 0.19,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.37,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "dart.exceptions",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 0.96,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.51,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "dart.exceptions",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.96,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "dart.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": "dart.exceptions",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 0.96,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.58,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "dart.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "dart.exceptions",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.96,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "dart.exceptions",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.33,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "dart.exceptions",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.96,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "dart.exceptions",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.33,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "dart.exceptions",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.55,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.57,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "dart.exceptions",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.46,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "dart.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "dart.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "go": {
+    "bash": [
+      {
+        "source": "go.error-values",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.79,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.3,
+        "relationship": "different",
+        "learning_action": "new"
+      },
+      {
+        "source": "go.defer",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.14,
+          "semantics": 0.06,
+          "behaviour": 0.02,
+          "memory": 0.82,
+          "type_system": 0.15,
+          "runtime": 0.11
+        },
+        "overall_similarity": 0.21,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "go.error-values",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.52,
+          "type_system": 1,
+          "runtime": 0.79
+        },
+        "overall_similarity": 0.62,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.defer",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.02,
+          "behaviour": 0,
+          "memory": 0.64,
+          "type_system": 1,
+          "runtime": 0.68
+        },
+        "overall_similarity": 0.41,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "go.error-values",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.88,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.defer",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.02,
+          "behaviour": 0,
+          "memory": 0.91,
+          "type_system": 1,
+          "runtime": 0.23
+        },
+        "overall_similarity": 0.39,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": "go.error-values",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "go.error-values",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 0.96,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.58,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.defer",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.02,
+          "behaviour": 0,
+          "memory": 0.88,
+          "type_system": 0.96,
+          "runtime": 0.23
+        },
+        "overall_similarity": 0.38,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": "go.error-values",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "go.error-values",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.defer",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.02,
+          "behaviour": 0,
+          "memory": 0.88,
+          "type_system": 1,
+          "runtime": 0.23
+        },
+        "overall_similarity": 0.38,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "go.error-values",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.8,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.48,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.defer",
+        "target": "javascript.promises",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.08,
+          "behaviour": 0.04,
+          "memory": 0.85,
+          "type_system": 0.28,
+          "runtime": 0.23
+        },
+        "overall_similarity": 0.29,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "go.error-values",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.defer",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.02,
+          "behaviour": 0,
+          "memory": 0.88,
+          "type_system": 1,
+          "runtime": 0.23
+        },
+        "overall_similarity": 0.38,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "go.error-values",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.8,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.48,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.defer",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.02,
+          "behaviour": 0,
+          "memory": 0.85,
+          "type_system": 0.28,
+          "runtime": 0.23
+        },
+        "overall_similarity": 0.27,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "go.error-values",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.52,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.defer",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.34,
+          "semantics": 0.02,
+          "behaviour": 0,
+          "memory": 0.88,
+          "type_system": 0.51,
+          "runtime": 0.23
+        },
+        "overall_similarity": 0.31,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": "go.error-values",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.48,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "go.defer",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.2,
+          "semantics": 0.02,
+          "behaviour": 0,
+          "memory": 0.88,
+          "type_system": 0.42,
+          "runtime": 0.23
+        },
+        "overall_similarity": 0.28,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": "go.error-values",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "go.error-values",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "html": {
+    "bash": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "java": {
+    "bash": [
+      {
+        "source": "java.exceptions",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.93,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.32,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "java.exceptions",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.52,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "java.exceptions",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 1,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "java.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "java.exceptions",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.96,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "java.exceptions",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "java.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "java.exceptions",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "java.exceptions",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 1,
+          "runtime": 0.79
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "java.exceptions",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "java.exceptions",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "java.exceptions",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "java.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "java.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "javascript": {
+    "bash": [
+      {
+        "source": "javascript.exceptions",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.97,
+          "type_system": 0.87,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.14,
+          "semantics": 0.18,
+          "behaviour": 0.14,
+          "memory": 0.97,
+          "type_system": 0.87,
+          "runtime": 0.4
+        },
+        "overall_similarity": 0.43,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "javascript.exceptions",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.32,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.41,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.36,
+          "semantics": 0.14,
+          "behaviour": 0.11,
+          "memory": 0.45,
+          "type_system": 0.28,
+          "runtime": 0.24
+        },
+        "overall_similarity": 0.27,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "javascript.exceptions",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.92,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.36,
+          "semantics": 0.14,
+          "behaviour": 0.11,
+          "memory": 0.94,
+          "type_system": 0.28,
+          "runtime": 0.24
+        },
+        "overall_similarity": 0.34,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": "javascript.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "javascript.exceptions",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.33,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.36,
+          "semantics": 0.14,
+          "behaviour": 0.11,
+          "memory": 0.97,
+          "type_system": 0.33,
+          "runtime": 0.4
+        },
+        "overall_similarity": 0.37,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": "javascript.exceptions",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.8,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.48,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.36,
+          "semantics": 0.14,
+          "behaviour": 0.11,
+          "memory": 0.84,
+          "type_system": 0.28,
+          "runtime": 0.24
+        },
+        "overall_similarity": 0.32,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": "javascript.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "javascript.exceptions",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.36,
+          "semantics": 0.14,
+          "behaviour": 0.11,
+          "memory": 0.97,
+          "type_system": 0.28,
+          "runtime": 0.24
+        },
+        "overall_similarity": 0.34,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "javascript.exceptions",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.36,
+          "semantics": 0.14,
+          "behaviour": 0.11,
+          "memory": 0.97,
+          "type_system": 0.28,
+          "runtime": 0.24
+        },
+        "overall_similarity": 0.34,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "javascript.exceptions",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.76,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 1,
+          "runtime": 0.79
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.65,
+          "semantics": 0.14,
+          "behaviour": 0.11,
+          "memory": 1,
+          "type_system": 1,
+          "runtime": 0.71
+        },
+        "overall_similarity": 0.56,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "javascript.exceptions",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.46,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.78,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.61,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.4,
+          "semantics": 0.14,
+          "behaviour": 0.11,
+          "memory": 0.97,
+          "type_system": 0.78,
+          "runtime": 0.4
+        },
+        "overall_similarity": 0.44,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "javascript.exceptions",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.87,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "javascript.promises",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.22,
+          "semantics": 0.14,
+          "behaviour": 0.11,
+          "memory": 0.97,
+          "type_system": 0.87,
+          "runtime": 0.4
+        },
+        "overall_similarity": 0.43,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "javascript.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "javascript.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "kotlin": {
+    "bash": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.93,
+          "type_system": 0.15,
+          "runtime": 0.12
+        },
+        "overall_similarity": 0.32,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.52,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 1,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "kotlin.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.96,
+          "runtime": 0.53
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 1,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "kotlin.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.55,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 1,
+          "runtime": 0.79
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "kotlin.exceptions",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "kotlin.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "kotlin.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "nodejs": {
+    "bash": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.97,
+          "type_system": 0.87,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.32,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.41,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.92,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "nodejs.error-handling",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.33,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.8,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.48,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "nodejs.error-handling",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.76,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 1,
+          "runtime": 0.79
+        },
+        "overall_similarity": 0.74,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      },
+      {
+        "source": "nodejs.error-handling",
+        "target": "javascript.promises",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.65,
+          "semantics": 0.19,
+          "behaviour": 0.12,
+          "memory": 1,
+          "type_system": 1,
+          "runtime": 0.71
+        },
+        "overall_similarity": 0.57,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.28,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.46,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.78,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.61,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "nodejs.error-handling",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.87,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "nodejs.error-handling",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "nodejs.error-handling",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "php": {
+    "bash": [
+      {
+        "source": "php.exceptions",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.93,
+          "type_system": 0.64,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.44,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "php.exceptions",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "php.exceptions",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "php.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "php.exceptions",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.55,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.57,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "php.exceptions",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.52,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "php.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "php.exceptions",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "php.exceptions",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.46,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.78,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.61,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "php.exceptions",
+        "target": "javascript.promises",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.4,
+          "semantics": 0.19,
+          "behaviour": 0.12,
+          "memory": 0.97,
+          "type_system": 0.78,
+          "runtime": 0.4
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "php.exceptions",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.42,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.51,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "php.exceptions",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.46,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.78,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.61,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "php.exceptions",
+        "target": "python.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.91,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.6,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "php.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "php.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "python": {
+    "bash": [
+      {
+        "source": "python.exceptions",
+        "target": "bash.error-handling-options",
+        "scores": {
+          "purpose": 0.4,
+          "syntax": 0.15,
+          "semantics": 0.29,
+          "behaviour": 0.23,
+          "memory": 0.93,
+          "type_system": 0.73,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "python.exceptions",
+        "target": "cpp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.36,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.41,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "python.exceptions",
+        "target": "csharp.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "python.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "python.exceptions",
+        "target": "dart.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.46,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.54,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "python.exceptions",
+        "target": "go.error-values",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.84,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.48,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "python.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "python.exceptions",
+        "target": "java.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "python.exceptions",
+        "target": "javascript.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.87,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      },
+      {
+        "source": "python.exceptions",
+        "target": "javascript.promises",
+        "scores": {
+          "purpose": 0.3,
+          "syntax": 0.22,
+          "semantics": 0.19,
+          "behaviour": 0.12,
+          "memory": 0.97,
+          "type_system": 0.87,
+          "runtime": 0.4
+        },
+        "overall_similarity": 0.44,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "python.exceptions",
+        "target": "kotlin.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.42,
+          "runtime": 0.26
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "python.exceptions",
+        "target": "nodejs.error-handling",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 0.96,
+          "type_system": 0.87,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.59,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "python.exceptions",
+        "target": "php.exceptions",
+        "scores": {
+          "purpose": 0.65,
+          "syntax": 0.25,
+          "semantics": 0.5,
+          "behaviour": 0.45,
+          "memory": 1,
+          "type_system": 0.91,
+          "runtime": 0.44
+        },
+        "overall_similarity": 0.6,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "python.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "python.exceptions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "sql": {
+    "bash": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "typescript": {
+    "bash": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  }
+}

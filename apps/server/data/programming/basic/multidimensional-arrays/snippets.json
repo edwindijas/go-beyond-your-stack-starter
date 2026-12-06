@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const grid = [\n  [1, 2, 3],\n  [4, 5, 6],\n];\nconsole.log(grid[1][2]);",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const grid: number[][] = [\n  [1, 2, 3],\n  [4, 5, 6],\n];\nconsole.log(grid[1][2]);",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6."
+  },
+  "python": {
+    "language": "python",
+    "code": "grid = [\n    [1, 2, 3],\n    [4, 5, 6],\n]\nprint(grid[1][2])",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6. A list of lists makes each row a separate object, so [[0] * 3] * 2 would share one row."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[][] grid = {\n            {1, 2, 3},\n            {4, 5, 6},\n        };\n        System.out.println(grid[1][2]);\n    }\n}",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6. A two-dimensional array is an array of arrays, so rows can differ in length."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[,] grid = { { 1, 2, 3 }, { 4, 5, 6 } };\nConsole.WriteLine(grid[1, 2]);",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6. C# has true rectangular arrays written [,] as well as jagged arrays of arrays."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <array>\n#include <iostream>\n\nint main() {\n    std::array<std::array<int, 3>, 2> grid{{{1, 2, 3}, {4, 5, 6}}};\n    std::cout << grid[1][2] << '\\n';\n    return 0;\n}",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6. std::array of std::array stores the grid in one contiguous block."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tgrid := [][]int{\n\t\t{1, 2, 3},\n\t\t{4, 5, 6},\n\t}\n\tfmt.Println(grid[1][2])\n}",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6. A slice of slices lets each row have its own length."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val grid = arrayOf(\n        intArrayOf(1, 2, 3),\n        intArrayOf(4, 5, 6),\n    )\n    println(grid[1][2])\n}",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var grid = [\n    [1, 2, 3],\n    [4, 5, 6],\n  ];\n  print(grid[1][2]);\n}",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$grid = [\n    [1, 2, 3],\n    [4, 5, 6],\n];\necho $grid[1][2], \"\\n\";",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ndeclare -A grid=([0,0]=1 [0,1]=2 [0,2]=3 [1,0]=4 [1,1]=5 [1,2]=6)\necho \"${grid[1,2]}\"",
+    "description": "Stores a grid with two rows and three columns and reads the element in row 1, column 2, which is 6. Bash has no nested arrays, so an associative array with a combined key imitates a grid."
+  }
+}

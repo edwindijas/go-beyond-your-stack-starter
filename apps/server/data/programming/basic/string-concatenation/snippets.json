@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const first = \"Ada\";\nconst last = \"Lovelace\";\nconsole.log(first + \" \" + last);",
+    "description": "Joins a first name and a last name with a space between them."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const first: string = \"Ada\";\nconst last: string = \"Lovelace\";\nconsole.log(first + \" \" + last);",
+    "description": "Joins a first name and a last name with a space between them."
+  },
+  "python": {
+    "language": "python",
+    "code": "first = \"Ada\"\nlast = \"Lovelace\"\nprint(first + \" \" + last)",
+    "description": "Joins a first name and a last name with a space between them. Concatenating many strings in a loop is slower than join because each + copies the text."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String first = \"Ada\";\n        String last = \"Lovelace\";\n        System.out.println(first + \" \" + last);\n    }\n}",
+    "description": "Joins a first name and a last name with a space between them."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstring first = \"Ada\";\nstring last = \"Lovelace\";\nConsole.WriteLine(first + \" \" + last);",
+    "description": "Joins a first name and a last name with a space between them."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string first = \"Ada\";\n    std::string last = \"Lovelace\";\n    std::cout << first + \" \" + last << '\\n';\n    return 0;\n}",
+    "description": "Joins a first name and a last name with a space between them. Adding two string literals directly does not compile, so at least one operand must be a std::string."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfirst := \"Ada\"\n\tlast := \"Lovelace\"\n\tfmt.Println(first + \" \" + last)\n}",
+    "description": "Joins a first name and a last name with a space between them."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val first = \"Ada\"\n    val last = \"Lovelace\"\n    println(first + \" \" + last)\n}",
+    "description": "Joins a first name and a last name with a space between them."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var first = 'Ada';\n  var last = 'Lovelace';\n  print(first + ' ' + last);\n}",
+    "description": "Joins a first name and a last name with a space between them."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$first = \"Ada\";\n$last = \"Lovelace\";\necho $first . \" \" . $last . \"\\n\";",
+    "description": "Joins a first name and a last name with a space between them. PHP uses a dot instead of a plus sign, because + is only for numbers."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nfirst=\"Ada\"\nlast=\"Lovelace\"\necho \"$first $last\"",
+    "description": "Joins a first name and a last name with a space between them. Placing variables next to each other inside double quotes concatenates them; there is no operator."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 'Ada' || ' ' || 'Lovelace' AS full_name;",
+    "description": "Joins a first name and a last name with a space between them. || is the standard concatenation operator, but MySQL needs CONCAT() unless PIPES_AS_CONCAT is set."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const primary = new Map();\nconst replica = new Map();\n\nfunction write(key, value) {\n  primary.set(key, value);\n  setTimeout(() => replica.set(key, value), 100);  // replication lag\n}\n\nwrite(\"x\", 1);\nconsole.log(replica.get(\"x\"));                       // undefined: stale\nsetTimeout(() => console.log(replica.get(\"x\")), 200); // 1: converged",
+    "description": "The replica is updated after a delay, so an immediate read is stale and a later read converges."
+  },
+  "python": {
+    "language": "python",
+    "code": "primary = {}\nreplica = {}\npending = []\n\ndef write(key, value):\n    primary[key] = value\n    pending.append((key, value))      # replication is deferred\n\ndef replicate():\n    while pending:\n        k, v = pending.pop(0)\n        replica[k] = v\n\nwrite(\"x\", 1)\nprint(replica.get(\"x\"))   # None: replica is stale\nreplicate()\nprint(replica.get(\"x\"))   # 1: replicas converge",
+    "description": "A write reaches the replica only after replication runs, so a read in between returns stale data and later reads converge."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ConcurrentHashMap<String, Integer> replica = new ConcurrentHashMap<>();\n        ScheduledExecutorService pool = Executors.newSingleThreadScheduledExecutor();\n        pool.schedule(() -> replica.put(\"x\", 1), 100, TimeUnit.MILLISECONDS);\n\n        System.out.println(replica.get(\"x\"));  // null: stale\n        Thread.sleep(200);\n        System.out.println(replica.get(\"x\"));  // 1: converged\n        pool.shutdown();\n    }\n}",
+    "description": "The replica receives the write after a delay, so an immediate read is stale and a later one converges."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"time\"\n)\n\nfunc main() {\n\tvar mu sync.Mutex\n\treplica := map[string]int{}\n\tgo func() {\n\t\ttime.Sleep(50 * time.Millisecond) // replication lag\n\t\tmu.Lock()\n\t\treplica[\"x\"] = 1\n\t\tmu.Unlock()\n\t}()\n\n\tmu.Lock()\n\tfmt.Println(replica[\"x\"]) // 0: stale\n\tmu.Unlock()\n\ttime.Sleep(100 * time.Millisecond)\n\tmu.Lock()\n\tfmt.Println(replica[\"x\"]) // 1: converged\n\tmu.Unlock()\n}",
+    "description": "A goroutine applies the write to the replica after a delay, so early reads are stale and later reads converge."
+  }
+}

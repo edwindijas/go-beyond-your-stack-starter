@@ -1,0 +1,3812 @@
+{
+  "bash": {
+    "cpp": [
+      {
+        "source": "bash.variables",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "bash.variables",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "bash.variables",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "bash.variables",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "bash.variables",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.73,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "bash.variables",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "bash.variables",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "bash.variables",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "bash.variables",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "bash.variables",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "bash.variables",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "bash.variables",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "bash.variables",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "bash.variables",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.39,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "cpp": {
+    "bash": [
+      {
+        "source": "cpp.references",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "cpp.references",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "cpp.references",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "cpp.references",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "cpp.references",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.73,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "cpp.references",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "cpp.references",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "cpp.references",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "cpp.references",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "cpp.references",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "cpp.references",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "cpp.references",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "cpp.references",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "cpp.references",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.39,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "csharp": {
+    "bash": [
+      {
+        "source": "csharp.methods",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "csharp.methods",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "csharp.methods",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "csharp.methods",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "csharp.methods",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.73,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "csharp.methods",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "csharp.methods",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "csharp.methods",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "csharp.methods",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "csharp.methods",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "csharp.methods",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "csharp.methods",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "csharp.methods",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "csharp.methods",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.39,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "css": {
+    "bash": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "dart": {
+    "bash": [
+      {
+        "source": "dart.functions",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "dart.functions",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "dart.functions",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "dart.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": "dart.functions",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.73,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "dart.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "dart.functions",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "dart.functions",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "dart.functions",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "dart.functions",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "dart.functions",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "dart.functions",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "dart.functions",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "dart.functions",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.39,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "go": {
+    "bash": [
+      {
+        "source": "go.pointers",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.74,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "go.pointers",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.74,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "go.pointers",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.74,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "go.pointers",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "go.pointers",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.74,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "go.pointers",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "go.pointers",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.74,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "go.pointers",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.74,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "go.pointers",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.74,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "go.pointers",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.63,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "go.pointers",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.74,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "python": [
+      {
+        "source": "go.pointers",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.74,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "sql": [
+      {
+        "source": "go.pointers",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.63,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "go.pointers",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.45,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.46,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "html": {
+    "bash": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "java": {
+    "bash": [
+      {
+        "source": "java.methods",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "java.methods",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "java.methods",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "java.methods",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "java.methods",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "java.methods",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.73,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "java.methods",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "java.methods",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "java.methods",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "java.methods",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "java.methods",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "java.methods",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "java.methods",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "java.methods",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.39,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "javascript": {
+    "bash": [
+      {
+        "source": "javascript.functions",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "javascript.functions",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "javascript.functions",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "javascript.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "javascript.functions",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "javascript.functions",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.73,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "javascript.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "javascript.functions",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "javascript.functions",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "javascript.functions",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "javascript.functions",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "javascript.functions",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "javascript.functions",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "javascript.functions",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.39,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "kotlin": {
+    "bash": [
+      {
+        "source": "kotlin.functions",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "kotlin.functions",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "kotlin.functions",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "kotlin.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "kotlin.functions",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "kotlin.functions",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.73,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "kotlin.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "kotlin.functions",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "kotlin.functions",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "kotlin.functions",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "kotlin.functions",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "kotlin.functions",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "kotlin.functions",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "kotlin.functions",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.39,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "nodejs": {
+    "bash": [
+      {
+        "source": "nodejs.process-object",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "nodejs.process-object",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "nodejs.process-object",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "nodejs.process-object",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "nodejs.process-object",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "nodejs.process-object",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.65,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.67,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "nodejs.process-object",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "nodejs.process-object",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "nodejs.process-object",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "nodejs.process-object",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "nodejs.process-object",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "nodejs.process-object",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "nodejs.process-object",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.72,
+          "behaviour": 0.72,
+          "memory": 0.72,
+          "type_system": 0.72,
+          "runtime": 0.72
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "nodejs.process-object",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.52,
+          "behaviour": 0.52,
+          "memory": 0.52,
+          "type_system": 0.52,
+          "runtime": 0.45
+        },
+        "overall_similarity": 0.51,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "php": {
+    "bash": [
+      {
+        "source": "php.functions",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "php.functions",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "php.functions",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "php.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "php.functions",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "php.functions",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.73,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "php.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "php.functions",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "php.functions",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "php.functions",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "php.functions",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "php.functions",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "php.functions",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "php.functions",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.39,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "python": {
+    "bash": [
+      {
+        "source": "python.functions",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "python.functions",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "python.functions",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "python.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "python.functions",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "python.functions",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.89,
+          "syntax": 0.78,
+          "semantics": 0.73,
+          "behaviour": 0.83,
+          "memory": 0.83,
+          "type_system": 0.83,
+          "runtime": 0.83
+        },
+        "overall_similarity": 0.82,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "python.functions",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "python.functions",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "python.functions",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "python.functions",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "python.functions",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.68,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "python.functions",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.88,
+          "semantics": 0.93,
+          "behaviour": 0.93,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "python.functions",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.6,
+          "semantics": 0.55,
+          "behaviour": 0.63,
+          "memory": 0.63,
+          "type_system": 0.63,
+          "runtime": 0.63
+        },
+        "overall_similarity": 0.64,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "python.functions",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.39,
+          "behaviour": 0.45,
+          "memory": 0.45,
+          "type_system": 0.45,
+          "runtime": 0.39
+        },
+        "overall_similarity": 0.45,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "sql": {
+    "bash": [
+      {
+        "source": "sql.insert",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "sql.insert",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "sql.insert",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "sql.insert",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "sql.insert",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "sql.insert",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.65,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.66,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "sql.insert",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "sql.insert",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "sql.insert",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "sql.insert",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "sql.insert",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.72,
+          "behaviour": 0.72,
+          "memory": 0.72,
+          "type_system": 0.72,
+          "runtime": 0.72
+        },
+        "overall_similarity": 0.71,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "php": [
+      {
+        "source": "sql.insert",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "sql.insert",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 0.78,
+          "syntax": 0.62,
+          "semantics": 0.58,
+          "behaviour": 0.65,
+          "memory": 0.65,
+          "type_system": 0.65,
+          "runtime": 0.65
+        },
+        "overall_similarity": 0.65,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "sql.insert",
+        "target": "typescript.type-annotations",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.44,
+          "semantics": 0.52,
+          "behaviour": 0.52,
+          "memory": 0.52,
+          "type_system": 0.52,
+          "runtime": 0.45
+        },
+        "overall_similarity": 0.5,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  },
+  "typescript": {
+    "bash": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "bash.variables",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.41,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "cpp.references",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.41,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "csharp.methods",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.41,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "css": [
+      {
+        "source": "typescript.type-annotations",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "dart.functions",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.41,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "go": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "go.pointers",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.47,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.48,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "html": [
+      {
+        "source": "typescript.type-annotations",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "java.methods",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.41,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "javascript.functions",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.41,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "kotlin.functions",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.41,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "nodejs.process-object",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.52,
+          "behaviour": 0.52,
+          "memory": 0.52,
+          "type_system": 0.52,
+          "runtime": 0.47
+        },
+        "overall_similarity": 0.51,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "php": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "php.functions",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.41,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "python": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "python.functions",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.49,
+          "semantics": 0.41,
+          "behaviour": 0.47,
+          "memory": 0.47,
+          "type_system": 0.47,
+          "runtime": 0.41
+        },
+        "overall_similarity": 0.47,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ],
+    "sql": [
+      {
+        "source": "typescript.type-annotations",
+        "target": "sql.insert",
+        "scores": {
+          "purpose": 0.56,
+          "syntax": 0.43,
+          "semantics": 0.52,
+          "behaviour": 0.52,
+          "memory": 0.52,
+          "type_system": 0.52,
+          "runtime": 0.47
+        },
+        "overall_similarity": 0.51,
+        "relationship": "partial",
+        "learning_action": "adapt_and_fill_gaps"
+      }
+    ]
+  }
+}

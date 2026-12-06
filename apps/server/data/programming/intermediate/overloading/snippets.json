@@ -1,0 +1,27 @@
+{
+  "typescript": {
+    "language": "typescript",
+    "code": "function area(side: number): number;\nfunction area(w: number, h: number): number;\nfunction area(a: number, b?: number): number { return a * (b ?? a); }\nconsole.log(area(3), area(2, 4));",
+    "description": "Overload signatures describe several call forms over one implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int area(int side) { return side * side; }\n    static int area(int w, int h) { return w * h; }\n    public static void main(String[] args) {\n        System.out.println(area(3) + \" \" + area(2, 4));\n    }\n}",
+    "description": "Methods with the same name differ by parameter types or count."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic int Area(int side) => side * side;\nstatic int Area(int w, int h) => w * h;\nConsole.WriteLine($\"{Area(3)} {Area(2, 4)}\");",
+    "description": "The compiler selects the overload from the argument types at compile time."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint area(int side) { return side * side; }\nint area(int w, int h) { return w * h; }\n\nint main() { std::cout << area(3) << \" \" << area(2, 4) << \"\\n\"; }",
+    "description": "Functions can share a name when their parameter lists differ."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun area(side: Int) = side * side\nfun area(w: Int, h: Int) = w * h\n\nfun main() = println(\"${area(3)} ${area(2, 4)}\")",
+    "description": "Overloads by parameter list, though default arguments often replace them."
+  }
+}

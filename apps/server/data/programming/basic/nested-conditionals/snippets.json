@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const age = 20;\nconst hasLicense = true;\nif (age >= 18) {\n  if (hasLicense) {\n    console.log(\"can drive\");\n  } else {\n    console.log(\"needs a license\");\n  }\n} else {\n  console.log(\"too young\");\n}",
+    "description": "Checks the age first and only then checks for a license inside the adult branch."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const age: number = 20;\nconst hasLicense: boolean = true;\nif (age >= 18) {\n  if (hasLicense) {\n    console.log(\"can drive\");\n  } else {\n    console.log(\"needs a license\");\n  }\n} else {\n  console.log(\"too young\");\n}",
+    "description": "Checks the age first and only then checks for a license inside the adult branch."
+  },
+  "python": {
+    "language": "python",
+    "code": "age = 20\nhas_license = True\nif age >= 18:\n    if has_license:\n        print(\"can drive\")\n    else:\n        print(\"needs a license\")\nelse:\n    print(\"too young\")",
+    "description": "Checks the age first and only then checks for a license inside the adult branch. Indentation alone shows which else belongs to which if."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        boolean hasLicense = true;\n        if (age >= 18) {\n            if (hasLicense) {\n                System.out.println(\"can drive\");\n            } else {\n                System.out.println(\"needs a license\");\n            }\n        } else {\n            System.out.println(\"too young\");\n        }\n    }\n}",
+    "description": "Checks the age first and only then checks for a license inside the adult branch."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint age = 20;\nbool hasLicense = true;\nif (age >= 18)\n{\n    if (hasLicense)\n    {\n        Console.WriteLine(\"can drive\");\n    }\n    else\n    {\n        Console.WriteLine(\"needs a license\");\n    }\n}\nelse\n{\n    Console.WriteLine(\"too young\");\n}",
+    "description": "Checks the age first and only then checks for a license inside the adult branch."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int age = 20;\n    bool hasLicense = true;\n    if (age >= 18) {\n        if (hasLicense) {\n            std::cout << \"can drive\\n\";\n        } else {\n            std::cout << \"needs a license\\n\";\n        }\n    } else {\n        std::cout << \"too young\\n\";\n    }\n    return 0;\n}",
+    "description": "Checks the age first and only then checks for a license inside the adult branch."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tage := 20\n\thasLicense := true\n\tif age >= 18 {\n\t\tif hasLicense {\n\t\t\tfmt.Println(\"can drive\")\n\t\t} else {\n\t\t\tfmt.Println(\"needs a license\")\n\t\t}\n\t} else {\n\t\tfmt.Println(\"too young\")\n\t}\n}",
+    "description": "Checks the age first and only then checks for a license inside the adult branch."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val age = 20\n    val hasLicense = true\n    if (age >= 18) {\n        if (hasLicense) {\n            println(\"can drive\")\n        } else {\n            println(\"needs a license\")\n        }\n    } else {\n        println(\"too young\")\n    }\n}",
+    "description": "Checks the age first and only then checks for a license inside the adult branch."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var age = 20;\n  var hasLicense = true;\n  if (age >= 18) {\n    if (hasLicense) {\n      print('can drive');\n    } else {\n      print('needs a license');\n    }\n  } else {\n    print('too young');\n  }\n}",
+    "description": "Checks the age first and only then checks for a license inside the adult branch."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$age = 20;\n$hasLicense = true;\nif ($age >= 18) {\n    if ($hasLicense) {\n        echo \"can drive\\n\";\n    } else {\n        echo \"needs a license\\n\";\n    }\n} else {\n    echo \"too young\\n\";\n}",
+    "description": "Checks the age first and only then checks for a license inside the adult branch."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nage=20\nhas_license=1\nif (( age >= 18 )); then\n  if (( has_license )); then\n    echo \"can drive\"\n  else\n    echo \"needs a license\"\n  fi\nelse\n  echo \"too young\"\nfi",
+    "description": "Checks the age first and only then checks for a license inside the adult branch. Every nested if needs its own closing fi."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT CASE\n  WHEN 20 >= 18 THEN\n    CASE WHEN 1 THEN 'can drive' ELSE 'needs a license' END\n  ELSE 'too young'\nEND AS status;",
+    "description": "Checks the age first and only then checks for a license inside the adult branch. CASE expressions can be nested, which keeps the choice inside one query."
+  }
+}

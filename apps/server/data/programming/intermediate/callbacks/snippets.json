@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function fetchValue(cb) { setTimeout(() => cb(null, 42), 50); }\nfetchValue((err, v) => console.log(err ?? v));",
+    "description": "The function passed in is called when the work completes."
+  },
+  "python": {
+    "language": "python",
+    "code": "def fetch_value(cb):\n    cb(42)\n\nfetch_value(lambda v: print(v))",
+    "description": "A function passed as an argument is called back by the receiver."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function fetchValue(cb: (err: Error | null, v?: number) => void): void { setTimeout(() => cb(null, 42), 50); }\nfetchValue((err, v) => console.log(err ?? v));",
+    "description": "A callback parameter is described by a function type."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\");\nfs.readFile(__filename, \"utf8\", (err, text) => console.log(err ? err.message : text.length));",
+    "description": "Node's error-first callback convention passes the error as the first argument."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.function.Consumer;\n\npublic class Main {\n    static void fetchValue(Consumer<Integer> cb) { cb.accept(42); }\n    public static void main(String[] args) { fetchValue(v -> System.out.println(v)); }\n}",
+    "description": "A functional interface such as Consumer carries the callback."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction fetchValue(callable $cb): void { $cb(42); }\nfetchValue(fn($v) => print($v));",
+    "description": "A callable argument is invoked by the receiving function."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic void FetchValue(Action<int> cb) => cb(42);\nFetchValue(v => Console.WriteLine(v));",
+    "description": "An Action delegate holds the callback."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <functional>\n#include <iostream>\n\nvoid fetchValue(const std::function<void(int)>& cb) { cb(42); }\n\nint main() { fetchValue([](int v) { std::cout << v << \"\\n\"; }); }",
+    "description": "std::function stores any callable passed as the callback."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void fetchValue(void Function(int) cb) => cb(42);\n\nvoid main() => fetchValue(print);",
+    "description": "A function-typed parameter receives the callback."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc fetchValue(cb func(int)) { cb(42) }\n\nfunc main() { fetchValue(func(v int) { fmt.Println(v) }) }",
+    "description": "A func value passed as an argument is called back."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "trap 'echo \"finished\"' EXIT\necho working",
+    "description": "A trap runs a registered command when a signal arrives, which is Bash's closest callback form."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun fetchValue(cb: (Int) -> Unit) = cb(42)\n\nfun main() = fetchValue { println(it) }",
+    "description": "A lambda argument is the callback, using trailing-lambda syntax."
+  }
+}

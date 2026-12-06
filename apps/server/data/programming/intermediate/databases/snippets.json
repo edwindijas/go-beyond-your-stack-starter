@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT);\nINSERT INTO notes (body) VALUES ('hello');\nSELECT body FROM notes;",
+    "description": "A database stores structured data in tables that SQL statements define and query."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT)\")\ndb.execute(\"INSERT INTO notes (body) VALUES ('hello')\")\nprint(db.execute(\"SELECT body FROM notes\").fetchone())",
+    "description": "sqlite3 gives Python a built-in embedded database."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT); INSERT INTO notes (body) VALUES ('hello')\");\nconsole.log(db.prepare(\"SELECT body FROM notes\").get());",
+    "description": "node:sqlite offers a built-in embedded database."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE notes (id INTEGER PRIMARY KEY, body TEXT); INSERT INTO notes (body) VALUES ('hello')\");\necho $db->query(\"SELECT body FROM notes\")->fetchColumn();",
+    "description": "PDO is PHP's database access layer."
+  }
+}

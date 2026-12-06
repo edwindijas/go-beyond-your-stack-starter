@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const read = () => { throw new Error(\"disk\"); };\nconst load = () => read();\ntry { load(); } catch (e) { console.log(\"handled:\", e.message); }",
+    "description": "An error thrown deep in the call chain reaches the caller that handles it."
+  },
+  "python": {
+    "language": "python",
+    "code": "def read():\n    raise OSError(\"disk\")\n\ndef load():\n    try:\n        read()\n    except OSError as e:\n        raise RuntimeError(\"load failed\") from e\n\ntry:\n    load()\nexcept RuntimeError as e:\n    print(e, \"<-\", e.__cause__)",
+    "description": "An unhandled exception rises through each caller, and raise from keeps the cause."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const read = (): string => { throw new Error(\"disk\"); };\nconst load = (): string => read();\ntry { load(); } catch (e) { console.log(\"handled:\", (e as Error).message); }",
+    "description": "A never-returning helper lets the error bubble up without handling in between."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "async function read() { throw new Error(\"disk\"); }\nasync function load() { return await read(); }\nload().catch((e) => console.log(\"handled:\", e.message));",
+    "description": "In async code a rejected promise propagates through await until caught."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.io.IOException;\n\npublic class Main {\n    static void read() throws IOException { throw new IOException(\"disk\"); }\n    static void load() throws IOException { read(); }\n    public static void main(String[] args) {\n        try { load(); } catch (IOException e) { System.out.println(\"handled: \" + e.getMessage()); }\n    }\n}",
+    "description": "A checked exception is declared with throws and passes up the call stack."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction read() { throw new RuntimeException(\"disk\"); }\nfunction load() { try { read(); } catch (RuntimeException $e) { throw new LogicException(\"load failed\", 0, $e); } }\ntry { load(); } catch (LogicException $e) { echo $e->getPrevious()->getMessage(); }",
+    "description": "A previous exception can be chained when re-throwing."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic void Read() => throw new InvalidOperationException(\"disk\");\nstatic void Load() { try { Read(); } catch { Console.WriteLine(\"logging\"); throw; } }\ntry { Load(); } catch (Exception e) { Console.WriteLine(\"handled: \" + e.Message); }",
+    "description": "An exception propagates until a caller catches it; throw; rethrows with the stack intact."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <stdexcept>\n\nvoid read() { throw std::runtime_error(\"disk\"); }\nvoid load() { read(); }\n\nint main() {\n    try { load(); } catch (const std::exception& e) { std::cout << \"handled: \" << e.what() << \"\\n\"; }\n}",
+    "description": "Stack unwinding passes the exception to callers and destroys local objects on the way."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void read() => throw Exception('disk');\nvoid load() => read();\n\nvoid main() {\n  try { load(); } catch (e) { print('handled: $e'); }\n}",
+    "description": "Errors propagate up the call stack until a try handles them."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc read() error { return errors.New(\"disk\") }\nfunc load() error {\n\tif err := read(); err != nil {\n\t\treturn fmt.Errorf(\"load: %w\", err)\n\t}\n\treturn nil\n}\n\nfunc main() { fmt.Println(load()) }",
+    "description": "Errors are returned up the chain and wrapped with %w to add context."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "read_file() { cat \"$1\" 2>/dev/null; }\nload() { read_file \"$1\" || return 1; }\nload /missing/file || echo \"handled: load failed\"",
+    "description": "A function returns its failure status and the caller passes it on with ||."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun read(): Nothing = throw IllegalStateException(\"disk\")\nfun load() = try { read() } catch (e: IllegalStateException) { throw RuntimeException(\"load failed\", e) }\n\nfun main() {\n    try { load() } catch (e: RuntimeException) { println(\"${e.message} <- ${e.cause?.message}\") }\n}",
+    "description": "An uncaught exception rises through callers; the cause can be attached when wrapping."
+  }
+}

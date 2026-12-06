@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "values = [1, 2, 3]\ntry:\n    print(values[10])          # bounds are always checked\nexcept IndexError:\n    print(\"out of range\")",
+    "description": "Every list access is bounds-checked and raises IndexError instead of touching memory outside the list."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] values = {1, 2, 3};\n        try {\n            System.out.println(values[10]);   // bounds are always checked\n        } catch (ArrayIndexOutOfBoundsException e) {\n            System.out.println(\"out of range\");\n        }\n    }\n}",
+    "description": "The runtime checks every array access and throws an exception instead of touching memory outside the array."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v{1, 2, 3};\n    // v[10] would be undefined behaviour: no bounds check, may read or corrupt memory.\n    try {\n        std::cout << v.at(10) << \"\\n\";     // at() checks bounds and throws\n    } catch (const std::out_of_range&) {\n        std::cout << \"out of range\\n\";\n    }\n}",
+    "description": "Unchecked indexing can read or write memory it does not own, while at() checks the bounds and throws instead."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() { fmt.Println(\"recovered:\", recover()) }()\n\tvalues := []int{1, 2, 3}\n\ti := 10\n\tfmt.Println(values[i]) // bounds are checked at run time and cause a panic\n}",
+    "description": "Slice access is bounds-checked at run time and an out-of-range index panics instead of reading arbitrary memory."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val name: String? = null\n    println(name?.length)       // null: the type system forces a null check\n    // println(name.length)     // does not compile\n}",
+    "description": "The type system separates nullable from non-null values, so a null dereference is caught at compile time."
+  }
+}

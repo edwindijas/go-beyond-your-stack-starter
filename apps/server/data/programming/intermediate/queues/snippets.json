@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const queue = [];\nqueue.push(\"a\");\nqueue.push(\"b\");\nconsole.log(queue.shift());",
+    "description": "push adds at the back and shift removes from the front, giving first-in first-out order."
+  },
+  "python": {
+    "language": "python",
+    "code": "from collections import deque\n\nqueue = deque()\nqueue.append(\"a\")\nqueue.append(\"b\")\nprint(queue.popleft())",
+    "description": "collections.deque gives O(1) appends and pops at both ends."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const queue: string[] = [];\nqueue.push(\"a\");\nqueue.push(\"b\");\nconsole.log(queue.shift());",
+    "description": "A typed array used as a queue."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const queue = [];\nqueue.push(\"a\");\nqueue.push(\"b\");\nconsole.log(queue.shift());",
+    "description": "Node uses a JavaScript array as a queue."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayDeque;\nimport java.util.Queue;\n\npublic class Main {\n    public static void main(String[] args) {\n        Queue<String> queue = new ArrayDeque<>();\n        queue.offer(\"a\");\n        queue.offer(\"b\");\n        System.out.println(queue.poll());\n    }\n}",
+    "description": "ArrayDeque implements Queue with offer and poll."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$queue = [];\narray_push($queue, \"a\", \"b\");\necho array_shift($queue);",
+    "description": "array_push and array_shift enqueue and dequeue; SplQueue is the dedicated class."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar queue = new Queue<string>();\nqueue.Enqueue(\"a\");\nqueue.Enqueue(\"b\");\nConsole.WriteLine(queue.Dequeue());",
+    "description": "Queue<T> offers Enqueue and Dequeue."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <queue>\n#include <string>\n\nint main() {\n    std::queue<std::string> q;\n    q.push(\"a\");\n    q.push(\"b\");\n    std::cout << q.front() << \"\\n\";\n    q.pop();\n}",
+    "description": "std::queue adapts a deque and exposes push, front and pop."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:collection';\n\nvoid main() {\n  final queue = Queue<String>()..add('a')..add('b');\n  print(queue.removeFirst());\n}",
+    "description": "Queue from dart:collection is the dedicated type."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tqueue := []string{}\n\tqueue = append(queue, \"a\", \"b\")\n\tfront := queue[0]\n\tqueue = queue[1:]\n\tfmt.Println(front, len(queue))\n}",
+    "description": "A slice is the simple queue, and a buffered channel gives a thread-safe one."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "queue=()\nqueue+=(\"a\" \"b\")\necho \"${queue[0]}\"\nqueue=(\"${queue[@]:1}\")",
+    "description": "Append with += and drop the first element with array slicing."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val queue = ArrayDeque<String>()\n    queue.addLast(\"a\")\n    queue.addLast(\"b\")\n    println(queue.removeFirst())\n}",
+    "description": "ArrayDeque supports addLast and removeFirst."
+  }
+}

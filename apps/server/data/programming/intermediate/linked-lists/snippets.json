@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Node { constructor(value, next = null) { this.value = value; this.next = next; } }\nconst list = new Node(1, new Node(2, new Node(3)));\nfor (let n = list; n; n = n.next) console.log(n.value);",
+    "description": "Each node holds a value and a reference to the next node."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Node:\n    def __init__(self, value, next=None):\n        self.value, self.next = value, next\n\nn = Node(1, Node(2, Node(3)))\nwhile n:\n    print(n.value)\n    n = n.next",
+    "description": "A small class holds the value and the link."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class ListNode { constructor(public value: number, public next: ListNode | null = null) {} }\nconst list = new ListNode(1, new ListNode(2, new ListNode(3)));\nfor (let n: ListNode | null = list; n; n = n.next) console.log(n.value);",
+    "description": "Typed nodes with an optional next reference."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Node { constructor(value, next = null) { this.value = value; this.next = next; } }\nconst list = new Node(1, new Node(2, new Node(3)));\nfor (let n = list; n; n = n.next) console.log(n.value);",
+    "description": "Node uses JavaScript node objects."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    record Node(int value, Node next) {}\n    public static void main(String[] args) {\n        Node list = new Node(1, new Node(2, new Node(3, null)));\n        for (Node n = list; n != null; n = n.next()) System.out.println(n.value());\n    }\n}",
+    "description": "LinkedList in the standard library is doubly linked; a hand-written node shows the idea."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Node { public function __construct(public int $value, public ?Node $next = null) {} }\n$n = new Node(1, new Node(2, new Node(3)));\nfor (; $n; $n = $n->next) echo $n->value;",
+    "description": "Nodes are objects linked through a nullable property."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar list = new Node(1, new Node(2, new Node(3, null)));\nfor (var n = list; n != null; n = n.Next) Console.WriteLine(n.Value);\n\nrecord Node(int Value, Node? Next);",
+    "description": "A node class with a reference to the next node."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nstruct Node { int value; Node* next; };\n\nint main() {\n    Node c{3, nullptr}, b{2, &c}, a{1, &b};\n    for (Node* n = &a; n; n = n->next) std::cout << n->value << \"\\n\";\n}",
+    "description": "Nodes are linked with pointers, and traversal follows them until nullptr."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Node {\n  final int value;\n  final Node? next;\n  Node(this.value, [this.next]);\n}\n\nvoid main() {\n  for (Node? n = Node(1, Node(2, Node(3))); n != null; n = n.next) print(n.value);\n}",
+    "description": "A nullable next field links the nodes."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Node struct {\n\tValue int\n\tNext  *Node\n}\n\nfunc main() {\n\tlist := &Node{1, &Node{2, &Node{3, nil}}}\n\tfor n := list; n != nil; n = n.Next {\n\t\tfmt.Println(n.Value)\n\t}\n}",
+    "description": "A struct holds a pointer to the next node."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "data class Node(val value: Int, val next: Node? = null)\n\nfun main() {\n    var n: Node? = Node(1, Node(2, Node(3)))\n    while (n != null) { println(n.value); n = n.next }\n}",
+    "description": "A data class with a nullable next reference."
+  }
+}

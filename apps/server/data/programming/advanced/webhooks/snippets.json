@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import hashlib, hmac, json\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nSECRET = b\"demo-only-secret\"   # placeholder, load the real shared secret from the environment\n\nclass Receiver(BaseHTTPRequestHandler):\n    def do_POST(self):\n        body = self.rfile.read(int(self.headers[\"Content-Length\"]))\n        expected = hmac.new(SECRET, body, hashlib.sha256).hexdigest()\n        if not hmac.compare_digest(expected, self.headers.get(\"X-Signature\", \"\")):\n            self.send_response(401); self.end_headers(); return    # reject unsigned or tampered events\n        print(\"event:\", json.loads(body)[\"type\"])\n        self.send_response(200); self.end_headers()                 # acknowledge quickly\n\nHTTPServer((\"127.0.0.1\", 8080), Receiver).serve_forever()",
+    "description": "A webhook receiver is an HTTP endpoint that verifies the sender signature before trusting the event and acknowledges it quickly. The secret is a placeholder."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconst { createHmac, timingSafeEqual } = require(\"node:crypto\");\n\nconst SECRET = \"demo-only-secret\";   // placeholder, load the real shared secret from the environment\n\nhttp.createServer((req, res) => {\n  let body = \"\";\n  req.on(\"data\", (c) => (body += c));\n  req.on(\"end\", () => {\n    const expected = createHmac(\"sha256\", SECRET).update(body).digest(\"hex\");\n    const given = String(req.headers[\"x-signature\"] ?? \"\");\n    if (given.length !== expected.length || !timingSafeEqual(Buffer.from(given), Buffer.from(expected))) {\n      res.statusCode = 401; return res.end();                     // reject unsigned or tampered events\n    }\n    console.log(\"event:\", JSON.parse(body).type);\n    res.statusCode = 200; res.end();                               // acknowledge quickly\n  });\n}).listen(8080, \"127.0.0.1\");",
+    "description": "A webhook receiver is an HTTP endpoint that verifies the sender signature before trusting the event and acknowledges it quickly. The secret is a placeholder."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$secret = 'demo-only-secret';   // placeholder, load the real shared secret from the environment\n$body = file_get_contents('php://input');\n$expected = hash_hmac('sha256', $body, $secret);\n\nif (!hash_equals($expected, $_SERVER['HTTP_X_SIGNATURE'] ?? '')) {\n    http_response_code(401);    // reject unsigned or tampered events\n    exit;\n}\nerror_log('event: ' . json_decode($body, true)['type']);\nhttp_response_code(200);        // acknowledge quickly",
+    "description": "A webhook receiver is a script behind an HTTP endpoint that verifies the sender signature before trusting the event and acknowledges it quickly. The secret is a placeholder."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/hmac\"\n\t\"crypto/sha256\"\n\t\"encoding/hex\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n)\n\nvar secret = []byte(\"demo-only-secret\") // placeholder, load the real shared secret from the environment\n\nfunc main() {\n\thttp.HandleFunc(\"/webhook\", func(w http.ResponseWriter, r *http.Request) {\n\t\tbody, _ := io.ReadAll(r.Body)\n\t\tmac := hmac.New(sha256.New, secret)\n\t\tmac.Write(body)\n\t\tif !hmac.Equal([]byte(hex.EncodeToString(mac.Sum(nil))), []byte(r.Header.Get(\"X-Signature\"))) {\n\t\t\thttp.Error(w, \"bad signature\", http.StatusUnauthorized) // reject unsigned or tampered events\n\t\t\treturn\n\t\t}\n\t\tfmt.Println(\"event received:\", len(body), \"bytes\")\n\t\tw.WriteHeader(http.StatusOK) // acknowledge quickly\n\t})\n\thttp.ListenAndServe(\"127.0.0.1:8080\", nil)\n}",
+    "description": "A webhook receiver is an HTTP endpoint that verifies the sender signature before trusting the event and acknowledges it quickly. The secret is a placeholder."
+  }
+}

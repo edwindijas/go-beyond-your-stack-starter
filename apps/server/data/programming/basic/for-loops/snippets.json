@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it. Declaring the counter with let gives each iteration its own binding, which matters for closures."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "for (let i = 0; i < 3; i++) {\n  console.log(i);\n}",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it."
+  },
+  "python": {
+    "language": "python",
+    "code": "for i in range(3):\n    print(i)",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it. Python has no C-style for loop; it iterates over range, a sequence of numbers."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 0; i < 3; i++) {\n            System.out.println(i);\n        }\n    }\n}",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nfor (int i = 0; i < 3; i++)\n{\n    Console.WriteLine(i);\n}",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    for (int i = 0; i < 3; i++) {\n        std::cout << i << '\\n';\n    }\n    return 0;\n}",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfor i := 0; i < 3; i++ {\n\t\tfmt.Println(i)\n\t}\n}",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    for (i in 0 until 3) {\n        println(i)\n    }\n}",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it. Kotlin iterates over a range, and until excludes the end value."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  for (var i = 0; i < 3; i++) {\n    print(i);\n  }\n}",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nfor ($i = 0; $i < 3; $i++) {\n    echo $i, \"\\n\";\n}",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nfor (( i = 0; i < 3; i++ )); do\n  echo \"$i\"\ndone",
+    "description": "Counts from 0 up to 2 with a loop that sets up a counter, tests it and steps it. The double-parentheses form needs Bash, not plain sh."
+  }
+}

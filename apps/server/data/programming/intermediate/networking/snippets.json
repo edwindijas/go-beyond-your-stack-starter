@@ -1,0 +1,42 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import socket, threading\n\nsrv = socket.socket(); srv.bind((\"127.0.0.1\", 0)); srv.listen()\nthreading.Thread(target=lambda: srv.accept()[0].sendall(b\"hello\"), daemon=True).start()\nwith socket.create_connection(srv.getsockname()) as c:\n    print(c.recv(5).decode())",
+    "description": "A socket server and client exchange bytes over loopback."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const net = require(\"node:net\");\nconst server = net.createServer((s) => s.end(\"hello\\n\")).listen(0, \"127.0.0.1\", () => {\n  net.connect(server.address().port, \"127.0.0.1\").on(\"data\", (d) => { console.log(d.toString().trim()); server.close(); });\n});",
+    "description": "A TCP server and client talk over the loopback interface."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        try (ServerSocket srv = new ServerSocket(0)) {\n            new Thread(() -> { try (Socket s = srv.accept()) { s.getOutputStream().write(\"hello\".getBytes()); } catch (Exception e) {} }).start();\n            try (Socket c = new Socket(\"127.0.0.1\", srv.getLocalPort())) { System.out.println(new String(c.getInputStream().readNBytes(5))); }\n        }\n    }\n}",
+    "description": "ServerSocket and Socket communicate over loopback."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$srv = stream_socket_server(\"tcp://127.0.0.1:0\");\n$c = stream_socket_client(\"tcp://\" . stream_socket_get_name($srv, false));\nfwrite(stream_socket_accept($srv), \"hello\");\necho fread($c, 5);",
+    "description": "Stream sockets provide a TCP server and client."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net;\nusing System.Net.Sockets;\nusing System.Text;\n\nvar l = new TcpListener(IPAddress.Loopback, 0); l.Start();\nvar server = Task.Run(async () => { using var s = await l.AcceptTcpClientAsync(); await s.GetStream().WriteAsync(\"hello\"u8.ToArray()); });\nusing var c = new TcpClient();\nawait c.ConnectAsync(IPAddress.Loopback, ((IPEndPoint)l.LocalEndpoint).Port);\nvar buf = new byte[5]; await c.GetStream().ReadExactlyAsync(buf);\nConsole.WriteLine(Encoding.UTF8.GetString(buf));\nawait server;",
+    "description": "TcpListener and TcpClient exchange bytes over loopback."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nFuture<void> main() async {\n  final srv = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);\n  srv.listen((s) { s.write('hello'); s.close(); });\n  final c = await Socket.connect(InternetAddress.loopbackIPv4, srv.port);\n  c.listen((d) { print(String.fromCharCodes(d)); srv.close(); });\n}",
+    "description": "ServerSocket and Socket communicate over loopback."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net\"\n)\n\nfunc main() {\n\tl, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tgo func() { c, _ := l.Accept(); c.Write([]byte(\"hello\")); c.Close() }()\n\tc, _ := net.Dial(\"tcp\", l.Addr().String())\n\tbuf := make([]byte, 5)\n\tc.Read(buf)\n\tfmt.Println(string(buf))\n}",
+    "description": "net.Listen and net.Dial connect through goroutines."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.*\nimport kotlin.concurrent.thread\n\nfun main() {\n    ServerSocket(0).use { srv ->\n        thread { srv.accept().use { it.getOutputStream().write(\"hello\".toByteArray()) } }\n        Socket(\"127.0.0.1\", srv.localPort).use { println(String(it.getInputStream().readNBytes(5))) }\n    }\n}",
+    "description": "The JDK's sockets work from Kotlin."
+  }
+}

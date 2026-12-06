@@ -53,7 +53,7 @@ func New(t *testing.T) *pgxpool.Pool {
 	}
 
 	reset := func() error {
-		_, err := pool.Exec(ctx, "DROP TABLE IF EXISTS skills; DROP FUNCTION IF EXISTS set_updated_at();")
+		_, err := pool.Exec(ctx, "DROP TABLE IF EXISTS skills; DROP TYPE IF EXISTS skill_type; DROP FUNCTION IF EXISTS set_updated_at();")
 		return err
 	}
 	if err := reset(); err != nil {

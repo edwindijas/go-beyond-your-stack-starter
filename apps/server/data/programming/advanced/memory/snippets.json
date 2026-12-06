@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import sys\n\nn = 42\nitems = [1, 2, 3]\nprint(sys.getsizeof(n), sys.getsizeof(items))   # object sizes in bytes\nprint(id(items))                                # identity, an address in CPython",
+    "description": "Every value is an object occupying memory and sys.getsizeof reports its size."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        Runtime rt = Runtime.getRuntime();\n        long used = rt.totalMemory() - rt.freeMemory();\n        System.out.println(\"heap used: \" + used / 1024 + \" KB of max \" + rt.maxMemory() / 1024 / 1024 + \" MB\");\n    }\n}",
+    "description": "The JVM manages a heap of bounded size and Runtime reports how much of it is in use."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int value = 42;            // stored on the stack\n    int* ptr = &value;         // holds the address of value\n    std::cout << sizeof(value) << \" bytes at \" << ptr << \"\\n\";\n}",
+    "description": "A variable occupies a number of bytes at an address, and a pointer holds that address."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"unsafe\"\n)\n\nfunc main() {\n\tvalue := 42\n\tptr := &value\n\tfmt.Println(unsafe.Sizeof(value), \"bytes at\", ptr)\n}",
+    "description": "A variable occupies a number of bytes at an address, and a pointer holds that address."
+  }
+}

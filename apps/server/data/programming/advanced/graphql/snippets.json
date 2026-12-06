@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "-- Selecting only the needed columns is the SQL analogue of choosing fields in a GraphQL query.\nSELECT name, email\nFROM users\nWHERE id = 42;",
+    "description": "Both let the caller name exactly the fields to return. GraphQL also spans related types in one request."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "// A GraphQL request is a query string plus variables sent as JSON.\nconst body = JSON.stringify({\n  query: \"query($id: ID!) { user(id: $id) { name email } }\",\n  variables: { id: \"42\" },\n});\nconsole.log(body);\n// await fetch(\"https://api.example.test/graphql\", { method: \"POST\", body, headers: { \"Content-Type\": \"application/json\" } });",
+    "description": "The client names exactly the fields it wants and sends the query as JSON. The fetch call is commented out because it needs a real server."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json\n\nrequest = {\n    \"query\": \"query($id: ID!) { user(id: $id) { name email } }\",\n    \"variables\": {\"id\": \"42\"},\n}\nprint(json.dumps(request))",
+    "description": "A GraphQL request is a query string plus variables serialised as JSON, and the client selects only the fields it needs."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n)\n\ntype Request struct {\n\tQuery     string         `json:\"query\"`\n\tVariables map[string]any `json:\"variables\"`\n}\n\nfunc main() {\n\tb, _ := json.Marshal(Request{\n\t\tQuery:     \"query($id: ID!) { user(id: $id) { name email } }\",\n\t\tVariables: map[string]any{\"id\": \"42\"},\n\t})\n\tfmt.Println(string(b))\n}",
+    "description": "A GraphQL request is a query string plus variables serialised as JSON, and the client selects only the fields it needs."
+  }
+}

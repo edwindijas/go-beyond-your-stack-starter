@@ -1,0 +1,47 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import socket\n\nprint(socket.gethostbyname(\"localhost\"))",
+    "description": "socket.gethostbyname resolves a name to an IPv4 address."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const dns = require(\"node:dns\");\ndns.lookup(\"localhost\", (err, address, family) => console.log(address, family));",
+    "description": "dns.lookup resolves a host name through the operating system; localhost needs no network."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.net.InetAddress;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        System.out.println(InetAddress.getByName(\"localhost\").getHostAddress());\n    }\n}",
+    "description": "InetAddress.getByName resolves a name to an address object."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\necho gethostbyname(\"localhost\");",
+    "description": "gethostbyname resolves a host name."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net;\n\nforeach (var a in await Dns.GetHostAddressesAsync(\"localhost\")) Console.WriteLine(a);",
+    "description": "Dns.GetHostAddressesAsync resolves a name without blocking."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nFuture<void> main() async {\n  final addrs = await InternetAddress.lookup('localhost');\n  print(addrs.map((a) => a.address).toList());\n}",
+    "description": "InternetAddress.lookup resolves a host name asynchronously."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net\"\n)\n\nfunc main() {\n\taddrs, _ := net.LookupHost(\"localhost\")\n\tfmt.Println(addrs)\n}",
+    "description": "net.LookupHost returns the addresses for a name."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "getent hosts localhost",
+    "description": "getent asks the system resolver for a name."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.net.InetAddress\n\nfun main() = println(InetAddress.getByName(\"localhost\").hostAddress)",
+    "description": "InetAddress from the JDK resolves a name."
+  }
+}

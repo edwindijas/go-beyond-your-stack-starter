@@ -1,0 +1,37 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function total(n) {\n  let sum = 0;\n  for (let i = 1; i <= n; i++) sum += i;\n  return sum;\n}\n\nconst runs = 10000;\ntotal(1000); // warm up the JIT\nconst start = performance.now();\nfor (let i = 0; i < runs; i++) total(1000);\nconsole.log(`${((performance.now() - start) / runs * 1000).toFixed(2)} microseconds per call`);",
+    "description": "A warm-up call lets the JIT optimise before timing, then performance.now() measures the average over many runs."
+  },
+  "python": {
+    "language": "python",
+    "code": "import timeit\n\ndef total(n):\n    return sum(range(1, n + 1))\n\nseconds = timeit.timeit(lambda: total(1000), number=10_000)\nprint(f\"{seconds / 10_000 * 1e6:.2f} microseconds per call\")",
+    "description": "timeit runs the code many times to reduce noise and returns total seconds, which is divided by the run count."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static long total(int n) {\n        long sum = 0;\n        for (int i = 1; i <= n; i++) sum += i;\n        return sum;\n    }\n    public static void main(String[] args) {\n        long sink = 0;\n        for (int i = 0; i < 20_000; i++) sink += total(1000); // warm-up for the JIT\n        int runs = 10_000;\n        long start = System.nanoTime();\n        for (int i = 0; i < runs; i++) sink += total(1000);\n        System.out.printf(\"%.2f microseconds per call (%d)%n\", (System.nanoTime() - start) / 1000.0 / runs, sink);\n    }\n}",
+    "description": "JIT warm-up comes first and the result is consumed so it is not optimised away. A harness such as JMH is more reliable for real work."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Diagnostics;\n\nclass Program {\n    static long Total(int n) { long s = 0; for (int i = 1; i <= n; i++) s += i; return s; }\n\n    static void Main() {\n        long sink = 0;\n        for (int i = 0; i < 20_000; i++) sink += Total(1000); // warm-up\n        const int runs = 10_000;\n        var sw = Stopwatch.StartNew();\n        for (int i = 0; i < runs; i++) sink += Total(1000);\n        Console.WriteLine($\"{sw.Elapsed.TotalMilliseconds * 1000 / runs:F2} microseconds per call ({sink})\");\n    }\n}",
+    "description": "Stopwatch measures many runs after a warm-up. BenchmarkDotNet is the usual tool for rigorous results."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <chrono>\n#include <iostream>\n\nlong total(int n) { long s = 0; for (int i = 1; i <= n; ++i) s += i; return s; }\n\nint main() {\n    const int runs = 100000;\n    volatile long sink = 0;  // stops the compiler removing the work\n    auto start = std::chrono::steady_clock::now();\n    for (int i = 0; i < runs; ++i) sink = total(1000);\n    auto us = std::chrono::duration<double, std::micro>(std::chrono::steady_clock::now() - start).count();\n    std::cout << us / runs << \" microseconds per call\\n\";\n}",
+    "description": "steady_clock gives a monotonic timer, and a volatile sink prevents the optimiser from deleting the loop."
+  },
+  "go": {
+    "language": "go",
+    "code": "// file: sum_test.go  (run with: go test -bench=Sum)\npackage main\n\nimport \"testing\"\n\nfunc sum(n int) int {\n\ttotal := 0\n\tfor i := 1; i <= n; i++ {\n\t\ttotal += i\n\t}\n\treturn total\n}\n\nfunc BenchmarkSum(b *testing.B) {\n\tfor i := 0; i < b.N; i++ {\n\t\tsum(1000)\n\t}\n}",
+    "description": "The testing package adjusts b.N until timings are stable and reports nanoseconds per operation."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Time 200 runs of the same command with the shell's time keyword.\ntime (for _ in $(seq 200); do printf '%s\\n' \"$(seq 1 1000 | wc -l)\" > /dev/null; done)",
+    "description": "The time keyword reports real, user and system time for a repeated loop."
+  }
+}

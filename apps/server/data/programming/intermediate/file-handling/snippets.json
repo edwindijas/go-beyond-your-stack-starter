@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import tempfile, pathlib\n\nd = pathlib.Path(tempfile.mkdtemp())\n(d / \"a.txt\").write_text(\"hello\")\nprint([p.name for p in d.iterdir()])",
+    "description": "pathlib handles directories and files together."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const fs = require(\"fs\"), os = require(\"os\"), path = require(\"path\");\nconst dir = fs.mkdtempSync(path.join(os.tmpdir(), \"demo-\"));\nfs.writeFileSync(path.join(dir, \"a.txt\"), \"hello\");\nconsole.log(fs.readdirSync(dir));",
+    "description": "A program can create a directory, write a file in it and list the directory."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Path dir = Files.createTempDirectory(\"demo\");\n        Files.writeString(dir.resolve(\"a.txt\"), \"hello\");\n        try (var s = Files.list(dir)) { s.forEach(p -> System.out.println(p.getFileName())); }\n    }\n}",
+    "description": "The Files class creates directories, writes files and lists entries."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$dir = sys_get_temp_dir() . \"/demo-\" . uniqid();\nmkdir($dir);\nfile_put_contents(\"$dir/a.txt\", \"hello\");\nprint_r(array_values(array_diff(scandir($dir), [\".\", \"..\"])));",
+    "description": "PHP file functions create, write and list files."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar dir = Directory.CreateTempSubdirectory().FullName;\nFile.WriteAllText(Path.Combine(dir, \"a.txt\"), \"hello\");\nforeach (var f in Directory.GetFiles(dir)) Console.WriteLine(Path.GetFileName(f));",
+    "description": "File and Directory classes cover common file tasks."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <fstream>\n#include <iostream>\nnamespace fs = std::filesystem;\n\nint main() {\n    auto dir = fs::temp_directory_path() / \"demo-dir\";\n    fs::create_directories(dir);\n    std::ofstream(dir / \"a.txt\") << \"hello\";\n    for (auto& e : fs::directory_iterator(dir)) std::cout << e.path().filename() << \"\\n\";\n}",
+    "description": "std::filesystem and fstream combine to create, write and list."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  final dir = Directory.systemTemp.createTempSync('demo');\n  File('${dir.path}/a.txt').writeAsStringSync('hello');\n  for (final e in dir.listSync()) { print(e.uri.pathSegments.last); }\n}",
+    "description": "Directory and File from dart:io handle the common tasks."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tdir, _ := os.MkdirTemp(\"\", \"demo\")\n\tos.WriteFile(filepath.Join(dir, \"a.txt\"), []byte(\"hello\"), 0o644)\n\tentries, _ := os.ReadDir(dir)\n\tfor _, e := range entries {\n\t\tfmt.Println(e.Name())\n\t}\n}",
+    "description": "The os package creates directories, writes files and lists entries."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "dir=$(mktemp -d)\necho hello > \"$dir/a.txt\"\nls \"$dir\"",
+    "description": "mktemp, redirection and ls cover the same tasks in the shell."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.nio.file.Files\n\nfun main() {\n    val dir = Files.createTempDirectory(\"demo\").toFile()\n    dir.resolve(\"a.txt\").writeText(\"hello\")\n    println(dir.list()?.toList())\n}",
+    "description": "kotlin.io extends java.io.File with helper functions."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const user = JSON.parse('{\"name\":\"Ada\",\"age\":36}');\nconsole.log(user.name, user.age + 1);",
+    "description": "JSON.parse rebuilds a value from text and throws on invalid input."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json\n\nuser = json.loads('{\"name\": \"Ada\", \"age\": 36}')\nprint(user[\"name\"], user[\"age\"] + 1)",
+    "description": "json.loads returns dicts, lists and primitive values."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface User { name: string; age: number }\nconst user = JSON.parse('{\"name\":\"Ada\",\"age\":36}') as User;\nconsole.log(user.name, user.age + 1);",
+    "description": "The parsed value is checked or cast to a known type."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const user = JSON.parse('{\"name\":\"Ada\",\"age\":36}');\nconsole.log(user.name, user.age + 1);",
+    "description": "Node uses JSON.parse."
+  },
+  "java": {
+    "language": "java",
+    "code": "import com.fasterxml.jackson.databind.ObjectMapper;\n\npublic class Main {\n    record User(String name, int age) {}\n    public static void main(String[] args) throws Exception {\n        User u = new ObjectMapper().readValue(\"{\\\"name\\\":\\\"Ada\\\",\\\"age\\\":36}\", User.class);\n        System.out.println(u.name() + \" \" + (u.age() + 1));\n    }\n}",
+    "description": "Jackson maps JSON text into a record."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$user = json_decode('{\"name\":\"Ada\",\"age\":36}', true);\necho $user[\"name\"], $user[\"age\"] + 1;",
+    "description": "json_decode returns an object or, with true, an associative array."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Text.Json;\n\nvar u = JsonSerializer.Deserialize<User>(\"\"\"{\"Name\":\"Ada\",\"Age\":36}\"\"\")!;\nConsole.WriteLine($\"{u.Name} {u.Age + 1}\");\n\nrecord User(string Name, int Age);",
+    "description": "JsonSerializer.Deserialize builds a typed object from JSON."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\n\nclass User {\n  final String name; final int age;\n  User(this.name, this.age);\n  factory User.fromJson(Map<String, dynamic> j) => User(j['name'], j['age']);\n}\n\nvoid main() {\n  final u = User.fromJson(jsonDecode('{\"name\":\"Ada\",\"age\":36}'));\n  print('${u.name} ${u.age + 1}');\n}",
+    "description": "jsonDecode returns maps and lists, and a factory constructor builds typed objects."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n)\n\ntype User struct {\n\tName string `json:\"name\"`\n\tAge  int    `json:\"age\"`\n}\n\nfunc main() {\n\tvar u User\n\tif err := json.Unmarshal([]byte(`{\"name\":\"Ada\",\"age\":36}`), &u); err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Println(u.Name, u.Age+1)\n}",
+    "description": "json.Unmarshal fills a struct from bytes."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.serialization.*\nimport kotlinx.serialization.json.*\n\n@Serializable data class User(val name: String, val age: Int)\n\nfun main() {\n    val u = Json.decodeFromString<User>(\"\"\"{\"name\":\"Ada\",\"age\":36}\"\"\")\n    println(\"${u.name} ${u.age + 1}\")\n}",
+    "description": "decodeFromString builds a typed object."
+  }
+}

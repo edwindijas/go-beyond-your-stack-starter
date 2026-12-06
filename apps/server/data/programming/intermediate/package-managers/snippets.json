@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "npm install lodash",
+    "description": "npm, pnpm and yarn install JavaScript packages from a registry."
+  },
+  "python": {
+    "language": "python",
+    "code": "python -m pip install requests\npython -m pip list",
+    "description": "pip installs packages from PyPI into the active environment."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "npm install --save-dev typescript @types/node",
+    "description": "TypeScript projects use the JavaScript package managers and add type packages from @types."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "npm install lodash\nnpm ls --depth=0",
+    "description": "npm installs packages listed in package.json into node_modules."
+  },
+  "java": {
+    "language": "java",
+    "code": "mvn dependency:resolve\nmvn dependency:tree",
+    "description": "Maven resolves and downloads declared dependencies."
+  },
+  "php": {
+    "language": "php",
+    "code": "composer require monolog/monolog\ncomposer show",
+    "description": "Composer installs packages listed in composer.json."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "dotnet add package Newtonsoft.Json\ndotnet list package",
+    "description": "The dotnet CLI restores NuGet packages."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "vcpkg install fmt",
+    "description": "C++ has no single package manager, and tools such as vcpkg or Conan fill the role."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "dart pub add http\ndart pub get",
+    "description": "dart pub adds and fetches packages."
+  },
+  "go": {
+    "language": "go",
+    "code": "go get github.com/google/uuid\ngo list -m all",
+    "description": "go get adds a dependency and records it in go.mod."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "apt list --installed | head",
+    "description": "System package managers such as apt install command-line tools."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "./gradlew dependencies",
+    "description": "Gradle resolves the dependencies in the build script."
+  }
+}

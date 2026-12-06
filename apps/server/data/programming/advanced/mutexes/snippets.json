@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import threading\n\nbalance = 0\nmutex = threading.Lock()\n\ndef deposit():\n    global balance\n    for _ in range(100_000):\n        with mutex:\n            balance += 1\n\na, b = threading.Thread(target=deposit), threading.Thread(target=deposit)\na.start(); b.start(); a.join(); b.join()\nprint(balance)  # 200000",
+    "description": "The lock gives one thread at a time access to the shared balance and the with block releases it."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.locks.ReentrantLock;\n\npublic class Main {\n    static int balance = 0;\n    static final ReentrantLock mutex = new ReentrantLock();\n\n    public static void main(String[] args) throws Exception {\n        Runnable deposit = () -> {\n            for (int i = 0; i < 100_000; i++) {\n                mutex.lock();\n                try { balance++; } finally { mutex.unlock(); }\n            }\n        };\n        Thread a = new Thread(deposit), b = new Thread(deposit);\n        a.start(); b.start(); a.join(); b.join();\n        System.out.println(balance); // 200000\n    }\n}",
+    "description": "The lock gives one thread at a time access to the shared balance and finally always releases it."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading;\n\nint balance = 0;\nvar mutex = new Mutex();\nvoid Deposit() {\n    for (int i = 0; i < 100_000; i++) {\n        mutex.WaitOne();\n        try { balance++; } finally { mutex.ReleaseMutex(); }\n    }\n}\nvar a = new Thread(Deposit); var b = new Thread(Deposit);\na.Start(); b.Start(); a.Join(); b.Join();\nConsole.WriteLine(balance); // 200000",
+    "description": "The Mutex gives one thread at a time access to the shared balance."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <mutex>\n#include <thread>\n\nint main() {\n    int balance = 0;\n    std::mutex m;\n    auto deposit = [&] {\n        for (int i = 0; i < 100000; ++i) {\n            std::lock_guard<std::mutex> lock(m);\n            ++balance;\n        }\n    };\n    std::thread a(deposit), b(deposit);\n    a.join(); b.join();\n    std::cout << balance << \"\\n\"; // 200000\n}",
+    "description": "The mutex gives one thread at a time access to the shared balance and lock_guard unlocks it automatically."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar mu sync.Mutex\n\tvar wg sync.WaitGroup\n\tbalance := 0\n\tdeposit := func() {\n\t\tdefer wg.Done()\n\t\tfor i := 0; i < 100000; i++ {\n\t\t\tmu.Lock()\n\t\t\tbalance++\n\t\t\tmu.Unlock()\n\t\t}\n\t}\n\twg.Add(2)\n\tgo deposit()\n\tgo deposit()\n\twg.Wait()\n\tfmt.Println(balance) // 200000\n}",
+    "description": "The mutex gives one goroutine at a time access to the shared balance."
+  }
+}

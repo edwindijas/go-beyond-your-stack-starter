@@ -41,7 +41,7 @@ func TestPropSummaryCountsMatchModel(t *testing.T) {
 		defer cleanup()
 
 		loaded, loadIssues := Load(root)
-		issues := append(loadIssues, Validate(loaded)...)
+		issues := append(loadIssues, ValidateEntries(loaded)...)
 		want.Errors = len(issues)
 
 		got := Summarize(loaded, issues)

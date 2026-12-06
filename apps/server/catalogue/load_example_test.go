@@ -16,7 +16,7 @@ func TestLoadExample_ValidFixture(t *testing.T) {
 	if len(entries) != 1 || entries[0].Concept.ID != "prog.what-is-programming" {
 		t.Fatalf("unexpected entries: %+v", entries)
 	}
-	if got := catalogue.Validate(entries); len(got) != 0 {
+	if got := catalogue.ValidateEntries(entries); len(got) != 0 {
 		t.Fatalf("valid fixture reported issues: %v", got)
 	}
 }

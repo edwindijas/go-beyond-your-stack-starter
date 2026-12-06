@@ -1,0 +1,3812 @@
+{
+  "bash": {
+    "cpp": [
+      {
+        "source": "bash.conditionals",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "bash.conditionals",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "bash.conditionals",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "bash.conditionals",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "bash.conditionals",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "bash.conditionals",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "bash.conditionals",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "bash.conditionals",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.91,
+          "behaviour": 0.92,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "bash.conditionals",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "bash.conditionals",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "bash.conditionals",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.93,
+          "behaviour": 0.94,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "bash.conditionals",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.93,
+          "behaviour": 0.94,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "bash.conditionals",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.88,
+          "behaviour": 0.88,
+          "memory": 0.97,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "bash.conditionals",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.61,
+          "syntax": 0.79,
+          "semantics": 0.72,
+          "behaviour": 0.77,
+          "memory": 0.93,
+          "type_system": 0.9,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.81,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "cpp": {
+    "bash": [
+      {
+        "source": "cpp.control-flow",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "cpp.control-flow",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "cpp.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "cpp.control-flow",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "cpp.control-flow",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.95,
+          "behaviour": 0.96,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "cpp.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "cpp.control-flow",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "cpp.control-flow",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.9,
+          "behaviour": 0.9,
+          "memory": 0.92,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "cpp.control-flow",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "cpp.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "cpp.control-flow",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.9,
+          "behaviour": 0.9,
+          "memory": 0.92,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "cpp.control-flow",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.89,
+          "behaviour": 0.89,
+          "memory": 0.92,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "cpp.control-flow",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "cpp.control-flow",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.85,
+          "semantics": 0.75,
+          "behaviour": 0.79,
+          "memory": 0.92,
+          "type_system": 0.96,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "csharp": {
+    "bash": [
+      {
+        "source": "csharp.control-flow",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "csharp.control-flow",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "csharp.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "csharp.control-flow",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.98,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "csharp.control-flow",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "csharp.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "csharp.control-flow",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.98,
+          "semantics": 0.98,
+          "behaviour": 0.98,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "csharp.control-flow",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.93,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "csharp.control-flow",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.98,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "csharp.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "csharp.control-flow",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.92,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "csharp.control-flow",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "csharp.control-flow",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "csharp.control-flow",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.85,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "css": {
+    "bash": [
+      {
+        "source": null,
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.13,
+          "syntax": 0.1,
+          "semantics": 0.1,
+          "behaviour": 0.1,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.1,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "dart": {
+    "bash": [
+      {
+        "source": "dart.control-flow",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "dart.control-flow",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "dart.control-flow",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.98,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "dart.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": "dart.control-flow",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "dart.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "dart.control-flow",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.98,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "dart.control-flow",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.93,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "dart.control-flow",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.97,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "dart.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "dart.control-flow",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.92,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "dart.control-flow",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "dart.control-flow",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "dart.control-flow",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.86,
+          "semantics": 0.78,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "go": {
+    "bash": [
+      {
+        "source": "go.control-flow",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "go.control-flow",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.95,
+          "behaviour": 0.96,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "go.control-flow",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "go.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "go.control-flow",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "go.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "go.control-flow",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "go.control-flow",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "go.control-flow",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "go.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "go.control-flow",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "go.control-flow",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.9,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "go.control-flow",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "go.control-flow",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.84,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "html": {
+    "bash": [
+      {
+        "source": null,
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.13,
+          "syntax": 0.1,
+          "semantics": 0.1,
+          "behaviour": 0.1,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.1,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "java": {
+    "bash": [
+      {
+        "source": "java.control-flow",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "java.control-flow",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "java.control-flow",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 1,
+          "syntax": 0.98,
+          "semantics": 0.98,
+          "behaviour": 0.98,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "java.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "java.control-flow",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.98,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "java.control-flow",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "java.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "java.control-flow",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.93,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "java.control-flow",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.97,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "java.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "java.control-flow",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.92,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "java.control-flow",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "java.control-flow",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "java.control-flow",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.85,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "javascript": {
+    "bash": [
+      {
+        "source": "javascript.control-flow",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.91,
+          "behaviour": 0.92,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "javascript.control-flow",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.9,
+          "behaviour": 0.9,
+          "memory": 0.92,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "javascript.control-flow",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.93,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "javascript.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "javascript.control-flow",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.93,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "javascript.control-flow",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "javascript.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "javascript.control-flow",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.93,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "javascript.control-flow",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.93,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "javascript.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "javascript.control-flow",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "javascript.control-flow",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.93,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "javascript.control-flow",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "javascript.control-flow",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.63,
+          "syntax": 0.89,
+          "semantics": 0.79,
+          "behaviour": 0.83,
+          "memory": 0.99,
+          "type_system": 0.94,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "kotlin": {
+    "bash": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.89,
+          "semantics": 0.88,
+          "behaviour": 0.89,
+          "memory": 0.93,
+          "type_system": 0.86,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.92,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.98,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "kotlin.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.97,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "kotlin.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.96,
+          "semantics": 0.97,
+          "behaviour": 0.97,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.98,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.93,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "kotlin.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.92,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "kotlin.control-flow",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.86,
+          "semantics": 0.78,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "nodejs": {
+    "bash": [
+      {
+        "source": null,
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "cpp": [
+      {
+        "source": null,
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "csharp": [
+      {
+        "source": null,
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "css": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": null,
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "go": [
+      {
+        "source": null,
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "html": [
+      {
+        "source": null,
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": null,
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "javascript": [
+      {
+        "source": null,
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": null,
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": null,
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": null,
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "sql": [
+      {
+        "source": null,
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.2,
+          "syntax": 0.1,
+          "semantics": 0.15,
+          "behaviour": 0.15,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.13,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ],
+    "typescript": [
+      {
+        "source": null,
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.13,
+          "syntax": 0.1,
+          "semantics": 0.1,
+          "behaviour": 0.1,
+          "memory": 0.1,
+          "type_system": 0.1,
+          "runtime": 0.1
+        },
+        "overall_similarity": 0.1,
+        "relationship": "different",
+        "learning_action": "new"
+      }
+    ]
+  },
+  "php": {
+    "bash": [
+      {
+        "source": "php.control-flow",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.93,
+          "behaviour": 0.94,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "php.control-flow",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.9,
+          "behaviour": 0.9,
+          "memory": 0.92,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "php.control-flow",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.92,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "php.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "php.control-flow",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.92,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "php.control-flow",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.94,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "php.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "php.control-flow",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.92,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "php.control-flow",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "php.control-flow",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.95,
+          "semantics": 0.92,
+          "behaviour": 0.92,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "php.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "python": [
+      {
+        "source": "php.control-flow",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "php.control-flow",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "php.control-flow",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.85,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.94,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "python": {
+    "bash": [
+      {
+        "source": "python.control-flow",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.93,
+          "behaviour": 0.94,
+          "memory": 0.93,
+          "type_system": 0.93,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.94,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "python.control-flow",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.89,
+          "behaviour": 0.89,
+          "memory": 0.92,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "python.control-flow",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "python.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "python.control-flow",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "python.control-flow",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.9,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.92,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "python.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "python.control-flow",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "python.control-flow",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.99,
+          "syntax": 0.93,
+          "semantics": 0.95,
+          "behaviour": 0.95,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.96,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "python.control-flow",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.91,
+          "behaviour": 0.91,
+          "memory": 0.99,
+          "type_system": 0.88,
+          "runtime": 0.92
+        },
+        "overall_similarity": 0.93,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "python.control-flow",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "python.control-flow",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.91,
+          "semantics": 0.96,
+          "behaviour": 0.96,
+          "memory": 0.99,
+          "type_system": 0.98,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.97,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "sql": [
+      {
+        "source": "python.control-flow",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "python.control-flow",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.61,
+          "syntax": 0.82,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.99,
+          "type_system": 0.94,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "sql": {
+    "bash": [
+      {
+        "source": "sql.select",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.88,
+          "behaviour": 0.88,
+          "memory": 0.97,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.91,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "sql.select",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "sql.select",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "css": [
+      {
+        "source": "sql.select",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "sql.select",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "go": [
+      {
+        "source": "sql.select",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "html": [
+      {
+        "source": "sql.select",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "sql.select",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "sql.select",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "sql.select",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "sql.select",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "sql.select",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "python": [
+      {
+        "source": "sql.select",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.98,
+          "syntax": 0.88,
+          "semantics": 0.87,
+          "behaviour": 0.88,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.9,
+        "relationship": "equivalent",
+        "learning_action": "ignore"
+      }
+    ],
+    "typescript": [
+      {
+        "source": "sql.select",
+        "target": "typescript.primitive-types",
+        "scores": {
+          "purpose": 0.61,
+          "syntax": 0.78,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  },
+  "typescript": {
+    "bash": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "bash.conditionals",
+        "scores": {
+          "purpose": 0.61,
+          "syntax": 0.79,
+          "semantics": 0.72,
+          "behaviour": 0.77,
+          "memory": 0.93,
+          "type_system": 0.9,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.81,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "cpp": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "cpp.control-flow",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.85,
+          "semantics": 0.75,
+          "behaviour": 0.79,
+          "memory": 0.92,
+          "type_system": 0.96,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.83,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "csharp": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "csharp.control-flow",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.85,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "css": [
+      {
+        "source": "typescript.primitive-types",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "dart": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "dart.control-flow",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.86,
+          "semantics": 0.78,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "go": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "go.control-flow",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.84,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.9
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "html": [
+      {
+        "source": "typescript.primitive-types",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "java": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "java.control-flow",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.85,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "javascript": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "javascript.control-flow",
+        "scores": {
+          "purpose": 0.63,
+          "syntax": 0.89,
+          "semantics": 0.79,
+          "behaviour": 0.83,
+          "memory": 0.99,
+          "type_system": 0.94,
+          "runtime": 0.98
+        },
+        "overall_similarity": 0.86,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "kotlin": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "kotlin.control-flow",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.86,
+          "semantics": 0.78,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.96,
+          "runtime": 0.93
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "nodejs": [
+      {
+        "source": "typescript.primitive-types",
+        "target": null,
+        "scores": {
+          "purpose": 0,
+          "syntax": 0,
+          "semantics": 0,
+          "behaviour": 0,
+          "memory": 0,
+          "type_system": 0,
+          "runtime": 0
+        },
+        "overall_similarity": 0,
+        "relationship": "none",
+        "learning_action": "new"
+      }
+    ],
+    "php": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "php.control-flow",
+        "scores": {
+          "purpose": 0.62,
+          "syntax": 0.85,
+          "semantics": 0.77,
+          "behaviour": 0.81,
+          "memory": 0.99,
+          "type_system": 0.94,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.85,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "python": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "python.control-flow",
+        "scores": {
+          "purpose": 0.61,
+          "syntax": 0.82,
+          "semantics": 0.76,
+          "behaviour": 0.8,
+          "memory": 0.99,
+          "type_system": 0.94,
+          "runtime": 0.94
+        },
+        "overall_similarity": 0.84,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ],
+    "sql": [
+      {
+        "source": "typescript.primitive-types",
+        "target": "sql.select",
+        "scores": {
+          "purpose": 0.61,
+          "syntax": 0.78,
+          "semantics": 0.7,
+          "behaviour": 0.74,
+          "memory": 0.93,
+          "type_system": 0.89,
+          "runtime": 0.86
+        },
+        "overall_similarity": 0.79,
+        "relationship": "similar",
+        "learning_action": "adapt"
+      }
+    ]
+  }
+}

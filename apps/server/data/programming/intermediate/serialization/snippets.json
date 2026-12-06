@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const user = { name: \"Ada\", born: new Date(0) };\nconsole.log(JSON.stringify(user));",
+    "description": "An object is converted into a JSON string that can be stored or sent."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json, datetime\n\nuser = {\"name\": \"Ada\", \"born\": datetime.datetime(1970, 1, 1)}\nprint(json.dumps(user, default=str))",
+    "description": "json.dumps serialises basic types and needs a default function for others such as datetime."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface User { name: string; born: Date }\nconst user: User = { name: \"Ada\", born: new Date(0) };\nconsole.log(JSON.stringify(user));",
+    "description": "A typed object is serialised to JSON, and Date becomes an ISO string."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const user = { name: \"Ada\", born: new Date(0) };\nconsole.log(JSON.stringify(user));",
+    "description": "Node uses JSON.stringify."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.io.*;\n\npublic class Main {\n    record User(String name) implements Serializable {}\n    public static void main(String[] args) throws Exception {\n        var out = new ByteArrayOutputStream();\n        new ObjectOutputStream(out).writeObject(new User(\"Ada\"));\n        System.out.println(out.size() > 0);\n    }\n}",
+    "description": "Java's built-in binary serialisation writes an object to bytes."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\necho json_encode([\"name\" => \"Ada\", \"born\" => gmdate(\"c\", 0)]);",
+    "description": "json_encode serialises arrays and objects with public properties."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Text.Json;\nusing System.Text.Json.Serialization;\n\nConsole.WriteLine(JsonSerializer.Serialize(new User(\"Ada\", \"secret\")));\n\nrecord User(string Name, [property: JsonIgnore] string Password);",
+    "description": "JsonSerializer writes public properties, and attributes rename or skip them."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <sstream>\n\nstruct User { std::string name; int age; };\n\nint main() {\n    User u{\"Ada\", 36};\n    std::ostringstream out;\n    out << u.name << ',' << u.age;\n    std::cout << out.str() << \"\\n\";\n}",
+    "description": "C++ has no built-in serialisation, so the program writes the fields itself."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\n\nclass User {\n  final String name;\n  User(this.name);\n  Map<String, dynamic> toJson() => {'name': name};\n}\n\nvoid main() => print(jsonEncode(User('Ada')));",
+    "description": "A toJson method converts an object into a map for jsonEncode."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n)\n\ntype User struct {\n\tName string `json:\"name\"`\n\tPass string `json:\"-\"`\n}\n\nfunc main() {\n\tb, _ := json.Marshal(User{\"Ada\", \"secret\"})\n\tfmt.Println(string(b))\n}",
+    "description": "Struct tags control field names and omit empty values."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.serialization.*\nimport kotlinx.serialization.json.*\n\n@Serializable data class User(val name: String)\n\nfun main() = println(Json.encodeToString(User(\"Ada\")))",
+    "description": "The @Serializable annotation generates the encoder."
+  }
+}

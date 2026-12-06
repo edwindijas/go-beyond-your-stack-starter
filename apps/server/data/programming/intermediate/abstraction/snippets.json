@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Car {\n  start() { this.#ignite(); return \"running\"; }\n  #ignite() { /* hidden details */ }\n}\nconsole.log(new Car().start());",
+    "description": "The caller uses start and ignores how the engine works."
+  },
+  "python": {
+    "language": "python",
+    "code": "from abc import ABC, abstractmethod\n\nclass Engine(ABC):\n    @abstractmethod\n    def start(self): ...\n\nclass V8(Engine):\n    def start(self):\n        return \"running\"\n\nprint(V8().start())",
+    "description": "An abstract base class defines the operations that subclasses must supply."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Engine { start(): string }\nclass V8 implements Engine {\n  start(): string { return \"running\"; }\n}\nconst e: Engine = new V8();\nconsole.log(e.start());",
+    "description": "An interface exposes only what callers need."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Car {\n  start() { this.#ignite(); return \"running\"; }\n  #ignite() { /* hidden details */ }\n}\nconsole.log(new Car().start());",
+    "description": "Node modules hide internals and export a small public surface."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static abstract class Engine { abstract String start(); }\n    static class V8 extends Engine { String start() { return \"running\"; } }\n    public static void main(String[] args) {\n        Engine e = new V8();\n        System.out.println(e.start());\n    }\n}",
+    "description": "Callers depend on the abstract type, not on the concrete engine."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nabstract class Engine { abstract public function start(): string; }\nclass V8 extends Engine { public function start(): string { return \"running\"; } }\necho (new V8())->start();",
+    "description": "An abstract class declares a method that subclasses implement."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nIEngine e = new V8();\nConsole.WriteLine(e.Start());\n\ninterface IEngine { string Start(); }\nclass V8 : IEngine { public string Start() => \"running\"; }",
+    "description": "An interface hides the implementation behind a simple contract."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nstruct Engine { virtual const char* start() const = 0; virtual ~Engine() = default; };\nstruct V8 : Engine { const char* start() const override { return \"running\"; } };\n\nint main() {\n    V8 v;\n    const Engine& e = v;\n    std::cout << e.start() << \"\\n\";\n}",
+    "description": "An abstract class with a pure virtual function defines what, not how."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "abstract class Engine { String start(); }\nclass V8 extends Engine { @override String start() => 'running'; }\n\nvoid main() => print(V8().start());",
+    "description": "An abstract class declares behaviour without implementing it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Engine interface{ Start() string }\ntype V8 struct{}\n\nfunc (V8) Start() string { return \"running\" }\n\nfunc main() {\n\tvar e Engine = V8{}\n\tfmt.Println(e.Start())\n}",
+    "description": "A small interface hides the concrete type from callers."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "interface Engine { fun start(): String }\nclass V8 : Engine { override fun start() = \"running\" }\n\nfun main() = println(V8().start())",
+    "description": "The interface describes the capability; the class hides the details."
+  }
+}

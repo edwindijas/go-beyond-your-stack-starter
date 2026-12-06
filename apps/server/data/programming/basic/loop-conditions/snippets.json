@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let i = 0;\nwhile (i * i < 20) {\n  console.log(i * i);\n  i++;\n}",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let i: number = 0;\nwhile (i * i < 20) {\n  console.log(i * i);\n  i++;\n}",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16."
+  },
+  "python": {
+    "language": "python",
+    "code": "i = 0\nwhile i * i < 20:\n    print(i * i)\n    i += 1",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int i = 0;\n        while (i * i < 20) {\n            System.out.println(i * i);\n            i++;\n        }\n    }\n}",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint i = 0;\nwhile (i * i < 20)\n{\n    Console.WriteLine(i * i);\n    i++;\n}",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int i = 0;\n    while (i * i < 20) {\n        std::cout << i * i << '\\n';\n        i++;\n    }\n    return 0;\n}",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ti := 0\n\tfor i*i < 20 {\n\t\tfmt.Println(i * i)\n\t\ti++\n\t}\n}",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16. Go uses for with a single condition in place of while."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var i = 0\n    while (i * i < 20) {\n        println(i * i)\n        i++\n    }\n}",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var i = 0;\n  while (i * i < 20) {\n    print(i * i);\n    i++;\n  }\n}",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$i = 0;\nwhile ($i * $i < 20) {\n    echo $i * $i, \"\\n\";\n    $i++;\n}",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ni=0\nwhile (( i * i < 20 )); do\n  echo $(( i * i ))\n  (( i++ ))\ndone",
+    "description": "Keeps printing squares for as long as the condition i * i < 20 holds, stopping after 16. The condition is tested by the shell as a command, and (( )) succeeds when the arithmetic result is non-zero."
+  }
+}

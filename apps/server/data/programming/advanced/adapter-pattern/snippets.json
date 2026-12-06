@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class LegacyPrinter {\n  printText(text) { console.log(`[legacy] ${text}`); }\n}\n\nclass LoggerAdapter {\n  constructor(printer) { this.printer = printer; }\n  log(message) { this.printer.printText(message); }\n}\n\nnew LoggerAdapter(new LegacyPrinter()).log(\"hello\");",
+    "description": "The adapter wraps the legacy object and translates log() into printText(). The target interface is implicit."
+  },
+  "python": {
+    "language": "python",
+    "code": "class LegacyPrinter:\n    def print_text(self, text):\n        print(f\"[legacy] {text}\")\n\nclass LoggerAdapter:\n    def __init__(self, printer):\n        self._printer = printer\n\n    def log(self, message):\n        self._printer.print_text(message)\n\nLoggerAdapter(LegacyPrinter()).log(\"hello\")",
+    "description": "The adapter exposes log() and delegates to the legacy print_text(). Python relies on duck typing, so no formal interface is needed."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface Logger { log(message: string): void; }\n\nclass LegacyPrinter {\n  printText(text: string): void { console.log(`[legacy] ${text}`); }\n}\n\nclass LoggerAdapter implements Logger {\n  constructor(private printer: LegacyPrinter) {}\n  log(message: string): void { this.printer.printText(message); }\n}\n\nnew LoggerAdapter(new LegacyPrinter()).log(\"hello\");",
+    "description": "The Logger interface makes the target contract explicit and the compiler checks that the adapter satisfies it."
+  },
+  "java": {
+    "language": "java",
+    "code": "interface Logger { void log(String message); }\n\nclass LegacyPrinter {\n    void printText(String text) { System.out.println(\"[legacy] \" + text); }\n}\n\nclass LoggerAdapter implements Logger {\n    private final LegacyPrinter printer;\n    LoggerAdapter(LegacyPrinter printer) { this.printer = printer; }\n    public void log(String message) { printer.printText(message); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        new LoggerAdapter(new LegacyPrinter()).log(\"hello\");\n    }\n}",
+    "description": "The adapter implements the Logger interface by composition and forwards calls to the wrapped legacy class."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\ninterface Logger { public function log(string $message): void; }\n\nclass LegacyPrinter {\n    public function printText(string $text): void { echo \"[legacy] $text\\n\"; }\n}\n\nclass LoggerAdapter implements Logger {\n    public function __construct(private LegacyPrinter $printer) {}\n    public function log(string $message): void { $this->printer->printText($message); }\n}\n\n(new LoggerAdapter(new LegacyPrinter()))->log(\"hello\");",
+    "description": "Constructor promotion keeps the adapter short while it implements the Logger interface."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ninterface ILogger { void Log(string message); }\n\nclass LegacyPrinter {\n    public void PrintText(string text) => Console.WriteLine($\"[legacy] {text}\");\n}\n\nclass LoggerAdapter : ILogger {\n    private readonly LegacyPrinter _printer;\n    public LoggerAdapter(LegacyPrinter printer) => _printer = printer;\n    public void Log(string message) => _printer.PrintText(message);\n}\n\nclass Program {\n    static void Main() => new LoggerAdapter(new LegacyPrinter()).Log(\"hello\");\n}",
+    "description": "The adapter implements ILogger and delegates to the legacy class that cannot be changed."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nstruct Logger {\n    virtual ~Logger() = default;\n    virtual void log(const std::string& message) = 0;\n};\n\nstruct LegacyPrinter {\n    void printText(const std::string& text) { std::cout << \"[legacy] \" << text << \"\\n\"; }\n};\n\nclass LoggerAdapter : public Logger {\n    LegacyPrinter& printer_;\npublic:\n    explicit LoggerAdapter(LegacyPrinter& p) : printer_(p) {}\n    void log(const std::string& message) override { printer_.printText(message); }\n};\n\nint main() {\n    LegacyPrinter legacy;\n    LoggerAdapter adapter(legacy);\n    adapter.log(\"hello\");\n}",
+    "description": "The adapter inherits an abstract base class and holds a reference to the legacy object, so the caller must keep it alive."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "abstract class Logger {\n  void log(String message);\n}\n\nclass LegacyPrinter {\n  void printText(String text) => print('[legacy] $text');\n}\n\nclass LoggerAdapter implements Logger {\n  final LegacyPrinter _printer;\n  LoggerAdapter(this._printer);\n  @override\n  void log(String message) => _printer.printText(message);\n}\n\nvoid main() => LoggerAdapter(LegacyPrinter()).log('hello');",
+    "description": "Every Dart class defines an implicit interface, so the adapter uses implements to satisfy the abstract Logger."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Logger interface{ Log(message string) }\n\ntype LegacyPrinter struct{}\n\nfunc (LegacyPrinter) PrintText(text string) { fmt.Println(\"[legacy] \" + text) }\n\ntype LoggerAdapter struct{ printer LegacyPrinter }\n\nfunc (a LoggerAdapter) Log(message string) { a.printer.PrintText(message) }\n\nfunc main() {\n\tvar l Logger = LoggerAdapter{LegacyPrinter{}}\n\tl.Log(\"hello\")\n}",
+    "description": "Go interfaces are satisfied implicitly, so the adapter only needs a Log method with the right signature."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "interface Logger { fun log(message: String) }\n\nclass LegacyPrinter {\n    fun printText(text: String) = println(\"[legacy] $text\")\n}\n\nclass LoggerAdapter(private val printer: LegacyPrinter) : Logger {\n    override fun log(message: String) = printer.printText(message)\n}\n\nfun main() = LoggerAdapter(LegacyPrinter()).log(\"hello\")",
+    "description": "The primary constructor stores the adapted object and the override translates the call."
+  }
+}

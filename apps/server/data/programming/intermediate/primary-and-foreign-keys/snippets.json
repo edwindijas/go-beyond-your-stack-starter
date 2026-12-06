@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL);\nCREATE TABLE orders (\n  id INTEGER PRIMARY KEY,\n  user_id INTEGER NOT NULL REFERENCES users (id)\n);",
+    "description": "A primary key identifies each row and a foreign key links a row to another table."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"PRAGMA foreign_keys = ON\")\ndb.execute(\"CREATE TABLE users (id INTEGER PRIMARY KEY)\")\ndb.execute(\"CREATE TABLE orders (user_id INTEGER REFERENCES users (id))\")\ntry:\n    db.execute(\"INSERT INTO orders VALUES (99)\")\nexcept sqlite3.IntegrityError as e:\n    print(e)",
+    "description": "SQLite enforces foreign keys only after PRAGMA foreign_keys is turned on."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(\"PRAGMA foreign_keys = ON; CREATE TABLE users (id INTEGER PRIMARY KEY); CREATE TABLE orders (user_id INTEGER REFERENCES users (id))\");\ntry { db.exec(\"INSERT INTO orders VALUES (99)\"); } catch (e) { console.log(e.message); }",
+    "description": "node:sqlite throws when a foreign key is violated."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\", null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);\n$db->exec(\"PRAGMA foreign_keys = ON; CREATE TABLE users (id INTEGER PRIMARY KEY); CREATE TABLE orders (user_id INTEGER REFERENCES users (id))\");\ntry { $db->exec(\"INSERT INTO orders VALUES (99)\"); } catch (PDOException $e) { echo $e->getMessage(); }",
+    "description": "A foreign key violation raises a PDO exception when foreign keys are enabled."
+  }
+}

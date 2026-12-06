@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const primary = async () => { throw new Error(\"primary down\"); };\nconst backup = async () => \"data from backup\";\n\nasync function fetchData() {\n  try {\n    return await primary();\n  } catch {\n    return await backup();   // fall back instead of failing\n  }\n}\nfetchData().then(console.log);",
+    "description": "When the primary source rejects, the code falls back to a backup so the caller still gets an answer."
+  },
+  "python": {
+    "language": "python",
+    "code": "def primary():\n    raise ConnectionError(\"primary down\")\n\ndef backup():\n    return \"data from backup\"\n\ntry:\n    result = primary()\nexcept ConnectionError:\n    result = backup()      # fall back instead of failing\nprint(result)",
+    "description": "When the primary source fails the code falls back to a backup so the caller still gets an answer."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static String primary() { throw new IllegalStateException(\"primary down\"); }\n    static String backup() { return \"data from backup\"; }\n\n    public static void main(String[] args) {\n        String result;\n        try {\n            result = primary();\n        } catch (IllegalStateException e) {\n            result = backup();   // fall back instead of failing\n        }\n        System.out.println(result);\n    }\n}",
+    "description": "When the primary source throws, the code falls back to a backup so the caller still gets an answer."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic string Primary() => throw new InvalidOperationException(\"primary down\");\nstatic string Backup() => \"data from backup\";\n\nstring result;\ntry { result = Primary(); }\ncatch (InvalidOperationException) { result = Backup(); }   // fall back instead of failing\nConsole.WriteLine(result);",
+    "description": "When the primary source throws, the code falls back to a backup so the caller still gets an answer."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc primary() (string, error) { return \"\", errors.New(\"primary down\") }\nfunc backup() string           { return \"data from backup\" }\n\nfunc main() {\n\tresult, err := primary()\n\tif err != nil {\n\t\tresult = backup() // fall back instead of failing\n\t}\n\tfmt.Println(result)\n}",
+    "description": "When the primary call returns an error the code falls back to a backup so the caller still gets an answer."
+  }
+}

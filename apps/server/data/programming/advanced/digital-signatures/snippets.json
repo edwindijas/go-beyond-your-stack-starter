@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "# Requires: pip install cryptography\nfrom cryptography.exceptions import InvalidSignature\nfrom cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey\n\nprivate_key = Ed25519PrivateKey.generate()\npublic_key = private_key.public_key()\nmessage = b\"transfer 10 to bob\"\nsignature = private_key.sign(message)\n\npublic_key.verify(signature, message)                  # passes\ntry:\n    public_key.verify(signature, b\"transfer 99 to eve\")\nexcept InvalidSignature:\n    print(\"tampered message rejected\")",
+    "description": "The private key signs the message and anyone with the public key can verify it, and a changed message fails verification."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { generateKeyPairSync, sign, verify } = require(\"node:crypto\");\n\nconst { publicKey, privateKey } = generateKeyPairSync(\"ed25519\");\nconst message = Buffer.from(\"transfer 10 to bob\");\nconst signature = sign(null, message, privateKey);\n\nconsole.log(verify(null, message, publicKey, signature));                        // true\nconsole.log(verify(null, Buffer.from(\"transfer 99 to eve\"), publicKey, signature)); // false",
+    "description": "The private key signs the message and the public key verifies it. A modified message fails."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.security.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        KeyPair pair = KeyPairGenerator.getInstance(\"Ed25519\").generateKeyPair();\n        byte[] msg = \"transfer 10 to bob\".getBytes();\n\n        Signature signer = Signature.getInstance(\"Ed25519\");\n        signer.initSign(pair.getPrivate());\n        signer.update(msg);\n        byte[] sig = signer.sign();\n\n        Signature verifier = Signature.getInstance(\"Ed25519\");\n        verifier.initVerify(pair.getPublic());\n        verifier.update(\"transfer 99 to eve\".getBytes());\n        System.out.println(verifier.verify(sig)); // false: message was changed\n    }\n}",
+    "description": "The private key signs and the public key verifies. Changing the message makes verification fail. Needs Java 15 or later."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/ed25519\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tpub, priv, _ := ed25519.GenerateKey(nil)\n\tmsg := []byte(\"transfer 10 to bob\")\n\tsig := ed25519.Sign(priv, msg)\n\n\tfmt.Println(ed25519.Verify(pub, msg, sig))                              // true\n\tfmt.Println(ed25519.Verify(pub, []byte(\"transfer 99 to eve\"), sig))     // false\n}",
+    "description": "The private key signs the message and the public key verifies it. A modified message fails."
+  }
+}

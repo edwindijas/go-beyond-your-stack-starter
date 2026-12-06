@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(2 + 0.5);\nconsole.log(\"5\" * 2);",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5. JavaScript also coerces between unrelated types, so the string 5 becomes a number when multiplied."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const total: number = 2 + 0.5;\nconsole.log(total);",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(2 + 0.5)",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5. Python promotes int to float in mixed arithmetic but refuses to mix numbers and strings."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int whole = 2;\n        double total = whole + 0.5;\n        System.out.println(total);\n    }\n}",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5. Widening int to double is implicit; narrowing needs an explicit cast."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint whole = 2;\ndouble total = whole + 0.5;\nConsole.WriteLine(total);",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int whole = 2;\n    double total = whole + 0.5;\n    std::cout << total << '\\n';\n    return 0;\n}",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val whole = 2\n    println(whole + 0.5)\n}",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5. Kotlin has no implicit widening between variables, but the Int plus Double operator is defined, so this expression works."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  int whole = 2;\n  double total = whole + 0.5;\n  print(total);\n}",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho 2 + 0.5, \"\\n\";\necho \"5\" * 2, \"\\n\";",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5. PHP converts numeric strings in arithmetic, and non-numeric strings throw a TypeError in PHP 8."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ntext=\"5\"\necho $(( text * 2 ))",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5. Arithmetic expansion turns the string into a number."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 2 + 0.5;",
+    "description": "Adds a whole number to a decimal so the whole number is implicitly converted and the result is 2.5."
+  }
+}

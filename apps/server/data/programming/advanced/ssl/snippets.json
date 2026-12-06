@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import ssl\n\n# SSL is the older name of the protocol now called TLS. Modern code should refuse SSL versions entirely.\ncontext = ssl.create_default_context()\nprint(context.minimum_version)                                  # TLSVersion.TLSv1_2 or later\nprint(context.options & ssl.OP_NO_SSLv3 == ssl.OP_NO_SSLv3)     # True: SSLv3 is disabled",
+    "description": "SSL is the predecessor of TLS and is insecure. The default context disables old SSL versions and requires a modern TLS version."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/tls\"\n\t\"fmt\"\n)\n\nfunc main() {\n\t// Go does not implement SSL 3.0 at all; the oldest supported version is TLS 1.0 and TLS 1.2 is the safe floor.\n\tcfg := &tls.Config{MinVersion: tls.VersionTLS12}\n\tfmt.Println(cfg.MinVersion == tls.VersionTLS12)\n}",
+    "description": "SSL is the predecessor of TLS and is insecure. Go does not implement it and the config sets a modern TLS floor."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Show the SSL/TLS protocol versions this OpenSSL build knows about. SSLv3 should be absent or disabled.\nopenssl ciphers -v 'ALL:COMPLEMENTOFALL' | awk '{print $2}' | sort -u",
+    "description": "openssl lists the protocol versions of its cipher suites, where SSLv3 should be absent or disabled on a modern system."
+  }
+}

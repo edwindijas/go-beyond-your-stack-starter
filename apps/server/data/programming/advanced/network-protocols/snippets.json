@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import socket\n\n# A protocol is an agreed message format. This speaks a tiny HTTP/1.1 request by hand to a local listener.\nserver = socket.socket()\nserver.bind((\"127.0.0.1\", 0))\nserver.listen(1)\nport = server.getsockname()[1]\n\nclient = socket.create_connection((\"127.0.0.1\", port))\nclient.sendall(b\"GET /hello HTTP/1.1\\r\\nHost: localhost\\r\\n\\r\\n\")\n\nconn, _ = server.accept()\nprint(conn.recv(1024).decode().splitlines()[0])   # GET /hello HTTP/1.1\nconn.sendall(b\"HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\n\\r\\nhi\")\nprint(client.recv(1024).decode().splitlines()[0]) # HTTP/1.1 200 OK",
+    "description": "Both ends follow an agreed text format of request line, headers and blank line, which is what makes them interoperable. Everything stays on localhost."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const net = require(\"node:net\");\n\nconst server = net.createServer((conn) => {\n  conn.once(\"data\", (data) => {\n    console.log(data.toString().split(\"\\r\\n\")[0]);          // GET /hello HTTP/1.1\n    conn.end(\"HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\n\\r\\nhi\");\n  });\n});\nserver.listen(0, \"127.0.0.1\", () => {\n  const client = net.connect(server.address().port, \"127.0.0.1\");\n  client.write(\"GET /hello HTTP/1.1\\r\\nHost: localhost\\r\\n\\r\\n\");\n  client.once(\"data\", (d) => { console.log(d.toString().split(\"\\r\\n\")[0]); client.end(); server.close(); });\n});",
+    "description": "Both ends follow an agreed text format of request line, headers and blank line. Everything stays on localhost."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"net\"\n)\n\nfunc main() {\n\tln, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tgo func() {\n\t\tconn, _ := ln.Accept()\n\t\tline, _ := bufio.NewReader(conn).ReadString('\\n')\n\t\tfmt.Print(line) // GET /hello HTTP/1.1\n\t\tconn.Write([]byte(\"HTTP/1.1 200 OK\\r\\nContent-Length: 2\\r\\n\\r\\nhi\"))\n\t\tconn.Close()\n\t}()\n\tclient, _ := net.Dial(\"tcp\", ln.Addr().String())\n\tfmt.Fprint(client, \"GET /hello HTTP/1.1\\r\\nHost: localhost\\r\\n\\r\\n\")\n\tstatus, _ := bufio.NewReader(client).ReadString('\\n')\n\tfmt.Print(status) // HTTP/1.1 200 OK\n}",
+    "description": "Both ends follow an agreed text format of request line, headers and blank line. Everything stays on localhost."
+  }
+}

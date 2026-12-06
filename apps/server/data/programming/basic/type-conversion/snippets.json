@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const text = \"42\";\nconsole.log(Number(text) + 1);",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43. Number returns NaN instead of failing when the text is not numeric."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const text: string = \"42\";\nconsole.log(Number(text) + 1);",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43."
+  },
+  "python": {
+    "language": "python",
+    "code": "text = \"42\"\nprint(int(text) + 1)",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43. int raises ValueError for invalid text."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String text = \"42\";\n        System.out.println(Integer.parseInt(text) + 1);\n    }\n}",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43. parseInt throws NumberFormatException for invalid text."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstring text = \"42\";\nConsole.WriteLine(int.Parse(text) + 1);",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string text = \"42\";\n    std::cout << std::stoi(text) + 1 << '\\n';\n    return 0;\n}",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43. stoi throws std::invalid_argument for invalid text."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc main() {\n\ttext := \"42\"\n\tn, err := strconv.Atoi(text)\n\tif err != nil {\n\t\tfmt.Println(err)\n\t\treturn\n\t}\n\tfmt.Println(n + 1)\n}",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43. Atoi returns an error value that the caller must check, because the conversion can fail."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val text = \"42\"\n    println(text.toInt() + 1)\n}",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var text = '42';\n  print(int.parse(text) + 1);\n}",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$text = \"42\";\necho (int) $text + 1, \"\\n\";",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43. A cast never fails; non-numeric text silently becomes 0."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ntext=\"42\"\necho $(( text + 1 ))",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43. Bash has no conversion step; arithmetic expansion reads the text as a number."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT CAST('42' AS INTEGER) + 1;",
+    "description": "Converts the text 42 to an integer explicitly and adds 1 to get 43."
+  }
+}

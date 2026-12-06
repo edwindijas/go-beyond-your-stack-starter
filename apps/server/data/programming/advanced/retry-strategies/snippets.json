@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const sleep = (ms) => new Promise((r) => setTimeout(r, ms));\n\nasync function flaky() {\n  if (Math.random() < 0.7) throw new Error(\"temporary failure\");\n  return \"ok\";\n}\n\nasync function retry(fn, attempts = 5, base = 100) {\n  for (let attempt = 0; attempt < attempts; attempt++) {\n    try { return await fn(); }\n    catch (err) {\n      if (attempt === attempts - 1) throw err;                        // give up after the last attempt\n      await sleep(base * 2 ** attempt + Math.random() * base);         // exponential backoff with jitter\n    }\n  }\n}\nretry(flaky).then(console.log);",
+    "description": "Failed calls are retried a limited number of times with exponentially growing, jittered delays between attempts."
+  },
+  "python": {
+    "language": "python",
+    "code": "import random, time\n\ndef flaky():\n    if random.random() < 0.7:\n        raise ConnectionError(\"temporary failure\")\n    return \"ok\"\n\ndef retry(fn, attempts=5, base=0.1):\n    for attempt in range(attempts):\n        try:\n            return fn()\n        except ConnectionError:\n            if attempt == attempts - 1:\n                raise                                            # give up after the last attempt\n            time.sleep(base * 2 ** attempt + random.random() * base)   # exponential backoff with jitter\n\nprint(retry(flaky))",
+    "description": "Failed calls are retried a limited number of times with exponentially growing, jittered delays between attempts."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Random;\nimport java.util.concurrent.Callable;\n\npublic class Main {\n    static final Random random = new Random();\n\n    static String flaky() {\n        if (random.nextDouble() < 0.7) throw new IllegalStateException(\"temporary failure\");\n        return \"ok\";\n    }\n\n    static <T> T retry(Callable<T> fn, int attempts, long baseMs) throws Exception {\n        for (int attempt = 0; ; attempt++) {\n            try { return fn.call(); }\n            catch (IllegalStateException e) {\n                if (attempt == attempts - 1) throw e;                 // give up after the last attempt\n                Thread.sleep(baseMs * (1L << attempt) + random.nextInt((int) baseMs));  // backoff with jitter\n            }\n        }\n    }\n\n    public static void main(String[] args) throws Exception {\n        System.out.println(retry(Main::flaky, 5, 100));\n    }\n}",
+    "description": "Failed calls are retried a limited number of times with exponentially growing, jittered delays between attempts."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"math/rand\"\n\t\"time\"\n)\n\nfunc flaky() (string, error) {\n\tif rand.Float64() < 0.7 {\n\t\treturn \"\", errors.New(\"temporary failure\")\n\t}\n\treturn \"ok\", nil\n}\n\nfunc retry(fn func() (string, error), attempts int, base time.Duration) (string, error) {\n\tvar err error\n\tfor attempt := 0; attempt < attempts; attempt++ {\n\t\tvar result string\n\t\tif result, err = fn(); err == nil {\n\t\t\treturn result, nil\n\t\t}\n\t\ttime.Sleep(base<<attempt + time.Duration(rand.Int63n(int64(base)))) // exponential backoff with jitter\n\t}\n\treturn \"\", err // give up after the last attempt\n}\n\nfunc main() {\n\tfmt.Println(retry(flaky, 5, 100*time.Millisecond))\n}",
+    "description": "Failed calls are retried a limited number of times with exponentially growing, jittered delays between attempts."
+  }
+}

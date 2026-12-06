@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const graph = { A: { B: 1, C: 4 }, B: { C: 2, D: 5 }, C: { D: 1 }, D: {} };\n\nfunction dijkstra(start) {\n  const dist = Object.fromEntries(Object.keys(graph).map((n) => [n, Infinity]));\n  dist[start] = 0;\n  const pending = new Set(Object.keys(graph));\n  while (pending.size) {\n    const node = [...pending].reduce((a, b) => (dist[a] <= dist[b] ? a : b));   // closest unvisited node\n    pending.delete(node);\n    for (const [next, weight] of Object.entries(graph[node])) {\n      dist[next] = Math.min(dist[next], dist[node] + weight);\n    }\n  }\n  return dist;\n}\nconsole.log(dijkstra(\"A\")); // { A: 0, B: 1, C: 3, D: 4 }",
+    "description": "Dijkstra expands the closest unvisited node first and keeps the best known distance to every node. This version scans for the minimum instead of using a heap."
+  },
+  "python": {
+    "language": "python",
+    "code": "import heapq\n\ngraph = {\"A\": {\"B\": 1, \"C\": 4}, \"B\": {\"C\": 2, \"D\": 5}, \"C\": {\"D\": 1}, \"D\": {}}\n\ndef dijkstra(start):\n    dist = {node: float(\"inf\") for node in graph}\n    dist[start] = 0\n    queue = [(0, start)]\n    while queue:\n        d, node = heapq.heappop(queue)\n        if d > dist[node]:\n            continue\n        for nxt, weight in graph[node].items():\n            if d + weight < dist[nxt]:\n                dist[nxt] = d + weight\n                heapq.heappush(queue, (dist[nxt], nxt))\n    return dist\n\nprint(dijkstra(\"A\"))  # {'A': 0, 'B': 1, 'C': 3, 'D': 4}",
+    "description": "Dijkstra expands the closest unvisited node first using a priority queue and keeps the best known distance to every node."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Map<String, Integer>> graph = Map.of(\n            \"A\", Map.of(\"B\", 1, \"C\", 4), \"B\", Map.of(\"C\", 2, \"D\", 5), \"C\", Map.of(\"D\", 1), \"D\", Map.of());\n        Map<String, Integer> dist = new TreeMap<>();\n        graph.keySet().forEach(n -> dist.put(n, Integer.MAX_VALUE));\n        dist.put(\"A\", 0);\n        PriorityQueue<Map.Entry<String, Integer>> queue = new PriorityQueue<>(Map.Entry.comparingByValue());\n        queue.add(Map.entry(\"A\", 0));\n        while (!queue.isEmpty()) {\n            var current = queue.poll();\n            if (current.getValue() > dist.get(current.getKey())) continue;\n            for (var edge : graph.get(current.getKey()).entrySet()) {\n                int d = current.getValue() + edge.getValue();\n                if (d < dist.get(edge.getKey())) { dist.put(edge.getKey(), d); queue.add(Map.entry(edge.getKey(), d)); }\n            }\n        }\n        System.out.println(dist); // {A=0, B=1, C=3, D=4}\n    }\n}",
+    "description": "Dijkstra expands the closest unvisited node first using a priority queue and keeps the best known distance to every node."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <limits>\n#include <map>\n#include <queue>\n#include <string>\n#include <vector>\n\nint main() {\n    std::map<std::string, std::map<std::string, int>> graph{\n        {\"A\", {{\"B\", 1}, {\"C\", 4}}}, {\"B\", {{\"C\", 2}, {\"D\", 5}}}, {\"C\", {{\"D\", 1}}}, {\"D\", {}}};\n    std::map<std::string, int> dist;\n    for (auto& [n, _] : graph) dist[n] = std::numeric_limits<int>::max();\n    dist[\"A\"] = 0;\n    using Item = std::pair<int, std::string>;\n    std::priority_queue<Item, std::vector<Item>, std::greater<>> queue;\n    queue.push({0, \"A\"});\n    while (!queue.empty()) {\n        auto [d, node] = queue.top();\n        queue.pop();\n        if (d > dist[node]) continue;\n        for (auto& [next, w] : graph[node])\n            if (d + w < dist[next]) { dist[next] = d + w; queue.push({dist[next], next}); }\n    }\n    for (auto& [n, d] : dist) std::cout << n << \"=\" << d << \" \";   // A=0 B=1 C=3 D=4\n    std::cout << \"\\n\";\n}",
+    "description": "Dijkstra expands the closest unvisited node first using a priority queue and keeps the best known distance to every node."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"container/heap\"\n\t\"fmt\"\n\t\"math\"\n)\n\ntype item struct {\n\tnode string\n\tdist float64\n}\ntype pq []item\n\nfunc (p pq) Len() int            { return len(p) }\nfunc (p pq) Less(i, j int) bool  { return p[i].dist < p[j].dist }\nfunc (p pq) Swap(i, j int)       { p[i], p[j] = p[j], p[i] }\nfunc (p *pq) Push(x any)         { *p = append(*p, x.(item)) }\nfunc (p *pq) Pop() any           { old := *p; x := old[len(old)-1]; *p = old[:len(old)-1]; return x }\n\nfunc main() {\n\tgraph := map[string]map[string]float64{\"A\": {\"B\": 1, \"C\": 4}, \"B\": {\"C\": 2, \"D\": 5}, \"C\": {\"D\": 1}, \"D\": {}}\n\tdist := map[string]float64{\"A\": 0, \"B\": math.Inf(1), \"C\": math.Inf(1), \"D\": math.Inf(1)}\n\tqueue := &pq{{\"A\", 0}}\n\tfor queue.Len() > 0 {\n\t\tcur := heap.Pop(queue).(item)\n\t\tif cur.dist > dist[cur.node] {\n\t\t\tcontinue\n\t\t}\n\t\tfor next, w := range graph[cur.node] {\n\t\t\tif cur.dist+w < dist[next] {\n\t\t\t\tdist[next] = cur.dist + w\n\t\t\t\theap.Push(queue, item{next, dist[next]})\n\t\t\t}\n\t\t}\n\t}\n\tfmt.Println(dist) // map[A:0 B:1 C:3 D:4]\n}",
+    "description": "Dijkstra expands the closest unvisited node first using a priority queue and keeps the best known distance to every node."
+  }
+}

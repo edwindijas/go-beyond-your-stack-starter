@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "BEGIN;\nUPDATE accounts SET balance = balance - 50 WHERE id = 1;\nUPDATE accounts SET balance = balance + 50 WHERE id = 2;\nCOMMIT;",
+    "description": "Both updates succeed together or neither is applied."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE accounts (id INT, balance INT)\")\ndb.executemany(\"INSERT INTO accounts VALUES (?, ?)\", [(1, 100), (2, 0)])\nwith db:\n    db.execute(\"UPDATE accounts SET balance = balance - 50 WHERE id = 1\")\n    db.execute(\"UPDATE accounts SET balance = balance + 50 WHERE id = 2\")\nprint(db.execute(\"SELECT * FROM accounts\").fetchall())",
+    "description": "The connection context manager commits on success and rolls back on an exception."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(\"CREATE TABLE accounts (id INT, balance INT); INSERT INTO accounts VALUES (1, 100), (2, 0)\");\ndb.exec(\"BEGIN\");\ndb.exec(\"UPDATE accounts SET balance = balance - 50 WHERE id = 1\");\ndb.exec(\"UPDATE accounts SET balance = balance + 50 WHERE id = 2\");\ndb.exec(\"COMMIT\");\nconsole.log(db.prepare(\"SELECT * FROM accounts\").all());",
+    "description": "BEGIN and COMMIT are sent as SQL statements."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE accounts (id INT, balance INT); INSERT INTO accounts VALUES (1, 100), (2, 0)\");\n$db->beginTransaction();\n$db->exec(\"UPDATE accounts SET balance = balance - 50 WHERE id = 1\");\n$db->exec(\"UPDATE accounts SET balance = balance + 50 WHERE id = 2\");\n$db->commit();\nprint_r($db->query(\"SELECT * FROM accounts\")->fetchAll(PDO::FETCH_ASSOC));",
+    "description": "beginTransaction, commit and rollBack on PDO group statements."
+  }
+}

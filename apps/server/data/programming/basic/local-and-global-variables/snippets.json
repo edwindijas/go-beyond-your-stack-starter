@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let total = 10;\n\nfunction addBonus() {\n  const bonus = 5;\n  return total + bonus;\n}\n\nconsole.log(addBonus());",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call. A module-level let is shared by every function in the file."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let total = 10;\n\nfunction addBonus(): number {\n  const bonus = 5;\n  return total + bonus;\n}\n\nconsole.log(addBonus());",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call."
+  },
+  "python": {
+    "language": "python",
+    "code": "total = 10\n\n\ndef add_bonus():\n    bonus = 5\n    return total + bonus\n\n\nprint(add_bonus())",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call. Reading a global inside a function works, but assigning to it would create a new local unless declared global."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int total = 10;\n\n    static int addBonus() {\n        int bonus = 5;\n        return total + bonus;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(addBonus());\n    }\n}",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program\n{\n    static int total = 10;\n\n    static int AddBonus()\n    {\n        int bonus = 5;\n        return total + bonus;\n    }\n\n    static void Main() => Console.WriteLine(AddBonus());\n}",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint total = 10;\n\nint addBonus() {\n    int bonus = 5;\n    return total + bonus;\n}\n\nint main() {\n    std::cout << addBonus() << '\\n';\n}",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nvar total = 10\n\nfunc addBonus() int {\n\tbonus := 5\n\treturn total + bonus\n}\n\nfunc main() {\n\tfmt.Println(addBonus())\n}",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "val total = 10\n\nfun addBonus(): Int {\n    val bonus = 5\n    return total + bonus\n}\n\nfun main() {\n    println(addBonus())\n}",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "final total = 10;\n\nint addBonus() {\n  final bonus = 5;\n  return total + bonus;\n}\n\nvoid main() {\n  print(addBonus());\n}",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$total = 10;\n\nfunction addBonus(): int\n{\n    global $total;\n    $bonus = 5;\n    return $total + $bonus;\n}\n\necho addBonus(), \"\\n\";",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call. A function cannot see global variables unless it declares them with global or uses $GLOBALS."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ntotal=10\nadd_bonus() {\n  local bonus=5\n  echo $(( total + bonus ))\n}\nadd_bonus",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call. Variables are global by default; local limits a variable to the function."
+  },
+  "css": {
+    "language": "css",
+    "code": ":root {\n  --label: \"global\";\n}\n\n.card {\n  --label: \"local\";\n}\n\n.card::after {\n  content: var(--label);\n}",
+    "description": "A function reads a global total and combines it with a local bonus that exists only during the call. A custom property set on :root is global; one set on .card is local to that element and its descendants."
+  }
+}

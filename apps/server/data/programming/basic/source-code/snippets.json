@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(\"Hello from a source file\");",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const message: string = \"Hello from a source file\";\nconsole.log(message);",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs. The file is compiled to JavaScript, so the type annotation disappears from the output."
+  },
+  "python": {
+    "language": "python",
+    "code": "def main():\n    print(\"Hello from a source file\")\n\n\nif __name__ == \"__main__\":\n    main()",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs. The if __name__ guard runs main only when the file is executed directly, not when it is imported."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello from a source file\");\n    }\n}",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs. The file must be named Main.java because it holds the public class Main."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nnamespace Demo;\n\nclass Program\n{\n    static void Main() => Console.WriteLine(\"Hello from a source file\");\n}",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs. File-scoped namespaces need C# 10, and the entry point is the Main method."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello from a source file\\n\";\n    return 0;\n}",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs. A translation unit needs main as its entry point, and the include pulls in declarations from a header."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hello from a source file\")\n}",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs. Every Go source file starts with a package clause, and package main with func main is the entry point."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(\"Hello from a source file\")\n}",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print('Hello from a source file');\n}",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho \"Hello from a source file\\n\";",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs. The opening tag switches from literal text to PHP code."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho \"Hello from a source file\"",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs. The first line, called a shebang, tells the system which interpreter runs the file."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "console.log(\"Hello from a source file\");",
+    "description": "Shows the smallest complete source file in each language, with the entry point or header that the language needs. Runs unchanged under Node.js, using the same language features as JavaScript."
+  }
+}

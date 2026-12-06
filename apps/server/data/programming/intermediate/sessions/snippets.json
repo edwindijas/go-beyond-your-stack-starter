@@ -1,0 +1,37 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import secrets\n\nsessions = {}\nsid = secrets.token_hex(16)\nsessions[sid] = {\"user\": \"ada\"}\nprint(f\"Set-Cookie: sid={sid}; HttpOnly\", sessions[sid])",
+    "description": "A random token keys server-side session data."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { randomUUID } = require(\"node:crypto\");\nconst sessions = new Map();\nconst id = randomUUID();\nsessions.set(id, { user: \"ada\" });\nconsole.log(`Set-Cookie: sid=${id}; HttpOnly`, sessions.get(id));",
+    "description": "The server stores state under a random session id and the client keeps only the id in a cookie."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Map<String, String>> sessions = new HashMap<>();\n        String sid = UUID.randomUUID().toString();\n        sessions.put(sid, Map.of(\"user\", \"ada\"));\n        System.out.println(sid + \" \" + sessions.get(sid));\n    }\n}",
+    "description": "A random UUID identifies server-side session data."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nsession_start();\n$_SESSION[\"user\"] = \"ada\";\necho session_id() !== \"\" ? \"session \" . $_SESSION[\"user\"] : \"none\";",
+    "description": "session_start loads or creates the session and $_SESSION holds its data."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar sessions = new Dictionary<string, Dictionary<string, string>>();\nvar sid = Guid.NewGuid().ToString(\"N\");\nsessions[sid] = new() { [\"user\"] = \"ada\" };\nConsole.WriteLine($\"{sid} {sessions[sid][\"user\"]}\");",
+    "description": "A random identifier keys a server-side dictionary."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/rand\"\n\t\"encoding/hex\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tsessions := map[string]map[string]string{}\n\tb := make([]byte, 16)\n\trand.Read(b)\n\tsid := hex.EncodeToString(b)\n\tsessions[sid] = map[string]string{\"user\": \"ada\"}\n\tfmt.Println(sid, sessions[sid])\n}",
+    "description": "crypto/rand creates the session id that keys an in-memory store."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.util.UUID\n\nfun main() {\n    val sessions = mutableMapOf<String, Map<String, String>>()\n    val sid = UUID.randomUUID().toString()\n    sessions[sid] = mapOf(\"user\" to \"ada\")\n    println(\"$sid ${sessions[sid]}\")\n}",
+    "description": "A random UUID keys the stored session."
+  }
+}

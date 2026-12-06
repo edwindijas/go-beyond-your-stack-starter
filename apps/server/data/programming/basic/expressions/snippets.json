@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const price = 5;\nconst quantity = 3;\nconst total = price * quantity + 2;\nconsole.log(total);",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const price: number = 5;\nconst quantity: number = 3;\nconst total: number = price * quantity + 2;\nconsole.log(total);",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "python": {
+    "language": "python",
+    "code": "price = 5\nquantity = 3\ntotal = price * quantity + 2\nprint(total)",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17. Many Python constructs are statements rather than expressions, so assignment cannot appear inside an expression without the walrus operator."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int price = 5;\n        int quantity = 3;\n        int total = price * quantity + 2;\n        System.out.println(total);\n    }\n}",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint price = 5;\nint quantity = 3;\nint total = price * quantity + 2;\nConsole.WriteLine(total);",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int price = 5;\n    int quantity = 3;\n    int total = price * quantity + 2;\n    std::cout << total << '\\n';\n    return 0;\n}",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tprice := 5\n\tquantity := 3\n\ttotal := price*quantity + 2\n\tfmt.Println(total)\n}",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val price = 5\n    val quantity = 3\n    val total = price * quantity + 2\n    println(total)\n}",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var price = 5;\n  var quantity = 3;\n  var total = price * quantity + 2;\n  print(total);\n}",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$price = 5;\n$quantity = 3;\n$total = $price * $quantity + 2;\necho $total, \"\\n\";",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nprice=5\nquantity=3\ntotal=$(( price * quantity + 2 ))\necho \"$total\"",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17. An expression only evaluates inside $(( )), because outside it everything is text."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 5 * 3 + 2 AS total;",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17."
+  },
+  "css": {
+    "language": "css",
+    "code": ".box {\n  --price: 5;\n  --quantity: 3;\n  width: calc((var(--price) * var(--quantity) + 2) * 1px);\n}",
+    "description": "Combines variables and operators in one expression that evaluates to the value 17. calc evaluates the expression, and a unit must be attached to give the result a length."
+  }
+}

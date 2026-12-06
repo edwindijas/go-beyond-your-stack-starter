@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let counter = 0;\ncounter += 1;\ncounter += 1;\nconsole.log(counter);",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let counter = 0;\ncounter += 1;\ncounter += 1;\nconsole.log(counter);",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "python": {
+    "language": "python",
+    "code": "counter = 0\ncounter += 1\ncounter += 1\nprint(counter)",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int counter = 0;\n        counter += 1;\n        counter += 1;\n        System.out.println(counter);\n    }\n}",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint counter = 0;\ncounter += 1;\ncounter += 1;\nConsole.WriteLine(counter);",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int counter = 0;\n    counter += 1;\n    counter += 1;\n    std::cout << counter << '\\n';\n    return 0;\n}",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tcounter := 0\n\tcounter += 1\n\tcounter += 1\n\tfmt.Println(counter)\n}",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    var counter = 0\n    counter += 1\n    counter += 1\n    println(counter)\n}",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var counter = 0;\n  counter += 1;\n  counter += 1;\n  print(counter);\n}",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$counter = 0;\n$counter += 1;\n$counter += 1;\necho $counter, \"\\n\";",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ncounter=0\ncounter=$(( counter + 1 ))\ncounter=$(( counter + 1 ))\necho \"$counter\"",
+    "description": "A counter variable remembers its value between two steps, so the second increment builds on the first. Each statement runs in the same shell, so the variable keeps its value between lines."
+  }
+}

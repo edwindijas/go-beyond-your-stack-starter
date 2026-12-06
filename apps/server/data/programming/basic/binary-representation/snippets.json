@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log((10).toString(2));",
+    "description": "Prints the whole number 10 as its binary digits, 1010."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log((10).toString(2));",
+    "description": "Prints the whole number 10 as its binary digits, 1010."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(format(10, \"b\"))",
+    "description": "Prints the whole number 10 as its binary digits, 1010. The format code b leaves out the 0b prefix that bin would add."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Integer.toBinaryString(10));\n    }\n}",
+    "description": "Prints the whole number 10 as its binary digits, 1010."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(Convert.ToString(10, 2));",
+    "description": "Prints the whole number 10 as its binary digits, 1010."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <bitset>\n#include <iostream>\n\nint main() {\n    std::cout << std::bitset<8>(10) << '\\n';\n    return 0;\n}",
+    "description": "Prints the whole number 10 as its binary digits, 1010. bitset prints a fixed width, so the output is 00001010."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Printf(\"%b\\n\", 10)\n}",
+    "description": "Prints the whole number 10 as its binary digits, 1010."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(10.toString(2))\n}",
+    "description": "Prints the whole number 10 as its binary digits, 1010."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print(10.toRadixString(2));\n}",
+    "description": "Prints the whole number 10 as its binary digits, 1010."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho decbin(10), \"\\n\";",
+    "description": "Prints the whole number 10 as its binary digits, 1010."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho \"obase=2; 10\" | bc",
+    "description": "Prints the whole number 10 as its binary digits, 1010. bc converts the base because Bash arithmetic has no binary output format."
+  }
+}

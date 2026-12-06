@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "import assert from \"node:assert\";\nconst total = [1, 2].reduce((a, b) => a + b);\nassert.strictEqual(total, 3);",
+    "description": "node:assert throws AssertionError when the condition is false."
+  },
+  "python": {
+    "language": "python",
+    "code": "total = sum([1, 2])\nassert total == 3, \"sum should be 3\"",
+    "description": "assert raises AssertionError when the condition is false, unless Python runs with -O."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function assertString(v: unknown): asserts v is string {\n  if (typeof v !== \"string\") throw new Error(\"not a string\");\n}\nconst v: unknown = \"hi\";\nassertString(v);\nconsole.log(v.length);",
+    "description": "An assertion function narrows the type or throws."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const assert = require(\"node:assert\");\nassert.strictEqual([1, 2].length, 2);",
+    "description": "The built-in assert module checks conditions and throws on failure."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int total = 1 + 2;\n        assert total == 3 : \"sum should be 3\";\n    }\n}",
+    "description": "The assert statement is disabled by default and enabled with the -ea flag."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nini_set('zend.assertions', '1');\nassert(array_sum([1, 2]) === 3);",
+    "description": "assert() checks a condition and throws an AssertionError when assertions are enabled."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System.Diagnostics;\n\nint total = 1 + 2;\nDebug.Assert(total == 3, \"sum should be 3\");",
+    "description": "Debug.Assert is compiled only into debug builds."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <cassert>\n\nint main() {\n    int total = 1 + 2;\n    assert(total == 3);\n}",
+    "description": "assert from cassert aborts the program when the condition is false, unless NDEBUG is defined."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final total = 1 + 2;\n  assert(total == 3, 'sum should be 3');\n}",
+    "description": "assert is checked only in debug mode."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ttotal := 1 + 2\n\tif total != 3 {\n\t\tpanic(\"sum should be 3\")\n\t}\n\tfmt.Println(\"ok\")\n}",
+    "description": "Go has no assert keyword; tests compare values and fail explicitly, and production code panics."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "total=$((1 + 2))\n[[ $total -eq 3 ]] || { echo \"sum should be 3\" >&2; exit 1; }",
+    "description": "Bash has no assert builtin, so a test with exit stops the script."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val total = 1 + 2\n    check(total == 3) { \"sum should be 3\" }\n}",
+    "description": "assert, require and check throw when a condition fails."
+  }
+}

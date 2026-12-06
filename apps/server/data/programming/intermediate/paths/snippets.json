@@ -1,0 +1,52 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from pathlib import Path\n\np = Path(\"data\") / \"reports\" / \"2024.csv\"\nprint(p, p.name, p.suffix, p.parent)",
+    "description": "pathlib.Path treats a path as an object with parts."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const path = require(\"path\");\nconst p = path.join(\"data\", \"reports\", \"2024.csv\");\nconsole.log(p, path.basename(p), path.extname(p), path.dirname(p));",
+    "description": "path.join builds a path with the platform separator and parsing functions take it apart."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.nio.file.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Path p = Path.of(\"data\", \"reports\", \"2024.csv\");\n        System.out.println(p + \" \" + p.getFileName() + \" \" + p.getParent());\n    }\n}",
+    "description": "Path.of joins segments and exposes the file name and parent."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$p = \"data/reports/2024.csv\";\nprint_r(pathinfo($p));",
+    "description": "pathinfo splits a path into its parts."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.IO;\n\nvar p = Path.Combine(\"data\", \"reports\", \"2024.csv\");\nConsole.WriteLine($\"{p} {Path.GetFileName(p)} {Path.GetExtension(p)} {Path.GetDirectoryName(p)}\");",
+    "description": "Path.Combine joins segments with the right separator."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <filesystem>\n#include <iostream>\nnamespace fs = std::filesystem;\n\nint main() {\n    fs::path p = fs::path(\"data\") / \"reports\" / \"2024.csv\";\n    std::cout << p << \" \" << p.filename() << \" \" << p.extension() << \" \" << p.parent_path() << \"\\n\";\n}",
+    "description": "std::filesystem::path overloads / to join segments."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'package:path/path.dart' as p;\n\nvoid main() {\n  final f = p.join('data', 'reports', '2024.csv');\n  print('$f ${p.basename(f)} ${p.extension(f)} ${p.dirname(f)}');\n}",
+    "description": "The path package joins and splits paths in a platform-aware way."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\tp := filepath.Join(\"data\", \"reports\", \"2024.csv\")\n\tfmt.Println(p, filepath.Base(p), filepath.Ext(p), filepath.Dir(p))\n}",
+    "description": "path/filepath works with the OS separator."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "p=\"data/reports/2024.csv\"\necho \"$p $(basename \"$p\") ${p##*.} $(dirname \"$p\")\"",
+    "description": "basename, dirname and parameter expansion split a path."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.io.File\n\nfun main() {\n    val f = File(\"data\", \"reports/2024.csv\")\n    println(\"${f.path} ${f.name} ${f.extension} ${f.parent}\")\n}",
+    "description": "java.io.File and kotlin.io extensions expose the path parts."
+  }
+}

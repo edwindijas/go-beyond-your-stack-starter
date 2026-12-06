@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const numbers = [3, 7, 5];\nlet largest = numbers[0];\nfor (const n of numbers) {\n  if (n > largest) largest = n;\n}\nconsole.log(largest);",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one. Built-in helpers such as Math.max would hide the steps, so the loop spells them out."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const numbers: number[] = [3, 7, 5];\nlet largest = numbers[0];\nfor (const n of numbers) {\n  if (n > largest) largest = n;\n}\nconsole.log(largest);",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "python": {
+    "language": "python",
+    "code": "numbers = [3, 7, 5]\nlargest = numbers[0]\nfor n in numbers:\n    if n > largest:\n        largest = n\nprint(largest)",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int[] numbers = {3, 7, 5};\n        int largest = numbers[0];\n        for (int n : numbers) {\n            if (n > largest) largest = n;\n        }\n        System.out.println(largest);\n    }\n}",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint[] numbers = { 3, 7, 5 };\nint largest = numbers[0];\nforeach (int n in numbers)\n{\n    if (n > largest) largest = n;\n}\nConsole.WriteLine(largest);",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> numbers{3, 7, 5};\n    int largest = numbers[0];\n    for (int n : numbers) {\n        if (n > largest) largest = n;\n    }\n    std::cout << largest << '\\n';\n    return 0;\n}",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tnumbers := []int{3, 7, 5}\n\tlargest := numbers[0]\n\tfor _, n := range numbers {\n\t\tif n > largest {\n\t\t\tlargest = n\n\t\t}\n\t}\n\tfmt.Println(largest)\n}",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val numbers = intArrayOf(3, 7, 5)\n    var largest = numbers[0]\n    for (n in numbers) {\n        if (n > largest) largest = n\n    }\n    println(largest)\n}",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var numbers = [3, 7, 5];\n  var largest = numbers[0];\n  for (var n in numbers) {\n    if (n > largest) largest = n;\n  }\n  print(largest);\n}",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$numbers = [3, 7, 5];\n$largest = $numbers[0];\nforeach ($numbers as $n) {\n    if ($n > $largest) $largest = $n;\n}\necho $largest, \"\\n\";",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nnumbers=(3 7 5)\nlargest=${numbers[0]}\nfor n in \"${numbers[@]}\"; do\n  (( n > largest )) && largest=$n\ndone\necho \"$largest\"",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT MAX(n) FROM (SELECT 3 AS n UNION ALL SELECT 7 UNION ALL SELECT 5);",
+    "description": "Follows a fixed step-by-step procedure to find the largest number in a list: remember the first, compare each other, keep the bigger one. The query states the result wanted and leaves the search procedure to the database engine."
+  }
+}

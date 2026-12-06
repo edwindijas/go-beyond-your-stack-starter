@@ -1,0 +1,42 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const parse = (s) => s.split(\",\").map(Number);\nconst store = { items: [], add(xs) { this.items.push(...xs); } };\nstore.add(parse(\"1,2,3\"));\nconsole.assert(store.items.length === 3);",
+    "description": "Two real components are exercised together."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3, unittest\n\ndef save(db, name): db.execute(\"INSERT INTO users VALUES (?)\", (name,))\n\nclass RepoTest(unittest.TestCase):\n    def test_save(self):\n        db = sqlite3.connect(\":memory:\")\n        db.execute(\"CREATE TABLE users (name TEXT)\")\n        save(db, \"Ada\")\n        self.assertEqual(db.execute(\"SELECT name FROM users\").fetchall(), [(\"Ada\",)])\n\nif __name__ == \"__main__\":\n    unittest.main()",
+    "description": "The test uses a real in-memory SQLite database together with the repository code."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const test = require(\"node:test\");\nconst assert = require(\"node:assert\");\n\nconst parse = (s) => s.split(\",\").map(Number);\nconst store = { items: [], add(xs) { this.items.push(...xs); } };\ntest(\"parser feeds store\", () => { store.add(parse(\"1,2,3\")); assert.deepStrictEqual(store.items, [1, 2, 3]); });",
+    "description": "An integration test runs a parser and a store together and checks their combined behaviour."
+  },
+  "java": {
+    "language": "java",
+    "code": "import org.junit.jupiter.api.Test;\nimport java.util.*;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\n\nclass IntegrationTest {\n    static class Store { final List<Integer> items = new ArrayList<>(); void add(List<Integer> xs) { items.addAll(xs); } }\n    @Test void parserFeedsStore() {\n        Store s = new Store();\n        s.add(Arrays.stream(\"1,2,3\".split(\",\")).map(Integer::parseInt).toList());\n        assertEquals(3, s.items.size());\n    }\n}",
+    "description": "A JUnit test wires two real classes together."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE users (name TEXT)\");\nfunction save(PDO $db, string $n): void { $db->prepare(\"INSERT INTO users VALUES (?)\")->execute([$n]); }\nsave($db, \"Ada\");\nassert($db->query(\"SELECT COUNT(*) FROM users\")->fetchColumn() == 1);\necho \"ok\";",
+    "description": "A real PDO connection is tested with the repository function."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System.Linq;\nusing Xunit;\n\npublic class IntegrationTests\n{\n    [Fact] public void ParserFeedsStore()\n    {\n        var items = \"1,2,3\".Split(',').Select(int.Parse).ToList();\n        Assert.Equal(3, items.Count);\n    }\n}",
+    "description": "An xUnit test uses real collaborating types."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n\t\"testing\"\n)\n\nfunc TestHandler(t *testing.T) {\n\tsrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, \"pong\") }))\n\tdefer srv.Close()\n\tres, err := http.Get(srv.URL)\n\tif err != nil {\n\t\tt.Fatal(err)\n\t}\n\tbody, _ := io.ReadAll(res.Body)\n\tif string(body) != \"pong\" {\n\t\tt.Errorf(\"got %q\", body)\n\t}\n}",
+    "description": "An httptest server and a real client exercise the handler over a local connection."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlin.test.*\n\nclass IntegrationTest {\n    @Test fun parserFeedsStore() {\n        val items = mutableListOf<Int>()\n        items += \"1,2,3\".split(\",\").map(String::toInt)\n        assertEquals(3, items.size)\n    }\n}",
+    "description": "A test combines real components rather than replacing them."
+  }
+}

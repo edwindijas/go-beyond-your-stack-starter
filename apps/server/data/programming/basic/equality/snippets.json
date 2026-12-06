@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const a = \"cat\";\nconst b = \"ca\" + \"t\";\nconsole.log(a === b);",
+    "description": "Compares two separately built strings with the same text and finds them equal. === compares without type conversion, while == converts types first and has surprising results."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const a: string = \"cat\";\nconst b: string = \"ca\" + \"t\";\nconsole.log(a === b);",
+    "description": "Compares two separately built strings with the same text and finds them equal."
+  },
+  "python": {
+    "language": "python",
+    "code": "a = \"cat\"\nb = \"ca\" + \"t\"\nprint(a == b)",
+    "description": "Compares two separately built strings with the same text and finds them equal. == compares values, whereas is compares identity."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String a = \"cat\";\n        String b = new String(\"cat\");\n        System.out.println(a.equals(b));\n    }\n}",
+    "description": "Compares two separately built strings with the same text and finds them equal. == on strings compares object identity, so equals must be used to compare the text."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstring a = \"cat\";\nstring b = \"ca\" + \"t\";\nConsole.WriteLine(a == b);",
+    "description": "Compares two separately built strings with the same text and finds them equal."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string a = \"cat\";\n    std::string b = std::string(\"ca\") + \"t\";\n    std::cout << std::boolalpha << (a == b) << '\\n';\n    return 0;\n}",
+    "description": "Compares two separately built strings with the same text and finds them equal."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := \"cat\"\n\tb := \"ca\" + \"t\"\n\tfmt.Println(a == b)\n}",
+    "description": "Compares two separately built strings with the same text and finds them equal."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val a = \"cat\"\n    val b = \"ca\" + \"t\"\n    println(a == b)\n}",
+    "description": "Compares two separately built strings with the same text and finds them equal. == calls equals, and === would compare identity."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var a = 'cat';\n  var b = 'ca' + 't';\n  print(a == b);\n}",
+    "description": "Compares two separately built strings with the same text and finds them equal."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$a = \"cat\";\n$b = \"ca\" . \"t\";\nvar_dump($a === $b);",
+    "description": "Compares two separately built strings with the same text and finds them equal. === also compares types, while == converts them first."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\na=\"cat\"\nb=\"ca\"\"t\"\n[[ \"$a\" == \"$b\" ]] && echo true",
+    "description": "Compares two separately built strings with the same text and finds them equal. Inside [[ ]] the == operator compares strings, with patterns allowed on the right side."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 'cat' = 'ca' || 't' AS equal;",
+    "description": "Compares two separately built strings with the same text and finds them equal. Comparison of strings depends on the collation, and = on NULL yields NULL."
+  }
+}

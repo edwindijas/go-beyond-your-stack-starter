@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const parsePrices = (text) => text.split(\",\").map(Number);           // concern 1: input parsing\nconst totalWithTax = (prices, rate = 0.2) =>                          // concern 2: business rule\n  prices.reduce((a, b) => a + b, 0) * (1 + rate);\nconst formatMoney = (amount) => `$${amount.toFixed(2)}`;              // concern 3: presentation\n\nconsole.log(formatMoney(totalWithTax(parsePrices(\"10,20,30\"))));      // $72.00",
+    "description": "Parsing, the business rule and formatting each live in their own function, so each can change independently."
+  },
+  "python": {
+    "language": "python",
+    "code": "def parse_prices(text):                    # concern 1: input parsing\n    return [float(p) for p in text.split(\",\")]\n\ndef total_with_tax(prices, rate=0.2):      # concern 2: business rule\n    return sum(prices) * (1 + rate)\n\ndef format_money(amount):                  # concern 3: presentation\n    return f\"${amount:,.2f}\"\n\nprint(format_money(total_with_tax(parse_prices(\"10,20,30\"))))   # $72.00",
+    "description": "Parsing, the business rule and formatting each live in their own function, so each can change independently."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Arrays;\n\npublic class Main {\n    static double[] parsePrices(String text) {                           // concern 1: input parsing\n        return Arrays.stream(text.split(\",\")).mapToDouble(Double::parseDouble).toArray();\n    }\n    static double totalWithTax(double[] prices, double rate) {           // concern 2: business rule\n        return Arrays.stream(prices).sum() * (1 + rate);\n    }\n    static String formatMoney(double amount) {                           // concern 3: presentation\n        return String.format(\"$%.2f\", amount);\n    }\n\n    public static void main(String[] args) {\n        System.out.println(formatMoney(totalWithTax(parsePrices(\"10,20,30\"), 0.2)));   // $72.00\n    }\n}",
+    "description": "Parsing, the business rule and formatting each live in their own method, so each can change independently."
+  },
+  "html": {
+    "language": "html",
+    "code": "<!-- Structure in HTML, presentation in CSS, behaviour in JavaScript. -->\n<!DOCTYPE html>\n<html>\n<head>\n  <style>.total { font-weight: bold; }</style>\n</head>\n<body>\n  <p class=\"total\" id=\"total\"></p>\n  <script>document.getElementById(\"total\").textContent = \"Total: $72.00\";</script>\n</body>\n</html>",
+    "description": "Content, style and behaviour are kept in separate blocks. In larger projects they would be separate files."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n)\n\nfunc parsePrices(text string) (prices []float64) { // concern 1: input parsing\n\tfor _, p := range strings.Split(text, \",\") {\n\t\tv, _ := strconv.ParseFloat(p, 64)\n\t\tprices = append(prices, v)\n\t}\n\treturn\n}\n\nfunc totalWithTax(prices []float64, rate float64) (sum float64) { // concern 2: business rule\n\tfor _, p := range prices {\n\t\tsum += p\n\t}\n\treturn sum * (1 + rate)\n}\n\nfunc formatMoney(amount float64) string { return fmt.Sprintf(\"$%.2f\", amount) } // concern 3: presentation\n\nfunc main() {\n\tfmt.Println(formatMoney(totalWithTax(parsePrices(\"10,20,30\"), 0.2))) // $72.00\n}",
+    "description": "Parsing, the business rule and formatting each live in their own function, so each can change independently."
+  }
+}

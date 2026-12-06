@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from xmlrpc.server import SimpleXMLRPCServer\nfrom xmlrpc.client import ServerProxy\nimport threading\n\ndef add(a, b): return a + b\n\nserver = SimpleXMLRPCServer((\"127.0.0.1\", 8000), logRequests=False)\nserver.register_function(add)\nthreading.Thread(target=server.serve_forever, daemon=True).start()\n\nproxy = ServerProxy(\"http://127.0.0.1:8000\")\nprint(proxy.add(2, 3))     # looks like a local call, runs in the server\nserver.shutdown()",
+    "description": "The client calls add() as if it were local and the library sends the call to the server and returns the result. Everything stays on localhost."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\n\n// A tiny JSON-RPC style server: the request names a method and its params.\nconst methods = { add: ([a, b]) => a + b };\nconst server = http.createServer((req, res) => {\n  let body = \"\";\n  req.on(\"data\", (c) => (body += c));\n  req.on(\"end\", () => {\n    const { method, params, id } = JSON.parse(body);\n    res.end(JSON.stringify({ id, result: methods[method](params) }));\n  });\n});\n\nserver.listen(0, \"127.0.0.1\", async () => {\n  const url = `http://127.0.0.1:${server.address().port}`;\n  const reply = await fetch(url, { method: \"POST\", body: JSON.stringify({ id: 1, method: \"add\", params: [2, 3] }) });\n  console.log((await reply.json()).result);   // 5\n  server.close();\n});",
+    "description": "The request names a remote method and its parameters and the server returns the result. Everything stays on localhost."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net\"\n\t\"net/rpc\"\n)\n\ntype Calc struct{}\n\nfunc (Calc) Add(args [2]int, reply *int) error { *reply = args[0] + args[1]; return nil }\n\nfunc main() {\n\trpc.Register(Calc{})\n\tln, _ := net.Listen(\"tcp\", \"127.0.0.1:0\")\n\tgo rpc.Accept(ln)\n\n\tclient, _ := rpc.Dial(\"tcp\", ln.Addr().String())\n\tvar sum int\n\tclient.Call(\"Calc.Add\", [2]int{2, 3}, &sum) // looks like a local call, runs in the server\n\tfmt.Println(sum)\n}",
+    "description": "The client calls Calc.Add by name as if it were local and the library sends the call to the server and returns the result. Everything stays on localhost."
+  }
+}

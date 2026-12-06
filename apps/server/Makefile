@@ -12,7 +12,7 @@ DATABASE_URL := $(ENV_DATABASE_URL)
 endif
 export
 
-.PHONY: run build test lint db-up db-down migrate-up migrate-down migrate-create sqlc seed validate-catalogue
+.PHONY: run build test lint db-up db-down migrate-up migrate-down migrate-create sqlc seed validate-catalogue normalise-comparisons
 
 db-up:
 	docker compose up -d postgres
@@ -29,12 +29,15 @@ seed:
 validate-catalogue:
 	go run ./cmd/validate-catalogue $(path)
 
+normalise-comparisons:
+	go run ./cmd/normalise-comparisons $(path)
+
 build:
 	mkdir -p $(BIN_DIR)
 	go build -o $(BINARY) ./cmd/server
 
 test:
-	go test ./...
+	go test -p 1 ./...
 
 lint:
 	@unformatted="$$(gofmt -l .)"; \

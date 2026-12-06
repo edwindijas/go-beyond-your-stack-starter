@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/catalogue"
 )
@@ -44,14 +45,24 @@ func run(args []string, stdout, stderr io.Writer) int {
 		root = fs.Arg(0)
 	}
 
-	entries, issues := catalogue.Load(root)
-	issues = append(issues, catalogue.Validate(entries)...)
-	catalogue.SortIssues(issues)
-	summary := catalogue.Summarize(entries, issues)
-	catalogue.WriteReport(stdout, summary, issues)
-
-	if len(issues) > 0 {
-		return 1
+	// langDir is the lang directory beside the catalogue root's parent
+	// (data/lang next to data/programming).
+	langDir := filepath.Join(filepath.Dir(filepath.Clean(root)), "lang")
+	res := Validate(root, langDir, false)
+	catalogue.WriteReport(stdout, res.Summary, res.Issues)
+	if len(res.Coverage) > 0 {
+		fmt.Fprintln(stdout, "Language coverage:")
+		for _, c := range res.Coverage {
+			fmt.Fprintf(stdout, "%s: sources %d, targets %d, snippets %d\n", c.Key, c.Sources, c.Targets, c.Snippets)
+		}
 	}
-	return 0
+	return res.ExitCode
+}
+
+// Result is the outcome of a full validation run.
+type Result = catalogue.Result
+
+// Validate runs the full catalogue validation; see catalogue.Validate.
+func Validate(root, langDir string, strict bool) Result {
+	return catalogue.Validate(root, langDir, strict)
 }

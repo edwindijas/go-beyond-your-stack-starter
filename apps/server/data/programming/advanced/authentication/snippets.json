@@ -1,0 +1,37 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "import { pbkdf2Sync, randomBytes, timingSafeEqual } from \"node:crypto\";\n\nfunction hashPassword(password, salt = randomBytes(16)) {\n  return { salt, digest: pbkdf2Sync(password, salt, 600000, 32, \"sha256\") };\n}\n\nfunction verify(password, { salt, digest }) {\n  return timingSafeEqual(hashPassword(password, salt).digest, digest);\n}\n\nconst stored = hashPassword(\"correct horse\");\nconsole.log(verify(\"correct horse\", stored)); // true\nconsole.log(verify(\"wrong\", stored));         // false",
+    "description": "The password is verified against a salted PBKDF2 hash with a timing-safe comparison (Node.js ES module)."
+  },
+  "python": {
+    "language": "python",
+    "code": "import hashlib, hmac, os\n\ndef hash_password(password, salt=None):\n    salt = salt or os.urandom(16)\n    digest = hashlib.pbkdf2_hmac(\"sha256\", password.encode(), salt, 600_000)\n    return salt, digest\n\ndef verify(password, salt, expected):\n    _, digest = hash_password(password, salt)\n    return hmac.compare_digest(digest, expected)\n\nsalt, stored = hash_password(\"correct horse\")\nprint(verify(\"correct horse\", salt, stored))  # True\nprint(verify(\"wrong\", salt, stored))          # False",
+    "description": "Authentication checks a password against a salted, slow hash using a constant-time comparison."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { pbkdf2Sync, randomBytes, timingSafeEqual } = require(\"node:crypto\");\n\nfunction hashPassword(password, salt = randomBytes(16)) {\n  return { salt, digest: pbkdf2Sync(password, salt, 600000, 32, \"sha256\") };\n}\n\nfunction verify(password, { salt, digest }) {\n  return timingSafeEqual(hashPassword(password, salt).digest, digest);\n}\n\nconst stored = hashPassword(\"correct horse\");\nconsole.log(verify(\"correct horse\", stored)); // true\nconsole.log(verify(\"wrong\", stored));         // false",
+    "description": "The password is verified against a salted PBKDF2 hash with a timing-safe comparison."
+  },
+  "java": {
+    "language": "java",
+    "code": "import javax.crypto.SecretKeyFactory;\nimport javax.crypto.spec.PBEKeySpec;\nimport java.security.MessageDigest;\nimport java.security.SecureRandom;\n\npublic class Main {\n    static byte[] hash(char[] password, byte[] salt) throws Exception {\n        var spec = new PBEKeySpec(password, salt, 600_000, 256);\n        return SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA256\").generateSecret(spec).getEncoded();\n    }\n    public static void main(String[] args) throws Exception {\n        byte[] salt = new byte[16];\n        new SecureRandom().nextBytes(salt);\n        byte[] stored = hash(\"correct horse\".toCharArray(), salt);\n        System.out.println(MessageDigest.isEqual(stored, hash(\"correct horse\".toCharArray(), salt))); // true\n        System.out.println(MessageDigest.isEqual(stored, hash(\"wrong\".toCharArray(), salt)));         // false\n    }\n}",
+    "description": "The password is verified against a salted PBKDF2 hash, compared in constant time with MessageDigest.isEqual."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$stored = password_hash(\"correct horse\", PASSWORD_DEFAULT);\n\nvar_dump(password_verify(\"correct horse\", $stored)); // bool(true)\nvar_dump(password_verify(\"wrong\", $stored));         // bool(false)",
+    "description": "PHP ships password_hash and password_verify, which choose a strong algorithm and manage salts for you."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Security.Cryptography;\n\nclass Program {\n    static byte[] Hash(string password, byte[] salt) =>\n        Rfc2898DeriveBytes.Pbkdf2(password, salt, 600_000, HashAlgorithmName.SHA256, 32);\n\n    static void Main() {\n        byte[] salt = RandomNumberGenerator.GetBytes(16);\n        byte[] stored = Hash(\"correct horse\", salt);\n        Console.WriteLine(CryptographicOperations.FixedTimeEquals(stored, Hash(\"correct horse\", salt))); // True\n        Console.WriteLine(CryptographicOperations.FixedTimeEquals(stored, Hash(\"wrong\", salt)));         // False\n    }\n}",
+    "description": "The password is verified against a salted PBKDF2 hash with a fixed-time comparison."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"crypto/rand\"\n\t\"crypto/subtle\"\n\t\"fmt\"\n\n\t\"golang.org/x/crypto/pbkdf2\"\n\t\"crypto/sha256\"\n)\n\nfunc hash(password string, salt []byte) []byte {\n\treturn pbkdf2.Key([]byte(password), salt, 600000, 32, sha256.New)\n}\n\nfunc main() {\n\tsalt := make([]byte, 16)\n\trand.Read(salt)\n\tstored := hash(\"correct horse\", salt)\n\tfmt.Println(subtle.ConstantTimeCompare(stored, hash(\"correct horse\", salt)) == 1) // true\n\tfmt.Println(subtle.ConstantTimeCompare(stored, hash(\"wrong\", salt)) == 1)         // false\n}",
+    "description": "The password is verified against a salted PBKDF2 hash with a constant-time comparison. It needs the golang.org/x/crypto module."
+  }
+}

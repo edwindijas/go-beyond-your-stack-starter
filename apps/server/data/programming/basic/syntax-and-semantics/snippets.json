@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(7 / 2);",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3.5, because every JavaScript number is a float."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log(7 / 2);",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(7 / 2)",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3.5, because / is true division and // would give 3."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(7 / 2);\n    }\n}",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3, because both operands are int, so the division is an integer division."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(7 / 2);",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3, because both operands are int."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    std::cout << 7 / 2 << '\\n';\n    return 0;\n}",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3, because both operands are int."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(7 / 2)\n}",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3, because both constants are untyped integers."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(7 / 2)\n}",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3, because both operands are Int."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print(7 / 2);\n}",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3.5, because / always produces a double in Dart."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho 7 / 2, \"\\n\";",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3.5, because / returns a float unless both operands divide evenly."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho $(( 7 / 2 ))",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3, because shell arithmetic is integer only."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 7 / 2;",
+    "description": "Writes the same expression, 7 / 2, in every language; the syntax is alike but the meaning differs, giving 3.5 in some and 3 in others. The result is 3 in PostgreSQL and SQLite but 3.5000 in MySQL."
+  }
+}

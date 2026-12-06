@@ -1,0 +1,32 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nPromise.all(Array.from({ length: 10000 }, () => sleep(10)))\n  .then(() => console.log(\"10000 promises finished\"));",
+    "description": "Promises interleave on one thread through the event loop and cost far less than OS threads."
+  },
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def worker():\n    await asyncio.sleep(0.01)\n\nasync def main():\n    await asyncio.gather(*(worker() for _ in range(10_000)))\n    print(\"10000 tasks finished\")\n\nasyncio.run(main())",
+    "description": "asyncio tasks run cooperatively on one thread and cost far less than OS threads."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.Executors;\n\npublic class Main {\n    public static void main(String[] args) {\n        try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n            for (int i = 0; i < 10_000; i++) {\n                executor.submit(() -> { Thread.sleep(10); return null; });\n            }\n        }\n        System.out.println(\"10000 virtual threads finished\");\n    }\n}",
+    "description": "Virtual threads are scheduled by the JVM rather than the OS, so ten thousand blocking tasks are cheap. Needs Java 21 or later."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\nusing System.Threading.Tasks;\n\nawait Task.WhenAll(Enumerable.Range(0, 10_000).Select(_ => Task.Delay(10)));\nConsole.WriteLine(\"10000 tasks finished\");",
+    "description": "Tasks are scheduled over the thread pool and awaiting them frees the thread, so thousands are cheap."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < 10000; i++ {\n\t\twg.Add(1)\n\t\tgo func() { defer wg.Done() }()\n\t}\n\twg.Wait()\n\tfmt.Println(\"10000 goroutines finished\")\n}",
+    "description": "Goroutines are scheduled by the Go runtime and cost a few kilobytes each, so ten thousand is routine."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    repeat(10_000) { launch { delay(10) } }\n    println(\"10000 coroutines launched\")\n}",
+    "description": "Coroutines are lightweight tasks multiplexed over few threads. Needs kotlinx-coroutines."
+  }
+}

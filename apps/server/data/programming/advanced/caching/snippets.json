@@ -1,0 +1,47 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function memoize(fn) {\n  const cache = new Map();\n  return (n) => {\n    if (!cache.has(n)) cache.set(n, fn(n));\n    return cache.get(n);\n  };\n}\n\nconst fib = memoize((n) => (n < 2 ? n : fib(n - 1) + fib(n - 2)));\nconsole.log(fib(80));",
+    "description": "A Map-backed wrapper returns the stored result for a repeated argument. This version never evicts entries."
+  },
+  "python": {
+    "language": "python",
+    "code": "from functools import lru_cache\n\n@lru_cache(maxsize=128)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(80))\nprint(fib.cache_info())  # hits and misses",
+    "description": "lru_cache stores results by argument and evicts the least recently used entries once maxsize is reached."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function memoize<A, R>(fn: (arg: A) => R): (arg: A) => R {\n  const cache = new Map<A, R>();\n  return (arg) => {\n    if (!cache.has(arg)) cache.set(arg, fn(arg));\n    return cache.get(arg) as R;\n  };\n}\n\nconst fib: (n: number) => number = memoize((n: number) => (n < 2 ? n : fib(n - 1) + fib(n - 2)));\nconsole.log(fib(80));",
+    "description": "A generic memoize helper keeps argument and result types intact."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    private static final Map<Integer, Long> cache = new HashMap<>();\n\n    static long fib(int n) {\n        if (n < 2) return n;\n        Long hit = cache.get(n);\n        if (hit != null) return hit;\n        long value = fib(n - 1) + fib(n - 2);\n        cache.put(n, value);\n        return value;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(fib(80));\n    }\n}",
+    "description": "A map holds previously computed values. A real cache library adds size limits and eviction."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction fib(int $n): int {\n    static $cache = [];\n    if ($n < 2) return $n;\n    return $cache[$n] ??= fib($n - 1) + fib($n - 2);\n}\n\necho fib(80), \"\\n\";",
+    "description": "A static variable persists between calls, and ??= computes a value only when the key is missing."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nclass Program {\n    static readonly Dictionary<int, long> Cache = new();\n\n    static long Fib(int n) {\n        if (n < 2) return n;\n        if (Cache.TryGetValue(n, out var hit)) return hit;\n        return Cache[n] = Fib(n - 1) + Fib(n - 2);\n    }\n\n    static void Main() => Console.WriteLine(Fib(80));\n}",
+    "description": "A Dictionary stores computed values and TryGetValue avoids a second lookup."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "final _cache = <int, int>{};\n\nint fib(int n) => n < 2 ? n : _cache.putIfAbsent(n, () => fib(n - 1) + fib(n - 2));\n\nvoid main() => print(fib(80));",
+    "description": "putIfAbsent runs the computation only when the key is not yet cached."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\ntype Cache struct {\n\tmu   sync.Mutex\n\tdata map[int]int\n}\n\nfunc (c *Cache) Fib(n int) int {\n\tif n < 2 {\n\t\treturn n\n\t}\n\tc.mu.Lock()\n\tif v, ok := c.data[n]; ok {\n\t\tc.mu.Unlock()\n\t\treturn v\n\t}\n\tc.mu.Unlock()\n\tv := c.Fib(n-1) + c.Fib(n-2)\n\tc.mu.Lock()\n\tc.data[n] = v\n\tc.mu.Unlock()\n\treturn v\n}\n\nfunc main() {\n\tc := &Cache{data: map[int]int{}}\n\tfmt.Println(c.Fib(80))\n}",
+    "description": "A mutex guards the map because Go maps are not safe for concurrent writes."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "private val cache = mutableMapOf<Int, Long>()\n\nfun fib(n: Int): Long = if (n < 2) n.toLong() else cache.getOrPut(n) { fib(n - 1) + fib(n - 2) }\n\nfun main() = println(fib(80))",
+    "description": "getOrPut computes and stores a value only on a cache miss."
+  }
+}

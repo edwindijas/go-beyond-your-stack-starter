@@ -1,0 +1,32 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const res = await fetch(\"/api/hello?name=Ada\");\nconsole.log(await res.text());",
+    "description": "The browser acts as the client that sends requests to a server."
+  },
+  "python": {
+    "language": "python",
+    "code": "import threading, urllib.request\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nclass H(BaseHTTPRequestHandler):\n    def do_GET(self):\n        self.send_response(200); self.end_headers(); self.wfile.write(b\"hello Ada\")\n\nsrv = HTTPServer((\"127.0.0.1\", 0), H)\nthreading.Thread(target=srv.serve_forever, daemon=True).start()\nprint(urllib.request.urlopen(f\"http://127.0.0.1:{srv.server_port}/\").read().decode())",
+    "description": "A thread runs the server while the main thread acts as the client."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\nconst server = http.createServer((req, res) => res.end(`hello ${new URL(req.url, \"http://x\").searchParams.get(\"name\")}`)).listen(0, \"127.0.0.1\", async () => {\n  const r = await fetch(`http://127.0.0.1:${server.address().port}/?name=Ada`);\n  console.log(await r.text());\n  server.close();\n});",
+    "description": "The client sends a request and the server processes it and answers."
+  },
+  "java": {
+    "language": "java",
+    "code": "import com.sun.net.httpserver.HttpServer;\nimport java.net.*;\nimport java.net.http.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        HttpServer s = HttpServer.create(new InetSocketAddress(\"127.0.0.1\", 0), 0);\n        s.createContext(\"/\", e -> { byte[] b = \"hello Ada\".getBytes(); e.sendResponseHeaders(200, b.length); e.getResponseBody().write(b); e.close(); });\n        s.start();\n        var r = HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create(\"http://127.0.0.1:\" + s.getAddress().getPort())).build(), HttpResponse.BodyHandlers.ofString());\n        System.out.println(r.body());\n        s.stop(0);\n    }\n}",
+    "description": "An HttpServer and an HttpClient in one program show both roles."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:convert';\nimport 'dart:io';\n\nFuture<void> main() async {\n  final srv = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);\n  srv.listen((r) { r.response.write('hello Ada'); r.response.close(); });\n  final res = await (await HttpClient().get('127.0.0.1', srv.port, '/')).close();\n  print(await utf8.decodeStream(res));\n  await srv.close();\n}",
+    "description": "One isolate runs both the server and the client over loopback."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"net/http/httptest\"\n)\n\nfunc main() {\n\tsrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, \"hello Ada\") }))\n\tdefer srv.Close()\n\tres, _ := http.Get(srv.URL)\n\tb, _ := io.ReadAll(res.Body)\n\tfmt.Println(string(b))\n}",
+    "description": "httptest runs a real server on loopback for the client to call."
+  }
+}

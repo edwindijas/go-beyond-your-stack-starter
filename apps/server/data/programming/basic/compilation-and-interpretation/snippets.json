@@ -1,0 +1,27 @@
+{
+  "typescript": {
+    "language": "typescript",
+    "code": "// Compile with: tsc main.ts, then run: node main.js\nconst message: string = \"built before it runs\";\nconsole.log(message);",
+    "description": "Prints one line from a program that must be translated into an executable or intermediate form before it can run, with the build command in the first comment. The compiler checks types and produces JavaScript, which Node.js or a browser then interprets."
+  },
+  "java": {
+    "language": "java",
+    "code": "// Compile with: javac Main.java, then run: java Main\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(\"built before it runs\");\n    }\n}",
+    "description": "Prints one line from a program that must be translated into an executable or intermediate form before it can run, with the build command in the first comment. javac produces bytecode that the JVM interprets and compiles further at runtime, so Java uses both approaches."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "// Build and run with: dotnet run\nusing System;\n\nConsole.WriteLine(\"built before it runs\");",
+    "description": "Prints one line from a program that must be translated into an executable or intermediate form before it can run, with the build command in the first comment. The compiler produces intermediate language that the .NET runtime compiles to machine code just in time."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "// Compile with: g++ main.cpp -o main, then run: ./main\n#include <iostream>\n\nint main() {\n    std::cout << \"built before it runs\\n\";\n}",
+    "description": "Prints one line from a program that must be translated into an executable or intermediate form before it can run, with the build command in the first comment. The compiler translates the source straight to machine code for one platform before the program ever runs."
+  },
+  "go": {
+    "language": "go",
+    "code": "// Build with: go build, or compile and run in one step with: go run main.go\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"built before it runs\")\n}",
+    "description": "Prints one line from a program that must be translated into an executable or intermediate form before it can run, with the build command in the first comment. The compiler produces a single native executable, and go run simply builds a temporary one."
+  }
+}

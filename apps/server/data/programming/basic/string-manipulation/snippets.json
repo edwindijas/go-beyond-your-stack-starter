@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const text = \"hello world\";\nconsole.log(text.toUpperCase().slice(0, 5));",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const text: string = \"hello world\";\nconsole.log(text.toUpperCase().slice(0, 5));",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO."
+  },
+  "python": {
+    "language": "python",
+    "code": "text = \"hello world\"\nprint(text.upper()[:5])",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO. Strings are immutable, so upper() returns a new string and slicing makes another."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        String text = \"hello world\";\n        System.out.println(text.toUpperCase().substring(0, 5));\n    }\n}",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstring text = \"hello world\";\nConsole.WriteLine(text.ToUpper().Substring(0, 5));",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <cctype>\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string text = \"hello world\";\n    std::transform(text.begin(), text.end(), text.begin(),\n                   [](unsigned char c) { return std::toupper(c); });\n    std::cout << text.substr(0, 5) << '\\n';\n    return 0;\n}",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO. The standard library has no single upper-case call for std::string, so std::transform applies toupper to each character."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\ttext := \"hello world\"\n\tfmt.Println(strings.ToUpper(text)[:5])\n}",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO. Slicing a string indexes bytes, which is safe here only because the text is ASCII."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val text = \"hello world\"\n    println(text.uppercase().take(5))\n}",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var text = 'hello world';\n  print(text.toUpperCase().substring(0, 5));\n}",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$text = \"hello world\";\necho substr(strtoupper($text), 0, 5), \"\\n\";",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ntext=\"hello world\"\nupper=${text^^}\necho \"${upper:0:5}\"",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO. The ^^ expansion needs Bash 4 or later."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT SUBSTR(UPPER('hello world'), 1, 5);",
+    "description": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO. SUBSTR is available in most dialects, though the standard form is SUBSTRING(... FROM 1 FOR 5)."
+  }
+}

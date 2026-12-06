@@ -1,0 +1,7 @@
+{
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Compile a C source file to a native executable, then run it.\nset -euo pipefail\ncd \"$(mktemp -d)\"\nprintf '#include <stdio.h>\\nint main(void){puts(\"hello\");return 0;}\\n' > hello.c\ncc -O2 -o hello hello.c\n./hello",
+    "description": "The compiler translates source into a native executable in one step and the result then runs without it. Assumes a C compiler named cc."
+  }
+}

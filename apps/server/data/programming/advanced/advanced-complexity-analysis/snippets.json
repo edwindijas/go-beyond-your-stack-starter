@@ -1,0 +1,32 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "// Dynamic array append is O(1) amortised: capacity doubles, so total copy work is O(n).\nfunction countCopies(n) {\n  let capacity = 1, size = 0, copies = 0;\n  for (let i = 0; i < n; i++) {\n    if (size === capacity) { copies += size; capacity *= 2; }\n    size++;\n  }\n  return copies;\n}\nconsole.log(countCopies(1024)); // 1023",
+    "description": "Simulates doubling growth and shows total copies stay below n."
+  },
+  "python": {
+    "language": "python",
+    "code": "# Dynamic array append is O(1) amortised: capacity doubles, so total copy work is O(n).\ndef count_copies(n):\n    capacity, size, copies = 1, 0, 0\n    for _ in range(n):\n        if size == capacity:\n            copies += size\n            capacity *= 2\n        size += 1\n    return copies\n\nprint(count_copies(1024))  # 1023, fewer than n",
+    "description": "Counts the copying done while a growing array doubles, showing the total stays below n so each append is O(1) amortised."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    // Dynamic array append is O(1) amortised: capacity doubles, so total copy work is O(n).\n    static long countCopies(int n) {\n        long capacity = 1, size = 0, copies = 0;\n        for (int i = 0; i < n; i++) {\n            if (size == capacity) { copies += size; capacity *= 2; }\n            size++;\n        }\n        return copies;\n    }\n    public static void main(String[] args) {\n        System.out.println(countCopies(1024)); // 1023\n    }\n}",
+    "description": "Simulates doubling growth and shows total copies stay below n."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nclass Program {\n    // Dynamic array append is O(1) amortised: capacity doubles, so total copy work is O(n).\n    static long CountCopies(int n) {\n        long capacity = 1, size = 0, copies = 0;\n        for (int i = 0; i < n; i++) {\n            if (size == capacity) { copies += size; capacity *= 2; }\n            size++;\n        }\n        return copies;\n    }\n    static void Main() => Console.WriteLine(CountCopies(1024)); // 1023\n}",
+    "description": "Simulates doubling growth and shows total copies stay below n."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\n// Dynamic array append is O(1) amortised: capacity doubles, so total copy work is O(n).\nlong countCopies(int n) {\n    long capacity = 1, size = 0, copies = 0;\n    for (int i = 0; i < n; i++) {\n        if (size == capacity) { copies += size; capacity *= 2; }\n        ++size;\n    }\n    return copies;\n}\n\nint main() { std::cout << countCopies(1024) << \"\\n\"; } // 1023",
+    "description": "Simulates doubling growth and shows total copies stay below n."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\n// Dynamic array append is O(1) amortised: capacity doubles, so total copy work is O(n).\nfunc countCopies(n int) int {\n\tcapacity, size, copies := 1, 0, 0\n\tfor i := 0; i < n; i++ {\n\t\tif size == capacity {\n\t\t\tcopies += size\n\t\t\tcapacity *= 2\n\t\t}\n\t\tsize++\n\t}\n\treturn copies\n}\n\nfunc main() { fmt.Println(countCopies(1024)) } // 1023",
+    "description": "Simulates doubling growth and shows total copies stay below n."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const a = true;\nconst b = false;\nconsole.log(a && b, a || b, !a, a !== b);",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value. JavaScript has no logical xor operator, so strict inequality of two booleans is used."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const a: boolean = true;\nconst b: boolean = false;\nconsole.log(a && b, a || b, !a, a !== b);",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value."
+  },
+  "python": {
+    "language": "python",
+    "code": "a = True\nb = False\nprint(a and b, a or b, not a, a != b)",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value. Python has no xor keyword, so != on two booleans or the ^ operator is used."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        boolean a = true;\n        boolean b = false;\n        System.out.println((a && b) + \" \" + (a || b) + \" \" + !a + \" \" + (a ^ b));\n    }\n}",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nbool a = true;\nbool b = false;\nConsole.WriteLine($\"{a && b} {a || b} {!a} {a ^ b}\");",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    bool a = true;\n    bool b = false;\n    std::cout << std::boolalpha << (a && b) << ' ' << (a || b) << ' ' << !a << ' ' << (a != b) << '\\n';\n    return 0;\n}",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta, b := true, false\n\tfmt.Println(a && b, a || b, !a, a != b)\n}",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value. Go has no boolean xor operator, so inequality of two booleans plays that role."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val a = true\n    val b = false\n    println(\"${a && b} ${a || b} ${!a} ${a xor b}\")\n}",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var a = true;\n  var b = false;\n  print('${a && b} ${a || b} ${!a} ${a != b}');\n}",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$a = true;\n$b = false;\nvar_dump($a && $b, $a || $b, !$a, $a xor $b);",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\na=1\nb=0\necho $(( a && b )) $(( a || b )) $(( !a )) $(( a ^ b ))",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value. Bash has no boolean type, so 1 and 0 stand for true and false inside arithmetic."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 1 AND 0, 1 OR 0, NOT 1;",
+    "description": "Applies AND, OR, NOT and exclusive-or to a true and a false value. Standard SQL has no XOR operator on booleans; MySQL provides one."
+  }
+}

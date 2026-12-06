@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const age = Number(prompt(\"Enter your age\"));\nalert(`Next year you will be ${age + 1}`);",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later. prompt and alert exist only in browsers; in a terminal the Node.js version below applies."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const readline = require(\"node:readline\");\n\nconst rl = readline.createInterface({ input: process.stdin, output: process.stdout });\nrl.question(\"Enter your age: \", (answer) => {\n  console.log(`Next year you will be ${Number(answer) + 1}`);\n  rl.close();\n});",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later. Prompts are asynchronous, so the work happens in a callback."
+  },
+  "python": {
+    "language": "python",
+    "code": "age = int(input(\"Enter your age: \"))\nprint(f\"Next year you will be {age + 1}\")",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later. Input always arrives as text, so int converts it and raises ValueError if the text is not a number."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        System.out.print(\"Enter your age: \");\n        int age = Integer.parseInt(scanner.nextLine().trim());\n        System.out.println(\"Next year you will be \" + (age + 1));\n    }\n}",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.Write(\"Enter your age: \");\nint age = int.Parse(Console.ReadLine()!);\nConsole.WriteLine($\"Next year you will be {age + 1}\");",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int age = 0;\n    std::cout << \"Enter your age: \";\n    std::cin >> age;\n    std::cout << \"Next year you will be \" << age + 1 << '\\n';\n    return 0;\n}",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later. cin >> age leaves age at 0 when the input is not a number, and the failed state needs clearing before reading again."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar age int\n\tfmt.Print(\"Enter your age: \")\n\tfmt.Scanln(&age)\n\tfmt.Println(\"Next year you will be\", age+1)\n}",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later. Scanln stores the parsed value and returns an error that this short example ignores."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    print(\"Enter your age: \")\n    val age = readln().toInt()\n    println(\"Next year you will be ${age + 1}\")\n}",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:io';\n\nvoid main() {\n  stdout.write('Enter your age: ');\n  var age = int.parse(stdin.readLineSync()!);\n  print('Next year you will be ${age + 1}');\n}",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho \"Enter your age: \";\n$age = (int) trim(fgets(STDIN));\necho \"Next year you will be \", $age + 1, \"\\n\";",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nread -r -p \"Enter your age: \" age\necho \"Next year you will be $(( age + 1 ))\"",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later. read -p prints the prompt, and the result is text until arithmetic expansion treats it as a number."
+  },
+  "html": {
+    "language": "html",
+    "code": "<form>\n  <label>Enter your age <input type=\"number\" name=\"age\"></label>\n  <button>Send</button>\n</form>",
+    "description": "Asks for an age, converts the typed text to a number and prints the age one year later. A form control collects the value, but the browser sends it to a server or script, and the page cannot compute with it alone."
+  }
+}

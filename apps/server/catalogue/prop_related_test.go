@@ -40,7 +40,7 @@ func TestPropRelatedSymmetry(t *testing.T) {
 		}
 		mutated[l.to].Concept.RelatedConcepts = kept
 
-		for _, is := range Validate(mutated) {
+		for _, is := range ValidateEntries(mutated) {
 			if strings.Contains(is.Message, a) && strings.Contains(is.Message, b) {
 				return
 			}

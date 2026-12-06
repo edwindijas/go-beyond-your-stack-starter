@@ -1,0 +1,17 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total INTEGER);\n\n-- Without an index this filter scans every row.\nEXPLAIN QUERY PLAN SELECT id FROM orders WHERE customer_id = 7;\n\nCREATE INDEX idx_orders_customer ON orders (customer_id);\n\n-- Now the plan searches the index instead.\nEXPLAIN QUERY PLAN SELECT id FROM orders WHERE customer_id = 7;",
+    "description": "EXPLAIN shows the plan before and after adding an index on the filtered column. The syntax shown is SQLite; PostgreSQL and MySQL use EXPLAIN."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total INTEGER)\")\n\ndef plan():\n    return db.execute(\"EXPLAIN QUERY PLAN SELECT id FROM orders WHERE customer_id = 7\").fetchall()[0][-1]\n\nprint(plan())                                   # SCAN orders\ndb.execute(\"CREATE INDEX idx_orders_customer ON orders (customer_id)\")\nprint(plan())                                   # SEARCH orders USING INDEX",
+    "description": "The query plan changes from a full scan to an index search once the filtered column is indexed."
+  },
+  "java": {
+    "language": "java",
+    "code": "// Requires: org.xerial:sqlite-jdbc on the classpath\nimport java.sql.*;\n\npublic class Main {\n    static void plan(Statement st) throws SQLException {\n        try (ResultSet rs = st.executeQuery(\"EXPLAIN QUERY PLAN SELECT id FROM orders WHERE customer_id = 7\")) {\n            while (rs.next()) System.out.println(rs.getString(\"detail\"));\n        }\n    }\n\n    public static void main(String[] args) throws SQLException {\n        try (Connection c = DriverManager.getConnection(\"jdbc:sqlite::memory:\"); Statement st = c.createStatement()) {\n            st.execute(\"CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total INTEGER)\");\n            plan(st);                                        // SCAN orders\n            st.execute(\"CREATE INDEX idx_orders_customer ON orders (customer_id)\");\n            plan(st);                                        // SEARCH orders USING INDEX\n        }\n    }\n}",
+    "description": "The query plan changes from a full scan to an index search once the filtered column is indexed. Needs a SQLite JDBC driver."
+  }
+}

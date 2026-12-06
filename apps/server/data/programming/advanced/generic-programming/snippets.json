@@ -1,0 +1,37 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from typing import TypeVar\n\nT = TypeVar(\"T\")\n\ndef first(items: list[T]) -> T:\n    return items[0]\n\nprint(first([1, 2, 3]))\nprint(first([\"a\", \"b\"]))",
+    "description": "A TypeVar describes the relationship between input and output types for static checkers. The runtime does not enforce it."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function first<T>(items: T[]): T | undefined {\n  return items[0];\n}\nconsole.log(first([1, 2, 3]));\nconsole.log(first([\"a\", \"b\"]));",
+    "description": "One function works for any element type and the compiler tracks the type through T."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    static <T> T first(List<T> items) { return items.get(0); }\n\n    public static void main(String[] args) {\n        System.out.println(first(List.of(1, 2, 3)));\n        System.out.println(first(List.of(\"a\", \"b\")));\n    }\n}",
+    "description": "One method works for any element type. Generics are erased at runtime but checked at compile time."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nstatic T First<T>(T[] items) => items[0];\n\nConsole.WriteLine(First(new[] { 1, 2, 3 }));\nConsole.WriteLine(First(new[] { \"a\", \"b\" }));",
+    "description": "One method works for any element type and the runtime keeps the type information."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <vector>\n\ntemplate <typename T>\nT first(const std::vector<T>& items) { return items[0]; }\n\nint main() {\n    std::cout << first(std::vector<int>{1, 2, 3}) << \"\\n\";\n    std::cout << first(std::vector<std::string>{\"a\", \"b\"}) << \"\\n\";\n}",
+    "description": "A template is instantiated at compile time for each element type, so there is no runtime cost."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc First[T any](items []T) T { return items[0] }\n\nfunc main() {\n\tfmt.Println(First([]int{1, 2, 3}))\n\tfmt.Println(First([]string{\"a\", \"b\"}))\n}",
+    "description": "A type parameter lets one function work for any element type, checked at compile time."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun <T> first(items: List<T>): T = items[0]\n\nfun main() {\n    println(first(listOf(1, 2, 3)))\n    println(first(listOf(\"a\", \"b\")))\n}",
+    "description": "One function works for any element type, checked at compile time."
+  }
+}

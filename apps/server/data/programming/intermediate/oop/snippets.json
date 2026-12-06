@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Account {\n  #balance = 0;\n  deposit(n) { this.#balance += n; return this; }\n  get balance() { return this.#balance; }\n}\nconsole.log(new Account().deposit(50).balance);",
+    "description": "An Account object bundles a balance with the methods that change it."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Account:\n    def __init__(self):\n        self._balance = 0\n\n    def deposit(self, n):\n        self._balance += n\n        return self\n\nprint(Account().deposit(50)._balance)",
+    "description": "A class groups state and behaviour; the leading underscore marks a private-by-convention attribute."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Account {\n  private balance = 0;\n  deposit(n: number): this { this.balance += n; return this; }\n  get total(): number { return this.balance; }\n}\nconsole.log(new Account().deposit(50).total);",
+    "description": "The class adds typed members and access modifiers."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Account {\n  #balance = 0;\n  deposit(n) { this.#balance += n; return this; }\n  get balance() { return this.#balance; }\n}\nconsole.log(new Account().deposit(50).balance);",
+    "description": "Node uses the standard JavaScript class syntax."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Account {\n        private int balance;\n        Account deposit(int n) { balance += n; return this; }\n        int balance() { return balance; }\n    }\n    public static void main(String[] args) {\n        System.out.println(new Account().deposit(50).balance());\n    }\n}",
+    "description": "Java programs are built entirely from classes with typed fields and methods."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Account {\n    private int $balance = 0;\n    public function deposit(int $n): static { $this->balance += $n; return $this; }\n    public function balance(): int { return $this->balance; }\n}\necho (new Account())->deposit(50)->balance();",
+    "description": "A PHP class with a private property and a public method."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar acc = new Account().Deposit(50);\nConsole.WriteLine(acc.Balance);\n\nclass Account\n{\n    public int Balance { get; private set; }\n    public Account Deposit(int n) { Balance += n; return this; }\n}",
+    "description": "A class with a private field and a public method."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nclass Account {\n    int balance = 0;\npublic:\n    Account& deposit(int n) { balance += n; return *this; }\n    int get() const { return balance; }\n};\n\nint main() {\n    Account a;\n    std::cout << a.deposit(50).get() << \"\\n\";\n}",
+    "description": "A C++ class separates private data from public member functions."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Account {\n  int _balance = 0;\n  Account deposit(int n) { _balance += n; return this; }\n  int get balance => _balance;\n}\n\nvoid main() => print(Account().deposit(50).balance);",
+    "description": "A leading underscore makes a member library-private."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Account struct{ balance int }\n\nfunc (a *Account) Deposit(n int) { a.balance += n }\n\nfunc main() {\n\ta := &Account{}\n\ta.Deposit(50)\n\tfmt.Println(a.balance)\n}",
+    "description": "Go has no classes; a struct with methods plays the same role."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Account {\n    var balance = 0\n        private set\n    fun deposit(n: Int) { balance += n }\n}\n\nfun main() {\n    val a = Account().apply { deposit(50) }\n    println(a.balance)\n}",
+    "description": "A Kotlin class with a private setter."
+  }
+}

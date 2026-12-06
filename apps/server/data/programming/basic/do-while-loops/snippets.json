@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "let n = 0;\ndo {\n  console.log(\"ran once\");\n} while (n > 0);",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "let n: number = 0;\ndo {\n  console.log(\"ran once\");\n} while (n > 0);",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body."
+  },
+  "python": {
+    "language": "python",
+    "code": "n = 0\nwhile True:\n    print(\"ran once\")\n    if not n > 0:\n        break",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body. Python has no do-while loop, so while True with a break at the end imitates it."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int n = 0;\n        do {\n            System.out.println(\"ran once\");\n        } while (n > 0);\n    }\n}",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint n = 0;\ndo\n{\n    Console.WriteLine(\"ran once\");\n} while (n > 0);",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int n = 0;\n    do {\n        std::cout << \"ran once\\n\";\n    } while (n > 0);\n    return 0;\n}",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn := 0\n\tfor {\n\t\tfmt.Println(\"ran once\")\n\t\tif !(n > 0) {\n\t\t\tbreak\n\t\t}\n\t}\n}",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body. Go has no do-while loop, so an endless for with a break at the end imitates it."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val n = 0\n    do {\n        println(\"ran once\")\n    } while (n > 0)\n}",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var n = 0;\n  do {\n    print('ran once');\n  } while (n > 0);\n}",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$n = 0;\ndo {\n    echo \"ran once\\n\";\n} while ($n > 0);",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nn=0\nwhile true; do\n  echo \"ran once\"\n  (( n > 0 )) || break\ndone",
+    "description": "Runs the body once even though the condition n > 0 is false from the start, because the test comes after the body. Bash has no do-while loop, so while true with a break at the end imitates it."
+  }
+}

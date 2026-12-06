@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Dog { constructor(name) { this.name = name; } }\nconst a = new Dog(\"Rex\"), b = new Dog(\"Fido\");\nconsole.log(a.name, b.name, a === b);",
+    "description": "Each instance created with new has its own field values."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\na, b = Dog(\"Rex\"), Dog(\"Fido\")\nprint(a.name, b.name, a is b)",
+    "description": "Calling the class creates a new instance with its own attributes."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Dog { constructor(public name: string) {} }\nconst a = new Dog(\"Rex\"), b = new Dog(\"Fido\");\nconsole.log(a.name, b.name, a === b);",
+    "description": "Each instance has independent typed state."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Dog { constructor(name) { this.name = name; } }\nconst a = new Dog(\"Rex\"), b = new Dog(\"Fido\");\nconsole.log(a.name, b.name, a === b);",
+    "description": "Node uses JavaScript instances."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    record Dog(String name) {}\n    public static void main(String[] args) {\n        Dog a = new Dog(\"Rex\"), b = new Dog(\"Fido\");\n        System.out.println(a.name() + \" \" + b.name() + \" \" + (a == b));\n    }\n}",
+    "description": "new allocates a distinct object on the heap."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Dog { public function __construct(public string $name) {} }\n$a = new Dog(\"Rex\");\n$b = new Dog(\"Fido\");\necho $a->name, $b->name, var_export($a === $b, true);",
+    "description": "new creates a separate object, and objects are handled by reference."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar a = new Dog(\"Rex\");\nvar b = new Dog(\"Fido\");\nConsole.WriteLine($\"{a.Name} {b.Name} {ReferenceEquals(a, b)}\");\n\nclass Dog(string name) { public string Name { get; } = name; }",
+    "description": "Instances of a class are reference types allocated on the managed heap."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nstruct Dog { std::string name; };\n\nint main() {\n    Dog a{\"Rex\"}, b{\"Fido\"};\n    std::cout << a.name << \" \" << b.name << \" \" << (&a == &b) << \"\\n\";\n}",
+    "description": "Objects can live on the stack or the heap, and each has its own storage."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Dog {\n  final String name;\n  Dog(this.name);\n}\n\nvoid main() {\n  final a = Dog('Rex'), b = Dog('Fido');\n  print('${a.name} ${b.name} ${identical(a, b)}');\n}",
+    "description": "Each constructor call creates a new object."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Dog struct{ Name string }\n\nfunc main() {\n\ta, b := &Dog{\"Rex\"}, &Dog{\"Fido\"}\n\tfmt.Println(a.Name, b.Name, a == b)\n}",
+    "description": "Struct values are copied on assignment; pointers share one instance."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Dog(val name: String)\n\nfun main() {\n    val a = Dog(\"Rex\"); val b = Dog(\"Fido\")\n    println(\"${a.name} ${b.name} ${a === b}\")\n}",
+    "description": "Constructor calls create new objects, and === compares identity."
+  }
+}

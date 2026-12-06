@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(0.1 + 0.2);",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log(0.1 + 0.2);",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(0.1 + 0.2)",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(0.1 + 0.2);\n    }\n}",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(0.1 + 0.2);",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iomanip>\n#include <iostream>\n\nint main() {\n    std::cout << std::setprecision(17) << 0.1 + 0.2 << '\\n';\n    return 0;\n}",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3. setprecision(17) is needed to reveal the error, because the default output rounds to six digits."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta, b := 0.1, 0.2\n\tfmt.Println(a + b)\n}",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3. The values are held in variables because constant expressions in Go are evaluated exactly."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(0.1 + 0.2)\n}",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print(0.1 + 0.2);\n}",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\nvar_dump(0.1 + 0.2);",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3. echo would round to 14 digits, so var_dump shows the stored value."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nawk 'BEGIN { printf \"%.17g\\n\", 0.1 + 0.2 }'",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3. Bash arithmetic is integer only, so the example calls awk."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT CAST(0.1 AS DOUBLE PRECISION) + CAST(0.2 AS DOUBLE PRECISION);",
+    "description": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3. A DECIMAL literal would give exactly 0.3, so the values are cast to double precision."
+  }
+}

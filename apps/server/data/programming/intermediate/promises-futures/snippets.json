@@ -1,0 +1,47 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const p = new Promise((resolve) => setTimeout(() => resolve(42), 50));\np.then((v) => console.log(v)).catch(console.error);",
+    "description": "A Promise is resolved or rejected later, and then, catch and finally react."
+  },
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def main():\n    fut = asyncio.ensure_future(asyncio.sleep(0.05, 42))\n    print(await fut)\n\nasyncio.run(main())",
+    "description": "An asyncio Future or Task represents a result that is not ready yet."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const p: Promise<number> = new Promise((resolve) => setTimeout(() => resolve(42), 50));\np.then((v) => console.log(v));",
+    "description": "Promise<number> types the eventual value."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { promisify } = require(\"util\");\nconst sleep = promisify(setTimeout);\nsleep(50, 42).then(console.log);",
+    "description": "util.promisify turns a callback API into one returning a promise."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.CompletableFuture;\n\npublic class Main {\n    public static void main(String[] args) {\n        CompletableFuture.supplyAsync(() -> 42).thenAccept(System.out::println).join();\n    }\n}",
+    "description": "CompletableFuture is a promise that can be chained."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading.Tasks;\n\nTask<int> t = Task.Run(() => 42);\nConsole.WriteLine(await t);",
+    "description": "Task<T> represents a value that completes later."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <future>\n#include <iostream>\n#include <thread>\n\nint main() {\n    std::promise<int> p;\n    auto f = p.get_future();\n    std::thread([&] { p.set_value(42); }).detach();\n    std::cout << f.get() << \"\\n\";\n}",
+    "description": "std::promise sets a value that its std::future reads."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  Future.value(42).then(print).catchError((e) => print(e));\n}",
+    "description": "A Future holds a value or error that arrives later."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    val d: Deferred<Int> = async { 42 }\n    println(d.await())\n}",
+    "description": "Deferred is Kotlin's future type, produced by async."
+  }
+}

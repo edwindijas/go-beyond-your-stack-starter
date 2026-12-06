@@ -1,0 +1,7 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import re\n\ndef tokenize(src):\n    return re.findall(r\"\\d+|[+*()]\", src)\n\ndef parse(tokens):                       # expr := term ('+' term)* ; term := atom ('*' atom)*\n    def atom(i):\n        if tokens[i] == \"(\":\n            node, i = expr(i + 1)\n            return node, i + 1\n        return int(tokens[i]), i + 1\n    def term(i):\n        node, i = atom(i)\n        while i < len(tokens) and tokens[i] == \"*\":\n            right, i = atom(i + 1); node = (\"*\", node, right)\n        return node, i\n    def expr(i):\n        node, i = term(i)\n        while i < len(tokens) and tokens[i] == \"+\":\n            right, i = term(i + 1); node = (\"+\", node, right)\n        return node, i\n    return expr(0)[0]\n\ndef evaluate(node):\n    if isinstance(node, int): return node\n    op, l, r = node\n    return evaluate(l) + evaluate(r) if op == \"+\" else evaluate(l) * evaluate(r)\n\nast = parse(tokenize(\"2 + 3 * (4 + 1)\"))\nprint(ast)            # ('+', 2, ('*', 3, ('+', 4, 1)))\nprint(evaluate(ast))  # 17",
+    "description": "A lexer, a recursive-descent parser that builds an AST, and a tree-walking evaluator show the main stages of an interpreter."
+  }
+}

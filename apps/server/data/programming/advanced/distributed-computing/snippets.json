@@ -1,0 +1,12 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from multiprocessing import Pool\n\ndef count_words(chunk):\n    return len(chunk.split())\n\nif __name__ == \"__main__\":\n    chunks = [\"a b c\", \"d e\", \"f g h i\"]           # in a real cluster each chunk lives on a different machine\n    with Pool(3) as pool:\n        print(sum(pool.map(count_words, chunks)))  # 9",
+    "description": "Work is split into chunks, computed independently by workers and combined. Here the workers are local processes standing in for networked machines."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strings\"\n\t\"sync\"\n)\n\nfunc main() {\n\tchunks := []string{\"a b c\", \"d e\", \"f g h i\"} // in a real cluster each chunk lives on a different machine\n\tcounts := make(chan int, len(chunks))\n\tvar wg sync.WaitGroup\n\tfor _, c := range chunks {\n\t\twg.Add(1)\n\t\tgo func(c string) { defer wg.Done(); counts <- len(strings.Fields(c)) }(c)\n\t}\n\twg.Wait()\n\tclose(counts)\n\ttotal := 0\n\tfor n := range counts {\n\t\ttotal += n\n\t}\n\tfmt.Println(total) // 9\n}",
+    "description": "Work is split into chunks, computed independently by goroutines standing in for machines, and combined."
+  }
+}

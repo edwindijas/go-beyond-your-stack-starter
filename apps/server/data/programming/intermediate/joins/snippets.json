@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "SELECT u.name, o.total\nFROM users u\nJOIN orders o ON o.user_id = u.id;",
+    "description": "An INNER JOIN combines rows from two tables where the join condition matches."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.executescript(\"\"\"\nCREATE TABLE users (id INT, name TEXT); CREATE TABLE orders (user_id INT, total INT);\nINSERT INTO users VALUES (1, 'Ada'); INSERT INTO orders VALUES (1, 50);\n\"\"\")\nprint(db.execute(\"SELECT u.name, o.total FROM users u JOIN orders o ON o.user_id = u.id\").fetchall())",
+    "description": "sqlite3 executes the join and returns tuples."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(`CREATE TABLE users (id INT, name TEXT); CREATE TABLE orders (user_id INT, total INT);\nINSERT INTO users VALUES (1, 'Ada'); INSERT INTO orders VALUES (1, 50);`);\nconsole.log(db.prepare(\"SELECT u.name, o.total FROM users u JOIN orders o ON o.user_id = u.id\").all());",
+    "description": "node:sqlite executes the join."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE users (id INT, name TEXT); CREATE TABLE orders (user_id INT, total INT);\nINSERT INTO users VALUES (1, 'Ada'); INSERT INTO orders VALUES (1, 50);\");\nprint_r($db->query(\"SELECT u.name, o.total FROM users u JOIN orders o ON o.user_id = u.id\")->fetchAll(PDO::FETCH_ASSOC));",
+    "description": "PDO runs the join and fetches the rows."
+  }
+}

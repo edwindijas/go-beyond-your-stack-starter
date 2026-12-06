@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(2 + 3 * 4, (2 + 3) * 4);",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it. Mixing ?? with || or && needs parentheses or it is a syntax error."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log(2 + 3 * 4, (2 + 3) * 4);",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(2 + 3 * 4, (2 + 3) * 4)",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it. Python also ranks ** above unary minus, so -2 ** 2 is -4."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println((2 + 3 * 4) + \" \" + ((2 + 3) * 4));\n    }\n}",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine($\"{2 + 3 * 4} {(2 + 3) * 4}\");",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    std::cout << 2 + 3 * 4 << ' ' << (2 + 3) * 4 << '\\n';\n    return 0;\n}",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(2+3*4, (2+3)*4)\n}",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it. Go has fewer precedence levels than C-style languages, and gofmt spacing hints at the grouping."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(\"${2 + 3 * 4} ${(2 + 3) * 4}\")\n}",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print('${2 + 3 * 4} ${(2 + 3) * 4}');\n}",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho 2 + 3 * 4, ' ', (2 + 3) * 4, \"\\n\";",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\necho $(( 2 + 3 * 4 )) $(( (2 + 3) * 4 ))",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 2 + 3 * 4, (2 + 3) * 4;",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it."
+  },
+  "css": {
+    "language": "css",
+    "code": ".box {\n  width: calc(2px + 3px * 4);\n  height: calc((2px + 3px) * 4);\n}",
+    "description": "Evaluates 2 + 3 * 4 and (2 + 3) * 4 to show that multiplication binds tighter than addition and that parentheses override it. calc follows the usual precedence for * and / over + and -."
+  }
+}

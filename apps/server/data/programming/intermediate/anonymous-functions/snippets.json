@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const doubled = [1, 2, 3].map(function (n) { return n * 2; });\nconsole.log(doubled);",
+    "description": "A function expression without a name is passed straight to map."
+  },
+  "python": {
+    "language": "python",
+    "code": "doubled = list(map(lambda n: n * 2, [1, 2, 3]))\nprint(doubled)",
+    "description": "Python's lambda is limited to one expression; longer anonymous logic needs a named def."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const doubled = [1, 2, 3].map(function (n) { return n * 2; });\nconsole.log(doubled);",
+    "description": "The anonymous function gets its parameter and return types from context."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "setTimeout(function () { console.log(\"done\"); }, 10);",
+    "description": "Node passes anonymous functions as callbacks to asynchronous APIs."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        System.out.println(List.of(1, 2, 3).stream().map(n -> n * 2).toList());\n    }\n}",
+    "description": "A lambda implements a functional interface without a class name."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$doubled = array_map(function (int $n) { return $n * 2; }, [1, 2, 3]);\nprint_r($doubled);",
+    "description": "An anonymous function is an instance of Closure."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nConsole.WriteLine(string.Join(\",\", new[] { 1, 2, 3 }.Select(n => n * 2)));",
+    "description": "A lambda expression is converted to a delegate such as Func<int,int>."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v{1, 2, 3};\n    std::transform(v.begin(), v.end(), v.begin(), [](int n) { return n * 2; });\n    std::cout << v[2] << \"\\n\";\n}",
+    "description": "A lambda expression creates an unnamed function object with an explicit capture list."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  print([1, 2, 3].map((n) => n * 2).toList());\n}",
+    "description": "An unnamed function can be written inline as an argument."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdouble := func(n int) int { return n * 2 }\n\tfmt.Println(double(3))\n}",
+    "description": "A function literal can be assigned to a variable or called immediately."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(listOf(1, 2, 3).map { it * 2 })\n}",
+    "description": "A lambda in braces is passed directly to map."
+  }
+}

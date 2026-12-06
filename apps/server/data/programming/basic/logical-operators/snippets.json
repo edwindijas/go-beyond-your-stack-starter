@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const age = 20;\nconst hasId = true;\nconsole.log(age >= 18 && hasId, age < 18 || hasId, !hasId);",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not. && and || return one of their operands, not necessarily true or false."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const age: number = 20;\nconst hasId: boolean = true;\nconsole.log(age >= 18 && hasId, age < 18 || hasId, !hasId);",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not."
+  },
+  "python": {
+    "language": "python",
+    "code": "age = 20\nhas_id = True\nprint(age >= 18 and has_id, age < 18 or has_id, not has_id)",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not. Logical operators are the words and, or and not, and they return one of their operands rather than a strict boolean."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        boolean hasId = true;\n        System.out.println((age >= 18 && hasId) + \" \" + (age < 18 || hasId) + \" \" + !hasId);\n    }\n}",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint age = 20;\nbool hasId = true;\nConsole.WriteLine($\"{age >= 18 && hasId} {age < 18 || hasId} {!hasId}\");",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int age = 20;\n    bool hasId = true;\n    std::cout << std::boolalpha << (age >= 18 && hasId) << ' ' << (age < 18 || hasId) << ' ' << !hasId << '\\n';\n    return 0;\n}",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tage := 20\n\thasID := true\n\tfmt.Println(age >= 18 && hasID, age < 18 || hasID, !hasID)\n}",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val age = 20\n    val hasId = true\n    println(\"${age >= 18 && hasId} ${age < 18 || hasId} ${!hasId}\")\n}",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var age = 20;\n  var hasId = true;\n  print('${age >= 18 && hasId} ${age < 18 || hasId} ${!hasId}');\n}",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$age = 20;\n$hasId = true;\nvar_dump($age >= 18 && $hasId, $age < 18 || $hasId, !$hasId);",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nage=20\nhas_id=1\n[[ $age -ge 18 && $has_id -eq 1 ]] && echo \"and: true\"\n[[ $age -lt 18 || $has_id -eq 1 ]] && echo \"or: true\"\n[[ ! $has_id -eq 1 ]] || echo \"not: false\"",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not. Inside [[ ]], && and || combine tests, while between commands they chain on exit status."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 20 >= 18 AND 1, 20 < 18 OR 1, NOT 1;",
+    "description": "Combines the conditions age >= 18 and has an ID with and, or and not. AND, OR and NOT use three-valued logic, so an unknown NULL operand can give NULL."
+  }
+}

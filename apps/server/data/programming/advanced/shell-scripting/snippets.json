@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import subprocess, sys\n\nresult = subprocess.run([\"echo\", \"hello\"], capture_output=True, text=True, check=True)\nprint(result.stdout.strip())\nsys.exit(result.returncode)",
+    "description": "Python can run commands and check their exit status, but a shell script expresses command pipelines more directly."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { execFileSync } = require(\"node:child_process\");\n\nconst out = execFileSync(\"echo\", [\"hello\"], { encoding: \"utf8\" });\nconsole.log(out.trim());",
+    "description": "Node.js runs a command and captures its output, but a shell script chains commands more directly."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nset -euo pipefail\n\ncount_lines() {\n  local file=$1\n  [[ -f $file ]] || { echo \"missing $file\" >&2; return 1; }\n  wc -l < \"$file\"\n}\n\ntmp=$(mktemp)\nprintf 'a\\nb\\nc\\n' > \"$tmp\"\nfor f in \"$tmp\" /nonexistent; do\n  if lines=$(count_lines \"$f\"); then echo \"$f has $lines lines\"; else echo \"skipped $f\"; fi\ndone\nrm \"$tmp\"",
+    "description": "A script combines variables, functions, loops, conditionals and exit status to drive command-line tools, and set -euo pipefail makes failures stop it."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import time\n\ndef events():\n    for i in range(3):\n        yield {\"seq\": i, \"value\": i * 10}\n\nfor event in events():          # processed one by one as they arrive\n    print(event)",
+    "description": "A generator yields events in order and the consumer handles each one as it is produced, like reading from a stream."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { Readable } = require(\"node:stream\");\n\nasync function main() {\n  const stream = Readable.from([0, 10, 20]);\n  for await (const value of stream) console.log(\"value=\" + value);\n}\nmain();",
+    "description": "A Readable stream delivers events one at a time and for await consumes them in order."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "Stream<int> events() async* {\n  for (var i = 0; i < 3; i++) {\n    yield i * 10;\n  }\n}\n\nFuture<void> main() async {\n  await for (final value in events()) {\n    print('value=$value');\n  }\n}",
+    "description": "An async* function produces a Stream and await for consumes each event in order."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tevents := make(chan int)\n\tgo func() {\n\t\tdefer close(events)\n\t\tfor i := 0; i < 3; i++ {\n\t\t\tevents <- i * 10\n\t\t}\n\t}()\n\tfor v := range events {\n\t\tfmt.Println(\"value=\", v)\n\t}\n}",
+    "description": "A goroutine produces events on a channel and the consumer ranges over them until it closes."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.flow.*\nimport kotlinx.coroutines.runBlocking\n\nfun main() = runBlocking {\n    flow { for (i in 0..2) emit(i * 10) }\n        .map { \"value=$it\" }\n        .collect { println(it) }\n}",
+    "description": "A Flow emits an ordered sequence of events that the collector processes as they arrive. Needs kotlinx-coroutines."
+  }
+}

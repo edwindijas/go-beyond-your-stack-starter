@@ -1,0 +1,37 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from unittest.mock import Mock\n\ndef notify(mailer, to): mailer.send(to, \"Hi\")\n\nmailer = Mock()\nnotify(mailer, \"ada@example.com\")\nmailer.send.assert_called_once_with(\"ada@example.com\", \"Hi\")",
+    "description": "unittest.mock.Mock records calls so the test can verify them."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { test, mock } = require(\"node:test\");\nconst assert = require(\"node:assert\");\n\nconst notify = (mailer, to) => mailer.send(to, \"Hi\");\ntest(\"sends mail\", () => {\n  const send = mock.fn();\n  notify({ send }, \"ada@example.com\");\n  assert.strictEqual(send.mock.calls.length, 1);\n});",
+    "description": "mock.fn records how a fake dependency was called."
+  },
+  "java": {
+    "language": "java",
+    "code": "import org.junit.jupiter.api.Test;\nimport static org.mockito.Mockito.*;\n\nclass NotifyTest {\n    interface Mailer { void send(String to, String msg); }\n    @Test void sends() {\n        Mailer m = mock(Mailer.class);\n        m.send(\"ada@example.com\", \"Hi\");\n        verify(m).send(\"ada@example.com\", \"Hi\");\n    }\n}",
+    "description": "Mockito creates a mock and verifies the interaction."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass RecordingMailer { public array $calls = []; public function send(string $to, string $m): void { $this->calls[] = [$to, $m]; } }\n$mailer = new RecordingMailer();\n$mailer->send(\"ada@example.com\", \"Hi\");\nassert($mailer->calls === [[\"ada@example.com\", \"Hi\"]]);\necho \"ok\";",
+    "description": "PHPUnit and Mockery create mocks; a hand-written recording fake shows the idea."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using Moq;\nusing Xunit;\n\npublic interface IMailer { void Send(string to, string msg); }\n\npublic class NotifyTests\n{\n    [Fact] public void Sends()\n    {\n        var m = new Mock<IMailer>();\n        m.Object.Send(\"ada@example.com\", \"Hi\");\n        m.Verify(x => x.Send(\"ada@example.com\", \"Hi\"), Times.Once());\n    }\n}",
+    "description": "Moq creates a mock and verifies the call."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"testing\"\n\ntype Mailer interface{ Send(to, msg string) }\ntype fakeMailer struct{ calls []string }\n\nfunc (f *fakeMailer) Send(to, msg string) { f.calls = append(f.calls, to) }\n\nfunc TestNotify(t *testing.T) {\n\tm := &fakeMailer{}\n\tm.Send(\"ada@example.com\", \"Hi\")\n\tif len(m.calls) != 1 {\n\t\tt.Fatal(\"expected one call\")\n\t}\n}",
+    "description": "A hand-written fake records calls, since Go favours small interfaces."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import io.mockk.*\nimport kotlin.test.Test\n\ninterface Mailer { fun send(to: String, msg: String) }\n\nclass NotifyTest {\n    @Test fun sends() {\n        val m = mockk<Mailer>(relaxed = true)\n        m.send(\"ada@example.com\", \"Hi\")\n        verify(exactly = 1) { m.send(\"ada@example.com\", \"Hi\") }\n    }\n}",
+    "description": "MockK creates a mock and verifies calls."
+  }
+}

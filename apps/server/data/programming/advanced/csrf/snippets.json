@@ -1,0 +1,17 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "import { randomBytes, timingSafeEqual } from \"node:crypto\";\n\nconst session = { csrfToken: randomBytes(32).toString(\"hex\") };\n\nfunction handlePost(session, submitted) {\n  const a = Buffer.from(session.csrfToken), b = Buffer.from(submitted);\n  if (a.length !== b.length || !timingSafeEqual(a, b)) return [403, \"rejected\"];\n  return [200, \"transfer done\"];\n}\n\nconsole.log(handlePost(session, session.csrfToken)); // [200, \"transfer done\"]\nconsole.log(handlePost(session, \"forged\"));          // [403, \"rejected\"]",
+    "description": "A per-session random token must come back with each state-changing request, which a forged request cannot supply."
+  },
+  "python": {
+    "language": "python",
+    "code": "import hmac, secrets\n\nsession = {\"csrf_token\": secrets.token_urlsafe(32)}   # stored server-side per session\n\ndef handle_post(session, submitted_token):\n    if not hmac.compare_digest(session[\"csrf_token\"], submitted_token):\n        return 403, \"rejected\"\n    return 200, \"transfer done\"\n\nprint(handle_post(session, session[\"csrf_token\"]))  # (200, 'transfer done')\nprint(handle_post(session, \"forged\"))               # (403, 'rejected')",
+    "description": "A per-session random token must come back with each state-changing request, which a forged cross-site request cannot supply."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nsession_start();\n$_SESSION['csrf'] ??= bin2hex(random_bytes(32));\n\nfunction handlePost(string $submitted): string {\n    return hash_equals($_SESSION['csrf'], $submitted) ? 'transfer done' : 'rejected';\n}\n\necho handlePost($_SESSION['csrf']), \"\\n\"; // transfer done\necho handlePost('forged'), \"\\n\";          // rejected",
+    "description": "The token is kept in the session and compared with hash_equals, which is timing-safe."
+  }
+}

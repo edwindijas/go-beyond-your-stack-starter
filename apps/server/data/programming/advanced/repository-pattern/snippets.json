@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from dataclasses import dataclass\n\n@dataclass\nclass User:\n    id: int\n    name: str\n\nclass InMemoryUserRepository:\n    def __init__(self): self._rows = {}\n    def add(self, user): self._rows[user.id] = user\n    def get(self, id): return self._rows.get(id)\n\nrepo = InMemoryUserRepository()\nrepo.add(User(1, \"Ada\"))\nprint(repo.get(1))   # callers use the repository, never the storage",
+    "description": "The repository hides how users are stored behind add and get, so storage can change without touching callers."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface User { id: number; name: string; }\n\ninterface UserRepository {\n  add(user: User): void;\n  get(id: number): User | undefined;\n}\n\nclass InMemoryUserRepository implements UserRepository {\n  private rows = new Map<number, User>();\n  add(user: User) { this.rows.set(user.id, user); }\n  get(id: number) { return this.rows.get(id); }\n}\n\nconst repo: UserRepository = new InMemoryUserRepository();\nrepo.add({ id: 1, name: \"Ada\" });\nconsole.log(repo.get(1));   // callers use the interface, never the storage",
+    "description": "The repository interface hides how users are stored, so storage can change without touching callers."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.HashMap;\nimport java.util.Map;\nimport java.util.Optional;\n\nrecord User(int id, String name) {}\n\ninterface UserRepository {\n    void add(User user);\n    Optional<User> get(int id);\n}\n\nclass InMemoryUserRepository implements UserRepository {\n    private final Map<Integer, User> rows = new HashMap<>();\n    public void add(User user) { rows.put(user.id(), user); }\n    public Optional<User> get(int id) { return Optional.ofNullable(rows.get(id)); }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        UserRepository repo = new InMemoryUserRepository();\n        repo.add(new User(1, \"Ada\"));\n        System.out.println(repo.get(1));   // callers use the interface, never the storage\n    }\n}",
+    "description": "The repository interface hides how users are stored, so storage can change without touching callers."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nIUserRepository repo = new InMemoryUserRepository();\nrepo.Add(new User(1, \"Ada\"));\nConsole.WriteLine(repo.Get(1));   // callers use the interface, never the storage\n\nrecord User(int Id, string Name);\n\ninterface IUserRepository {\n    void Add(User user);\n    User? Get(int id);\n}\n\nclass InMemoryUserRepository : IUserRepository {\n    private readonly Dictionary<int, User> rows = new();\n    public void Add(User user) => rows[user.Id] = user;\n    public User? Get(int id) => rows.GetValueOrDefault(id);\n}",
+    "description": "The repository interface hides how users are stored, so storage can change without touching callers."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype User struct {\n\tID   int\n\tName string\n}\n\ntype UserRepository interface {\n\tAdd(u User)\n\tGet(id int) (User, bool)\n}\n\ntype inMemory struct{ rows map[int]User }\n\nfunc (r inMemory) Add(u User)              { r.rows[u.ID] = u }\nfunc (r inMemory) Get(id int) (User, bool) { u, ok := r.rows[id]; return u, ok }\n\nfunc main() {\n\tvar repo UserRepository = inMemory{map[int]User{}}\n\trepo.Add(User{1, \"Ada\"})\n\tfmt.Println(repo.Get(1)) // callers use the interface, never the storage\n}",
+    "description": "The repository interface hides how users are stored, so storage can change without touching callers."
+  }
+}

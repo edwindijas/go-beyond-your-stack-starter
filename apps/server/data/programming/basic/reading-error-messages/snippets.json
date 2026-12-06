@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "try {\n  JSON.parse(\"{\");\n} catch (error) {\n  console.log(error.name + \": \" + error.message);\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong. The error name and message say what failed; a stack trace, shown for uncaught errors, adds where."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "try {\n  JSON.parse(\"{\");\n} catch (error) {\n  if (error instanceof Error) {\n    console.log(error.name + \": \" + error.message);\n  }\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json\n\ntry:\n    json.loads(\"{\")\nexcept json.JSONDecodeError as error:\n    print(type(error).__name__ + \": \" + str(error))",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong. Uncaught, the same error prints a traceback ending with the error name and message, so read it from the bottom up."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        try {\n            Integer.parseInt(\"abc\");\n        } catch (NumberFormatException e) {\n            System.out.println(e);\n        }\n    }\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong. Printing the exception shows its class name and message; uncaught errors add a stack trace with line numbers."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ntry\n{\n    int.Parse(\"abc\");\n}\ncatch (FormatException e)\n{\n    Console.WriteLine(e.Message);\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <stdexcept>\n#include <string>\n\nint main() {\n    try {\n        std::stoi(\"abc\");\n    } catch (const std::invalid_argument& e) {\n        std::cout << \"invalid_argument: \" << e.what() << '\\n';\n    }\n    return 0;\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong. A failed conversion throws std::invalid_argument, whose what() text is implementation defined."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n)\n\nfunc main() {\n\t_, err := strconv.Atoi(\"abc\")\n\tfmt.Println(err)\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong. Go reports failures as ordinary values, and the message names the function, the input and the reason."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    try {\n        \"abc\".toInt()\n    } catch (e: NumberFormatException) {\n        println(e)\n    }\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  try {\n    int.parse('abc');\n  } on FormatException catch (e) {\n    print(e);\n  }\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\ntry {\n    json_decode(\"{\", flags: JSON_THROW_ON_ERROR);\n} catch (JsonException $e) {\n    echo get_class($e), \": \", $e->getMessage(), \"\\n\";\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong. The JSON_THROW_ON_ERROR flag turns a silent failure into a catchable JsonException."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\ncd /no/such/directory 2>&1 || echo \"failed with status $?\"",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong. Bash has no exceptions, so the example shows a failing command's message and its non-zero status."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "try {\n  JSON.parse(\"{\");\n} catch (error) {\n  console.log(error.name + \": \" + error.message);\n}",
+    "description": "Triggers a predictable error by parsing invalid text and prints its message, which names the kind of error and what went wrong. Runs unchanged under Node.js, using the same language features as JavaScript."
+  }
+}

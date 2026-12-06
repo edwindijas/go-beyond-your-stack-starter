@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const d = [2, 3];\nd.unshift(1);\nd.push(4);\nconsole.log(d.shift(), d.pop(), d);",
+    "description": "push, pop, shift and unshift work at both ends, but shift and unshift are O(n)."
+  },
+  "python": {
+    "language": "python",
+    "code": "from collections import deque\n\nd = deque([2, 3])\nd.appendleft(1)\nd.append(4)\nprint(d.popleft(), d.pop(), list(d))",
+    "description": "deque supports O(1) operations at both ends."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const d: number[] = [2, 3];\nd.unshift(1);\nd.push(4);\nconsole.log(d.shift(), d.pop(), d);",
+    "description": "A typed array used as a deque."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const d = [2, 3];\nd.unshift(1);\nd.push(4);\nconsole.log(d.shift(), d.pop(), d);",
+    "description": "Node uses JavaScript arrays for deques."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class Main {\n    public static void main(String[] args) {\n        Deque<Integer> d = new ArrayDeque<>();\n        d.addFirst(1);\n        d.addLast(4);\n        System.out.println(d.pollFirst() + \" \" + d.pollLast());\n    }\n}",
+    "description": "ArrayDeque implements Deque with first and last operations."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$d = [2, 3];\narray_unshift($d, 1);\narray_push($d, 4);\necho array_shift($d), array_pop($d);",
+    "description": "array_unshift, array_push, array_shift and array_pop work on both ends."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar d = new LinkedList<int>();\nd.AddFirst(1);\nd.AddLast(4);\nConsole.WriteLine($\"{d.First!.Value} {d.Last!.Value}\");",
+    "description": "LinkedList<T> supports adding and removing at either end; there is no dedicated Deque class."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <deque>\n#include <iostream>\n\nint main() {\n    std::deque<int> d{2, 3};\n    d.push_front(1);\n    d.push_back(4);\n    std::cout << d.front() << \" \" << d.back() << \"\\n\";\n}",
+    "description": "std::deque offers push and pop at both ends and random access."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:collection';\n\nvoid main() {\n  final d = Queue<int>.from([2, 3])..addFirst(1)..addLast(4);\n  print('${d.removeFirst()} ${d.removeLast()}');\n}",
+    "description": "Queue is a double-ended queue."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"container/list\"\n\t\"fmt\"\n)\n\nfunc main() {\n\td := list.New()\n\td.PushBack(2)\n\td.PushFront(1)\n\tfmt.Println(d.Front().Value, d.Back().Value)\n}",
+    "description": "Go has no deque type; slices are resliced at either end, or container/list is used."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val d = ArrayDeque(listOf(2, 3))\n    d.addFirst(1)\n    d.addLast(4)\n    println(\"${d.removeFirst()} ${d.removeLast()}\")\n}",
+    "description": "ArrayDeque supports both ends."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from http.server import BaseHTTPRequestHandler, HTTPServer\nimport json\n\nBOOKS = {\"1\": {\"id\": \"1\", \"title\": \"SICP\"}}\n\nclass Api(BaseHTTPRequestHandler):\n    def do_GET(self):                           # GET reads, never changes state\n        book = BOOKS.get(self.path.removeprefix(\"/books/\"))\n        self.send_response(200 if book else 404)   # status codes carry the outcome\n        self.send_header(\"Content-Type\", \"application/json\")\n        self.end_headers()\n        self.wfile.write(json.dumps(book or {\"error\": \"not found\"}).encode())\n\nHTTPServer((\"127.0.0.1\", 8080), Api).serve_forever()",
+    "description": "Resources have URLs, GET reads without side effects, status codes report the outcome and each request is self-contained."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const http = require(\"node:http\");\n\nconst books = { 1: { id: \"1\", title: \"SICP\" } };\n\nhttp.createServer((req, res) => {                // each request is self-contained\n  const match = req.url.match(/^\\/books\\/(\\d+)$/);\n  const book = req.method === \"GET\" && match && books[match[1]];\n  res.writeHead(book ? 200 : 404, { \"Content-Type\": \"application/json\" });   // status codes carry the outcome\n  res.end(JSON.stringify(book || { error: \"not found\" }));\n}).listen(8080, \"127.0.0.1\");",
+    "description": "Resources have URLs, GET reads without side effects, status codes report the outcome and each request is self-contained."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"net/http\"\n)\n\nvar books = map[string]map[string]string{\"1\": {\"id\": \"1\", \"title\": \"SICP\"}}\n\nfunc main() {\n\thttp.HandleFunc(\"GET /books/{id}\", func(w http.ResponseWriter, r *http.Request) { // method and resource in the route\n\t\tbook, ok := books[r.PathValue(\"id\")]\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\tif !ok {\n\t\t\tw.WriteHeader(http.StatusNotFound) // status codes carry the outcome\n\t\t\tbook = map[string]string{\"error\": \"not found\"}\n\t\t}\n\t\tjson.NewEncoder(w).Encode(book)\n\t})\n\thttp.ListenAndServe(\"127.0.0.1:8080\", nil)\n}",
+    "description": "Resources have URLs, GET reads without side effects, status codes report the outcome and each request is self-contained. Needs Go 1.22 for method routes."
+  }
+}

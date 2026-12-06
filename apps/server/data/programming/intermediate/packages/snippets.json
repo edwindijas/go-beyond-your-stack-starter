@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "{\n  \"name\": \"greeter\",\n  \"version\": \"1.2.0\",\n  \"type\": \"module\",\n  \"exports\": \"./index.js\"\n}",
+    "description": "A JavaScript package is published to a registry with a package.json that names and versions it."
+  },
+  "python": {
+    "language": "python",
+    "code": "[project]\nname = \"greeter\"\nversion = \"1.2.0\"\ndependencies = []",
+    "description": "pyproject.toml names, versions and describes a distributable package."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "{\n  \"name\": \"greeter\",\n  \"version\": \"1.2.0\",\n  \"main\": \"dist/index.js\",\n  \"types\": \"dist/index.d.ts\"\n}",
+    "description": "A published package ships its compiled JavaScript and type declarations."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "{\n  \"name\": \"greeter\",\n  \"version\": \"1.2.0\",\n  \"main\": \"index.js\",\n  \"dependencies\": {}\n}",
+    "description": "package.json gives a package its name, version and entry point."
+  },
+  "java": {
+    "language": "java",
+    "code": "<project>\n  <modelVersion>4.0.0</modelVersion>\n  <groupId>com.acme</groupId>\n  <artifactId>greeter</artifactId>\n  <version>1.2.0</version>\n</project>",
+    "description": "A Maven pom.xml identifies a package by group, artifact and version."
+  },
+  "php": {
+    "language": "php",
+    "code": "{\n  \"name\": \"acme/greeter\",\n  \"version\": \"1.2.0\",\n  \"autoload\": { \"psr-4\": { \"Acme\\\\Greeter\\\\\": \"src/\" } },\n  \"require\": { \"php\": \">=8.2\" }\n}",
+    "description": "composer.json defines the package name, autoloading and requirements."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "<Project Sdk=\"Microsoft.NET.Sdk\">\n  <PropertyGroup>\n    <PackageId>Acme.Greeter</PackageId>\n    <Version>1.2.0</Version>\n    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n</Project>",
+    "description": "A .csproj file describes a NuGet package."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "name: greeter\nversion: 1.2.0\nenvironment:\n  sdk: \">=3.0.0 <4.0.0\"",
+    "description": "pubspec.yaml names and versions a Dart package."
+  },
+  "go": {
+    "language": "go",
+    "code": "module example.com/greeter\n\ngo 1.23",
+    "description": "go.mod identifies a module by its path, and tags set its version."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "group = \"com.acme\"\nversion = \"1.2.0\"",
+    "description": "A Gradle build file sets the group, name and version of a package."
+  }
+}

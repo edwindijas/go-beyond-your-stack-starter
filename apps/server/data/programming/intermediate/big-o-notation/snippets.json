@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const a = Array.from({ length: 1000 }, (_, i) => i);\nconsole.log(a[500]);\nconsole.log(a.includes(999));",
+    "description": "Reading an index is O(1) while includes scans the array and is O(n)."
+  },
+  "python": {
+    "language": "python",
+    "code": "a = list(range(1000))\nprint(a[500])\nprint(999 in a)",
+    "description": "Indexing is O(1) and the in operator on a list is O(n)."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const a: number[] = Array.from({ length: 1000 }, (_, i) => i);\nconsole.log(a[500]);\nconsole.log(a.includes(999));",
+    "description": "Constant-time indexing and linear-time search."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const a = Array.from({ length: 1000 }, (_, i) => i);\nconsole.log(a[500]);\nconsole.log(a.includes(999));",
+    "description": "Node uses the JavaScript implementation."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.ArrayList;\nimport java.util.stream.IntStream;\n\npublic class Main {\n    public static void main(String[] args) {\n        var a = new ArrayList<>(IntStream.range(0, 1000).boxed().toList());\n        System.out.println(a.get(500));\n        System.out.println(a.contains(999));\n    }\n}",
+    "description": "ArrayList.get is O(1) and contains is O(n)."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$a = range(0, 999);\necho $a[500];\nvar_dump(in_array(999, $a));",
+    "description": "Array access by key is O(1) and in_array is O(n)."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nvar a = Enumerable.Range(0, 1000).ToList();\nConsole.WriteLine(a[500]);\nConsole.WriteLine(a.Contains(999));",
+    "description": "Indexing a List<T> is O(1) and Contains is O(n)."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <vector>\n\nint main() {\n    std::vector<int> a(1000);\n    std::iota(a.begin(), a.end(), 0);\n    std::cout << a[500] << \" \" << (std::find(a.begin(), a.end(), 999) != a.end()) << \"\\n\";\n}",
+    "description": "vector indexing is O(1) and std::find is O(n)."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final a = List.generate(1000, (i) => i);\n  print(a[500]);\n  print(a.contains(999));\n}",
+    "description": "Index access is O(1) and contains is O(n)."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"slices\"\n)\n\nfunc main() {\n\ta := make([]int, 1000)\n\tfor i := range a {\n\t\ta[i] = i\n\t}\n\tfmt.Println(a[500], slices.Contains(a, 999))\n}",
+    "description": "Indexing is O(1) and slices.Contains is O(n)."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val a = List(1000) { it }\n    println(a[500])\n    println(999 in a)\n}",
+    "description": "get is O(1) and contains is O(n)."
+  }
+}

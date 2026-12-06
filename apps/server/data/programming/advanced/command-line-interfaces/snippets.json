@@ -1,0 +1,22 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import argparse\n\nparser = argparse.ArgumentParser(description=\"Greet someone\")\nparser.add_argument(\"name\")\nparser.add_argument(\"-u\", \"--upper\", action=\"store_true\")\nargs = parser.parse_args()\n\nprint(\"Hello, \" + (args.name.upper() if args.upper else args.name))",
+    "description": "argparse builds the help text, validates arguments and exits with status 2 on misuse."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { parseArgs } = require(\"node:util\");\n\nconst { values, positionals } = parseArgs({\n  options: { upper: { type: \"boolean\", short: \"u\" } },\n  allowPositionals: true,\n});\n\nconst name = positionals[0];\nif (!name) { console.error(\"usage: greet [-u] NAME\"); process.exit(2); }\nconsole.log(\"Hello, \" + (values.upper ? name.toUpperCase() : name));",
+    "description": "util.parseArgs parses flags and positionals, and process.exit sets the exit status."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"flag\"\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n)\n\nfunc main() {\n\tupper := flag.Bool(\"u\", false, \"upper-case the name\")\n\tflag.Parse()\n\tif flag.NArg() != 1 {\n\t\tfmt.Fprintln(os.Stderr, \"usage: greet [-u] NAME\")\n\t\tos.Exit(2)\n\t}\n\tname := flag.Arg(0)\n\tif *upper {\n\t\tname = strings.ToUpper(name)\n\t}\n\tfmt.Println(\"Hello, \" + name)\n}",
+    "description": "The flag package parses options and leaves positional arguments in flag.Args()."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# usage: greet.sh [-u] NAME\nupper=0\nwhile getopts \"u\" opt; do\n  case $opt in u) upper=1 ;; *) echo \"usage: $0 [-u] NAME\" >&2; exit 2 ;; esac\ndone\nshift $((OPTIND - 1))\nname=${1:?missing NAME}\n[ \"$upper\" = 1 ] && name=${name^^}\necho \"Hello, $name\"",
+    "description": "getopts parses flags, shift removes them, and a missing argument aborts with an error message."
+  }
+}

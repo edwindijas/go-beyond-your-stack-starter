@@ -1,0 +1,17 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import base64, json\n\n# An OpenID Connect ID token is a JWT whose payload says who the user is.\ndef b64(d): return base64.urlsafe_b64encode(json.dumps(d).encode()).rstrip(b\"=\").decode()\n\nid_token = \".\".join([b64({\"alg\": \"RS256\"}), b64({\n    \"iss\": \"https://auth.example.test\", \"sub\": \"user-42\", \"aud\": \"my-app\",\n    \"email\": \"ada@example.test\", \"exp\": 4102444800}), \"signature-placeholder\"])\n\npayload = id_token.split(\".\")[1]\nclaims = json.loads(base64.urlsafe_b64decode(payload + \"=\" * (-len(payload) % 4)))\nprint(claims[\"sub\"], claims[\"email\"])   # a real client verifies the signature, iss, aud and exp first",
+    "description": "The ID token payload carries identity claims such as sub and email. A real client must verify the signature, issuer, audience and expiry before trusting them. The token here is fabricated."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "// An OpenID Connect ID token is a JWT whose payload says who the user is.\nconst b64 = (o) => Buffer.from(JSON.stringify(o)).toString(\"base64url\");\nconst idToken = [\n  b64({ alg: \"RS256\" }),\n  b64({ iss: \"https://auth.example.test\", sub: \"user-42\", aud: \"my-app\", email: \"ada@example.test\", exp: 4102444800 }),\n  \"signature-placeholder\",\n].join(\".\");\n\nconst claims = JSON.parse(Buffer.from(idToken.split(\".\")[1], \"base64url\").toString());\nconsole.log(claims.sub, claims.email);   // a real client verifies the signature, iss, aud and exp first",
+    "description": "The ID token payload carries identity claims such as sub and email. A real client must verify the signature, issuer, audience and expiry before trusting them. The token here is fabricated."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"encoding/base64\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc main() {\n\tenc := base64.RawURLEncoding\n\tpayload := enc.EncodeToString([]byte(`{\"iss\":\"https://auth.example.test\",\"sub\":\"user-42\",\"aud\":\"my-app\",\"email\":\"ada@example.test\"}`))\n\tidToken := enc.EncodeToString([]byte(`{\"alg\":\"RS256\"}`)) + \".\" + payload + \".signature-placeholder\"\n\n\traw, _ := enc.DecodeString(strings.Split(idToken, \".\")[1])\n\tvar claims map[string]any\n\tjson.Unmarshal(raw, &claims)\n\tfmt.Println(claims[\"sub\"], claims[\"email\"]) // a real client verifies signature, iss, aud and exp first\n}",
+    "description": "The ID token payload carries identity claims such as sub and email. A real client must verify the signature, issuer, audience and expiry before trusting them. The token here is fabricated."
+  }
+}

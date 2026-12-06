@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const u = new URL(\"https://example.com/\");\nconsole.log(u.protocol, u.port || \"443 (default)\");",
+    "description": "An https URL makes the request go over TLS on port 443 by default."
+  },
+  "python": {
+    "language": "python",
+    "code": "import ssl\n\nctx = ssl.create_default_context()\nprint(ctx.verify_mode == ssl.CERT_REQUIRED, ctx.check_hostname)",
+    "description": "ssl.create_default_context verifies certificates and host names."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const u: URL = new URL(\"https://example.com/\");\nconsole.log(u.protocol, u.port || \"443 (default)\");",
+    "description": "The same URL check with a typed value."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const https = require(\"node:https\");\nconsole.log(https.globalAgent.defaultPort, https.globalAgent.protocol);",
+    "description": "The https module mirrors http and adds TLS options such as certificates."
+  },
+  "java": {
+    "language": "java",
+    "code": "import javax.net.ssl.SSLContext;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        System.out.println(SSLContext.getDefault().getProtocol());\n    }\n}",
+    "description": "SSLContext supplies the default trust store for TLS connections."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\necho !empty($_SERVER[\"HTTPS\"]) ? \"secure\" : \"plain\";",
+    "description": "$_SERVER[\"HTTPS\"] indicates whether the current request used TLS."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Net.Http;\n\nvar h = new HttpClient();\nConsole.WriteLine(new Uri(\"https://example.com/\").Port + \" \" + h.BaseAddress);",
+    "description": "HttpClient validates server certificates by default when the URL uses https."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  final u = Uri.parse('https://example.com/');\n  print('${u.scheme} ${u.port}');\n}",
+    "description": "An https Uri defaults to port 443."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/url\"\n)\n\nfunc main() {\n\tu, _ := url.Parse(\"https://example.com/\")\n\tfmt.Println(u.Scheme, u.Port() == \"\")\n}",
+    "description": "The default http.Client verifies certificate chains for https URLs."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import javax.net.ssl.SSLContext\n\nfun main() = println(SSLContext.getDefault().protocol)",
+    "description": "javax.net.ssl provides the TLS defaults."
+  }
+}

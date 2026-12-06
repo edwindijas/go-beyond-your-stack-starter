@@ -1,0 +1,22 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function mergeSort(items) {\n  if (items.length <= 1) return items;\n  const mid = items.length >> 1;\n  const left = mergeSort(items.slice(0, mid)), right = mergeSort(items.slice(mid)); // divide and solve\n  const merged = [];\n  let i = 0, j = 0;\n  while (i < left.length && j < right.length) merged.push(left[i] <= right[j] ? left[i++] : right[j++]); // combine\n  return merged.concat(left.slice(i), right.slice(j));\n}\nconsole.log(mergeSort([5, 2, 9, 1, 7])); // [1, 2, 5, 7, 9]",
+    "description": "Merge sort splits the array in half, sorts each half recursively and merges the sorted halves."
+  },
+  "python": {
+    "language": "python",
+    "code": "def merge_sort(items):\n    if len(items) <= 1:\n        return items\n    mid = len(items) // 2\n    left, right = merge_sort(items[:mid]), merge_sort(items[mid:])   # divide and solve\n    merged, i, j = [], 0, 0\n    while i < len(left) and j < len(right):                          # combine\n        if left[i] <= right[j]: merged.append(left[i]); i += 1\n        else: merged.append(right[j]); j += 1\n    return merged + left[i:] + right[j:]\n\nprint(merge_sort([5, 2, 9, 1, 7]))  # [1, 2, 5, 7, 9]",
+    "description": "Merge sort splits the list in half, sorts each half recursively and merges the sorted halves."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.Arrays;\n\npublic class Main {\n    static int[] mergeSort(int[] a) {\n        if (a.length <= 1) return a;\n        int mid = a.length / 2;\n        int[] l = mergeSort(Arrays.copyOfRange(a, 0, mid)), r = mergeSort(Arrays.copyOfRange(a, mid, a.length));\n        int[] out = new int[a.length];\n        for (int i = 0, j = 0, k = 0; k < out.length; k++)\n            out[k] = (j >= r.length || (i < l.length && l[i] <= r[j])) ? l[i++] : r[j++];\n        return out;\n    }\n    public static void main(String[] args) {\n        System.out.println(Arrays.toString(mergeSort(new int[]{5, 2, 9, 1, 7}))); // [1, 2, 5, 7, 9]\n    }\n}",
+    "description": "Merge sort splits the array in half, sorts each half recursively and merges the sorted halves."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc mergeSort(a []int) []int {\n\tif len(a) <= 1 {\n\t\treturn a\n\t}\n\tmid := len(a) / 2\n\tl, r := mergeSort(a[:mid]), mergeSort(a[mid:])\n\tout := make([]int, 0, len(a))\n\ti, j := 0, 0\n\tfor i < len(l) && j < len(r) {\n\t\tif l[i] <= r[j] {\n\t\t\tout = append(out, l[i]); i++\n\t\t} else {\n\t\t\tout = append(out, r[j]); j++\n\t\t}\n\t}\n\treturn append(append(out, l[i:]...), r[j:]...)\n}\n\nfunc main() { fmt.Println(mergeSort([]int{5, 2, 9, 1, 7})) } // [1 2 5 7 9]",
+    "description": "Merge sort splits the slice in half, sorts each half recursively and merges the sorted halves."
+  }
+}

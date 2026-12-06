@@ -1,0 +1,67 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const age = 20;\nconst isAdult = age >= 18;\nconsole.log(isAdult);",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const age: number = 20;\nconst isAdult: boolean = age >= 18;\nconsole.log(isAdult);",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value."
+  },
+  "python": {
+    "language": "python",
+    "code": "age = 20\nis_adult = age >= 18\nprint(is_adult)",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value. True and False are capitalised, and bool is a subclass of int."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        int age = 20;\n        boolean isAdult = age >= 18;\n        System.out.println(isAdult);\n    }\n}",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nint age = 20;\nbool isAdult = age >= 18;\nConsole.WriteLine(isAdult);",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nint main() {\n    int age = 20;\n    bool isAdult = age >= 18;\n    std::cout << std::boolalpha << isAdult << '\\n';\n    return 0;\n}",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value. boolalpha makes the stream print true instead of 1."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tage := 20\n\tisAdult := age >= 18\n\tfmt.Println(isAdult)\n}",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val age = 20\n    val isAdult = age >= 18\n    println(isAdult)\n}",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var age = 20;\n  var isAdult = age >= 18;\n  print(isAdult);\n}",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\n$age = 20;\n$isAdult = $age >= 18;\nvar_dump($isAdult);",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value. var_dump prints bool(true), because echo would print 1."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\nage=20\n(( age >= 18 ))\necho \"exit status: $?\"",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value. Bash has no boolean type; a command or arithmetic test succeeds with status 0, which counts as true."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT 20 >= 18 AS is_adult;",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value. Some databases, such as older Oracle versions, lack a boolean column type."
+  },
+  "html": {
+    "language": "html",
+    "code": "<input type=\"checkbox\" name=\"adult\" checked>",
+    "description": "Stores the result of the comparison age >= 18 as a true or false value. A boolean attribute is true when present and false when absent, whatever its value."
+  }
+}

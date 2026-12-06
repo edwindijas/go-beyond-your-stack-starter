@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "try {\n  JSON.parse(\"{bad\");\n} catch (e) {\n  console.log(\"parse failed\");\n} finally {\n  console.log(\"done\");\n}",
+    "description": "finally runs whether or not the code throws."
+  },
+  "python": {
+    "language": "python",
+    "code": "import json\ntry:\n    json.loads(\"{bad\")\nexcept json.JSONDecodeError:\n    print(\"parse failed\")\nfinally:\n    print(\"done\")",
+    "description": "try, except, else and finally cover the failure, success and cleanup paths."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "try {\n  JSON.parse(\"{bad\");\n} catch (e) {\n  console.log(e instanceof SyntaxError ? \"parse failed\" : \"other\");\n} finally {\n  console.log(\"done\");\n}",
+    "description": "Optional catch binding and typed narrowing of the error."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "try {\n  JSON.parse(\"{bad\");\n} catch (e) {\n  console.log(\"parse failed\");\n} finally {\n  console.log(\"done\");\n}",
+    "description": "try and catch handle synchronous errors and awaited promise rejections."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        try { Integer.parseInt(\"x\"); }\n        catch (NumberFormatException e) { System.out.println(\"parse failed\"); }\n        finally { System.out.println(\"done\"); }\n    }\n}",
+    "description": "try, catch and finally; multi-catch handles several types in one block."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\ntry {\n    json_decode(\"{bad\", flags: JSON_THROW_ON_ERROR);\n} catch (JsonException $e) {\n    echo \"parse failed\";\n} finally {\n    echo \"done\";\n}",
+    "description": "try, catch and finally, with several catch types allowed."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\ntry { int.Parse(\"x\"); }\ncatch (FormatException) { Console.WriteLine(\"parse failed\"); }\nfinally { Console.WriteLine(\"done\"); }",
+    "description": "catch can filter with when, and finally always runs."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    try { std::stoi(\"x\"); }\n    catch (const std::exception&) { std::cout << \"parse failed\\n\"; }\n}",
+    "description": "C++ has try and catch but no finally; RAII handles cleanup."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  try {\n    int.parse('x');\n  } on FormatException {\n    print('parse failed');\n  } finally {\n    print('done');\n  }\n}",
+    "description": "on filters by type and finally always runs."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc safe() (err error) {\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\terr = fmt.Errorf(\"recovered: %v\", r)\n\t\t}\n\t}()\n\tpanic(\"x\")\n}\n\nfunc main() { fmt.Println(safe()) }",
+    "description": "Go has no try and catch; defer with recover is the nearest structure for panics."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val n = try { \"x\".toInt() } catch (e: NumberFormatException) { 0 } finally { println(\"done\") }\n    println(n)\n}",
+    "description": "try is an expression whose value comes from the try or catch block."
+  }
+}

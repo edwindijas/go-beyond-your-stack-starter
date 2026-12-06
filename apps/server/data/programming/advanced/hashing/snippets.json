@@ -1,0 +1,32 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE users (id INTEGER, email TEXT);\n-- Many engines support hash indexes; equality lookups then avoid scanning the table.\nCREATE INDEX idx_users_email ON users (email);\nSELECT id FROM users WHERE email = 'ada@example.test';",
+    "description": "An index lets the engine locate rows by key without scanning. B-tree is the usual default and hash indexes exist in some engines."
+  },
+  "javascript": {
+    "language": "javascript",
+    "code": "const ages = new Map([[\"ada\", 36], [\"alan\", 41]]);\nconsole.log(ages.get(\"ada\"));  // constant-time lookup through the key's hash\nconsole.log(ages.has(\"bob\"));  // false",
+    "description": "A Map hashes each key to find its slot, so lookup does not scan all entries."
+  },
+  "python": {
+    "language": "python",
+    "code": "ages = {\"ada\": 36, \"alan\": 41}\nprint(ages[\"ada\"])          # constant-time lookup through the key's hash\nprint(hash(\"ada\") == hash(\"ada\"))  # True: equal keys give equal hashes",
+    "description": "A dictionary hashes each key to find its slot, so lookup does not scan all entries."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, Integer> ages = new HashMap<>(Map.of(\"ada\", 36, \"alan\", 41));\n        System.out.println(ages.get(\"ada\"));   // constant-time lookup via hashCode()\n        System.out.println(\"ada\".hashCode() == \"ada\".hashCode()); // true\n    }\n}",
+    "description": "HashMap uses each key's hashCode() to find its bucket, so lookup does not scan all entries."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n#include <unordered_map>\n\nint main() {\n    std::unordered_map<std::string, int> ages{{\"ada\", 36}, {\"alan\", 41}};\n    std::cout << ages[\"ada\"] << \"\\n\";                            // hashed lookup\n    std::cout << (std::hash<std::string>{}(\"ada\") == std::hash<std::string>{}(\"ada\")) << \"\\n\";\n}",
+    "description": "unordered_map hashes each key to find its bucket, so lookup does not scan all entries."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tages := map[string]int{\"ada\": 36, \"alan\": 41}\n\tfmt.Println(ages[\"ada\"]) // constant-time lookup through the key's hash\n\t_, ok := ages[\"bob\"]\n\tfmt.Println(ok) // false\n}",
+    "description": "A map hashes each key to find its slot, so lookup does not scan all entries."
+  }
+}

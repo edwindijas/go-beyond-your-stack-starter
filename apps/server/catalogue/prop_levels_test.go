@@ -44,7 +44,7 @@ func TestPropLevelsPrerequisiteLevelOrdering(t *testing.T) {
 
 		cid := mutated[pr.c].Concept.ID
 		pid := mutated[pr.p].Concept.ID
-		for _, is := range Validate(mutated) {
+		for _, is := range ValidateEntries(mutated) {
 			if strings.Contains(is.Message, cid) && strings.Contains(is.Message, pid) {
 				return
 			}

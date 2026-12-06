@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class User {\n  name = \"Ada\";\n  greet() { return `Hi, ${this.name}`; }\n}\nconst user = new User();\nconsole.log(Object.getOwnPropertyNames(Object.getPrototypeOf(user)));   // [ 'constructor', 'greet' ]\nconsole.log(Reflect.get(user, \"greet\").call(user));                      // call a method found by name\nReflect.set(user, \"name\", \"Alan\");\nconsole.log(user.greet());",
+    "description": "The program lists the members of an object, calls a method by name and sets a property by name at run time."
+  },
+  "python": {
+    "language": "python",
+    "code": "class User:\n    def __init__(self): self.name = \"Ada\"\n    def greet(self): return f\"Hi, {self.name}\"\n\nuser = User()\nprint([n for n in dir(user) if not n.startswith(\"_\")])   # ['greet', 'name']\nprint(getattr(user, \"greet\")())                           # call a method found by name\nsetattr(user, \"name\", \"Alan\")\nprint(user.greet())",
+    "description": "The program lists the members of an object, calls a method by name and sets an attribute by name at run time."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.lang.reflect.Method;\n\npublic class Main {\n    public static class User {\n        public String name = \"Ada\";\n        public String greet() { return \"Hi, \" + name; }\n    }\n\n    public static void main(String[] args) throws Exception {\n        User user = new User();\n        for (Method m : User.class.getDeclaredMethods()) System.out.println(m.getName());\n        System.out.println(User.class.getMethod(\"greet\").invoke(user));   // call a method found by name\n        User.class.getField(\"name\").set(user, \"Alan\");\n        System.out.println(user.greet());\n    }\n}",
+    "description": "The program lists the methods of a class, calls one by name and sets a field by name at run time."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar user = new User();\nforeach (var m in typeof(User).GetMethods(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.DeclaredOnly))\n    Console.WriteLine(m.Name);\nConsole.WriteLine(typeof(User).GetMethod(\"Greet\")!.Invoke(user, null));   // call a method found by name\ntypeof(User).GetProperty(\"Name\")!.SetValue(user, \"Alan\");\nConsole.WriteLine(user.Greet());\n\nclass User {\n    public string Name { get; set; } = \"Ada\";\n    public string Greet() => $\"Hi, {Name}\";\n}",
+    "description": "The program lists the methods of a type, calls one by name and sets a property by name at run time."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"reflect\"\n)\n\ntype User struct {\n\tName string `json:\"name\"`\n}\n\nfunc main() {\n\tu := User{Name: \"Ada\"}\n\tt := reflect.TypeOf(u)\n\tf := t.Field(0)\n\tfmt.Println(f.Name, f.Tag.Get(\"json\")) // Name name\n\treflect.ValueOf(&u).Elem().Field(0).SetString(\"Alan\")\n\tfmt.Println(u.Name)\n}",
+    "description": "The program inspects a struct field and its tag and sets it by position at run time."
+  }
+}

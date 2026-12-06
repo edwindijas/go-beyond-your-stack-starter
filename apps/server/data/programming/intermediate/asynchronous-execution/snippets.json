@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "setTimeout(() => console.log(\"slow task finished\"), 100);\nconsole.log(\"main continues\");",
+    "description": "setTimeout schedules work for later, so the last line prints first."
+  },
+  "python": {
+    "language": "python",
+    "code": "import asyncio\n\nasync def slow():\n    await asyncio.sleep(0.1)\n    print(\"slow task finished\")\n\nasync def main():\n    t = asyncio.create_task(slow())\n    print(\"main continues\")\n    await t\n\nasyncio.run(main())",
+    "description": "asyncio.create_task starts a coroutine that runs while main continues."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "const slow = (): Promise<string> => new Promise((r) => setTimeout(() => r(\"slow task finished\"), 100));\nslow().then(console.log);\nconsole.log(\"main continues\");",
+    "description": "A function returning a Promise starts work and lets the caller continue."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "setTimeout(() => console.log(\"slow task finished\"), 100);\nconsole.log(\"main continues\");",
+    "description": "Node starts I/O and timers in the background and continues running."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ExecutorService ex = Executors.newSingleThreadExecutor();\n        Future<?> f = ex.submit(() -> System.out.println(\"slow task finished\"));\n        System.out.println(\"main continues\");\n        f.get();\n        ex.shutdown();\n    }\n}",
+    "description": "An executor runs the task on another thread while main continues."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Threading.Tasks;\n\nvar t = Task.Run(() => Console.WriteLine(\"slow task finished\"));\nConsole.WriteLine(\"main continues\");\nawait t;",
+    "description": "Task.Run starts work on the thread pool and returns immediately."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <future>\n#include <iostream>\n\nint main() {\n    auto f = std::async(std::launch::async, [] { std::cout << \"slow task finished\\n\"; });\n    std::cout << \"main continues\\n\";\n    f.get();\n}",
+    "description": "std::async starts the function on another thread and returns a future."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  Future.delayed(const Duration(milliseconds: 100), () => print('slow task finished'));\n  print('main continues');\n}",
+    "description": "Future.delayed schedules work on the event queue."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nfunc main() {\n\tvar wg sync.WaitGroup\n\twg.Add(1)\n\tgo func() { defer wg.Done(); fmt.Println(\"slow task finished\") }()\n\tfmt.Println(\"main continues\")\n\twg.Wait()\n}",
+    "description": "A goroutine runs concurrently, and a WaitGroup waits for it."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "(sleep 0.1; echo \"slow task finished\") &\necho \"main continues\"\nwait",
+    "description": "A trailing & starts a command in the background."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    val job = launch { delay(100); println(\"slow task finished\") }\n    println(\"main continues\")\n    job.join()\n}",
+    "description": "launch starts a coroutine without blocking the caller."
+  }
+}

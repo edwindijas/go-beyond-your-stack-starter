@@ -29,7 +29,8 @@ func TestRun_ValidCatalogueExitsZeroWithReport(t *testing.T) {
 		"Advanced: 0\n" +
 		"Concepts with sub-concepts: 0\n" +
 		"Concepts with prerequisites: 0\n" +
-		"Errors: 0\n"
+		"Errors: 0\n" +
+		"basic/what-is-programming/comparison.json: warning: comparison is empty or contains only empty mappings\n"
 	if out != want {
 		t.Fatalf("report mismatch:\n got: %q\nwant: %q", out, want)
 	}

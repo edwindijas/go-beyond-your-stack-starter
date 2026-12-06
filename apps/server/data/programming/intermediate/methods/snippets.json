@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Counter {\n  n = 0;\n  inc() { this.n++; return this; }\n}\nconsole.log(new Counter().inc().inc().n);",
+    "description": "A method is a function defined in the class body and called on an instance."
+  },
+  "python": {
+    "language": "python",
+    "code": "class Counter:\n    def __init__(self):\n        self.n = 0\n\n    def inc(self):\n        self.n += 1\n        return self\n\nprint(Counter().inc().inc().n)",
+    "description": "Methods take self as their first parameter."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class Counter {\n  n = 0;\n  inc(): this { this.n++; return this; }\n}\nconsole.log(new Counter().inc().inc().n);",
+    "description": "Methods have typed parameters and return values."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class Counter {\n  n = 0;\n  inc() { this.n++; return this; }\n}\nconsole.log(new Counter().inc().inc().n);",
+    "description": "Node uses JavaScript methods."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class Counter {\n        int n;\n        Counter inc() { n++; return this; }\n    }\n    public static void main(String[] args) {\n        System.out.println(new Counter().inc().inc().n);\n    }\n}",
+    "description": "Instance methods use the implicit this reference."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass Counter {\n    public int $n = 0;\n    public function inc(): static { $this->n++; return $this; }\n}\necho (new Counter())->inc()->inc()->n;",
+    "description": "Methods use $this to reach the object's state."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(new Counter().Inc().Inc().N);\n\nclass Counter\n{\n    public int N { get; private set; }\n    public Counter Inc() { N++; return this; }\n}",
+    "description": "An instance method with a fluent return value."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\nstruct Counter {\n    int n = 0;\n    Counter& inc() { ++n; return *this; }\n};\n\nint main() {\n    Counter c;\n    std::cout << c.inc().inc().n << \"\\n\";\n}",
+    "description": "Member functions are declared in the class and may be const."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class Counter {\n  int n = 0;\n  Counter inc() { n++; return this; }\n}\n\nvoid main() => print(Counter().inc().inc().n);",
+    "description": "Methods are functions declared inside a class."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Counter struct{ n int }\n\nfunc (c *Counter) Inc() { c.n++ }\n\nfunc main() {\n\tc := &Counter{}\n\tc.Inc()\n\tc.Inc()\n\tfmt.Println(c.n)\n}",
+    "description": "A method is a function with a receiver; a pointer receiver can modify the value."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Counter {\n    var n = 0\n    fun inc(): Counter { n++; return this }\n}\n\nfun main() = println(Counter().inc().inc().n)",
+    "description": "Member functions are declared inside the class body."
+  }
+}

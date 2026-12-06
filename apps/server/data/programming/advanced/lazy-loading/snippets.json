@@ -1,0 +1,32 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class Report {\n  #data;\n  get data() {\n    if (!this.#data) {\n      console.log(\"loading...\");\n      this.#data = [1, 2, 3];\n    }\n    return this.#data;\n  }\n}\nconst r = new Report();   // nothing loaded yet\nconsole.log(r.data);      // loads here\nconsole.log(r.data);      // cached, no second load",
+    "description": "A getter loads the data on first access and caches it, so creating the object stays cheap."
+  },
+  "python": {
+    "language": "python",
+    "code": "from functools import cached_property\n\nclass Report:\n    @cached_property\n    def data(self):\n        print(\"loading...\")\n        return [1, 2, 3]\n\nr = Report()          # nothing loaded yet\nprint(r.data)         # loads here\nprint(r.data)         # cached, no second load",
+    "description": "The expensive data is loaded the first time it is read, not when the object is created, then reused."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.function.Supplier;\n\npublic class Main {\n    static class Lazy<T> implements Supplier<T> {\n        private Supplier<T> init;\n        private T value;\n        Lazy(Supplier<T> init) { this.init = init; }\n        public synchronized T get() {\n            if (init != null) { value = init.get(); init = null; }\n            return value;\n        }\n    }\n\n    public static void main(String[] args) {\n        Lazy<int[]> data = new Lazy<>(() -> { System.out.println(\"loading...\"); return new int[] {1, 2, 3}; });\n        System.out.println(\"created\");              // nothing loaded yet\n        System.out.println(data.get().length);       // loads here\n        System.out.println(data.get().length);       // cached\n    }\n}",
+    "description": "A small wrapper runs the supplier on first get() and caches the result."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar data = new Lazy<int[]>(() => {\n    Console.WriteLine(\"loading...\");\n    return new[] { 1, 2, 3 };\n});\n\nConsole.WriteLine(\"created\");        // nothing loaded yet\nConsole.WriteLine(data.Value.Length); // loads here\nConsole.WriteLine(data.Value.Length); // cached, no second load",
+    "description": "Lazy<T> defers the factory until Value is first read and caches the result."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\nvar (\n\tonce sync.Once\n\tdata []int\n)\n\nfunc load() []int {\n\tonce.Do(func() {\n\t\tfmt.Println(\"loading...\")\n\t\tdata = []int{1, 2, 3}\n\t})\n\treturn data\n}\n\nfunc main() {\n\tfmt.Println(\"created\") // nothing loaded yet\n\tfmt.Println(load())    // loads here\n\tfmt.Println(load())    // cached\n}",
+    "description": "sync.Once runs the initialiser on first use only, even with concurrent callers."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Report {\n    val data: List<Int> by lazy {\n        println(\"loading...\")\n        listOf(1, 2, 3)\n    }\n}\n\nfun main() {\n    val r = Report()      // nothing loaded yet\n    println(r.data)       // loads here\n    println(r.data)       // cached, no second load\n}",
+    "description": "The lazy delegate runs its block on first access and caches the result, thread-safely by default."
+  }
+}

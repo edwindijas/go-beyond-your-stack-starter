@@ -1,0 +1,37 @@
+{
+  "python": {
+    "language": "python",
+    "code": "from unittest.mock import Mock\n\ndef greet(clock): return \"Good morning\" if clock.hour() < 12 else \"Good afternoon\"\n\nclock = Mock()\nclock.hour.return_value = 9\nassert greet(clock) == \"Good morning\"",
+    "description": "A Mock with return_value acts as a stub."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const { test } = require(\"node:test\");\nconst assert = require(\"node:assert\");\n\nconst greet = (clock) => (clock.hour() < 12 ? \"Good morning\" : \"Good afternoon\");\ntest(\"morning\", () => assert.strictEqual(greet({ hour: () => 9 }), \"Good morning\"));",
+    "description": "A stub returns a fixed value so the test does not need the real dependency."
+  },
+  "java": {
+    "language": "java",
+    "code": "import org.junit.jupiter.api.Test;\nimport static org.junit.jupiter.api.Assertions.assertEquals;\nimport static org.mockito.Mockito.*;\n\nclass GreetTest {\n    interface Clock { int hour(); }\n    static String greet(Clock c) { return c.hour() < 12 ? \"Good morning\" : \"Good afternoon\"; }\n    @Test void morning() {\n        Clock c = mock(Clock.class);\n        when(c.hour()).thenReturn(9);\n        assertEquals(\"Good morning\", greet(c));\n    }\n}",
+    "description": "Mockito's when and thenReturn define a stub."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass StubClock { public function hour(): int { return 9; } }\nfunction greet($clock): string { return $clock->hour() < 12 ? \"Good morning\" : \"Good afternoon\"; }\nassert(greet(new StubClock()) === \"Good morning\");\necho \"ok\";",
+    "description": "A small class returns a canned value in place of the real clock."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using Moq;\nusing Xunit;\n\npublic interface IClock { int Hour(); }\n\npublic class GreetTests\n{\n    [Fact] public void Morning()\n    {\n        var c = new Mock<IClock>();\n        c.Setup(x => x.Hour()).Returns(9);\n        Assert.Equal(9, c.Object.Hour());\n    }\n}",
+    "description": "Moq's Setup and Returns define canned answers."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"testing\"\n\ntype Clock interface{ Hour() int }\ntype stubClock struct{}\n\nfunc (stubClock) Hour() int { return 9 }\n\nfunc greet(c Clock) string {\n\tif c.Hour() < 12 {\n\t\treturn \"Good morning\"\n\t}\n\treturn \"Good afternoon\"\n}\n\nfunc TestGreet(t *testing.T) {\n\tif greet(stubClock{}) != \"Good morning\" {\n\t\tt.Fail()\n\t}\n}",
+    "description": "A stub type with a fixed return value satisfies the interface."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import io.mockk.*\nimport kotlin.test.*\n\ninterface Clock { fun hour(): Int }\n\nclass GreetTest {\n    @Test fun morning() {\n        val c = mockk<Clock>()\n        every { c.hour() } returns 9\n        assertEquals(9, c.hour())\n    }\n}",
+    "description": "MockK's every and returns stub a call."
+  }
+}

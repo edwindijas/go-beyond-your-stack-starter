@@ -1,0 +1,22 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL, age INTEGER);\nINSERT INTO users (name, age) VALUES ('Ada', 36);\nSELECT * FROM users;",
+    "description": "A table defines columns, and each inserted record is one row."
+  },
+  "python": {
+    "language": "python",
+    "code": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, age INT)\")\ndb.execute(\"INSERT INTO users (name, age) VALUES ('Ada', 36)\")\nprint(db.execute(\"SELECT * FROM users\").fetchall())",
+    "description": "Rows come back as tuples, one per record."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "import { DatabaseSync } from \"node:sqlite\";\n\nconst db = new DatabaseSync(\":memory:\");\ndb.exec(\"CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, age INT); INSERT INTO users (name, age) VALUES ('Ada', 36)\");\nconsole.log(db.prepare(\"SELECT * FROM users\").all());",
+    "description": "Records are returned as objects keyed by column name."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$db = new PDO(\"sqlite::memory:\");\n$db->exec(\"CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, age INT)\");\n$db->exec(\"INSERT INTO users (name, age) VALUES ('Ada', 36)\");\nprint_r($db->query(\"SELECT * FROM users\")->fetchAll(PDO::FETCH_ASSOC));",
+    "description": "PDO::FETCH_ASSOC returns each record as an associative array."
+  }
+}

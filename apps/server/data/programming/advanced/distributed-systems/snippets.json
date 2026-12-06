@@ -1,0 +1,7 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import random\n\ndef call_remote(node):\n    if random.random() < 0.5:                 # any call may fail or time out\n        raise TimeoutError(f\"{node} did not answer\")\n    return f\"{node}: ok\"\n\ndef call_any(nodes):\n    for node in nodes:                        # no shared memory: failures are handled per call\n        try:\n            return call_remote(node)\n        except TimeoutError as err:\n            print(\"failed:\", err)\n    raise RuntimeError(\"all nodes failed\")\n\nprint(call_any([\"node-1\", \"node-2\", \"node-3\"]))",
+    "description": "Machines can fail independently and calls may time out, so the caller handles failure for each remote call instead of assuming success."
+  }
+}

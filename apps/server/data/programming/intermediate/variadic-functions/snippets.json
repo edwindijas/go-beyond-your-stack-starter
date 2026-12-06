@@ -1,0 +1,62 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function sum(...nums) {\n  return nums.reduce((a, b) => a + b, 0);\n}\nconsole.log(sum(1, 2, 3));",
+    "description": "A rest parameter collects extra arguments into an array."
+  },
+  "python": {
+    "language": "python",
+    "code": "def total(*nums):\n    return sum(nums)\n\nprint(total(1, 2, 3))",
+    "description": "*args collects extra positional arguments into a tuple."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "function sum(...nums: number[]): number {\n  return nums.reduce((a, b) => a + b, 0);\n}\nconsole.log(sum(1, 2, 3));",
+    "description": "A typed rest parameter is declared as an array type."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "const sum = (...nums) => nums.reduce((a, b) => a + b, 0);\nconsole.log(sum(1, 2, 3));",
+    "description": "Node scripts use rest parameters as in JavaScript."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static int sum(int... nums) {\n        int total = 0;\n        for (int n : nums) total += n;\n        return total;\n    }\n    public static void main(String[] args) {\n        System.out.println(sum(1, 2, 3));\n    }\n}",
+    "description": "varargs arrive in the method as an array."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction total(int ...$nums): int {\n    return array_sum($nums);\n}\necho total(1, 2, 3);",
+    "description": "The ... operator collects the remaining arguments into an array."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nstatic int Sum(params int[] nums) => nums.Sum();\nConsole.WriteLine(Sum(1, 2, 3));",
+    "description": "The params keyword accepts a variable number of arguments as an array."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n\ntemplate <typename... Ts>\nauto sum(Ts... xs) { return (xs + ...); }\n\nint main() {\n    std::cout << sum(1, 2, 3) << \"\\n\";\n}",
+    "description": "A variadic template with a fold expression sums any number of arguments."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "int sum(List<int> nums) => nums.fold(0, (a, b) => a + b);\n\nvoid main() {\n  print(sum([1, 2, 3]));\n}",
+    "description": "Dart has no variadic parameters; a list parameter is used instead."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc sum(nums ...int) int {\n\ttotal := 0\n\tfor _, n := range nums {\n\t\ttotal += n\n\t}\n\treturn total\n}\n\nfunc main() {\n\tfmt.Println(sum(1, 2, 3))\n}",
+    "description": "The ... prefix on the final parameter type makes it a slice of the extra arguments."
+  },
+  "bash": {
+    "language": "bash",
+    "code": "sum() {\n  local total=0\n  for n in \"$@\"; do total=$((total + n)); done\n  echo \"$total\"\n}\nsum 1 2 3",
+    "description": "\"$@\" expands to all arguments passed to the function."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun sum(vararg nums: Int): Int = nums.sum()\n\nfun main() {\n    println(sum(1, 2, 3))\n}",
+    "description": "The vararg modifier collects arguments into an array."
+  }
+}

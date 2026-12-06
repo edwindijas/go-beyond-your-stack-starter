@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "console.log(Math.max(3, 7));",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first. Math.max lives on the Math object rather than being a global function."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "console.log(Math.max(3, 7));",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first."
+  },
+  "python": {
+    "language": "python",
+    "code": "print(max(3, 7))",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first. max is a built-in function available without any import."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Math.max(3, 7));\n    }\n}",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nConsole.WriteLine(Math.Max(3, 7));",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <algorithm>\n#include <iostream>\n\nint main() {\n    std::cout << std::max(3, 7) << '\\n';\n    return 0;\n}",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first. std::max comes from the standard library header <algorithm>."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(max(3, 7))\n}",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first. The max built-in was added in Go 1.21."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    println(maxOf(3, 7))\n}",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "import 'dart:math';\n\nvoid main() {\n  print(max(3, 7));\n}",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first. max needs an import from the dart:math library."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n\necho max(3, 7), \"\\n\";",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first."
+  },
+  "sql": {
+    "language": "sql",
+    "code": "SELECT MAX(3, 7);",
+    "description": "Finds the larger of 3 and 7 with a function the language already provides, so nothing has to be written first. Two-argument MAX is SQLite; most other databases use GREATEST, since MAX is an aggregate there."
+  }
+}

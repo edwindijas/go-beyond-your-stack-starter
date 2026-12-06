@@ -1,0 +1,7 @@
+{
+  "bash": {
+    "language": "bash",
+    "code": "#!/usr/bin/env bash\n# Repeatable build: fail on any error, rebuild from a clean output directory.\nset -euo pipefail\n\nrm -rf build && mkdir build\nfor src in src/*.txt; do\n  cp \"$src\" \"build/$(basename \"$src\" .txt).out\"\ndone\necho \"built $(ls build | wc -l) artifacts\"",
+    "description": "A script that stops on the first error and rebuilds all outputs from sources, the core of a repeatable build."
+  }
+}

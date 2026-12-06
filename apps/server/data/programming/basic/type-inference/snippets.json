@@ -1,0 +1,37 @@
+{
+  "typescript": {
+    "language": "typescript",
+    "code": "const count = 10;\nconst label = \"items\";\nconsole.log(count * 2, label);",
+    "description": "Declares a number and a text value without writing their types and uses both in an expression. A const with a literal keeps the narrow literal type, while let widens to number or string."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    public static void main(String[] args) {\n        var count = 10;\n        var label = \"items\";\n        System.out.println(count * 2 + \" \" + label);\n    }\n}",
+    "description": "Declares a number and a text value without writing their types and uses both in an expression. var works only for local variables with an initialiser, and the type is fixed at compile time."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar count = 10;\nvar label = \"items\";\nConsole.WriteLine($\"{count * 2} {label}\");",
+    "description": "Declares a number and a text value without writing their types and uses both in an expression."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nint main() {\n    auto count = 10;\n    auto label = std::string(\"items\");\n    std::cout << count * 2 << ' ' << label << '\\n';\n    return 0;\n}",
+    "description": "Declares a number and a text value without writing their types and uses both in an expression. auto deduces the type from the initialiser, which is why the literal is wrapped in std::string."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tcount := 10\n\tlabel := \"items\"\n\tfmt.Println(count*2, label)\n}",
+    "description": "Declares a number and a text value without writing their types and uses both in an expression. The := form infers the type from the right-hand side."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "fun main() {\n    val count = 10\n    val label = \"items\"\n    println(\"${count * 2} $label\")\n}",
+    "description": "Declares a number and a text value without writing their types and uses both in an expression."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void main() {\n  var count = 10;\n  var label = 'items';\n  print('${count * 2} $label');\n}",
+    "description": "Declares a number and a text value without writing their types and uses both in an expression."
+  }
+}

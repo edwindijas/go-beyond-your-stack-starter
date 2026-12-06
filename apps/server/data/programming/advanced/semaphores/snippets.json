@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "import threading, time\n\nslots = threading.Semaphore(2)     # at most 2 workers at a time\n\ndef worker(n):\n    with slots:\n        print(\"worker\", n, \"running\")\n        time.sleep(0.1)\n\nthreads = [threading.Thread(target=worker, args=(n,)) for n in range(5)]\nfor t in threads: t.start()\nfor t in threads: t.join()",
+    "description": "The semaphore counts free slots so only two workers run the guarded section at once and the others wait."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.concurrent.Semaphore;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        Semaphore slots = new Semaphore(2);      // at most 2 workers at a time\n        Thread[] threads = new Thread[5];\n        for (int n = 0; n < 5; n++) {\n            final int id = n;\n            threads[n] = new Thread(() -> {\n                try {\n                    slots.acquire();\n                    try { System.out.println(\"worker \" + id + \" running\"); Thread.sleep(100); }\n                    finally { slots.release(); }\n                } catch (InterruptedException ignored) {}\n            });\n            threads[n].start();\n        }\n        for (Thread t : threads) t.join();\n    }\n}",
+    "description": "The semaphore counts free slots so only two workers run the guarded section at once and the others wait."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\nusing System.Threading;\nusing System.Threading.Tasks;\n\nvar slots = new SemaphoreSlim(2);      // at most 2 workers at a time\nawait Task.WhenAll(Enumerable.Range(0, 5).Select(async n => {\n    await slots.WaitAsync();\n    try { Console.WriteLine($\"worker {n} running\"); await Task.Delay(100); }\n    finally { slots.Release(); }\n}));",
+    "description": "SemaphoreSlim counts free slots so only two workers run the guarded section at once and the others wait."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <chrono>\n#include <iostream>\n#include <semaphore>\n#include <thread>\n#include <vector>\n\nstd::counting_semaphore<2> slots(2);   // at most 2 workers at a time\n\nint main() {\n    std::vector<std::thread> threads;\n    for (int n = 0; n < 5; ++n)\n        threads.emplace_back([n] {\n            slots.acquire();\n            std::cout << \"worker \" << n << \" running\\n\";\n            std::this_thread::sleep_for(std::chrono::milliseconds(100));\n            slots.release();\n        });\n    for (auto& t : threads) t.join();\n}",
+    "description": "counting_semaphore counts free slots so only two workers run the guarded section at once. Needs C++20."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"time\"\n)\n\nfunc main() {\n\tslots := make(chan struct{}, 2) // a buffered channel works as a counting semaphore\n\tvar wg sync.WaitGroup\n\tfor n := 0; n < 5; n++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tslots <- struct{}{} // acquire\n\t\t\tfmt.Println(\"worker\", n, \"running\")\n\t\t\ttime.Sleep(100 * time.Millisecond)\n\t\t\t<-slots // release\n\t\t}()\n\t}\n\twg.Wait()\n}",
+    "description": "A buffered channel of capacity two acts as a semaphore: sending acquires a slot and receiving releases it."
+  }
+}

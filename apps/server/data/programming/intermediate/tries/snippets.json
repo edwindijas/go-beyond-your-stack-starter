@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "function insert(root, word) {\n  let n = root;\n  for (const ch of word) n = n[ch] ??= {};\n  n.end = true;\n}\nconst trie = {};\ninsert(trie, \"car\"); insert(trie, \"cat\");\nconsole.log(Object.keys(trie.c.a));",
+    "description": "Nested objects store one character per level, with a flag marking word ends."
+  },
+  "python": {
+    "language": "python",
+    "code": "def insert(root, word):\n    n = root\n    for ch in word:\n        n = n.setdefault(ch, {})\n    n[\"end\"] = True\n\ntrie = {}\ninsert(trie, \"car\"); insert(trie, \"cat\")\nprint(list(trie[\"c\"][\"a\"]))",
+    "description": "Nested dicts form the trie."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "interface TrieNode { [ch: string]: TrieNode | boolean }\nfunction insert(root: TrieNode, word: string): void {\n  let n = root;\n  for (const ch of word) n = (n[ch] ??= {}) as TrieNode;\n  n.end = true;\n}\nconst trie: TrieNode = {};\ninsert(trie, \"car\"); insert(trie, \"cat\");\nconsole.log(Object.keys(trie.c));",
+    "description": "A recursive type describes the trie node."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "function insert(root, word) {\n  let n = root;\n  for (const ch of word) n = n[ch] ??= {};\n  n.end = true;\n}\nconst trie = {};\ninsert(trie, \"car\"); insert(trie, \"cat\");\nconsole.log(Object.keys(trie.c.a));",
+    "description": "Node uses JavaScript objects for tries."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n    static class Node { Map<Character, Node> next = new HashMap<>(); boolean end; }\n    static void insert(Node root, String w) {\n        Node n = root;\n        for (char c : w.toCharArray()) n = n.next.computeIfAbsent(c, k -> new Node());\n        n.end = true;\n    }\n    public static void main(String[] args) {\n        Node trie = new Node();\n        insert(trie, \"car\"); insert(trie, \"cat\");\n        System.out.println(trie.next.get('c').next.get('a').next.keySet());\n    }\n}",
+    "description": "Each node maps characters to child nodes."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nfunction insert(array &$root, string $word): void {\n    $n = &$root;\n    foreach (str_split($word) as $ch) { $n[$ch] ??= []; $n = &$n[$ch]; }\n    $n[\"end\"] = true;\n}\n$trie = [];\ninsert($trie, \"car\"); insert($trie, \"cat\");\necho implode(\",\", array_keys($trie[\"c\"][\"a\"]));",
+    "description": "Nested arrays form the trie."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nvar trie = new Node();\nforeach (var w in new[] { \"car\", \"cat\" }) Insert(trie, w);\nConsole.WriteLine(string.Join(\",\", trie.Next['c'].Next['a'].Next.Keys));\n\nstatic void Insert(Node root, string w)\n{\n    var n = root;\n    foreach (var c in w) n = n.Next.TryGetValue(c, out var x) ? x : n.Next[c] = new Node();\n    n.End = true;\n}\nclass Node { public Dictionary<char, Node> Next = new(); public bool End; }",
+    "description": "A dictionary of child nodes per character."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <map>\n#include <memory>\n#include <string>\n\nstruct Node { std::map<char, std::unique_ptr<Node>> next; bool end = false; };\n\nvoid insert(Node& root, const std::string& w) {\n    Node* n = &root;\n    for (char c : w) {\n        auto& child = n->next[c];\n        if (!child) child = std::make_unique<Node>();\n        n = child.get();\n    }\n    n->end = true;\n}\n\nint main() {\n    Node trie;\n    insert(trie, \"car\"); insert(trie, \"cat\");\n    std::cout << trie.next['c']->next['a']->next.size() << \"\\n\";\n}",
+    "description": "Each node holds a map from character to child."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "void insert(Map<String, dynamic> root, String word) {\n  var n = root;\n  for (final ch in word.split('')) {\n    n = n.putIfAbsent(ch, () => <String, dynamic>{}) as Map<String, dynamic>;\n  }\n  n['end'] = true;\n}\n\nvoid main() {\n  final trie = <String, dynamic>{};\n  insert(trie, 'car'); insert(trie, 'cat');\n  print((trie['c']['a'] as Map).keys);\n}",
+    "description": "Nested maps store the characters."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Node struct {\n\tNext map[rune]*Node\n\tEnd  bool\n}\n\nfunc insert(root *Node, w string) {\n\tn := root\n\tfor _, c := range w {\n\t\tif n.Next[c] == nil {\n\t\t\tn.Next[c] = &Node{Next: map[rune]*Node{}}\n\t\t}\n\t\tn = n.Next[c]\n\t}\n\tn.End = true\n}\n\nfunc main() {\n\ttrie := &Node{Next: map[rune]*Node{}}\n\tinsert(trie, \"car\")\n\tinsert(trie, \"cat\")\n\tfmt.Println(len(trie.Next['c'].Next['a'].Next))\n}",
+    "description": "A struct holds a map of runes to child nodes."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class Node { val next = mutableMapOf<Char, Node>(); var end = false }\n\nfun insert(root: Node, w: String) {\n    var n = root\n    for (c in w) n = n.next.getOrPut(c) { Node() }\n    n.end = true\n}\n\nfun main() {\n    val trie = Node()\n    insert(trie, \"car\"); insert(trie, \"cat\")\n    println(trie.next['c']!!.next['a']!!.next.keys)\n}",
+    "description": "Each node holds a mutable map of children."
+  }
+}

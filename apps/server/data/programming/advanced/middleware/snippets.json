@@ -1,0 +1,27 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "const logger = (next) => (req) => {\n  console.log(\"request\", req.path);\n  return next(req);\n};\nconst auth = (next) => (req) => (req.user ? next(req) : \"401 unauthorized\");\nconst handler = (req) => `200 hello ${req.user}`;\n\nconst app = logger(auth(handler));          // each wrapper calls the next one\nconsole.log(app({ path: \"/\", user: \"ada\" }));\nconsole.log(app({ path: \"/\" }));",
+    "description": "Each middleware wraps the next handler, so it can act before the call, stop the chain, or pass the request on."
+  },
+  "python": {
+    "language": "python",
+    "code": "def logger(next):\n    def wrapped(req):\n        print(\"request\", req[\"path\"])\n        return next(req)\n    return wrapped\n\ndef auth(next):\n    def wrapped(req):\n        return next(req) if req.get(\"user\") else \"401 unauthorized\"\n    return wrapped\n\ndef handler(req): return f\"200 hello {req['user']}\"\n\napp = logger(auth(handler))\nprint(app({\"path\": \"/\", \"user\": \"ada\"}))\nprint(app({\"path\": \"/\"}))",
+    "description": "Each middleware wraps the next handler, so it can act before the call, stop the chain, or pass the request on."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.function.UnaryOperator;\n\npublic class Main {\n    interface Handler { String handle(String path, String user); }\n\n    static UnaryOperator<Handler> logger = next -> (path, user) -> {\n        System.out.println(\"request \" + path);\n        return next.handle(path, user);\n    };\n    static UnaryOperator<Handler> auth = next -> (path, user) ->\n        user.isEmpty() ? \"401 unauthorized\" : next.handle(path, user);\n\n    public static void main(String[] args) {\n        Handler app = logger.apply(auth.apply((path, user) -> \"200 hello \" + user));\n        System.out.println(app.handle(\"/\", \"ada\"));\n        System.out.println(app.handle(\"/\", \"\"));\n    }\n}",
+    "description": "Each middleware wraps the next handler, so it can act before the call, stop the chain, or pass the request on."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\n$logger = fn($next) => function ($req) use ($next) {\n    echo \"request {$req['path']}\\n\";\n    return $next($req);\n};\n$auth = fn($next) => fn($req) => isset($req['user']) ? $next($req) : \"401 unauthorized\";\n$handler = fn($req) => \"200 hello {$req['user']}\";\n\n$app = $logger($auth($handler));\necho $app(['path' => '/', 'user' => 'ada']), \"\\n\";\necho $app(['path' => '/']), \"\\n\";",
+    "description": "Each middleware wraps the next handler, so it can act before the call, stop the chain, or pass the request on."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype Handler func(path, user string) string\n\nfunc logger(next Handler) Handler {\n\treturn func(path, user string) string {\n\t\tfmt.Println(\"request\", path)\n\t\treturn next(path, user)\n\t}\n}\n\nfunc auth(next Handler) Handler {\n\treturn func(path, user string) string {\n\t\tif user == \"\" {\n\t\t\treturn \"401 unauthorized\"\n\t\t}\n\t\treturn next(path, user)\n\t}\n}\n\nfunc main() {\n\tapp := logger(auth(func(path, user string) string { return \"200 hello \" + user }))\n\tfmt.Println(app(\"/\", \"ada\"))\n\tfmt.Println(app(\"/\", \"\"))\n}",
+    "description": "Each middleware wraps the next handler, so it can act before the call, stop the chain, or pass the request on."
+  }
+}

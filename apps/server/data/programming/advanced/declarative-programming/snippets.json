@@ -1,0 +1,32 @@
+{
+  "sql": {
+    "language": "sql",
+    "code": "-- Say what you want, not how to loop, index or join to get it.\nSELECT customer_id, SUM(total) AS spent\nFROM orders\nWHERE placed_at >= DATE '2024-01-01'\nGROUP BY customer_id\nHAVING SUM(total) > 100;",
+    "description": "The query states the result wanted and the database planner chooses the steps to produce it."
+  },
+  "python": {
+    "language": "python",
+    "code": "orders = [(\"ada\", 120), (\"bob\", 40), (\"ada\", 30)]\n\n# Declarative style: describe the result.\nbig_spenders = {name for name, total in orders if total > 100}\n\n# Imperative style: spell out each step.\nresult = set()\nfor name, total in orders:\n    if total > 100:\n        result.add(name)\n\nprint(big_spenders == result)  # True",
+    "description": "A comprehension declares what the result contains, while the loop spells out how to build it."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.List;\n\npublic class Main {\n    record Order(String name, int total) {}\n\n    public static void main(String[] args) {\n        List<Order> orders = List.of(new Order(\"ada\", 120), new Order(\"bob\", 40));\n        List<String> bigSpenders = orders.stream()\n            .filter(o -> o.total() > 100)\n            .map(Order::name)\n            .toList();\n        System.out.println(bigSpenders); // [ada]\n    }\n}",
+    "description": "A stream pipeline states filter and map steps without explicit loop control."
+  },
+  "css": {
+    "language": "css",
+    "code": "/* Declare what elements look like; the browser decides when and how to apply it. */\narticle > p:first-of-type {\n  font-size: 1.25rem;\n  color: #333;\n}",
+    "description": "The rule describes the desired appearance for matching elements and leaves the rendering steps to the browser."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Linq;\n\nclass Program {\n    static void Main() {\n        var orders = new[] { (Name: \"ada\", Total: 120), (Name: \"bob\", Total: 40) };\n        var bigSpenders = orders.Where(o => o.Total > 100).Select(o => o.Name);\n        Console.WriteLine(string.Join(\",\", bigSpenders)); // ada\n    }\n}",
+    "description": "LINQ describes the result with Where and Select instead of a loop."
+  },
+  "html": {
+    "language": "html",
+    "code": "<!-- Describes the structure of the page, not the steps to draw it. -->\n<nav>\n  <ul>\n    <li><a href=\"/\">Home</a></li>\n    <li><a href=\"/about\">About</a></li>\n  </ul>\n</nav>",
+    "description": "The markup declares the page structure and the browser works out how to render it."
+  }
+}

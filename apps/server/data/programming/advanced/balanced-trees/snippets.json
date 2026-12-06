@@ -1,0 +1,27 @@
+{
+  "python": {
+    "language": "python",
+    "code": "# The standard library has no balanced tree; bisect keeps a list sorted instead (O(n) inserts).\nimport bisect\n\nkeys = []\nfor k in (30, 10, 20):\n    bisect.insort(keys, k)\nprint(keys)                              # [10, 20, 30]\nprint(keys[bisect.bisect_right(keys, 25) - 1])  # 20",
+    "description": "Python has no built-in balanced tree. bisect on a sorted list gives O(log n) search but O(n) insertion, and third-party packages provide real trees."
+  },
+  "java": {
+    "language": "java",
+    "code": "import java.util.TreeMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        TreeMap<Integer, String> tree = new TreeMap<>(); // red-black tree, O(log n) operations\n        tree.put(30, \"c\"); tree.put(10, \"a\"); tree.put(20, \"b\");\n        System.out.println(tree);              // {10=a, 20=b, 30=c}\n        System.out.println(tree.floorKey(25)); // 20\n    }\n}",
+    "description": "TreeMap is a red-black tree. It keeps keys sorted and supports ordered queries such as floorKey in O(log n)."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\nusing System.Collections.Generic;\n\nclass Program {\n    static void Main() {\n        var tree = new SortedDictionary<int, string> { [30] = \"c\", [10] = \"a\", [20] = \"b\" }; // red-black tree\n        foreach (var kv in tree) Console.Write($\"{kv.Key}{kv.Value} \"); // 10a 20b 30c\n    }\n}",
+    "description": "SortedDictionary is backed by a balanced tree, so enumeration is in key order and operations are O(log n)."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <map>\n\nint main() {\n    std::map<int, char> tree;  // typically a red-black tree, O(log n) operations\n    tree[30] = 'c'; tree[10] = 'a'; tree[20] = 'b';\n    for (auto& [k, v] : tree) std::cout << k << v << \" \";  // 10a 20b 30c\n    std::cout << \"\\n\" << std::prev(tree.upper_bound(25))->first << \"\\n\";  // 20\n}",
+    "description": "std::map is usually a red-black tree. Iteration is sorted and upper_bound gives ordered lookups in O(log n)."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "import java.util.TreeMap\n\nfun main() {\n    val tree = TreeMap<Int, String>() // red-black tree\n    tree[30] = \"c\"; tree[10] = \"a\"; tree[20] = \"b\"\n    println(tree)              // {10=a, 20=b, 30=c}\n    println(tree.floorKey(25)) // 20\n}",
+    "description": "Kotlin uses the JVM TreeMap, a red-black tree with sorted keys and O(log n) operations."
+  }
+}

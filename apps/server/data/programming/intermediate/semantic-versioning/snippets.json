@@ -1,0 +1,52 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "{ \"name\": \"greeter\", \"version\": \"2.4.1\" }",
+    "description": "MAJOR.MINOR.PATCH is the version format used by npm packages."
+  },
+  "python": {
+    "language": "python",
+    "code": "requests~=2.31.0",
+    "description": "Python versions follow PEP 440, which is compatible with MAJOR.MINOR.PATCH, and ~= means a compatible release."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "{ \"devDependencies\": { \"@types/node\": \"^20.11.0\" } }",
+    "description": "Type package versions follow the library they describe."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "{ \"dependencies\": { \"a\": \"^1.2.3\", \"b\": \"~1.2.3\", \"c\": \"1.2.3\" } }",
+    "description": "npm ranges use semantic versions: ^1.2.3 allows minor and patch updates, ~1.2.3 only patches."
+  },
+  "java": {
+    "language": "java",
+    "code": "<version>2.0.13</version>",
+    "description": "Maven versions are usually MAJOR.MINOR.PATCH, and SNAPSHOT marks a development build."
+  },
+  "php": {
+    "language": "php",
+    "code": "{ \"require\": { \"monolog/monolog\": \"^3.5\" } }",
+    "description": "Composer constraints such as ^3.5 follow semantic versioning."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "<PackageReference Include=\"Newtonsoft.Json\" Version=\"13.0.3\" />",
+    "description": "NuGet versions follow MAJOR.MINOR.PATCH with optional prerelease labels."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "dependencies:\n  http: ^1.2.0",
+    "description": "In pubspec.yaml a caret constraint accepts compatible versions."
+  },
+  "go": {
+    "language": "go",
+    "code": "module example.com/greeter/v2\n\nrequire github.com/google/uuid v1.6.0",
+    "description": "Go modules use semantic versions, and a major version above 1 appears in the module path."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1\")",
+    "description": "Gradle accepts exact versions and dynamic ranges."
+  }
+}

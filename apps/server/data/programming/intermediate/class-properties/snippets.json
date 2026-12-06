@@ -1,0 +1,57 @@
+{
+  "javascript": {
+    "language": "javascript",
+    "code": "class User {\n  name;\n  #age = 0;\n  constructor(name, age) { this.name = name; this.#age = age; }\n  get age() { return this.#age; }\n}\nconst u = new User(\"Ada\", 36);\nconsole.log(u.name, u.age);",
+    "description": "Public and private fields hold the object's state."
+  },
+  "python": {
+    "language": "python",
+    "code": "class User:\n    def __init__(self, name, age):\n        self.name = name\n        self._age = age\n\n    @property\n    def age(self):\n        return self._age\n\nu = User(\"Ada\", 36)\nprint(u.name, u.age)",
+    "description": "Instance attributes are created on self, and a property can expose a computed or guarded value."
+  },
+  "typescript": {
+    "language": "typescript",
+    "code": "class User {\n  constructor(public readonly name: string, private age: number) {}\n  getAge(): number { return this.age; }\n}\nconst u = new User(\"Ada\", 36);\nconsole.log(u.name, u.getAge());",
+    "description": "Fields are typed and may be readonly."
+  },
+  "nodejs": {
+    "language": "nodejs",
+    "code": "class User {\n  name;\n  #age = 0;\n  constructor(name, age) { this.name = name; this.#age = age; }\n  get age() { return this.#age; }\n}\nconst u = new User(\"Ada\", 36);\nconsole.log(u.name, u.age);",
+    "description": "Node uses JavaScript class fields."
+  },
+  "java": {
+    "language": "java",
+    "code": "public class Main {\n    static class User {\n        private final String name;\n        private final int age;\n        User(String name, int age) { this.name = name; this.age = age; }\n        String name() { return name; }\n        int age() { return age; }\n    }\n    public static void main(String[] args) {\n        User u = new User(\"Ada\", 36);\n        System.out.println(u.name() + \" \" + u.age());\n    }\n}",
+    "description": "Private fields are exposed through accessor methods."
+  },
+  "php": {
+    "language": "php",
+    "code": "<?php\nclass User {\n    public function __construct(public readonly string $name, private int $age) {}\n    public function age(): int { return $this->age; }\n}\n$u = new User(\"Ada\", 36);\necho $u->name, $u->age();",
+    "description": "Typed properties with visibility modifiers."
+  },
+  "csharp": {
+    "language": "csharp",
+    "code": "using System;\n\nvar u = new User { Name = \"Ada\", Age = 36 };\nConsole.WriteLine($\"{u.Name} {u.Age}\");\n\nclass User\n{\n    public string Name { get; init; } = \"\";\n    public int Age { get; init; }\n}",
+    "description": "Auto-implemented properties replace explicit getters and setters."
+  },
+  "cpp": {
+    "language": "cpp",
+    "code": "#include <iostream>\n#include <string>\n\nclass User {\n    std::string name_;\n    int age_;\npublic:\n    User(std::string n, int a) : name_(std::move(n)), age_(a) {}\n    const std::string& name() const { return name_; }\n    int age() const { return age_; }\n};\n\nint main() {\n    User u(\"Ada\", 36);\n    std::cout << u.name() << \" \" << u.age() << \"\\n\";\n}",
+    "description": "Data members are private and read through const member functions."
+  },
+  "dart": {
+    "language": "dart",
+    "code": "class User {\n  final String name;\n  final int _age;\n  User(this.name, this._age);\n  int get age => _age;\n}\n\nvoid main() {\n  final u = User('Ada', 36);\n  print('${u.name} ${u.age}');\n}",
+    "description": "Fields are public unless prefixed with an underscore, and getters expose private ones."
+  },
+  "go": {
+    "language": "go",
+    "code": "package main\n\nimport \"fmt\"\n\ntype User struct {\n\tName string\n\tage  int\n}\n\nfunc main() {\n\tu := User{Name: \"Ada\", age: 36}\n\tfmt.Println(u.Name, u.age)\n}",
+    "description": "Exported fields start with a capital letter; lowercase fields are private to the package."
+  },
+  "kotlin": {
+    "language": "kotlin",
+    "code": "class User(val name: String, var age: Int)\n\nfun main() {\n    val u = User(\"Ada\", 36)\n    println(\"${u.name} ${u.age}\")\n}",
+    "description": "Properties declared in the constructor have generated getters."
+  }
+}
