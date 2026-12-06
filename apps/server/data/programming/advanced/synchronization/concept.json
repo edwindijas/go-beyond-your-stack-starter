@@ -1,0 +1,25 @@
+{
+  "id": "prog.concurrency.synchronization",
+  "name": "Synchronization",
+  "slug": "synchronization",
+  "description": "Techniques that coordinate the order and timing of concurrent tasks that touch shared state.",
+  "level": "advanced",
+  "category": "concurrency",
+  "parent_id": "prog.concurrency",
+  "prerequisites": [
+    "prog.concurrency.race-conditions"
+  ],
+  "learning_objectives": [
+    "Explain why concurrent tasks need synchronization.",
+    "Choose a synchronization primitive for a given coordination problem."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.concurrency.mutexes",
+    "prog.concurrency.race-conditions"
+  ],
+  "tags": [
+    "synchronization",
+    "coordination"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prog.security.secret-management",
+  "name": "Secret management",
+  "slug": "secret-management",
+  "description": "The practice of storing, distributing, rotating and auditing credentials and keys without exposing them in code or logs.",
+  "level": "advanced",
+  "category": "security",
+  "parent_id": "prog.security",
+  "prerequisites": [
+    "prog.fundamentals.source-code"
+  ],
+  "learning_objectives": [
+    "Identify places where secrets are commonly leaked.",
+    "Describe how a secret store and rotation limit the damage of a leak."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.devops.environment-variables",
+    "prog.security.authentication",
+    "prog.security.secure-coding"
+  ],
+  "tags": [
+    "security",
+    "secrets",
+    "credentials"
+  ]
+}

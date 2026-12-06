@@ -1,0 +1,27 @@
+{
+  "id": "prog.memory.ownership",
+  "name": "Ownership",
+  "slug": "ownership",
+  "description": "A rule-based model in which each value has a single owner responsible for it, and the value is released when the owner ends.",
+  "level": "advanced",
+  "category": "memory",
+  "parent_id": "prog.memory",
+  "prerequisites": [
+    "prog.memory.references",
+    "prog.variables-and-constants.scope"
+  ],
+  "learning_objectives": [
+    "Explain how single ownership determines when memory is released.",
+    "Apply ownership, borrowing and moving rules to a simple program."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.memory.garbage-collection",
+    "prog.memory.memory-safety"
+  ],
+  "tags": [
+    "ownership",
+    "borrowing",
+    "lifetimes"
+  ]
+}

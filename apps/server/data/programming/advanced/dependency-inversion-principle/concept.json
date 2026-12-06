@@ -1,0 +1,27 @@
+{
+  "id": "prog.architecture.dependency-inversion-principle",
+  "name": "Dependency Inversion Principle",
+  "slug": "dependency-inversion-principle",
+  "description": "The principle that high-level modules should depend on abstractions rather than on concrete low-level implementations.",
+  "level": "advanced",
+  "category": "architecture",
+  "parent_id": "prog.architecture.solid-principles",
+  "prerequisites": [
+    "prog.oop.dependency-injection",
+    "prog.oop.interfaces"
+  ],
+  "learning_objectives": [
+    "Explain how depending on abstractions reverses the direction of source dependencies.",
+    "Apply the principle to decouple business logic from infrastructure."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.architecture.hexagonal-architecture",
+    "prog.architecture.clean-architecture"
+  ],
+  "tags": [
+    "solid",
+    "dependencies",
+    "abstraction"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "prog.concurrency.lightweight-threads",
+  "name": "Lightweight threads",
+  "slug": "lightweight-threads",
+  "description": "Cheap, runtime-scheduled units of execution multiplexed onto a small number of operating system threads.",
+  "level": "advanced",
+  "category": "concurrency",
+  "parent_id": "prog.concurrency",
+  "prerequisites": [
+    "prog.concurrency.threads"
+  ],
+  "learning_objectives": [
+    "Describe how lightweight threads are scheduled by a runtime.",
+    "Compare lightweight threads with operating system threads."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.concurrency.concurrency-models",
+    "prog.concurrency.threads"
+  ],
+  "tags": [
+    "green-threads",
+    "coroutines"
+  ]
+}

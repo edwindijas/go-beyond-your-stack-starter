@@ -1,0 +1,24 @@
+{
+  "id": "prog.concurrency.message-passing-channels",
+  "name": "Message-passing channels",
+  "slug": "message-passing-channels",
+  "description": "Typed conduits that let concurrent tasks communicate by sending and receiving values instead of sharing memory.",
+  "level": "advanced",
+  "category": "concurrency",
+  "parent_id": "prog.concurrency",
+  "prerequisites": [
+    "prog.concurrency.threads"
+  ],
+  "learning_objectives": [
+    "Explain how channels let tasks communicate without shared state.",
+    "Use channels to coordinate concurrent tasks."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.concurrency.concurrency-models"
+  ],
+  "tags": [
+    "channels",
+    "message-passing"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prog.distributed-systems.service-discovery",
+  "name": "Service Discovery",
+  "slug": "service-discovery",
+  "description": "The mechanism by which services in a distributed system find the network locations of other services at runtime.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.networking.dns",
+    "prog.networking.ports"
+  ],
+  "learning_objectives": [
+    "Explain why fixed addresses do not work for dynamic services.",
+    "Compare client-side and server-side discovery."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.architecture.microservice-architecture",
+    "prog.distributed-systems.distributed-computing"
+  ],
+  "tags": [
+    "service-discovery",
+    "registry",
+    "microservices"
+  ]
+}

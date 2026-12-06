@@ -1,0 +1,27 @@
+{
+  "id": "prog.performance.query-optimisation",
+  "name": "Query optimisation",
+  "slug": "query-optimisation",
+  "description": "Rewriting queries and choosing access paths so that a database answers a request with less work.",
+  "level": "advanced",
+  "category": "performance",
+  "parent_id": "prog.performance",
+  "prerequisites": [
+    "prog.databases.sql-fundamentals",
+    "prog.databases.joins",
+    "prog.databases.indexes"
+  ],
+  "learning_objectives": [
+    "Read a query execution plan to find expensive steps.",
+    "Explain how indexes and query structure change the work a database performs."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.performance.database-optimisation"
+  ],
+  "tags": [
+    "performance",
+    "queries",
+    "execution-plan"
+  ]
+}

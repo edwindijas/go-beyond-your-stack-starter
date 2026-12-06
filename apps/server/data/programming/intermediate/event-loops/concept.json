@@ -1,0 +1,25 @@
+{
+  "id": "prog.async.event-loops",
+  "name": "Event loops",
+  "slug": "event-loops",
+  "description": "A mechanism that waits for events and runs the code registered to handle each one in turn.",
+  "level": "intermediate",
+  "category": "async",
+  "parent_id": "prog.async",
+  "prerequisites": [
+    "prog.async.asynchronous-execution",
+    "prog.functions.callbacks"
+  ],
+  "learning_objectives": [
+    "Describe how an event loop picks and runs pending work.",
+    "Explain why long-running handlers delay other events."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.async.tasks"
+  ],
+  "tags": [
+    "async",
+    "events"
+  ]
+}

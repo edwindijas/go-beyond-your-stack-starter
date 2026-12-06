@@ -1,0 +1,29 @@
+{
+  "id": "prog.distributed-systems.fault-tolerance",
+  "name": "Fault Tolerance",
+  "slug": "fault-tolerance",
+  "description": "The ability of a system to continue operating correctly when some of its components fail.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.distributed-systems.distributed-computing",
+    "prog.error-handling.error-propagation"
+  ],
+  "learning_objectives": [
+    "Explain how redundancy and replication reduce the impact of failures.",
+    "Identify single points of failure in a design.",
+    "Design a service so that one failing dependency does not bring it down."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.distributed-systems.distributed-computing",
+    "prog.distributed-systems.circuit-breakers",
+    "prog.distributed-systems.retry-strategies"
+  ],
+  "tags": [
+    "reliability",
+    "redundancy",
+    "resilience"
+  ]
+}

@@ -1,0 +1,4 @@
+ALTER TABLE skills
+    DROP COLUMN IF EXISTS can_tutor,
+    DROP COLUMN IF EXISTS type;
+DROP TYPE IF EXISTS skill_type;

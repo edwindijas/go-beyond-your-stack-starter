@@ -1,0 +1,27 @@
+{
+  "id": "prog.api.gateways",
+  "name": "API gateways",
+  "slug": "gateways",
+  "description": "Entry points that route, secure and manage requests to the services behind an API.",
+  "level": "advanced",
+  "category": "api",
+  "parent_id": "prog.api",
+  "prerequisites": [
+    "prog.api.api-architecture",
+    "prog.networking.reverse-proxies"
+  ],
+  "learning_objectives": [
+    "Explain the responsibilities of an API gateway.",
+    "Describe how a gateway routes requests to backend services."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.api.api-architecture",
+    "prog.api.middleware",
+    "prog.api.rate-limiting"
+  ],
+  "tags": [
+    "gateway",
+    "routing"
+  ]
+}

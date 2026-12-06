@@ -1,0 +1,27 @@
+{
+  "id": "prog.security.hashing",
+  "name": "Cryptographic hashing",
+  "slug": "hashing",
+  "description": "A one-way function that maps data of any size to a fixed-size digest used for integrity checks and password storage.",
+  "level": "advanced",
+  "category": "security",
+  "parent_id": "prog.security",
+  "prerequisites": [
+    "prog.data-structures.hash-tables"
+  ],
+  "learning_objectives": [
+    "Explain the properties of a cryptographic hash function.",
+    "Describe why passwords are stored with salted, slow hashes."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.security.authentication",
+    "prog.security.digital-signatures",
+    "prog.security.encryption"
+  ],
+  "tags": [
+    "security",
+    "cryptography",
+    "digest"
+  ]
+}

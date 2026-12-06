@@ -1,0 +1,28 @@
+{
+  "id": "prog.distributed-systems.retry-strategies",
+  "name": "Retry Strategies",
+  "slug": "retry-strategies",
+  "description": "Approaches for repeating failed operations, such as fixed delays, exponential backoff and jitter, while avoiding overload.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.distributed-systems.fault-tolerance"
+  ],
+  "learning_objectives": [
+    "Explain how exponential backoff and jitter prevent retry storms.",
+    "Identify which failures are safe to retry.",
+    "Implement a retry loop with a limit and growing delays."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.distributed-systems.fault-tolerance",
+    "prog.distributed-systems.circuit-breakers",
+    "prog.distributed-systems.idempotency"
+  ],
+  "tags": [
+    "retries",
+    "backoff",
+    "resilience"
+  ]
+}

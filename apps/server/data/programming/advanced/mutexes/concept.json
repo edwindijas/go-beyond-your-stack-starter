@@ -1,0 +1,26 @@
+{
+  "id": "prog.concurrency.mutexes",
+  "name": "Mutexes",
+  "slug": "mutexes",
+  "description": "Mutual-exclusion locks that allow only one thread at a time to enter a critical section.",
+  "level": "advanced",
+  "category": "concurrency",
+  "parent_id": "prog.concurrency",
+  "prerequisites": [
+    "prog.concurrency.locks"
+  ],
+  "learning_objectives": [
+    "Explain how a mutex protects a critical section.",
+    "Use a mutex to guard shared data."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.concurrency.locks",
+    "prog.concurrency.semaphores",
+    "prog.concurrency.synchronization"
+  ],
+  "tags": [
+    "mutex",
+    "mutual-exclusion"
+  ]
+}

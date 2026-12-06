@@ -1,0 +1,27 @@
+{
+  "id": "prog.performance.resource-management",
+  "name": "Resource management",
+  "slug": "resource-management",
+  "description": "Acquiring, using and releasing scarce resources such as memory, file handles and connections in a controlled way.",
+  "level": "advanced",
+  "category": "performance",
+  "parent_id": "prog.performance",
+  "prerequisites": [
+    "prog.file-handling.file-systems",
+    "prog.databases.connections"
+  ],
+  "learning_objectives": [
+    "Explain why resources must be released on every code path.",
+    "Describe how pooling and scoped cleanup prevent resource exhaustion."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.performance.lazy-loading",
+    "prog.performance.memory-optimisation"
+  ],
+  "tags": [
+    "performance",
+    "resources",
+    "cleanup"
+  ]
+}

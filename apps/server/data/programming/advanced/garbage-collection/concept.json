@@ -1,0 +1,28 @@
+{
+  "id": "prog.memory.garbage-collection",
+  "name": "Garbage Collection",
+  "slug": "garbage-collection",
+  "description": "Automatic reclamation of memory that a program can no longer reach.",
+  "level": "advanced",
+  "category": "memory",
+  "parent_id": "prog.memory",
+  "prerequisites": [
+    "prog.memory.stack-and-heap-memory",
+    "prog.memory.references"
+  ],
+  "learning_objectives": [
+    "Explain how a collector decides which objects are unreachable.",
+    "Compare tracing collection strategies and their pause behaviour."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.memory.memory-leaks",
+    "prog.memory.ownership",
+    "prog.memory.reference-counting"
+  ],
+  "tags": [
+    "automatic",
+    "reachability",
+    "tracing"
+  ]
+}

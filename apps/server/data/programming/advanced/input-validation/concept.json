@@ -1,0 +1,28 @@
+{
+  "id": "prog.security.input-validation",
+  "name": "Input validation",
+  "slug": "input-validation",
+  "description": "Checking that data entering a system matches expected type, format, range and size before it is used.",
+  "level": "advanced",
+  "category": "security",
+  "parent_id": "prog.security",
+  "prerequisites": [
+    "prog.error-handling.defensive-programming"
+  ],
+  "learning_objectives": [
+    "Explain why all external input must be treated as untrusted.",
+    "Compare allow-list validation with deny-list validation."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.security.cross-site-scripting",
+    "prog.security.output-encoding",
+    "prog.security.secure-coding",
+    "prog.security.sql-injection"
+  ],
+  "tags": [
+    "security",
+    "validation",
+    "untrusted-input"
+  ]
+}

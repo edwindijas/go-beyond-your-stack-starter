@@ -1,0 +1,29 @@
+{
+  "id": "prog.architecture.clean-architecture",
+  "name": "Clean Architecture",
+  "slug": "clean-architecture",
+  "description": "An architectural style that arranges code in concentric layers so that business rules depend on nothing outside them.",
+  "level": "advanced",
+  "category": "architecture",
+  "parent_id": "prog.architecture",
+  "prerequisites": [
+    "prog.architecture.separation-of-concerns",
+    "prog.oop.dependency-injection"
+  ],
+  "learning_objectives": [
+    "Describe the layers of clean architecture and the dependency rule between them.",
+    "Design a feature so that its business rules are independent of frameworks and databases."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.architecture.dependency-inversion-principle",
+    "prog.architecture.separation-of-concerns",
+    "prog.architecture.hexagonal-architecture",
+    "prog.architecture.layered-architecture"
+  ],
+  "tags": [
+    "clean-architecture",
+    "layers",
+    "dependency-rule"
+  ]
+}

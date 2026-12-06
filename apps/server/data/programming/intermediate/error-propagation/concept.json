@@ -1,0 +1,23 @@
+{
+  "id": "prog.error-handling.error-propagation",
+  "name": "Error propagation",
+  "slug": "error-propagation",
+  "description": "Passing a failure from the place where it occurs to a caller that is better placed to handle it.",
+  "level": "intermediate",
+  "category": "error-handling",
+  "parent_id": "prog.error-handling",
+  "prerequisites": [
+    "prog.error-handling.try-catch",
+    "prog.functions.return-values"
+  ],
+  "learning_objectives": [
+    "Explain how errors travel up through calling code.",
+    "Choose between handling an error locally and passing it on."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [],
+  "tags": [
+    "errors",
+    "propagation"
+  ]
+}

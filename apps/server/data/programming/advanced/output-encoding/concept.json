@@ -1,0 +1,27 @@
+{
+  "id": "prog.security.output-encoding",
+  "name": "Output encoding",
+  "slug": "output-encoding",
+  "description": "Converting data into a safe form for the context where it is displayed or transmitted so it cannot be interpreted as code.",
+  "level": "advanced",
+  "category": "security",
+  "parent_id": "prog.security",
+  "prerequisites": [
+    "prog.fundamentals.text-encoding"
+  ],
+  "learning_objectives": [
+    "Explain how output encoding prevents data from being interpreted as commands or markup.",
+    "Identify the output contexts that need different encodings."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.security.cross-site-scripting",
+    "prog.security.input-validation",
+    "prog.security.secure-coding"
+  ],
+  "tags": [
+    "security",
+    "encoding",
+    "escaping"
+  ]
+}

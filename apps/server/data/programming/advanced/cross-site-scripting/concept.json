@@ -1,0 +1,27 @@
+{
+  "id": "prog.security.cross-site-scripting",
+  "name": "Cross-site scripting",
+  "slug": "cross-site-scripting",
+  "description": "An attack in which untrusted data is rendered in a web page so that an attacker's script runs in another user's browser.",
+  "level": "advanced",
+  "category": "security",
+  "parent_id": "prog.security",
+  "prerequisites": [
+    "prog.networking.http"
+  ],
+  "learning_objectives": [
+    "Describe how stored and reflected cross-site scripting work.",
+    "Explain how output encoding and content security policies reduce the risk."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.security.csrf",
+    "prog.security.input-validation",
+    "prog.security.output-encoding"
+  ],
+  "tags": [
+    "security",
+    "web",
+    "injection"
+  ]
+}

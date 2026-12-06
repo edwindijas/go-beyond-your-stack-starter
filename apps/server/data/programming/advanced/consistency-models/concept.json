@@ -1,0 +1,27 @@
+{
+  "id": "prog.distributed-systems.consistency-models",
+  "name": "Consistency Models",
+  "slug": "consistency-models",
+  "description": "Formal guarantees that describe which values reads may return in a replicated system, from strong to weak.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.distributed-systems.distributed-computing"
+  ],
+  "learning_objectives": [
+    "Compare strong, sequential, causal and eventual consistency.",
+    "Choose a consistency level based on the needs of an operation."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.distributed-systems.eventual-consistency",
+    "prog.distributed-systems.cap-theorem",
+    "prog.distributed-systems.distributed-caching"
+  ],
+  "tags": [
+    "consistency",
+    "replication",
+    "guarantees"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "prog.memory.alignment",
+  "name": "Memory Alignment",
+  "slug": "alignment",
+  "description": "The placement of data at memory addresses that are multiples of its size, which affects speed and the layout of structures.",
+  "level": "advanced",
+  "category": "memory",
+  "parent_id": "prog.memory",
+  "prerequisites": [
+    "prog.fundamentals.binary-representation",
+    "prog.memory.memory-allocation"
+  ],
+  "learning_objectives": [
+    "Explain why hardware prefers aligned data.",
+    "Analyse how padding changes the size of a structure."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.memory.stack-and-heap-memory"
+  ],
+  "tags": [
+    "padding",
+    "layout",
+    "hardware"
+  ]
+}

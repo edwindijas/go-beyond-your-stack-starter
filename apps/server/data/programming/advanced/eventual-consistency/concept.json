@@ -1,0 +1,28 @@
+{
+  "id": "prog.distributed-systems.eventual-consistency",
+  "name": "Eventual Consistency",
+  "slug": "eventual-consistency",
+  "description": "A consistency model in which replicas may differ for a time but all converge to the same value if no new updates occur.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.distributed-systems.distributed-computing"
+  ],
+  "learning_objectives": [
+    "Explain why replicas can temporarily return different values.",
+    "Identify use cases that tolerate stale reads.",
+    "Describe how conflicting updates can be resolved."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.distributed-systems.distributed-transactions",
+    "prog.distributed-systems.consistency-models",
+    "prog.distributed-systems.cap-theorem"
+  ],
+  "tags": [
+    "consistency",
+    "replication",
+    "convergence"
+  ]
+}

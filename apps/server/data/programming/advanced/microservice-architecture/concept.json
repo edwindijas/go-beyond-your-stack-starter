@@ -1,0 +1,30 @@
+{
+  "id": "prog.architecture.microservice-architecture",
+  "name": "Microservice Architecture",
+  "slug": "microservice-architecture",
+  "description": "An architectural style that builds an application as a set of small, independently deployable services that communicate over a network.",
+  "level": "advanced",
+  "category": "architecture",
+  "parent_id": "prog.architecture",
+  "prerequisites": [
+    "prog.networking.rest-apis",
+    "prog.networking.client-server-architecture"
+  ],
+  "learning_objectives": [
+    "Describe how an application is split into independently deployable services.",
+    "Compare microservices with a monolith in terms of scaling, complexity and team ownership.",
+    "Choose service boundaries based on business capabilities."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.architecture.monolithic-architecture",
+    "prog.architecture.event-driven-architecture",
+    "prog.distributed-systems.service-discovery",
+    "prog.distributed-systems.distributed-computing"
+  ],
+  "tags": [
+    "microservices",
+    "services",
+    "scalability"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "prog.architecture.event-driven-architecture",
+  "name": "Event-Driven Architecture",
+  "slug": "event-driven-architecture",
+  "description": "An architectural style in which components communicate by producing and reacting to events instead of calling each other directly.",
+  "level": "advanced",
+  "category": "architecture",
+  "parent_id": "prog.architecture",
+  "prerequisites": [
+    "prog.async.asynchronous-execution",
+    "prog.oop.interfaces"
+  ],
+  "learning_objectives": [
+    "Explain how producers and consumers of events are decoupled.",
+    "Compare event-driven communication with direct request and response calls.",
+    "Identify the trade-offs of eventual processing and event ordering."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.architecture.microservice-architecture",
+    "prog.architecture.observer-pattern",
+    "prog.distributed-systems.message-queues",
+    "prog.distributed-systems.event-streaming"
+  ],
+  "tags": [
+    "events",
+    "decoupling",
+    "asynchronous"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "prog.concurrency.locks",
+  "name": "Locks",
+  "slug": "locks",
+  "description": "Primitives that restrict access to shared data so that only one holder may use it at a time.",
+  "level": "advanced",
+  "category": "concurrency",
+  "parent_id": "prog.concurrency",
+  "prerequisites": [
+    "prog.concurrency.race-conditions"
+  ],
+  "learning_objectives": [
+    "Explain why concurrent code uses locks.",
+    "Compare common kinds of locks such as read-write and reentrant locks."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.concurrency.deadlocks",
+    "prog.concurrency.mutexes",
+    "prog.concurrency.semaphores"
+  ],
+  "tags": [
+    "locks",
+    "shared-state"
+  ]
+}

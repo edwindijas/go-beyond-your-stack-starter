@@ -1,0 +1,27 @@
+{
+  "id": "prog.security.csrf",
+  "name": "Cross-site request forgery",
+  "slug": "csrf",
+  "description": "An attack that tricks an authenticated user's client into sending an unwanted request to a trusted service.",
+  "level": "advanced",
+  "category": "security",
+  "parent_id": "prog.security",
+  "prerequisites": [
+    "prog.networking.cookies",
+    "prog.networking.sessions"
+  ],
+  "learning_objectives": [
+    "Describe how a forged request can ride on a victim's authenticated session.",
+    "Explain how anti-forgery tokens and same-site cookie rules mitigate the attack."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.security.authentication",
+    "prog.security.cross-site-scripting"
+  ],
+  "tags": [
+    "security",
+    "web",
+    "sessions"
+  ]
+}

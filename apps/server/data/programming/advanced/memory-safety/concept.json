@@ -1,0 +1,28 @@
+{
+  "id": "prog.memory.memory-safety",
+  "name": "Memory Safety",
+  "slug": "memory-safety",
+  "description": "The property that a program never accesses memory in invalid ways, such as out-of-bounds reads or use after free.",
+  "level": "advanced",
+  "category": "memory",
+  "parent_id": "prog.memory",
+  "prerequisites": [
+    "prog.memory.pointers",
+    "prog.memory.memory-allocation"
+  ],
+  "learning_objectives": [
+    "Identify memory safety errors such as buffer overflows and use after free.",
+    "Compare language and tooling approaches that prevent them."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.memory.ownership",
+    "prog.memory.pointers"
+  ],
+  "tags": [
+    "safety",
+    "buffer-overflow",
+    "use-after-free",
+    "security"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "prog.distributed-systems.event-streaming",
+  "name": "Event Streaming",
+  "slug": "event-streaming",
+  "description": "The continuous capture and processing of ordered events as an append-only log that many consumers can read independently.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.data-structures.queues",
+    "prog.async.asynchronous-execution"
+  ],
+  "learning_objectives": [
+    "Explain how an event log differs from a message queue.",
+    "Describe how consumers track their position in a stream."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.architecture.event-driven-architecture",
+    "prog.distributed-systems.message-queues"
+  ],
+  "tags": [
+    "streaming",
+    "events",
+    "logs"
+  ]
+}

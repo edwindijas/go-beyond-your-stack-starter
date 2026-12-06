@@ -1,0 +1,25 @@
+{
+  "id": "prog.concurrency.race-conditions",
+  "name": "Race conditions",
+  "slug": "race-conditions",
+  "description": "Defects where the result of a program depends on the unpredictable timing of concurrent operations.",
+  "level": "advanced",
+  "category": "concurrency",
+  "parent_id": "prog.concurrency",
+  "prerequisites": [
+    "prog.concurrency.threads"
+  ],
+  "learning_objectives": [
+    "Identify how unsynchronised access to shared data causes a race condition.",
+    "Analyse code for race conditions."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.concurrency.atomic-operations",
+    "prog.concurrency.synchronization"
+  ],
+  "tags": [
+    "race-condition",
+    "bugs"
+  ]
+}

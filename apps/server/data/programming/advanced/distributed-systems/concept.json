@@ -1,0 +1,38 @@
+{
+  "id": "prog.distributed-systems",
+  "name": "Distributed Systems",
+  "slug": "distributed-systems",
+  "description": "The study of systems whose components run on separate machines and coordinate over a network to act as one.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": null,
+  "prerequisites": [
+    "prog.networking.client-server-architecture"
+  ],
+  "learning_objectives": [
+    "Explain what makes a distributed system harder to build than a single-machine one.",
+    "Identify common failure modes such as partial failure and network delay.",
+    "Choose techniques that keep a distributed system correct and available."
+  ],
+  "sub_concepts": [
+    "prog.distributed-systems.distributed-computing",
+    "prog.distributed-systems.service-discovery",
+    "prog.distributed-systems.message-queues",
+    "prog.distributed-systems.event-streaming",
+    "prog.distributed-systems.distributed-transactions",
+    "prog.distributed-systems.eventual-consistency",
+    "prog.distributed-systems.consistency-models",
+    "prog.distributed-systems.cap-theorem",
+    "prog.distributed-systems.distributed-caching",
+    "prog.distributed-systems.fault-tolerance",
+    "prog.distributed-systems.circuit-breakers",
+    "prog.distributed-systems.retry-strategies",
+    "prog.distributed-systems.idempotency"
+  ],
+  "related_concepts": [],
+  "tags": [
+    "distributed",
+    "networking",
+    "reliability"
+  ]
+}

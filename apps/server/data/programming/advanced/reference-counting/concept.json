@@ -1,0 +1,25 @@
+{
+  "id": "prog.memory.reference-counting",
+  "name": "Reference Counting",
+  "slug": "reference-counting",
+  "description": "A memory management technique that tracks how many references point to each object and frees it when the count reaches zero.",
+  "level": "advanced",
+  "category": "memory",
+  "parent_id": "prog.memory",
+  "prerequisites": [
+    "prog.memory.references"
+  ],
+  "learning_objectives": [
+    "Describe how counts change as references are created and dropped.",
+    "Identify how reference cycles prevent an object from being freed."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.memory.garbage-collection"
+  ],
+  "tags": [
+    "counts",
+    "cycles",
+    "automatic"
+  ]
+}

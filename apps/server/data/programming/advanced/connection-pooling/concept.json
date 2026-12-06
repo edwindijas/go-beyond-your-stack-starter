@@ -1,0 +1,24 @@
+{
+  "id": "prog.networking.connection-pooling",
+  "name": "Connection pooling",
+  "slug": "connection-pooling",
+  "description": "Reusing a set of open connections instead of creating a new one for every request.",
+  "level": "advanced",
+  "category": "networking",
+  "parent_id": "prog.networking",
+  "prerequisites": [
+    "prog.networking.tcp"
+  ],
+  "learning_objectives": [
+    "Explain how connection pooling reduces connection setup cost.",
+    "Choose pool limits and timeouts for a service."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.networking.tcp"
+  ],
+  "tags": [
+    "pooling",
+    "performance"
+  ]
+}

@@ -1,0 +1,602 @@
+[
+  {
+    "name": "SQL",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "JavaScript",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "Python",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "PostgreSQL",
+    "parent": "SQL",
+    "type": "database",
+    "can_tutor": true
+  },
+  {
+    "name": "TypeScript",
+    "parent": "JavaScript",
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "Node.js",
+    "parent": "JavaScript",
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "AWS",
+    "parent": null,
+    "type": "cloud",
+    "can_tutor": false
+  },
+  {
+    "name": "MySQL",
+    "parent": "SQL",
+    "type": "database",
+    "can_tutor": true
+  },
+  {
+    "name": "DevOps",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "Docker",
+    "parent": null,
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "Git",
+    "parent": null,
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "React.js",
+    "parent": "JavaScript",
+    "type": "library",
+    "can_tutor": true
+  },
+  {
+    "name": "NoSQL",
+    "parent": null,
+    "type": "concept",
+    "can_tutor": false
+  },
+  {
+    "name": "MongoDB",
+    "parent": "NoSQL",
+    "type": "database",
+    "can_tutor": true
+  },
+  {
+    "name": "Java",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "PHP",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "Next.js",
+    "parent": "Node.js",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "CSS",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "Azure",
+    "parent": "DevOps",
+    "type": "cloud",
+    "can_tutor": false
+  },
+  {
+    "name": ".NET",
+    "parent": null,
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Redis",
+    "parent": null,
+    "type": "database",
+    "can_tutor": true
+  },
+  {
+    "name": "C#",
+    "parent": ".NET",
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "QA",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "Angular",
+    "parent": "TypeScript",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Jira",
+    "parent": "Project Management",
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "Project Management",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "Kubernetes",
+    "parent": "DevOps",
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "Laravel",
+    "parent": "PHP",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Vue.js",
+    "parent": "JavaScript",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Design",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "HTML",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "React Native",
+    "parent": "JavaScript",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Linux",
+    "parent": null,
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "Mobile",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "GitHub Actions",
+    "parent": null,
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "AI",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "Google Cloud",
+    "parent": "DevOps",
+    "type": "cloud",
+    "can_tutor": false
+  },
+  {
+    "name": "FastAPI",
+    "parent": "Python",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Jenkins",
+    "parent": "DevOps",
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "Data Analytics",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "GraphQL",
+    "parent": null,
+    "type": "technology",
+    "can_tutor": false
+  },
+  {
+    "name": "Bootstrap",
+    "parent": "CSS",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Postman",
+    "parent": "QA",
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "Django",
+    "parent": "Python",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Automation Testing",
+    "parent": "QA",
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "Spring Boot",
+    "parent": "Java",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Terraform",
+    "parent": "DevOps",
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "SQLite",
+    "parent": "SQL",
+    "type": "database",
+    "can_tutor": true
+  },
+  {
+    "name": "Firebase",
+    "parent": "Mobile",
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "Figma",
+    "parent": "Design",
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "Express.js",
+    "parent": "Node.js",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "API",
+    "parent": null,
+    "type": "concept",
+    "can_tutor": false
+  },
+  {
+    "name": "Oracle",
+    "parent": "SQL",
+    "type": "database",
+    "can_tutor": true
+  },
+  {
+    "name": "Data Engineering",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "Microservices",
+    "parent": null,
+    "type": "concept",
+    "can_tutor": false
+  },
+  {
+    "name": "Playwright",
+    "parent": "Automation Testing",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "C++",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "REST API",
+    "parent": "API",
+    "type": "concept",
+    "can_tutor": false
+  },
+  {
+    "name": "Jest",
+    "parent": "JavaScript",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Dart",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "Flutter",
+    "parent": "Dart",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Android",
+    "parent": null,
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "Machine Learning",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "Microsoft Power Platform",
+    "parent": "MS 365",
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "RabbitMQ",
+    "parent": "DevOps",
+    "type": "technology",
+    "can_tutor": false
+  },
+  {
+    "name": "Azure DevOps",
+    "parent": "Azure",
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "jQuery",
+    "parent": "JavaScript",
+    "type": "library",
+    "can_tutor": true
+  },
+  {
+    "name": "Pandas",
+    "parent": "Python",
+    "type": "library",
+    "can_tutor": true
+  },
+  {
+    "name": "MSSQL",
+    "parent": "SQL",
+    "type": "database",
+    "can_tutor": true
+  },
+  {
+    "name": "Selenium",
+    "parent": null,
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Grafana",
+    "parent": "DevOps",
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "Tailwind",
+    "parent": "CSS",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Scrum",
+    "parent": "Project Management",
+    "type": "methodology",
+    "can_tutor": true
+  },
+  {
+    "name": "WordPress",
+    "parent": "PHP",
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "Claude Code",
+    "parent": null,
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "Golang",
+    "parent": null,
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "Bash",
+    "parent": "DevOps",
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "iOS",
+    "parent": null,
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "AWS S3",
+    "parent": "AWS",
+    "type": "cloud",
+    "can_tutor": false
+  },
+  {
+    "name": "Vite",
+    "parent": null,
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "NumPy",
+    "parent": "Python",
+    "type": "library",
+    "can_tutor": true
+  },
+  {
+    "name": "Flask",
+    "parent": "Python",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Microsoft Power BI",
+    "parent": "Microsoft Power Platform",
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "LangChain",
+    "parent": "Python",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Kotlin",
+    "parent": "Android",
+    "type": "language",
+    "can_tutor": true
+  },
+  {
+    "name": "Cypress",
+    "parent": "JavaScript",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "AWS Lambda",
+    "parent": "AWS",
+    "type": "cloud",
+    "can_tutor": false
+  },
+  {
+    "name": "GitLab",
+    "parent": "DevOps",
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "Agile",
+    "parent": "Project Management",
+    "type": "methodology",
+    "can_tutor": true
+  },
+  {
+    "name": "MS 365",
+    "parent": null,
+    "type": "platform",
+    "can_tutor": false
+  },
+  {
+    "name": "JWT",
+    "parent": null,
+    "type": "technology",
+    "can_tutor": false
+  },
+  {
+    "name": "JSON",
+    "parent": "JavaScript",
+    "type": "technology",
+    "can_tutor": false
+  },
+  {
+    "name": "Prompt Engineering",
+    "parent": null,
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "AI Engineering",
+    "parent": "AI",
+    "type": "specialization",
+    "can_tutor": false
+  },
+  {
+    "name": "RAG",
+    "parent": null,
+    "type": "technology",
+    "can_tutor": false
+  },
+  {
+    "name": "OpenAI API",
+    "parent": "AI",
+    "type": "technology",
+    "can_tutor": false
+  },
+  {
+    "name": "GitHub Copilot",
+    "parent": null,
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": "Nest.js",
+    "parent": "Node.js",
+    "type": "framework",
+    "can_tutor": true
+  },
+  {
+    "name": "Tableau",
+    "parent": "Data Analytics",
+    "type": "tool",
+    "can_tutor": false
+  },
+  {
+    "name": ".NET Core",
+    "parent": ".NET",
+    "type": "framework",
+    "can_tutor": true
+  }
+]

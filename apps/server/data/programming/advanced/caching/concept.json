@@ -1,0 +1,27 @@
+{
+  "id": "prog.performance.caching",
+  "name": "Caching",
+  "slug": "caching",
+  "description": "Keeping copies of expensive-to-compute or slow-to-fetch results close to where they are used.",
+  "level": "advanced",
+  "category": "performance",
+  "parent_id": "prog.performance",
+  "prerequisites": [
+    "prog.data-structures.hash-tables"
+  ],
+  "learning_objectives": [
+    "Explain how caching trades memory and freshness for speed.",
+    "Compare common cache eviction and invalidation strategies."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.performance.database-optimisation",
+    "prog.performance.lazy-loading",
+    "prog.performance.memory-optimisation"
+  ],
+  "tags": [
+    "performance",
+    "cache",
+    "latency"
+  ]
+}

@@ -80,9 +80,21 @@ Options considered:
 - **Options considered:** Insert the file ids | let SQL generate ids and resolve parents by name | per-parent unique names with a lookup by name and parent
 - **Choice:** SQL-generated ids, parent resolved by name through the repository, skill names globally unique (migration 000002), inserts use `ON CONFLICT (name) DO NOTHING`, one transaction, run by `make seed` (`cmd/seed`) which calls each feature's seeder.
 - **Why:** A global unique name makes the parent lookup unambiguous and the seed safe to re-run.
-- **Agent's role:** Proposed the plan and wrote the spec (`.kiro/specs/skills-seeds`); I chose the command location, the unique-name rule and the file path constant.
-- **Looking back:** Making names global changes API behavior (same name under two parents is now a 409).
+- **Agent's role:** Planning | Spec | Coding
+- **Looking back:** Making names global changes API behavior
 
+---
+
+### D4. Add catalogue and programm 
+
+- **When:** day 3
+- **Area:** Data, Tooling
+- **Context:** Adds Programming concepts into data for language similarity score.
+- **Options considered:** Each language have it's own concept | global concept store
+- **Choice:** Global concept store
+- **Why:** Easier to maintain
+- **Agent's role:** Planning | Spec | Coding
+- **Looking back:** 
 ---
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

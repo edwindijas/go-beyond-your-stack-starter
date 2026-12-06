@@ -1,0 +1,27 @@
+{
+  "id": "prog.networking.udp",
+  "name": "UDP",
+  "slug": "udp",
+  "description": "A connectionless transport protocol that sends independent datagrams without delivery guarantees.",
+  "level": "advanced",
+  "category": "networking",
+  "parent_id": "prog.networking",
+  "prerequisites": [
+    "prog.networking.networking-fundamentals",
+    "prog.networking.ports"
+  ],
+  "learning_objectives": [
+    "Explain how UDP differs from TCP.",
+    "Choose UDP for workloads that favour low latency over reliability."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.networking.network-protocols",
+    "prog.networking.sockets",
+    "prog.networking.tcp"
+  ],
+  "tags": [
+    "udp",
+    "transport"
+  ]
+}

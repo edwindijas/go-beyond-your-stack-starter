@@ -1,0 +1,24 @@
+{
+  "id": "prog.concurrency.deadlocks",
+  "name": "Deadlocks",
+  "slug": "deadlocks",
+  "description": "Situations where concurrent tasks wait on each other indefinitely so that none can proceed.",
+  "level": "advanced",
+  "category": "concurrency",
+  "parent_id": "prog.concurrency",
+  "prerequisites": [
+    "prog.concurrency.locks"
+  ],
+  "learning_objectives": [
+    "Describe the conditions that produce a deadlock.",
+    "Design lock usage that avoids deadlocks."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.concurrency.locks"
+  ],
+  "tags": [
+    "deadlock",
+    "bugs"
+  ]
+}

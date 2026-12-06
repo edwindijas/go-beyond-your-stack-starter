@@ -1,0 +1,24 @@
+{
+  "id": "prog.concurrency.thread-pools",
+  "name": "Thread pools",
+  "slug": "thread-pools",
+  "description": "Fixed sets of reusable worker threads that execute queued tasks.",
+  "level": "advanced",
+  "category": "concurrency",
+  "parent_id": "prog.concurrency",
+  "prerequisites": [
+    "prog.concurrency.threads"
+  ],
+  "learning_objectives": [
+    "Explain why a thread pool is cheaper than creating a thread per task.",
+    "Choose a suitable pool size for a workload."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.concurrency.threads"
+  ],
+  "tags": [
+    "thread-pool",
+    "workers"
+  ]
+}

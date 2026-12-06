@@ -1,0 +1,29 @@
+{
+  "id": "prog.distributed-systems.message-queues",
+  "name": "Message Queues",
+  "slug": "message-queues",
+  "description": "A communication mechanism in which producers place messages in a queue and consumers take them later, decoupling senders from receivers in time.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.data-structures.queues",
+    "prog.async.asynchronous-execution"
+  ],
+  "learning_objectives": [
+    "Explain how a queue decouples producers from consumers.",
+    "Describe delivery guarantees such as at-most-once and at-least-once.",
+    "Design a consumer that handles failed messages safely."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.architecture.event-driven-architecture",
+    "prog.distributed-systems.event-streaming",
+    "prog.distributed-systems.idempotency"
+  ],
+  "tags": [
+    "queues",
+    "messaging",
+    "asynchronous"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "prog.concurrency.atomic-operations",
+  "name": "Atomic operations",
+  "slug": "atomic-operations",
+  "description": "Operations on shared data that complete as a single indivisible step visible to all threads.",
+  "level": "advanced",
+  "category": "concurrency",
+  "parent_id": "prog.concurrency",
+  "prerequisites": [
+    "prog.concurrency.race-conditions"
+  ],
+  "learning_objectives": [
+    "Explain what makes an operation atomic.",
+    "Use atomic operations in place of locks for simple shared counters."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.concurrency.race-conditions"
+  ],
+  "tags": [
+    "atomics",
+    "lock-free"
+  ]
+}

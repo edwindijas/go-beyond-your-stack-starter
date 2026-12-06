@@ -1,0 +1,26 @@
+{
+  "id": "prog.architecture.repository-pattern",
+  "name": "Repository Pattern",
+  "slug": "repository-pattern",
+  "description": "A design pattern that hides data storage behind a collection-like interface so that business logic does not depend on how data is persisted.",
+  "level": "advanced",
+  "category": "architecture",
+  "parent_id": "prog.architecture.design-patterns",
+  "prerequisites": [
+    "prog.oop.interfaces",
+    "prog.databases.crud"
+  ],
+  "learning_objectives": [
+    "Explain how a repository separates domain logic from data access.",
+    "Implement a repository interface with an in-memory and a database version."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.architecture.domain-driven-design"
+  ],
+  "tags": [
+    "repository",
+    "persistence",
+    "patterns"
+  ]
+}

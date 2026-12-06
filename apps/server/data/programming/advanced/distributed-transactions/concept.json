@@ -1,0 +1,28 @@
+{
+  "id": "prog.distributed-systems.distributed-transactions",
+  "name": "Distributed Transactions",
+  "slug": "distributed-transactions",
+  "description": "Operations that must update data on several separate services or databases so that they succeed or fail together.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.databases.transactions",
+    "prog.distributed-systems.distributed-computing"
+  ],
+  "learning_objectives": [
+    "Explain why atomic commits are hard across independent systems.",
+    "Compare two-phase commit with the saga approach.",
+    "Choose a strategy for keeping multi-service updates consistent."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.distributed-systems.eventual-consistency",
+    "prog.distributed-systems.idempotency"
+  ],
+  "tags": [
+    "transactions",
+    "saga",
+    "consistency"
+  ]
+}

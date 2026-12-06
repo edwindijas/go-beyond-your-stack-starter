@@ -1,0 +1,27 @@
+{
+  "id": "prog.distributed-systems.circuit-breakers",
+  "name": "Circuit Breakers",
+  "slug": "circuit-breakers",
+  "description": "A resilience pattern that stops calls to a failing dependency after repeated errors and retries after a cool-down period.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.distributed-systems.fault-tolerance",
+    "prog.error-handling.exceptions"
+  ],
+  "learning_objectives": [
+    "Describe the closed, open and half-open states of a circuit breaker.",
+    "Implement a circuit breaker around a remote call."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.distributed-systems.fault-tolerance",
+    "prog.distributed-systems.retry-strategies"
+  ],
+  "tags": [
+    "resilience",
+    "patterns",
+    "failure"
+  ]
+}

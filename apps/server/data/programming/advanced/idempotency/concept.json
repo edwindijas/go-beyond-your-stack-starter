@@ -1,0 +1,28 @@
+{
+  "id": "prog.distributed-systems.idempotency",
+  "name": "Idempotency",
+  "slug": "idempotency",
+  "description": "The property that performing an operation more than once has the same effect as performing it once.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.networking.http-methods",
+    "prog.distributed-systems.distributed-computing"
+  ],
+  "learning_objectives": [
+    "Explain why idempotent operations make retries safe.",
+    "Design an operation that uses an idempotency key to ignore duplicates."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.distributed-systems.message-queues",
+    "prog.distributed-systems.distributed-transactions",
+    "prog.distributed-systems.retry-strategies"
+  ],
+  "tags": [
+    "idempotency",
+    "retries",
+    "reliability"
+  ]
+}

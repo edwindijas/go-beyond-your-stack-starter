@@ -1,0 +1,25 @@
+{
+  "id": "prog.api.rate-limiting",
+  "name": "Rate limiting",
+  "slug": "rate-limiting",
+  "description": "Restricting how many requests a client may make in a period to protect an API from overuse.",
+  "level": "advanced",
+  "category": "api",
+  "parent_id": "prog.api",
+  "prerequisites": [
+    "prog.networking.api-development"
+  ],
+  "learning_objectives": [
+    "Explain how rate limiting protects an API.",
+    "Implement a rate limiter such as a token bucket."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.api.api-security",
+    "prog.api.gateways"
+  ],
+  "tags": [
+    "rate-limit",
+    "throttling"
+  ]
+}

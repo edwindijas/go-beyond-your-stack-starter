@@ -1,0 +1,29 @@
+{
+  "id": "prog.architecture.hexagonal-architecture",
+  "name": "Hexagonal Architecture",
+  "slug": "hexagonal-architecture",
+  "description": "An architectural style that places the application core behind ports, with adapters connecting it to external systems such as databases and user interfaces.",
+  "level": "advanced",
+  "category": "architecture",
+  "parent_id": "prog.architecture",
+  "prerequisites": [
+    "prog.architecture.separation-of-concerns",
+    "prog.oop.interfaces"
+  ],
+  "learning_objectives": [
+    "Describe the roles of the core, ports and adapters in hexagonal architecture.",
+    "Design a port that lets the core be tested without real infrastructure."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.architecture.dependency-inversion-principle",
+    "prog.architecture.clean-architecture",
+    "prog.architecture.adapter-pattern",
+    "prog.architecture.domain-driven-design"
+  ],
+  "tags": [
+    "hexagonal-architecture",
+    "ports-and-adapters",
+    "decoupling"
+  ]
+}

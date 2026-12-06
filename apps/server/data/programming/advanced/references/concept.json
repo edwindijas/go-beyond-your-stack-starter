@@ -1,0 +1,26 @@
+{
+  "id": "prog.memory.references",
+  "name": "References",
+  "slug": "references",
+  "description": "Aliases or handles that refer to a value held elsewhere, without copying the value itself.",
+  "level": "advanced",
+  "category": "memory",
+  "parent_id": "prog.memory",
+  "prerequisites": [
+    "prog.variables-and-constants.variables",
+    "prog.variables-and-constants.mutability"
+  ],
+  "learning_objectives": [
+    "Explain how a reference differs from a copy of a value.",
+    "Explain the effect of mutating data through a shared reference."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.memory.pointers"
+  ],
+  "tags": [
+    "aliasing",
+    "copying",
+    "value-semantics"
+  ]
+}

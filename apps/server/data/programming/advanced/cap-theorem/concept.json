@@ -1,0 +1,27 @@
+{
+  "id": "prog.distributed-systems.cap-theorem",
+  "name": "CAP Theorem",
+  "slug": "cap-theorem",
+  "description": "The result that a distributed data store cannot guarantee consistency, availability and partition tolerance all at once during a network partition.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.distributed-systems.consistency-models"
+  ],
+  "learning_objectives": [
+    "Explain the meaning of consistency, availability and partition tolerance.",
+    "Analyse how a system behaves when a network partition occurs.",
+    "Choose between consistency and availability for a given requirement."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.distributed-systems.consistency-models",
+    "prog.distributed-systems.eventual-consistency"
+  ],
+  "tags": [
+    "cap",
+    "partitions",
+    "trade-offs"
+  ]
+}

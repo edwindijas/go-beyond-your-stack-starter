@@ -1,0 +1,26 @@
+{
+  "id": "prog.distributed-systems.distributed-caching",
+  "name": "Distributed Caching",
+  "slug": "distributed-caching",
+  "description": "The use of a cache shared across multiple nodes to reduce latency and load on backing data stores.",
+  "level": "advanced",
+  "category": "distributed-systems",
+  "parent_id": "prog.distributed-systems",
+  "prerequisites": [
+    "prog.distributed-systems.distributed-computing"
+  ],
+  "learning_objectives": [
+    "Explain how a shared cache reduces load on a database.",
+    "Describe how keys are spread across cache nodes.",
+    "Identify the risks of stale data and cache invalidation."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.distributed-systems.consistency-models"
+  ],
+  "tags": [
+    "caching",
+    "latency",
+    "scalability"
+  ]
+}

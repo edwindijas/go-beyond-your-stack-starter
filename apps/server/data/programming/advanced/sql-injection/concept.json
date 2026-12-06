@@ -1,0 +1,26 @@
+{
+  "id": "prog.security.sql-injection",
+  "name": "SQL injection",
+  "slug": "sql-injection",
+  "description": "An attack in which crafted input alters the meaning of a database query because it is mixed with query text.",
+  "level": "advanced",
+  "category": "security",
+  "parent_id": "prog.security",
+  "prerequisites": [
+    "prog.databases.sql-fundamentals"
+  ],
+  "learning_objectives": [
+    "Describe how unsafe query construction allows SQL injection.",
+    "Explain how parameterised queries prevent injection."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.security.input-validation",
+    "prog.security.secure-coding"
+  ],
+  "tags": [
+    "security",
+    "injection",
+    "database"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "prog.memory.memory-leaks",
+  "name": "Memory Leaks",
+  "slug": "memory-leaks",
+  "description": "Failures to release memory that is no longer needed, causing a program's memory use to grow over time.",
+  "level": "advanced",
+  "category": "memory",
+  "parent_id": "prog.memory",
+  "prerequisites": [
+    "prog.memory.memory-allocation",
+    "prog.memory.references"
+  ],
+  "learning_objectives": [
+    "Identify common causes of memory leaks.",
+    "Use profiling output to locate a leak."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "prog.memory.garbage-collection"
+  ],
+  "tags": [
+    "leaks",
+    "debugging",
+    "resources"
+  ]
+}
