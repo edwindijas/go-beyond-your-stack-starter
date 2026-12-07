@@ -27,21 +27,21 @@ const renderMenu = (props: Partial<UserMenuProps> = {}) => {
 };
 
 describe('UserMenu', () => {
-  it('lists four items in order with hrefs for the links', async () => {
+  it('lists three items in order with hrefs for the links', async () => {
     const { trigger } = renderMenu();
     await userEvent.click(trigger);
     const items = screen.getAllByRole('menuitem');
-    expect(items.map((i) => i.textContent)).toEqual([
-      'Edit Profile',
-      'Edit Skills',
-      'Account Settings',
-      'Logout',
-    ]);
-    expect(items.slice(0, 3).map((i) => i.getAttribute('href'))).toEqual([
+    expect(items.map((i) => i.textContent)).toEqual(['Edit Profile', 'Account Settings', 'Logout']);
+    expect(items.slice(0, 2).map((i) => i.getAttribute('href'))).toEqual([
       '/settings/profile',
-      '/settings/skills',
       '/settings/account',
     ]);
+  });
+
+  it('has no Edit Skills item', async () => {
+    const { trigger } = renderMenu();
+    await userEvent.click(trigger);
+    expect(screen.queryByRole('menuitem', { name: 'Edit Skills' })).not.toBeInTheDocument();
   });
 
   it('closes on pointerdown outside', async () => {
@@ -62,7 +62,7 @@ describe('UserMenu', () => {
     expect(trigger).toHaveFocus();
   });
 
-  it.each(['Edit Profile', 'Edit Skills', 'Account Settings', 'Logout'])(
+  it.each(['Edit Profile', 'Account Settings', 'Logout'])(
     'selecting %s closes the menu and calls onNavigate',
     async (label) => {
       const { trigger, onNavigate } = renderMenu();

@@ -13,8 +13,7 @@ const scaffoldRoutes = [
   { path: '/learning-paths', title: 'Learning Paths' },
   { path: '/assessments', title: 'Assessments' },
   { path: '/progress', title: 'Progress' },
-  { path: '/settings/profile', title: 'Edit Profile' },
-  { path: '/settings/skills', title: 'Edit Skills' },
+  { path: '/settings/profile', title: 'Profile' },
   { path: '/settings/account', title: 'Account Settings' },
 ] as const;
 

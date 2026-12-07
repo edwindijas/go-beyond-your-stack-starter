@@ -100,50 +100,6 @@ func (ns NullLearningAction) Value() (driver.Value, error) {
 	return string(ns.LearningAction), nil
 }
 
-type ProficiencyLevel string
-
-const (
-	ProficiencyLevelBeginner     ProficiencyLevel = "beginner"
-	ProficiencyLevelIntermediate ProficiencyLevel = "intermediate"
-	ProficiencyLevelAdvanced     ProficiencyLevel = "advanced"
-	ProficiencyLevelExpert       ProficiencyLevel = "expert"
-)
-
-func (e *ProficiencyLevel) Scan(src interface{}) error {
-	switch s := src.(type) {
-	case []byte:
-		*e = ProficiencyLevel(s)
-	case string:
-		*e = ProficiencyLevel(s)
-	default:
-		return fmt.Errorf("unsupported scan type for ProficiencyLevel: %T", src)
-	}
-	return nil
-}
-
-type NullProficiencyLevel struct {
-	ProficiencyLevel ProficiencyLevel `json:"proficiency_level"`
-	Valid            bool             `json:"valid"` // Valid is true if ProficiencyLevel is not NULL
-}
-
-// Scan implements the Scanner interface.
-func (ns *NullProficiencyLevel) Scan(value interface{}) error {
-	if value == nil {
-		ns.ProficiencyLevel, ns.Valid = "", false
-		return nil
-	}
-	ns.Valid = true
-	return ns.ProficiencyLevel.Scan(value)
-}
-
-// Value implements the driver Valuer interface.
-func (ns NullProficiencyLevel) Value() (driver.Value, error) {
-	if !ns.Valid {
-		return nil, nil
-	}
-	return string(ns.ProficiencyLevel), nil
-}
-
 type SimilarityRelationship string
 
 const (
@@ -357,11 +313,11 @@ type User struct {
 }
 
 type UserSkill struct {
-	ID                pgtype.UUID      `json:"id"`
-	UserID            pgtype.UUID      `json:"user_id"`
-	SkillID           int64            `json:"skill_id"`
-	ProficiencyLevel  ProficiencyLevel `json:"proficiency_level"`
-	YearsOfExperience pgtype.Numeric   `json:"years_of_experience"`
-	CreatedAt         time.Time        `json:"created_at"`
-	UpdatedAt         time.Time        `json:"updated_at"`
+	ID         pgtype.UUID `json:"id"`
+	UserID     pgtype.UUID `json:"user_id"`
+	SkillID    int64       `json:"skill_id"`
+	CreatedAt  time.Time   `json:"created_at"`
+	UpdatedAt  time.Time   `json:"updated_at"`
+	SkillLevel string      `json:"skill_level"`
+	Locked     bool        `json:"locked"`
 }

@@ -5,7 +5,6 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"math"
 
 	"github.com/jackc/pgx/v5/pgtype"
 
@@ -25,33 +24,29 @@ var (
 	ErrSkillNotFound = errors.New("skill not found")
 	// ErrDuplicate means the user already holds the skill.
 	ErrDuplicate = errors.New("user already has this skill")
+	// ErrLocked means the user skill is locked and cannot be changed or removed.
+	ErrLocked = errors.New("user skill is locked")
 )
 
-// Bounds for years_of_experience.
+// Skill levels accepted by the service. The default applies when Add gets an
+// empty level.
 const (
-	minYears = 0
-	maxYears = 80
+	LevelBasic        = "basic"
+	LevelIntermediate = "intermediate"
+	LevelAdvanced     = "advanced"
+	DefaultLevel      = LevelBasic
 )
 
 var levels = map[string]struct{}{
-	"beginner":     {},
-	"intermediate": {},
-	"advanced":     {},
-	"expert":       {},
+	LevelBasic:        {},
+	LevelIntermediate: {},
+	LevelAdvanced:     {},
 }
 
-// AddInput is the input for Add.
+// AddInput is the input for Add. An empty SkillLevel means DefaultLevel.
 type AddInput struct {
-	SkillID           int64
-	ProficiencyLevel  string
-	YearsOfExperience *float64
-}
-
-// UpdateInput is the input for Update. It replaces both fields; a nil
-// YearsOfExperience clears the value.
-type UpdateInput struct {
-	ProficiencyLevel  string
-	YearsOfExperience *float64
+	SkillID    int64
+	SkillLevel string
 }
 
 // Service implements the rules for the signed-in user's skills. The user is
@@ -103,7 +98,11 @@ func (s *Service) Add(ctx context.Context, in AddInput) (repositories.UserSkill,
 	if in.SkillID <= 0 {
 		return repositories.UserSkill{}, fmt.Errorf("skill_id must be greater than 0: %w", ErrInvalidInput)
 	}
-	if err := validate(in.ProficiencyLevel, in.YearsOfExperience); err != nil {
+	level := in.SkillLevel
+	if level == "" {
+		level = DefaultLevel
+	}
+	if err := validateLevel(level); err != nil {
 		return repositories.UserSkill{}, err
 	}
 	exists, err := s.repo.Exists(ctx, uid, in.SkillID)
@@ -114,9 +113,8 @@ func (s *Service) Add(ctx context.Context, in AddInput) (repositories.UserSkill,
 		return repositories.UserSkill{}, ErrDuplicate
 	}
 	out, err := s.repo.Create(ctx, uid, repositories.NewUserSkill{
-		SkillID:           in.SkillID,
-		ProficiencyLevel:  in.ProficiencyLevel,
-		YearsOfExperience: in.YearsOfExperience,
+		SkillID:    in.SkillID,
+		SkillLevel: level,
 	})
 	if err != nil {
 		return repositories.UserSkill{}, mapErr("create user skill", err)
@@ -124,9 +122,9 @@ func (s *Service) Add(ctx context.Context, in AddInput) (repositories.UserSkill,
 	return out, nil
 }
 
-// Update replaces proficiency level and years of experience of one of the
-// caller's skills.
-func (s *Service) Update(ctx context.Context, id string, in UpdateInput) (repositories.UserSkill, error) {
+// UpdateLevel changes the level of one of the caller's skills. It returns
+// ErrLocked when the skill is locked.
+func (s *Service) UpdateLevel(ctx context.Context, id, level string) (repositories.UserSkill, error) {
 	uid, err := userID(ctx)
 	if err != nil {
 		return repositories.UserSkill{}, err
@@ -134,20 +132,18 @@ func (s *Service) Update(ctx context.Context, id string, in UpdateInput) (reposi
 	if !validUUID(id) {
 		return repositories.UserSkill{}, fmt.Errorf("id must be a UUID: %w", ErrInvalidInput)
 	}
-	if err := validate(in.ProficiencyLevel, in.YearsOfExperience); err != nil {
+	if err := validateLevel(level); err != nil {
 		return repositories.UserSkill{}, err
 	}
-	out, err := s.repo.Update(ctx, uid, id, repositories.UpdateUserSkill{
-		ProficiencyLevel:  in.ProficiencyLevel,
-		YearsOfExperience: in.YearsOfExperience,
-	})
+	out, err := s.repo.UpdateLevel(ctx, uid, id, level)
 	if err != nil {
-		return repositories.UserSkill{}, mapErr("update user skill", err)
+		return repositories.UserSkill{}, mapErr("update user skill level", err)
 	}
 	return out, nil
 }
 
-// Remove deletes one of the caller's skills.
+// Remove deletes one of the caller's skills. It returns ErrLocked when the
+// skill is locked.
 func (s *Service) Remove(ctx context.Context, id string) error {
 	uid, err := userID(ctx)
 	if err != nil {
@@ -170,15 +166,22 @@ func userID(ctx context.Context) (string, error) {
 	return uid, nil
 }
 
-func validate(level string, years *float64) error {
-	if _, ok := levels[level]; !ok {
-		return fmt.Errorf("proficiency_level must be one of beginner, intermediate, advanced, expert: %w", ErrInvalidInput)
+// ListAvailable returns the catalogue skills the caller does not hold.
+func (s *Service) ListAvailable(ctx context.Context) ([]repositories.SkillRef, error) {
+	uid, err := userID(ctx)
+	if err != nil {
+		return nil, err
 	}
-	if years != nil {
-		y := *years
-		if math.IsNaN(y) || math.IsInf(y, 0) || y < minYears || y > maxYears {
-			return fmt.Errorf("years_of_experience must be between %d and %d: %w", minYears, maxYears, ErrInvalidInput)
-		}
+	out, err := s.repo.ListAvailable(ctx, uid)
+	if err != nil {
+		return nil, mapErr("list available skills", err)
+	}
+	return out, nil
+}
+
+func validateLevel(level string) error {
+	if _, ok := levels[level]; !ok {
+		return fmt.Errorf("skill_level must be one of basic, intermediate, advanced: %w", ErrInvalidInput)
 	}
 	return nil
 }
@@ -198,6 +201,8 @@ func mapErr(op string, err error) error {
 		return ErrSkillNotFound
 	case errors.Is(err, repositories.ErrDuplicate):
 		return ErrDuplicate
+	case errors.Is(err, repositories.ErrLocked):
+		return ErrLocked
 	default:
 		return fmt.Errorf("%s: %w", op, err)
 	}

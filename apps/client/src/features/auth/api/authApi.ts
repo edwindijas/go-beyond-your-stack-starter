@@ -102,6 +102,17 @@ const request = async (path: string, init: RequestInit, isAuthRoute = false): Pr
   }
 };
 
+/**
+ * Authenticated request for other features. Sends cookies, unwraps the response
+ * envelope and performs the single refresh-and-retry on a 401.
+ */
+export const apiRequest = (path: string, init: RequestInit = { method: 'GET' }): Promise<unknown> =>
+  request(path, init);
+
+/** `apiRequest` with a JSON body and `Content-Type: application/json`. */
+export const jsonRequest = (method: string, path: string, body?: unknown): Promise<unknown> =>
+  request(path, jsonInit(method, body));
+
 const postAuth = async (path: string, body: unknown): Promise<AuthData> => {
   const data = parseData(authDataSchema, await request(path, jsonInit('POST', body), true));
   sessionStore.set(data.refresh_token);

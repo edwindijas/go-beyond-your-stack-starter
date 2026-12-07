@@ -12,6 +12,7 @@ import (
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/routes"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/auth"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/profile"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills"
 	skillsrepo "github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills/repositories"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status"
@@ -60,8 +61,8 @@ func authConfig(a config.Auth) auth.Config {
 	}
 }
 
-// buildHandler assembles the router and global middleware. The auth and
-// user_skills features use pool; the skills feature uses repo.
+// buildHandler assembles the router and global middleware. The auth,
+// user_skills and profile features use pool; the skills feature uses repo.
 func buildHandler(repo skillsrepo.SkillsRepository, pool *pgxpool.Pool, authCfg auth.Config) http.Handler {
 	authFeature := auth.RegisterRoutes(auth.Deps{Pool: pool, Config: authCfg})
 	router := routes.NewRouter(
@@ -69,6 +70,7 @@ func buildHandler(repo skillsrepo.SkillsRepository, pool *pgxpool.Pool, authCfg 
 		skills.RegisterRoutes(repo),
 		authFeature.Register,
 		userskills.RegisterRoutes(pool, authFeature.Verifier),
+		profile.RegisterRoutes(pool, authFeature.Verifier),
 	)
 	return middleware.Chain(router, middleware.Recovery, middleware.Logging)
 }

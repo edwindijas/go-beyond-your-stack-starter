@@ -28,6 +28,9 @@ func TestAllAuthAndUserSkillsRoutesRegistered(t *testing.T) {
 		{http.MethodGet, "/api/v1/users/me/skills/1"},
 		{http.MethodPut, "/api/v1/users/me/skills/1"},
 		{http.MethodDelete, "/api/v1/users/me/skills/1"},
+		{http.MethodGet, "/api/v1/users/me/skills/available"},
+		{http.MethodGet, "/api/v1/users/me/profile"},
+		{http.MethodPut, "/api/v1/users/me/profile"},
 	}
 	for _, r := range routes {
 		t.Run(r.method+" "+r.path, func(t *testing.T) {

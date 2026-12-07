@@ -137,14 +137,22 @@ describe('router', () => {
       expect(await screen.findByRole('navigation', { name: 'Main' })).toBeInTheDocument();
     });
 
-    it.each(protectedPaths)('renders %s inside main with the sidebar', async (path) => {
-      const router = renderAt(path);
-      const nav = await screen.findByRole('navigation', { name: 'Main' });
-      expect(router.state.location.pathname).toBe(path);
-      expect(nav.closest('aside')).not.toBeNull();
-      const main = screen.getByRole('main');
-      expect(main).not.toBeEmptyDOMElement();
-      expect(main).not.toContainElement(nav);
+    it('redirects /settings/skills to /settings/profile', async () => {
+      const router = renderAt('/settings/skills');
+      await waitFor(() => expect(router.state.location.pathname).toBe('/settings/profile'));
+      expect(await screen.findByRole('heading', { level: 1, name: 'Profile' })).toBeInTheDocument();
     });
+    it.each(protectedPaths.filter((p) => p !== '/settings/skills'))(
+      'renders %s inside main with the sidebar',
+      async (path) => {
+        const router = renderAt(path);
+        const nav = await screen.findByRole('navigation', { name: 'Main' });
+        expect(router.state.location.pathname).toBe(path);
+        expect(nav.closest('aside')).not.toBeNull();
+        const main = screen.getByRole('main');
+        expect(main).not.toBeEmptyDOMElement();
+        expect(main).not.toContainElement(nav);
+      },
+    );
   });
 });

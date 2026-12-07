@@ -13,7 +13,6 @@ const scaffoldRoutes = [
   '/assessments',
   '/progress',
   '/settings/profile',
-  '/settings/skills',
   '/settings/account',
 ] as const;
 

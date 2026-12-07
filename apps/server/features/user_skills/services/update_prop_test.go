@@ -2,83 +2,54 @@ package services_test
 
 import (
 	"errors"
-	"math"
 	"reflect"
 	"testing"
 
 	"pgregory.net/rapid"
 
-	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/user_skills/repositories"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/user_skills/services"
 )
 
-var updLevels = []string{"beginner", "intermediate", "advanced", "expert"}
+var updLevels = []string{"basic", "intermediate", "advanced"}
 
 func updValidLevel() *rapid.Generator[string] {
 	return rapid.SampledFrom(updLevels)
 }
 
-func updOptYears() *rapid.Generator[*float64] {
-	return rapid.OneOf(
-		rapid.Just[*float64](nil),
-		rapid.Map(rapid.Float64Range(0, 80), func(v float64) *float64 { return &v }),
-	)
-}
-
 func updInvalidLevel() *rapid.Generator[string] {
-	return rapid.Custom(func(t *rapid.T) string {
-		s := rapid.String().Draw(t, "level")
+	return rapid.String().Filter(func(s string) bool {
 		for _, l := range updLevels {
 			if s == l {
-				return s + "!"
+				return false
 			}
 		}
-		return s
+		return true
 	})
 }
 
-func updInvalidYears() *rapid.Generator[float64] {
-	return rapid.OneOf(
-		rapid.Float64Range(-1e6, -1e-9),
-		rapid.Float64Range(math.Nextafter(80, 100), 1e6),
-		rapid.SampledFrom([]float64{math.NaN(), math.Inf(1), math.Inf(-1)}),
-	)
-}
-
-// Feature: user-auth-and-skills, Property 22: Update replaces mutable fields
-//
-// **Validates: Requirements 18.1, 18.3**
-func TestPropUpdateReplacesMutableFields(t *testing.T) {
+// UpdateLevel replaces the level and keeps everything else.
+func TestPropUpdateLevelReplacesLevel(t *testing.T) {
 	ctx := ctxFor(t, userA)
 	rapid.Check(t, func(rt *rapid.T) {
 		svc, _ := newService()
 		created, err := svc.Add(ctx, services.AddInput{
-			SkillID:           rapid.SampledFrom([]int64{1, 2}).Draw(rt, "skill"),
-			ProficiencyLevel:  updValidLevel().Draw(rt, "level0"),
-			YearsOfExperience: updOptYears().Draw(rt, "years0"),
+			SkillID:    rapid.SampledFrom([]int64{1, 2}).Draw(rt, "skill"),
+			SkillLevel: updValidLevel().Draw(rt, "level0"),
 		})
 		if err != nil {
 			rt.Fatalf("add: %v", err)
 		}
 		level := updValidLevel().Draw(rt, "level")
-		years := updOptYears().Draw(rt, "years")
 
-		got, err := svc.Update(ctx, created.ID, services.UpdateInput{ProficiencyLevel: level, YearsOfExperience: years})
+		got, err := svc.UpdateLevel(ctx, created.ID, level)
 		if err != nil {
 			rt.Fatalf("update: %v", err)
 		}
-		if got.ProficiencyLevel != level {
-			rt.Fatalf("level = %q, want %q", got.ProficiencyLevel, level)
+		if got.SkillLevel != level {
+			rt.Fatalf("level = %q, want %q", got.SkillLevel, level)
 		}
-		if (years == nil) != (got.YearsOfExperience == nil) ||
-			(years != nil && *years != *got.YearsOfExperience) {
-			rt.Fatalf("years = %v, want %v", got.YearsOfExperience, years)
-		}
-		if got.ID != created.ID || got.UserID != created.UserID || got.Skill != created.Skill {
+		if got.ID != created.ID || got.UserID != created.UserID || got.Skill != created.Skill || got.Locked {
 			rt.Fatalf("identity changed: %+v -> %+v", created, got)
-		}
-		if got.UpdatedAt.Before(created.UpdatedAt) {
-			rt.Fatalf("updated_at decreased: %v -> %v", created.UpdatedAt, got.UpdatedAt)
 		}
 		stored, err := svc.Get(ctx, created.ID)
 		if err != nil {
@@ -90,43 +61,25 @@ func TestPropUpdateReplacesMutableFields(t *testing.T) {
 	})
 }
 
-// Feature: user-auth-and-skills, Property 23: Invalid updates change nothing
-//
-// **Validates: Requirements 18.5**
-func TestPropInvalidUpdatesChangeNothing(t *testing.T) {
+// An invalid level, including the empty string, changes nothing.
+func TestPropInvalidLevelUpdateChangesNothing(t *testing.T) {
 	ctx := ctxFor(t, userA)
 	rapid.Check(t, func(rt *rapid.T) {
 		svc, _ := newService()
-		created, err := svc.Add(ctx, services.AddInput{
-			SkillID:           1,
-			ProficiencyLevel:  updValidLevel().Draw(rt, "level0"),
-			YearsOfExperience: updOptYears().Draw(rt, "years0"),
-		})
+		created, err := svc.Add(ctx, services.AddInput{SkillID: 1, SkillLevel: updValidLevel().Draw(rt, "level0")})
 		if err != nil {
 			rt.Fatalf("add: %v", err)
 		}
-
-		var in services.UpdateInput
-		if rapid.Bool().Draw(rt, "badLevel") {
-			in = services.UpdateInput{
-				ProficiencyLevel:  updInvalidLevel().Draw(rt, "level"),
-				YearsOfExperience: updOptYears().Draw(rt, "years"),
-			}
-		} else {
-			y := updInvalidYears().Draw(rt, "badYears")
-			in = services.UpdateInput{ProficiencyLevel: updValidLevel().Draw(rt, "level"), YearsOfExperience: &y}
-		}
-
-		if _, err := svc.Update(ctx, created.ID, in); !errors.Is(err, services.ErrInvalidInput) {
-			rt.Fatalf("update(%+v) err = %v, want ErrInvalidInput", in, err)
+		bad := updInvalidLevel().Draw(rt, "bad")
+		if _, err := svc.UpdateLevel(ctx, created.ID, bad); !errors.Is(err, services.ErrInvalidInput) {
+			rt.Fatalf("update(%q) err = %v, want ErrInvalidInput", bad, err)
 		}
 		stored, err := svc.Get(ctx, created.ID)
 		if err != nil {
 			rt.Fatalf("get: %v", err)
 		}
-		var want repositories.UserSkill = created
-		if !reflect.DeepEqual(stored, want) {
-			rt.Fatalf("row changed: %+v -> %+v", want, stored)
+		if !reflect.DeepEqual(stored, created) {
+			rt.Fatalf("row changed: %+v -> %+v", created, stored)
 		}
 	})
 }

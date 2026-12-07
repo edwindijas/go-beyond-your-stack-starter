@@ -46,15 +46,14 @@ func TestSmoke_CRUD(t *testing.T) {
 	mux := newMux(repo)
 	const base = "/api/v1/users/me/skills"
 
-	rec := do(mux, http.MethodPost, base, `{"skill_id":7,"proficiency_level":"beginner","years_of_experience":1.5}`, "good")
+	rec := do(mux, http.MethodPost, base, `{"skill_id":7,"skill_level":"basic"}`, "good")
 	if rec.Code != http.StatusCreated {
 		t.Fatalf("create: %d %s", rec.Code, rec.Body)
 	}
 	var env struct {
 		Data struct {
-			ID     string `json:"id"`
-			UserID string `json:"user_id"`
-			Skill  struct {
+			ID    string `json:"id"`
+			Skill struct {
 				ID   int64  `json:"id"`
 				Name string `json:"name"`
 			} `json:"skill"`
@@ -63,7 +62,7 @@ func TestSmoke_CRUD(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &env); err != nil {
 		t.Fatal(err)
 	}
-	if env.Data.UserID != testUser || env.Data.Skill.Name != "Go" || env.Data.ID == "" {
+	if env.Data.Skill.Name != "Go" || env.Data.ID == "" {
 		t.Fatalf("unexpected body: %s", rec.Body)
 	}
 	item := base + "/" + env.Data.ID
@@ -71,7 +70,7 @@ func TestSmoke_CRUD(t *testing.T) {
 	if rec := do(mux, http.MethodGet, base, "", "good"); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"Go"`) {
 		t.Fatalf("list: %d %s", rec.Code, rec.Body)
 	}
-	if rec := do(mux, http.MethodPut, item, `{"proficiency_level":"expert","years_of_experience":null}`, "good"); rec.Code != http.StatusOK {
+	if rec := do(mux, http.MethodPut, item, `{"skill_level":"advanced"}`, "good"); rec.Code != http.StatusOK {
 		t.Fatalf("update: %d %s", rec.Code, rec.Body)
 	}
 	rec = do(mux, http.MethodDelete, item, "", "good")
@@ -88,18 +87,18 @@ func TestSmoke_Errors(t *testing.T) {
 	repo.RegisterSkill(7, "Go")
 	mux := newMux(repo)
 	const base = "/api/v1/users/me/skills"
-	good := `{"skill_id":7,"proficiency_level":"beginner"}`
+	good := `{"skill_id":7,"skill_level":"basic"}`
 
 	cases := []struct {
 		name, method, path, body, token string
 		want                            int
 	}{
 		{"no token", http.MethodGet, base, "", "", http.StatusUnauthorized},
-		{"unknown field", http.MethodPost, base, `{"skill_id":7,"proficiency_level":"beginner","user_id":"x"}`, "good", http.StatusBadRequest},
+		{"unknown field", http.MethodPost, base, `{"skill_id":7,"skill_level":"basic","user_id":"x"}`, "good", http.StatusUnprocessableEntity},
 		{"malformed", http.MethodPost, base, `{`, "good", http.StatusBadRequest},
-		{"invalid level", http.MethodPost, base, `{"skill_id":7,"proficiency_level":"god"}`, "good", http.StatusUnprocessableEntity},
-		{"unknown skill", http.MethodPost, base, `{"skill_id":8,"proficiency_level":"beginner"}`, "good", http.StatusNotFound},
-		{"too large", http.MethodPost, base, `{"proficiency_level":"` + strings.Repeat("a", 1<<20) + `"}`, "good", http.StatusRequestEntityTooLarge},
+		{"invalid level", http.MethodPost, base, `{"skill_id":7,"skill_level":"god"}`, "good", http.StatusUnprocessableEntity},
+		{"unknown skill", http.MethodPost, base, `{"skill_id":8,"skill_level":"basic"}`, "good", http.StatusNotFound},
+		{"too large", http.MethodPost, base, `{"skill_level":"` + strings.Repeat("a", 1<<20) + `"}`, "good", http.StatusRequestEntityTooLarge},
 		{"bad id", http.MethodGet, base + "/nope", "", "good", http.StatusUnprocessableEntity},
 		{"405", http.MethodPatch, base, "", "good", http.StatusMethodNotAllowed},
 	}

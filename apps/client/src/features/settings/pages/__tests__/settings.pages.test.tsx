@@ -3,13 +3,9 @@ import type { ComponentType } from 'react';
 import { ThemeProvider } from 'styled-components';
 import { describe, expect, it } from 'vitest';
 import { theme } from '@/theme';
-import { EditProfilePage } from '../EditProfilePage';
-import { EditSkillsPage } from '../EditSkillsPage';
 import { AccountSettingsPage } from '../AccountSettingsPage';
 
 const cases: ReadonlyArray<[string, ComponentType, string]> = [
-  ['EditProfilePage', EditProfilePage, 'Edit Profile'],
-  ['EditSkillsPage', EditSkillsPage, 'Edit Skills'],
   ['AccountSettingsPage', AccountSettingsPage, 'Account Settings'],
 ];
 

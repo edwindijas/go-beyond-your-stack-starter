@@ -37,7 +37,7 @@ func ownCtx(t *rapid.T, userID string) context.Context {
 }
 
 var (
-	ownLevels = []string{"beginner", "intermediate", "advanced", "expert"}
+	ownLevels = []string{"basic", "intermediate", "advanced"}
 	ownKinds  = []string{"add", "update", "remove", "get", "list", "crossGet", "crossUpdate", "crossRemove"}
 )
 
@@ -71,17 +71,12 @@ func TestProp_UserSkillOwnershipIsolation(t *testing.T) {
 			o := 1 - a
 			kind := rapid.SampledFrom(ownKinds).Draw(t, "kind")
 			level := rapid.SampledFrom(ownLevels).Draw(t, "level")
-			var years *float64
-			if rapid.Bool().Draw(t, "hasYears") {
-				y := rapid.Float64Range(0, 80).Draw(t, "years")
-				years = &y
-			}
 			before := list(o)
 
 			switch kind {
 			case "add":
 				skill := rapid.Int64Range(1, skillCount).Draw(t, "skill")
-				row, err := svc.Add(ctxs[a], services.AddInput{SkillID: skill, ProficiencyLevel: level, YearsOfExperience: years})
+				row, err := svc.Add(ctxs[a], services.AddInput{SkillID: skill, SkillLevel: level})
 				if err == nil {
 					if row.UserID != users[a] {
 						t.Fatalf("added row owned by %s, want %s", row.UserID, users[a])
@@ -99,7 +94,7 @@ func TestProp_UserSkillOwnershipIsolation(t *testing.T) {
 				var err error
 				switch kind {
 				case "update":
-					_, err = svc.Update(ctxs[a], id, services.UpdateInput{ProficiencyLevel: level, YearsOfExperience: years})
+					_, err = svc.UpdateLevel(ctxs[a], id, level)
 				case "remove":
 					err = svc.Remove(ctxs[a], id)
 				default:
@@ -127,7 +122,7 @@ func TestProp_UserSkillOwnershipIsolation(t *testing.T) {
 				case "crossGet":
 					_, err = svc.Get(ctxs[a], id)
 				case "crossUpdate":
-					_, err = svc.Update(ctxs[a], id, services.UpdateInput{ProficiencyLevel: level, YearsOfExperience: years})
+					_, err = svc.UpdateLevel(ctxs[a], id, level)
 				default:
 					err = svc.Remove(ctxs[a], id)
 				}

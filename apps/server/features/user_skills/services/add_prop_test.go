@@ -20,7 +20,7 @@ const (
 	addUserY = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"
 )
 
-var addLevels = []string{"beginner", "intermediate", "advanced", "expert"}
+var addLevels = []string{"basic", "intermediate", "advanced"}
 
 type addVerifier struct{}
 
@@ -56,27 +56,12 @@ func addNewService() (*services.Service, *fakerepo.Repo) {
 
 func addValidLevel() *rapid.Generator[string] { return rapid.SampledFrom(addLevels) }
 
-func addValidYears() *rapid.Generator[*float64] {
-	return rapid.OneOf(
-		rapid.Just[*float64](nil),
-		rapid.Map(rapid.Float64Range(0, 80), func(v float64) *float64 { return &v }),
-	)
-}
-
-// addInvalidYears generates years outside 0..80, NaN or infinite.
-func addInvalidYears() *rapid.Generator[float64] {
-	return rapid.OneOf(
-		rapid.Float64Range(-1e9, -math.SmallestNonzeroFloat64),
-		rapid.Float64Range(math.Nextafter(80, 100), 1e9),
-		rapid.Just(math.NaN()),
-		rapid.Just(math.Inf(1)),
-		rapid.Just(math.Inf(-1)),
-	)
-}
-
-// addInvalidLevel generates any string that is not one of the four levels.
+// addInvalidLevel generates any string that is not a valid level (the empty string means the default on add, so it is excluded).
 func addInvalidLevel() *rapid.Generator[string] {
 	return rapid.String().Filter(func(s string) bool {
+		if s == "" {
+			return false
+		}
 		for _, l := range addLevels {
 			if s == l {
 				return false
@@ -113,40 +98,27 @@ func TestPropAddSkillValidation(t *testing.T) {
 			}
 		}
 
-		years := addValidYears().Draw(t, "years")
 		level := addValidLevel().Draw(t, "level")
 
 		// skill_id <= 0
 		rejected(services.AddInput{
-			SkillID:           rapid.Int64Range(math.MinInt64, 0).Draw(t, "badSkill"),
-			ProficiencyLevel:  level,
-			YearsOfExperience: years,
+			SkillID:    rapid.Int64Range(math.MinInt64, 0).Draw(t, "badSkill"),
+			SkillLevel: level,
 		})
 		// invalid level
 		rejected(services.AddInput{
-			SkillID:           rapid.Int64Range(1, 5).Draw(t, "skill"),
-			ProficiencyLevel:  addInvalidLevel().Draw(t, "badLevel"),
-			YearsOfExperience: years,
-		})
-		// invalid years
-		bad := addInvalidYears().Draw(t, "badYears")
-		rejected(services.AddInput{
-			SkillID:           rapid.Int64Range(1, 5).Draw(t, "skill2"),
-			ProficiencyLevel:  level,
-			YearsOfExperience: &bad,
+			SkillID:    rapid.Int64Range(1, 5).Draw(t, "skill"),
+			SkillLevel: addInvalidLevel().Draw(t, "badLevel"),
 		})
 
 		// valid input succeeds
 		skill := rapid.Int64Range(1, 5).Draw(t, "okSkill")
-		got, err := svc.Add(ctx, services.AddInput{SkillID: skill, ProficiencyLevel: level, YearsOfExperience: years})
+		got, err := svc.Add(ctx, services.AddInput{SkillID: skill, SkillLevel: level})
 		if err != nil {
 			t.Fatalf("valid Add: %v", err)
 		}
-		if got.Skill.ID != skill || got.ProficiencyLevel != level {
+		if got.Skill.ID != skill || got.SkillLevel != level || got.Locked {
 			t.Fatalf("Add returned %+v", got)
-		}
-		if (years == nil) != (got.YearsOfExperience == nil) || (years != nil && *years != *got.YearsOfExperience) {
-			t.Fatalf("years = %v, want %v", got.YearsOfExperience, years)
 		}
 		if n := addCount(t, svc, ctx); n != 1 {
 			t.Fatalf("rows = %d, want 1", n)
@@ -160,9 +132,8 @@ func TestPropAddUnknownSkill(t *testing.T) {
 		svc, _ := addNewService()
 		ctx := addCtx(t, addUserX)
 		_, err := svc.Add(ctx, services.AddInput{
-			SkillID:           rapid.Int64Range(6, math.MaxInt64).Draw(t, "skill"),
-			ProficiencyLevel:  addValidLevel().Draw(t, "level"),
-			YearsOfExperience: addValidYears().Draw(t, "years"),
+			SkillID:    rapid.Int64Range(6, math.MaxInt64).Draw(t, "skill"),
+			SkillLevel: addValidLevel().Draw(t, "level"),
 		})
 		if !errors.Is(err, services.ErrSkillNotFound) {
 			t.Fatalf("error = %v, want ErrSkillNotFound", err)
@@ -184,18 +155,16 @@ func TestPropAddSkillTwice(t *testing.T) {
 
 		skill := rapid.Int64Range(1, 5).Draw(t, "skill")
 		first, err := svc.Add(ctxX, services.AddInput{
-			SkillID:           skill,
-			ProficiencyLevel:  addValidLevel().Draw(t, "level1"),
-			YearsOfExperience: addValidYears().Draw(t, "years1"),
+			SkillID:    skill,
+			SkillLevel: addValidLevel().Draw(t, "level1"),
 		})
 		if err != nil {
 			t.Fatalf("first Add: %v", err)
 		}
 
 		_, err = svc.Add(ctxX, services.AddInput{
-			SkillID:           skill,
-			ProficiencyLevel:  addValidLevel().Draw(t, "level2"),
-			YearsOfExperience: addValidYears().Draw(t, "years2"),
+			SkillID:    skill,
+			SkillLevel: addValidLevel().Draw(t, "level2"),
 		})
 		if !errors.Is(err, services.ErrDuplicate) {
 			t.Fatalf("second Add error = %v, want ErrDuplicate", err)
@@ -209,15 +178,13 @@ func TestPropAddSkillTwice(t *testing.T) {
 			t.Fatalf("rows = %d, want 1", len(list))
 		}
 		after := list[0]
-		if after.ID != first.ID || after.ProficiencyLevel != first.ProficiencyLevel ||
-			after.Skill != first.Skill || !after.UpdatedAt.Equal(first.UpdatedAt) ||
-			(first.YearsOfExperience == nil) != (after.YearsOfExperience == nil) ||
-			(first.YearsOfExperience != nil && *first.YearsOfExperience != *after.YearsOfExperience) {
+		if after.ID != first.ID || after.SkillLevel != first.SkillLevel ||
+			after.Skill != first.Skill || !after.UpdatedAt.Equal(first.UpdatedAt) {
 			t.Fatalf("existing row changed: before %+v, after %+v", first, after)
 		}
 
 		// A different user can add the same skill.
-		if _, err := svc.Add(ctxY, services.AddInput{SkillID: skill, ProficiencyLevel: "beginner"}); err != nil {
+		if _, err := svc.Add(ctxY, services.AddInput{SkillID: skill, SkillLevel: "basic"}); err != nil {
 			t.Fatalf("other user Add: %v", err)
 		}
 	})

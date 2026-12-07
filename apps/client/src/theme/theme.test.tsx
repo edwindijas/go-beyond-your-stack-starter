@@ -15,6 +15,9 @@ describe('theme', () => {
       mutedText: '#737373',
       text: '#0a0a0a',
       inverse: '#000000',
+      danger: '#b91c1c',
+      success: '#15803d',
+      overlay: 'rgba(0, 0, 0, 0.5)',
     });
     expect(theme.spacing.xs).toBe('4px');
   });

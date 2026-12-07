@@ -305,7 +305,7 @@ func TestSchemaShape(t *testing.T) {
 		},
 		"user_skills": {
 			"id": {"uuid", "NO"}, "user_id": {"uuid", "NO"}, "skill_id": {"bigint", "NO"},
-			"proficiency_level": {"USER-DEFINED", "NO"}, "years_of_experience": {"numeric", "YES"},
+			"skill_level": {"character varying", "NO"}, "locked": {"boolean", "NO"},
 			"created_at": {"timestamp with time zone", "NO"}, "updated_at": {"timestamp with time zone", "NO"},
 		},
 	}
@@ -369,26 +369,8 @@ func TestSchemaShape(t *testing.T) {
 		}
 	}
 
-	// proficiency_level enum values.
-	rows, err := c.Query(ctx,
-		`SELECT e.enumlabel FROM pg_enum e JOIN pg_type ty ON ty.oid = e.enumtypid
-		 JOIN pg_namespace n ON n.oid = ty.typnamespace
-		 WHERE n.nspname = current_schema() AND ty.typname = 'proficiency_level'
-		 ORDER BY e.enumsortorder`)
-	if err != nil {
-		t.Fatal(err)
-	}
-	var labels []string
-	for rows.Next() {
-		var l string
-		if err := rows.Scan(&l); err != nil {
-			t.Fatal(err)
-		}
-		labels = append(labels, l)
-	}
-	rows.Close()
-	if got := strings.Join(labels, ","); got != "beginner,intermediate,advanced,expert" {
-		t.Errorf("proficiency_level = %s", got)
+	if typeExists(t, ctx, c, "proficiency_level") {
+		t.Error("type proficiency_level still present after migration 12")
 	}
 }
 
@@ -440,14 +422,17 @@ func TestConstraintsByInsert(t *testing.T) {
 			`INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
 			 VALUES (gen_random_uuid(), '\x01', now())`, nil, fkViolation},
 		{"user skill unknown skill",
-			`INSERT INTO user_skills (user_id, skill_id, proficiency_level) VALUES ($1::uuid, 999999, 'beginner')`,
+			`INSERT INTO user_skills (user_id, skill_id) VALUES ($1::uuid, 999999)`,
 			[]any{uid}, fkViolation},
-		{"years above range",
-			`INSERT INTO user_skills (user_id, skill_id, proficiency_level, years_of_experience)
-			 SELECT $1::uuid, id, 'beginner', 80.1 FROM skills`, []any{uid}, checkViolation},
-		{"years below range",
-			`INSERT INTO user_skills (user_id, skill_id, proficiency_level, years_of_experience)
-			 SELECT $1::uuid, id, 'beginner', -0.1 FROM skills`, []any{uid}, checkViolation},
+		{"user skill unknown user",
+			`INSERT INTO user_skills (user_id, skill_id) SELECT gen_random_uuid(), id FROM skills`,
+			nil, fkViolation},
+		{"invalid skill level",
+			`INSERT INTO user_skills (user_id, skill_id, skill_level) SELECT $1::uuid, id, 'expert' FROM skills`,
+			[]any{uid}, checkViolation},
+		{"null skill level",
+			`INSERT INTO user_skills (user_id, skill_id, skill_level) SELECT $1::uuid, id, NULL FROM skills`,
+			[]any{uid}, "23502"},
 	}
 	for _, f := range failing {
 		_, err := c.Exec(ctx, f.sql, f.args...)
@@ -474,26 +459,23 @@ func TestConstraintsByInsert(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	// Boundary values and a valid row; then a duplicate (user, skill) pair.
-	for _, y := range []string{"0", "80"} {
-		if _, err := c.Exec(ctx, `DELETE FROM user_skills`); err != nil {
-			t.Fatal(err)
-		}
-		if _, err := c.Exec(ctx,
-			`INSERT INTO user_skills (user_id, skill_id, proficiency_level, years_of_experience)
-			 SELECT $1::uuid, id, 'expert', `+y+` FROM skills`, uid); err != nil {
-			t.Errorf("years %s should be accepted: %v", y, err)
-		}
+	// Defaults on a valid row; then a duplicate (user, skill) pair.
+	if _, err := c.Exec(ctx,
+		`INSERT INTO user_skills (user_id, skill_id) SELECT $1::uuid, id FROM skills`, uid); err != nil {
+		t.Fatal(err)
+	}
+	var level string
+	var locked bool
+	if err := c.QueryRow(ctx, `SELECT skill_level, locked FROM user_skills`).Scan(&level, &locked); err != nil {
+		t.Fatal(err)
+	}
+	if level != "basic" || locked {
+		t.Errorf("defaults = (%s, %v), want (basic, false)", level, locked)
 	}
 	_, err = c.Exec(ctx,
-		`INSERT INTO user_skills (user_id, skill_id, proficiency_level) SELECT $1::uuid, id, 'beginner' FROM skills`, uid)
+		`INSERT INTO user_skills (user_id, skill_id) SELECT $1::uuid, id FROM skills`, uid)
 	if sqlState(err) != uniqueViolation {
 		t.Errorf("duplicate user skill: %v", err)
-	}
-	_, err = c.Exec(ctx,
-		`INSERT INTO user_skills (user_id, skill_id, proficiency_level) SELECT $1::uuid, id, 'guru' FROM skills`, uid)
-	if err == nil {
-		t.Error("invalid proficiency_level accepted")
 	}
 
 	// Deleting a skill that a user holds is restricted.
@@ -510,7 +492,7 @@ func TestConstraintsByInsert(t *testing.T) {
 	if _, err := c.Exec(ctx, `SELECT pg_sleep(0.01)`); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := c.Exec(ctx, `UPDATE user_skills SET proficiency_level = 'advanced'`); err != nil {
+	if _, err := c.Exec(ctx, `UPDATE user_skills SET skill_level = 'advanced'`); err != nil {
 		t.Fatal(err)
 	}
 	if err := c.QueryRow(ctx, `SELECT updated_at FROM user_skills`).Scan(&after); err != nil {
@@ -529,5 +511,211 @@ func TestConstraintsByInsert(t *testing.T) {
 		if err := c.QueryRow(ctx, "SELECT count(*) FROM "+tbl).Scan(&n); err != nil || n != 0 {
 			t.Errorf("%s rows after user delete = %d (err=%v)", tbl, n, err)
 		}
+	}
+}
+
+// Validates: Requirements 1.2, 1.3, 1.5-1.11
+func TestMigration12LevelAndLock(t *testing.T) {
+	ctx, c := scratchConn(t)
+	all := loadMigrations(t)
+
+	var upTo11 []migration
+	var m12 migration
+	for _, m := range all {
+		switch {
+		case m.version <= 11:
+			upTo11 = append(upTo11, m)
+		case m.version == 12:
+			m12 = m
+		}
+	}
+	if m12.name == "" {
+		t.Fatal("migration 12 not found")
+	}
+	apply(t, ctx, c, upTo11)
+
+	// One skill and one user per legacy level.
+	legacy := []struct{ skill, level, wantUp string }{
+		{"S-beginner", "beginner", "basic"},
+		{"S-intermediate", "intermediate", "intermediate"},
+		{"S-advanced", "advanced", "advanced"},
+		{"S-expert", "expert", "advanced"},
+	}
+	var uid string
+	if err := c.QueryRow(ctx,
+		`INSERT INTO users (first_name, last_name, email, password_hash)
+		 VALUES ('A', 'B', 'a@example.com', 'h') RETURNING id::text`).Scan(&uid); err != nil {
+		t.Fatal(err)
+	}
+	for _, l := range legacy {
+		if _, err := c.Exec(ctx, `INSERT INTO skills (name) VALUES ($1)`, l.skill); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := c.Exec(ctx,
+			`INSERT INTO user_skills (user_id, skill_id, proficiency_level, years_of_experience)
+			 SELECT $1::uuid, id, $3::proficiency_level, 3 FROM skills WHERE name = $2`,
+			uid, l.skill, l.level); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	if _, err := c.Exec(ctx, m12.up); err != nil {
+		t.Fatalf("up 12: %v", err)
+	}
+
+	levelOf := func(skill string) (string, bool) {
+		var lvl string
+		var locked bool
+		err := c.QueryRow(ctx,
+			`SELECT us.skill_level, us.locked FROM user_skills us JOIN skills s ON s.id = us.skill_id
+			 WHERE s.name = $1`, skill).Scan(&lvl, &locked)
+		if err != nil {
+			t.Fatalf("read %s: %v", skill, err)
+		}
+		return lvl, locked
+	}
+	for _, l := range legacy {
+		lvl, locked := levelOf(l.skill)
+		if lvl != l.wantUp {
+			t.Errorf("%s: skill_level = %s, want %s", l.level, lvl, l.wantUp)
+		}
+		if locked {
+			t.Errorf("%s: locked = true after up, want false", l.level)
+		}
+	}
+
+	cols := columns(t, ctx, c, "user_skills")
+	for _, gone := range []string{"proficiency_level", "years_of_experience"} {
+		if _, ok := cols[gone]; ok {
+			t.Errorf("column %s still present after up", gone)
+		}
+	}
+	if got := cols["skill_level"]; got != (col{"character varying", "NO"}) {
+		t.Errorf("skill_level = %+v", got)
+	}
+	if got := cols["locked"]; got != (col{"boolean", "NO"}) {
+		t.Errorf("locked = %+v", got)
+	}
+	if typeExists(t, ctx, c, "proficiency_level") {
+		t.Error("type proficiency_level still present after up")
+	}
+
+	// Column defaults.
+	var defLevel, defLocked string
+	if err := c.QueryRow(ctx,
+		`SELECT
+		   (SELECT column_default FROM information_schema.columns
+		     WHERE table_schema = current_schema() AND table_name = 'user_skills' AND column_name = 'skill_level'),
+		   (SELECT column_default FROM information_schema.columns
+		     WHERE table_schema = current_schema() AND table_name = 'user_skills' AND column_name = 'locked')`,
+	).Scan(&defLevel, &defLocked); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(defLevel, "'basic'") || defLocked != "false" {
+		t.Errorf("defaults = %q, %q", defLevel, defLocked)
+	}
+
+	// CHECK constraint: only the three levels.
+	for _, bad := range []string{"beginner", "expert", "", "Basic"} {
+		_, err := c.Exec(ctx, `UPDATE user_skills SET skill_level = $1`, bad)
+		if sqlState(err) != "23514" {
+			t.Errorf("skill_level %q: SQLSTATE %q, want 23514", bad, sqlState(err))
+		}
+	}
+	for _, ok := range []string{"basic", "intermediate", "advanced"} {
+		if _, err := c.Exec(ctx, `UPDATE user_skills SET skill_level = $1`, ok); err != nil {
+			t.Errorf("skill_level %q rejected: %v", ok, err)
+		}
+	}
+
+	// UNIQUE (user_id, skill_id).
+	_, err := c.Exec(ctx,
+		`INSERT INTO user_skills (user_id, skill_id) SELECT $1::uuid, id FROM skills WHERE name = 'S-expert'`, uid)
+	if sqlState(err) != "23505" {
+		t.Errorf("duplicate (user, skill): %v", err)
+	}
+
+	// Foreign keys: unknown user, unknown skill, restricted skill delete, cascading user delete.
+	_, err = c.Exec(ctx,
+		`INSERT INTO user_skills (user_id, skill_id) SELECT gen_random_uuid(), id FROM skills LIMIT 1`)
+	if sqlState(err) != "23503" {
+		t.Errorf("unknown user: %v", err)
+	}
+	_, err = c.Exec(ctx, `INSERT INTO user_skills (user_id, skill_id) VALUES ($1::uuid, 999999)`, uid)
+	if sqlState(err) != "23503" {
+		t.Errorf("unknown skill: %v", err)
+	}
+	_, err = c.Exec(ctx, `DELETE FROM skills WHERE name = 'S-expert'`)
+	if sqlState(err) != "23001" {
+		t.Errorf("delete referenced skill: %v", err)
+	}
+
+	// updated_at trigger survives the migration.
+	var before, after time.Time
+	if err := c.QueryRow(ctx,
+		`SELECT us.updated_at FROM user_skills us JOIN skills s ON s.id = us.skill_id WHERE s.name = 'S-beginner'`,
+	).Scan(&before); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Exec(ctx, `SELECT pg_sleep(0.01)`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Exec(ctx, `UPDATE user_skills SET locked = TRUE`); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.QueryRow(ctx,
+		`SELECT us.updated_at FROM user_skills us JOIN skills s ON s.id = us.skill_id WHERE s.name = 'S-beginner'`,
+	).Scan(&after); err != nil {
+		t.Fatal(err)
+	}
+	if !after.After(before) {
+		t.Error("updated_at not bumped by trigger")
+	}
+	if _, err := c.Exec(ctx, `UPDATE user_skills SET locked = FALSE`); err != nil {
+		t.Fatal(err)
+	}
+
+	// Down: restores columns and type, maps basic back to beginner.
+	for _, l := range legacy {
+		if _, err := c.Exec(ctx, `UPDATE user_skills us SET skill_level = $2
+			FROM skills s WHERE s.id = us.skill_id AND s.name = $1`, l.skill, l.wantUp); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := c.Exec(ctx, m12.down); err != nil {
+		t.Fatalf("down 12: %v", err)
+	}
+	wantDown := map[string]string{
+		"S-beginner": "beginner", "S-intermediate": "intermediate",
+		"S-advanced": "advanced", "S-expert": "advanced",
+	}
+	for skill, want := range wantDown {
+		var got string
+		var years *float64
+		err := c.QueryRow(ctx,
+			`SELECT us.proficiency_level::text, us.years_of_experience::float8
+			 FROM user_skills us JOIN skills s ON s.id = us.skill_id WHERE s.name = $1`, skill).Scan(&got, &years)
+		if err != nil {
+			t.Fatalf("read %s after down: %v", skill, err)
+		}
+		if got != want {
+			t.Errorf("%s: proficiency_level = %s, want %s", skill, got, want)
+		}
+		if years != nil {
+			t.Errorf("%s: years_of_experience = %v, want NULL", skill, *years)
+		}
+	}
+	cols = columns(t, ctx, c, "user_skills")
+	for _, gone := range []string{"skill_level", "locked"} {
+		if _, ok := cols[gone]; ok {
+			t.Errorf("column %s still present after down", gone)
+		}
+	}
+	if !typeExists(t, ctx, c, "proficiency_level") {
+		t.Error("type proficiency_level missing after down")
+	}
+	_, err = c.Exec(ctx, `UPDATE user_skills SET years_of_experience = 81`)
+	if sqlState(err) != "23514" {
+		t.Errorf("years range check not restored: %v", err)
 	}
 }

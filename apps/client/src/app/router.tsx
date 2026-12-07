@@ -3,6 +3,7 @@ import { assessmentsRoutes } from '@/features/assessments';
 import { authRoutes, RequireAuth } from '@/features/auth';
 import { dashboardRoutes } from '@/features/dashboard';
 import { learningPathsRoutes } from '@/features/learning-paths';
+import { profileRoutes } from '@/features/profile';
 import { progressRoutes } from '@/features/progress';
 import { settingsRoutes } from '@/features/settings';
 import { skillsRoutes } from '@/features/skills';
@@ -23,6 +24,7 @@ export const routes: RouteObject[] = [
           ...learningPathsRoutes,
           ...assessmentsRoutes,
           ...progressRoutes,
+          ...profileRoutes,
           ...settingsRoutes,
         ],
       },

@@ -1,7 +1,7 @@
 // Package fakerepo provides an in-memory repositories.Repository for tests that
 // must run without Postgres. It follows the same rules as the database:
 // access is scoped to the user, a user holds a skill at most once, unknown
-// skills are rejected, and malformed UUIDs never match a row.
+// skills are rejected, locked rows cannot be updated or deleted, and malformed UUIDs never match a row.
 package fakerepo
 
 import (
@@ -20,7 +20,7 @@ import (
 // Repo is an in-memory Repository. The zero value is not usable; use New.
 type Repo struct {
 	mu     sync.Mutex
-	skills map[int64]string // known skill id -> name
+	skills map[int64]repositories.SkillRef // known catalogue skills
 	rows   map[string]repositories.UserSkill
 	err    error
 	now    func() time.Time
@@ -31,17 +31,41 @@ var _ repositories.Repository = (*Repo)(nil)
 // New returns an empty fake repository with no known skills.
 func New() *Repo {
 	return &Repo{
-		skills: map[int64]string{},
+		skills: map[int64]repositories.SkillRef{},
 		rows:   map[string]repositories.UserSkill{},
 		now:    time.Now,
 	}
 }
 
-// RegisterSkill makes a skill known, so Create accepts its id.
+// DefaultSkillType is the type given to skills registered without one.
+const DefaultSkillType = "language"
+
+// RegisterSkill makes a skill known, so Create accepts its id. The skill gets
+// DefaultSkillType.
 func (r *Repo) RegisterSkill(id int64, name string) {
+	r.RegisterSkillWithType(id, name, DefaultSkillType)
+}
+
+// RegisterSkillWithType makes a skill with the given type known.
+func (r *Repo) RegisterSkillWithType(id int64, name, skillType string) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	r.skills[id] = name
+	r.skills[id] = repositories.SkillRef{ID: id, Name: name, Type: skillType}
+}
+
+// SeedLocked stores a locked row for the user and returns it. It mirrors a row
+// inserted with locked = TRUE in SQL. The skill must be registered, the user
+// id must be a UUID and the user must not already hold the skill.
+func (r *Repo) SeedLocked(userID string, skillID int64, level string) (repositories.UserSkill, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	row, err := r.insert(userID, repositories.NewUserSkill{SkillID: skillID, SkillLevel: level})
+	if err != nil {
+		return repositories.UserSkill{}, err
+	}
+	row.Locked = true
+	r.rows[row.ID] = row
+	return clone(row), nil
 }
 
 // SetError makes every method return err without touching state. Passing nil
@@ -58,10 +82,19 @@ func (r *Repo) Create(_ context.Context, userID string, in repositories.NewUserS
 	if r.err != nil {
 		return repositories.UserSkill{}, r.err
 	}
+	row, err := r.insert(userID, in)
+	if err != nil {
+		return repositories.UserSkill{}, err
+	}
+	return clone(row), nil
+}
+
+// insert stores an unlocked row. The caller holds r.mu.
+func (r *Repo) insert(userID string, in repositories.NewUserSkill) (repositories.UserSkill, error) {
 	if !validUUID(userID) {
 		return repositories.UserSkill{}, repositories.ErrNotFound
 	}
-	name, ok := r.skills[in.SkillID]
+	ref, ok := r.skills[in.SkillID]
 	if !ok {
 		return repositories.UserSkill{}, repositories.ErrSkillNotFound
 	}
@@ -70,16 +103,15 @@ func (r *Repo) Create(_ context.Context, userID string, in repositories.NewUserS
 	}
 	now := r.now()
 	row := repositories.UserSkill{
-		ID:                newUUID(),
-		UserID:            canonical(userID),
-		Skill:             repositories.SkillRef{ID: in.SkillID, Name: name},
-		ProficiencyLevel:  in.ProficiencyLevel,
-		YearsOfExperience: copyFloat(in.YearsOfExperience),
-		CreatedAt:         now,
-		UpdatedAt:         now,
+		ID:         newUUID(),
+		UserID:     canonical(userID),
+		Skill:      ref,
+		SkillLevel: in.SkillLevel,
+		CreatedAt:  now,
+		UpdatedAt:  now,
 	}
 	r.rows[row.ID] = row
-	return clone(row), nil
+	return row, nil
 }
 
 func (r *Repo) List(_ context.Context, userID string) ([]repositories.UserSkill, error) {
@@ -120,7 +152,7 @@ func (r *Repo) Get(_ context.Context, userID, id string) (repositories.UserSkill
 	return clone(row), nil
 }
 
-func (r *Repo) Update(_ context.Context, userID, id string, in repositories.UpdateUserSkill) (repositories.UserSkill, error) {
+func (r *Repo) UpdateLevel(_ context.Context, userID, id, level string) (repositories.UserSkill, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if r.err != nil {
@@ -130,8 +162,10 @@ func (r *Repo) Update(_ context.Context, userID, id string, in repositories.Upda
 	if !ok {
 		return repositories.UserSkill{}, repositories.ErrNotFound
 	}
-	row.ProficiencyLevel = in.ProficiencyLevel
-	row.YearsOfExperience = copyFloat(in.YearsOfExperience)
+	if row.Locked {
+		return repositories.UserSkill{}, repositories.ErrLocked
+	}
+	row.SkillLevel = level
 	row.UpdatedAt = r.now()
 	r.rows[row.ID] = row
 	return clone(row), nil
@@ -146,6 +180,9 @@ func (r *Repo) Delete(_ context.Context, userID, id string) error {
 	row, ok := r.owned(userID, id)
 	if !ok {
 		return repositories.ErrNotFound
+	}
+	if row.Locked {
+		return repositories.ErrLocked
 	}
 	delete(r.rows, row.ID)
 	return nil
@@ -179,6 +216,30 @@ func (r *Repo) Exists(_ context.Context, userID string, skillID int64) (bool, er
 		return false, repositories.ErrNotFound
 	}
 	return r.holds(userID, skillID), nil
+}
+
+func (r *Repo) ListAvailable(_ context.Context, userID string) ([]repositories.SkillRef, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.err != nil {
+		return nil, r.err
+	}
+	if !validUUID(userID) {
+		return nil, repositories.ErrNotFound
+	}
+	out := []repositories.SkillRef{}
+	for id, ref := range r.skills {
+		if !r.holds(userID, id) {
+			out = append(out, ref)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool {
+		if out[i].Name != out[j].Name {
+			return out[i].Name < out[j].Name
+		}
+		return out[i].ID < out[j].ID
+	})
+	return out, nil
 }
 
 // holds reports whether the user has the skill. The caller holds r.mu and has
@@ -229,16 +290,7 @@ func newUUID() string {
 	return uuidString(pgtype.UUID{Bytes: b, Valid: true})
 }
 
-func copyFloat(p *float64) *float64 {
-	if p == nil {
-		return nil
-	}
-	v := *p
-	return &v
-}
-
 func clone(row repositories.UserSkill) repositories.UserSkill {
-	row.YearsOfExperience = copyFloat(row.YearsOfExperience)
 	return row
 }
 

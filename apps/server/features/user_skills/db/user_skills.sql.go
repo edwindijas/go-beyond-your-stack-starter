@@ -32,49 +32,45 @@ func (q *Queries) CheckUserSkillExists(ctx context.Context, arg CheckUserSkillEx
 
 const createUserSkill = `-- name: CreateUserSkill :one
 WITH inserted AS (
-    INSERT INTO user_skills (user_id, skill_id, proficiency_level, years_of_experience)
-    VALUES ($1, $2, $3, $4)
-    RETURNING id, user_id, skill_id, proficiency_level, years_of_experience, created_at, updated_at
+    INSERT INTO user_skills (user_id, skill_id, skill_level)
+    VALUES ($1, $2, $3)
+    RETURNING id, user_id, skill_id, created_at, updated_at, skill_level, locked
 )
-SELECT inserted.id, inserted.user_id, inserted.skill_id, inserted.proficiency_level, inserted.years_of_experience, inserted.created_at, inserted.updated_at, s.name AS skill_name
+SELECT inserted.id, inserted.user_id, inserted.skill_id, inserted.created_at, inserted.updated_at, inserted.skill_level, inserted.locked, s.name AS skill_name, s.type AS skill_type
 FROM inserted JOIN skills s ON s.id = inserted.skill_id
 `
 
 type CreateUserSkillParams struct {
-	UserID            pgtype.UUID      `json:"user_id"`
-	SkillID           int64            `json:"skill_id"`
-	ProficiencyLevel  ProficiencyLevel `json:"proficiency_level"`
-	YearsOfExperience *float64         `json:"years_of_experience"`
+	UserID     pgtype.UUID `json:"user_id"`
+	SkillID    int64       `json:"skill_id"`
+	SkillLevel string      `json:"skill_level"`
 }
 
 type CreateUserSkillRow struct {
-	ID                pgtype.UUID      `json:"id"`
-	UserID            pgtype.UUID      `json:"user_id"`
-	SkillID           int64            `json:"skill_id"`
-	ProficiencyLevel  ProficiencyLevel `json:"proficiency_level"`
-	YearsOfExperience *float64         `json:"years_of_experience"`
-	CreatedAt         time.Time        `json:"created_at"`
-	UpdatedAt         time.Time        `json:"updated_at"`
-	SkillName         string           `json:"skill_name"`
+	ID         pgtype.UUID `json:"id"`
+	UserID     pgtype.UUID `json:"user_id"`
+	SkillID    int64       `json:"skill_id"`
+	CreatedAt  time.Time   `json:"created_at"`
+	UpdatedAt  time.Time   `json:"updated_at"`
+	SkillLevel string      `json:"skill_level"`
+	Locked     bool        `json:"locked"`
+	SkillName  string      `json:"skill_name"`
+	SkillType  SkillType   `json:"skill_type"`
 }
 
 func (q *Queries) CreateUserSkill(ctx context.Context, arg CreateUserSkillParams) (CreateUserSkillRow, error) {
-	row := q.db.QueryRow(ctx, createUserSkill,
-		arg.UserID,
-		arg.SkillID,
-		arg.ProficiencyLevel,
-		arg.YearsOfExperience,
-	)
+	row := q.db.QueryRow(ctx, createUserSkill, arg.UserID, arg.SkillID, arg.SkillLevel)
 	var i CreateUserSkillRow
 	err := row.Scan(
 		&i.ID,
 		&i.UserID,
 		&i.SkillID,
-		&i.ProficiencyLevel,
-		&i.YearsOfExperience,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.SkillLevel,
+		&i.Locked,
 		&i.SkillName,
+		&i.SkillType,
 	)
 	return i, err
 }
@@ -91,17 +87,17 @@ func (q *Queries) DeleteAllUserSkills(ctx context.Context, userID pgtype.UUID) (
 	return result.RowsAffected(), nil
 }
 
-const deleteUserSkill = `-- name: DeleteUserSkill :execrows
-DELETE FROM user_skills WHERE id = $1 AND user_id = $2
+const deleteUnlockedUserSkill = `-- name: DeleteUnlockedUserSkill :execrows
+DELETE FROM user_skills WHERE id = $1 AND user_id = $2 AND NOT locked
 `
 
-type DeleteUserSkillParams struct {
+type DeleteUnlockedUserSkillParams struct {
 	ID     pgtype.UUID `json:"id"`
 	UserID pgtype.UUID `json:"user_id"`
 }
 
-func (q *Queries) DeleteUserSkill(ctx context.Context, arg DeleteUserSkillParams) (int64, error) {
-	result, err := q.db.Exec(ctx, deleteUserSkill, arg.ID, arg.UserID)
+func (q *Queries) DeleteUnlockedUserSkill(ctx context.Context, arg DeleteUnlockedUserSkillParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteUnlockedUserSkill, arg.ID, arg.UserID)
 	if err != nil {
 		return 0, err
 	}
@@ -109,7 +105,7 @@ func (q *Queries) DeleteUserSkill(ctx context.Context, arg DeleteUserSkillParams
 }
 
 const getUserSkillByID = `-- name: GetUserSkillByID :one
-SELECT us.id, us.user_id, us.skill_id, us.proficiency_level, us.years_of_experience, us.created_at, us.updated_at, s.name AS skill_name
+SELECT us.id, us.user_id, us.skill_id, us.created_at, us.updated_at, us.skill_level, us.locked, s.name AS skill_name, s.type AS skill_type
 FROM user_skills us JOIN skills s ON s.id = us.skill_id
 WHERE us.id = $1 AND us.user_id = $2
 `
@@ -120,14 +116,15 @@ type GetUserSkillByIDParams struct {
 }
 
 type GetUserSkillByIDRow struct {
-	ID                pgtype.UUID      `json:"id"`
-	UserID            pgtype.UUID      `json:"user_id"`
-	SkillID           int64            `json:"skill_id"`
-	ProficiencyLevel  ProficiencyLevel `json:"proficiency_level"`
-	YearsOfExperience *float64         `json:"years_of_experience"`
-	CreatedAt         time.Time        `json:"created_at"`
-	UpdatedAt         time.Time        `json:"updated_at"`
-	SkillName         string           `json:"skill_name"`
+	ID         pgtype.UUID `json:"id"`
+	UserID     pgtype.UUID `json:"user_id"`
+	SkillID    int64       `json:"skill_id"`
+	CreatedAt  time.Time   `json:"created_at"`
+	UpdatedAt  time.Time   `json:"updated_at"`
+	SkillLevel string      `json:"skill_level"`
+	Locked     bool        `json:"locked"`
+	SkillName  string      `json:"skill_name"`
+	SkillType  SkillType   `json:"skill_type"`
 }
 
 func (q *Queries) GetUserSkillByID(ctx context.Context, arg GetUserSkillByIDParams) (GetUserSkillByIDRow, error) {
@@ -137,31 +134,33 @@ func (q *Queries) GetUserSkillByID(ctx context.Context, arg GetUserSkillByIDPara
 		&i.ID,
 		&i.UserID,
 		&i.SkillID,
-		&i.ProficiencyLevel,
-		&i.YearsOfExperience,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.SkillLevel,
+		&i.Locked,
 		&i.SkillName,
+		&i.SkillType,
 	)
 	return i, err
 }
 
 const getUserSkills = `-- name: GetUserSkills :many
-SELECT us.id, us.user_id, us.skill_id, us.proficiency_level, us.years_of_experience, us.created_at, us.updated_at, s.name AS skill_name
+SELECT us.id, us.user_id, us.skill_id, us.created_at, us.updated_at, us.skill_level, us.locked, s.name AS skill_name, s.type AS skill_type
 FROM user_skills us JOIN skills s ON s.id = us.skill_id
 WHERE us.user_id = $1
 ORDER BY s.name, us.id
 `
 
 type GetUserSkillsRow struct {
-	ID                pgtype.UUID      `json:"id"`
-	UserID            pgtype.UUID      `json:"user_id"`
-	SkillID           int64            `json:"skill_id"`
-	ProficiencyLevel  ProficiencyLevel `json:"proficiency_level"`
-	YearsOfExperience *float64         `json:"years_of_experience"`
-	CreatedAt         time.Time        `json:"created_at"`
-	UpdatedAt         time.Time        `json:"updated_at"`
-	SkillName         string           `json:"skill_name"`
+	ID         pgtype.UUID `json:"id"`
+	UserID     pgtype.UUID `json:"user_id"`
+	SkillID    int64       `json:"skill_id"`
+	CreatedAt  time.Time   `json:"created_at"`
+	UpdatedAt  time.Time   `json:"updated_at"`
+	SkillLevel string      `json:"skill_level"`
+	Locked     bool        `json:"locked"`
+	SkillName  string      `json:"skill_name"`
+	SkillType  SkillType   `json:"skill_type"`
 }
 
 func (q *Queries) GetUserSkills(ctx context.Context, userID pgtype.UUID) ([]GetUserSkillsRow, error) {
@@ -177,11 +176,12 @@ func (q *Queries) GetUserSkills(ctx context.Context, userID pgtype.UUID) ([]GetU
 			&i.ID,
 			&i.UserID,
 			&i.SkillID,
-			&i.ProficiencyLevel,
-			&i.YearsOfExperience,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.SkillLevel,
+			&i.Locked,
 			&i.SkillName,
+			&i.SkillType,
 		); err != nil {
 			return nil, err
 		}
@@ -193,52 +193,84 @@ func (q *Queries) GetUserSkills(ctx context.Context, userID pgtype.UUID) ([]GetU
 	return items, nil
 }
 
-const updateUserSkill = `-- name: UpdateUserSkill :one
+const listAvailableSkills = `-- name: ListAvailableSkills :many
+SELECT s.id, s.name, s.type
+FROM skills s
+WHERE NOT EXISTS (
+    SELECT 1 FROM user_skills us WHERE us.skill_id = s.id AND us.user_id = $1
+)
+ORDER BY s.name, s.id
+`
+
+type ListAvailableSkillsRow struct {
+	ID   int64     `json:"id"`
+	Name string    `json:"name"`
+	Type SkillType `json:"type"`
+}
+
+func (q *Queries) ListAvailableSkills(ctx context.Context, userID pgtype.UUID) ([]ListAvailableSkillsRow, error) {
+	rows, err := q.db.Query(ctx, listAvailableSkills, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAvailableSkillsRow
+	for rows.Next() {
+		var i ListAvailableSkillsRow
+		if err := rows.Scan(&i.ID, &i.Name, &i.Type); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const updateUserSkillLevel = `-- name: UpdateUserSkillLevel :one
 WITH updated AS (
     UPDATE user_skills AS u
-    SET proficiency_level = $3, years_of_experience = $4
-    WHERE u.id = $1 AND u.user_id = $2
-    RETURNING id, user_id, skill_id, proficiency_level, years_of_experience, created_at, updated_at
+    SET skill_level = $3
+    WHERE u.id = $1 AND u.user_id = $2 AND NOT u.locked
+    RETURNING id, user_id, skill_id, created_at, updated_at, skill_level, locked
 )
-SELECT updated.id, updated.user_id, updated.skill_id, updated.proficiency_level, updated.years_of_experience, updated.created_at, updated.updated_at, s.name AS skill_name
+SELECT updated.id, updated.user_id, updated.skill_id, updated.created_at, updated.updated_at, updated.skill_level, updated.locked, s.name AS skill_name, s.type AS skill_type
 FROM updated JOIN skills s ON s.id = updated.skill_id
 `
 
-type UpdateUserSkillParams struct {
-	ID                pgtype.UUID      `json:"id"`
-	UserID            pgtype.UUID      `json:"user_id"`
-	ProficiencyLevel  ProficiencyLevel `json:"proficiency_level"`
-	YearsOfExperience *float64         `json:"years_of_experience"`
+type UpdateUserSkillLevelParams struct {
+	ID         pgtype.UUID `json:"id"`
+	UserID     pgtype.UUID `json:"user_id"`
+	SkillLevel string      `json:"skill_level"`
 }
 
-type UpdateUserSkillRow struct {
-	ID                pgtype.UUID      `json:"id"`
-	UserID            pgtype.UUID      `json:"user_id"`
-	SkillID           int64            `json:"skill_id"`
-	ProficiencyLevel  ProficiencyLevel `json:"proficiency_level"`
-	YearsOfExperience *float64         `json:"years_of_experience"`
-	CreatedAt         time.Time        `json:"created_at"`
-	UpdatedAt         time.Time        `json:"updated_at"`
-	SkillName         string           `json:"skill_name"`
+type UpdateUserSkillLevelRow struct {
+	ID         pgtype.UUID `json:"id"`
+	UserID     pgtype.UUID `json:"user_id"`
+	SkillID    int64       `json:"skill_id"`
+	CreatedAt  time.Time   `json:"created_at"`
+	UpdatedAt  time.Time   `json:"updated_at"`
+	SkillLevel string      `json:"skill_level"`
+	Locked     bool        `json:"locked"`
+	SkillName  string      `json:"skill_name"`
+	SkillType  SkillType   `json:"skill_type"`
 }
 
-func (q *Queries) UpdateUserSkill(ctx context.Context, arg UpdateUserSkillParams) (UpdateUserSkillRow, error) {
-	row := q.db.QueryRow(ctx, updateUserSkill,
-		arg.ID,
-		arg.UserID,
-		arg.ProficiencyLevel,
-		arg.YearsOfExperience,
-	)
-	var i UpdateUserSkillRow
+// The lock check and the write are one statement, so a concurrent lock cannot be overwritten.
+func (q *Queries) UpdateUserSkillLevel(ctx context.Context, arg UpdateUserSkillLevelParams) (UpdateUserSkillLevelRow, error) {
+	row := q.db.QueryRow(ctx, updateUserSkillLevel, arg.ID, arg.UserID, arg.SkillLevel)
+	var i UpdateUserSkillLevelRow
 	err := row.Scan(
 		&i.ID,
 		&i.UserID,
 		&i.SkillID,
-		&i.ProficiencyLevel,
-		&i.YearsOfExperience,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.SkillLevel,
+		&i.Locked,
 		&i.SkillName,
+		&i.SkillType,
 	)
 	return i, err
 }

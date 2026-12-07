@@ -29,56 +29,56 @@ var (
 	ErrDuplicate = errors.New("user already has this skill")
 	// ErrSkillNotFound means the referenced skill does not exist.
 	ErrSkillNotFound = errors.New("skill not found")
+	// ErrLocked means the user skill is locked and cannot be changed or removed.
+	ErrLocked = errors.New("user skill is locked")
 )
 
-// SkillRef is the skill a user skill points at.
+// SkillRef is a catalogue skill.
 type SkillRef struct {
 	ID   int64
 	Name string
+	Type string
 }
 
 // UserSkill is the domain representation of a row in user_skills, joined with
-// the skill name.
+// its catalogue skill.
 type UserSkill struct {
-	ID                string
-	UserID            string
-	Skill             SkillRef
-	ProficiencyLevel  string
-	YearsOfExperience *float64
-	CreatedAt         time.Time
-	UpdatedAt         time.Time
+	ID         string
+	UserID     string
+	Skill      SkillRef
+	SkillLevel string
+	Locked     bool
+	CreatedAt  time.Time
+	UpdatedAt  time.Time
 }
 
 // NewUserSkill holds the fields needed to add a skill to a user.
 type NewUserSkill struct {
-	SkillID           int64
-	ProficiencyLevel  string
-	YearsOfExperience *float64
-}
-
-// UpdateUserSkill holds the replaceable fields of a user skill.
-type UpdateUserSkill struct {
-	ProficiencyLevel  string
-	YearsOfExperience *float64
+	SkillID    int64
+	SkillLevel string
 }
 
 // Repository provides persistence for the skills of a user. Every operation is
 // scoped to userID, and user ids and skill ids are strings holding UUIDs.
 type Repository interface {
-	// Create returns ErrSkillNotFound or ErrDuplicate.
+	// Create returns ErrSkillNotFound or ErrDuplicate. New rows are unlocked.
 	Create(ctx context.Context, userID string, in NewUserSkill) (UserSkill, error)
 	// List returns the user's skills ordered by skill name, then id.
 	List(ctx context.Context, userID string) ([]UserSkill, error)
 	// Get returns ErrNotFound when the row is missing or owned by another user.
 	Get(ctx context.Context, userID, id string) (UserSkill, error)
-	// Update returns ErrNotFound when the row is missing or owned by another user.
-	Update(ctx context.Context, userID, id string, in UpdateUserSkill) (UserSkill, error)
-	// Delete returns ErrNotFound when no row was removed.
+	// UpdateLevel returns ErrNotFound when the row is missing or owned by
+	// another user, and ErrLocked when the row is locked.
+	UpdateLevel(ctx context.Context, userID, id, level string) (UserSkill, error)
+	// Delete returns ErrNotFound or ErrLocked when no row was removed.
 	Delete(ctx context.Context, userID, id string) error
 	// DeleteAll removes every skill of the user and succeeds when there are none.
 	DeleteAll(ctx context.Context, userID string) error
 	// Exists reports whether the user holds the skill.
 	Exists(ctx context.Context, userID string, skillID int64) (bool, error)
+	// ListAvailable returns the catalogue skills the user does not hold,
+	// ordered by name, then id.
+	ListAvailable(ctx context.Context, userID string) ([]SkillRef, error)
 }
 
 type repository struct {
@@ -96,16 +96,15 @@ func (r *repository) Create(ctx context.Context, userID string, in NewUserSkill)
 		return UserSkill{}, fmt.Errorf("create user skill: %w", err)
 	}
 	row, err := r.q.CreateUserSkill(ctx, userskillsdb.CreateUserSkillParams{
-		UserID:            uid,
-		SkillID:           in.SkillID,
-		ProficiencyLevel:  userskillsdb.ProficiencyLevel(in.ProficiencyLevel),
-		YearsOfExperience: in.YearsOfExperience,
+		UserID:     uid,
+		SkillID:    in.SkillID,
+		SkillLevel: in.SkillLevel,
 	})
 	if err != nil {
 		return UserSkill{}, mapError("create user skill", err)
 	}
-	return toUserSkill(row.ID, row.UserID, row.SkillID, row.SkillName, row.ProficiencyLevel,
-		row.YearsOfExperience, row.CreatedAt, row.UpdatedAt), nil
+	return toUserSkill(row.ID, row.UserID, row.SkillID, row.SkillName, string(row.SkillType),
+		row.SkillLevel, row.Locked, row.CreatedAt, row.UpdatedAt), nil
 }
 
 func (r *repository) List(ctx context.Context, userID string) ([]UserSkill, error) {
@@ -119,8 +118,8 @@ func (r *repository) List(ctx context.Context, userID string) ([]UserSkill, erro
 	}
 	out := make([]UserSkill, 0, len(rows))
 	for _, row := range rows {
-		out = append(out, toUserSkill(row.ID, row.UserID, row.SkillID, row.SkillName, row.ProficiencyLevel,
-			row.YearsOfExperience, row.CreatedAt, row.UpdatedAt))
+		out = append(out, toUserSkill(row.ID, row.UserID, row.SkillID, row.SkillName, string(row.SkillType),
+			row.SkillLevel, row.Locked, row.CreatedAt, row.UpdatedAt))
 	}
 	return out, nil
 }
@@ -134,26 +133,26 @@ func (r *repository) Get(ctx context.Context, userID, id string) (UserSkill, err
 	if err != nil {
 		return UserSkill{}, mapError("get user skill", err)
 	}
-	return toUserSkill(row.ID, row.UserID, row.SkillID, row.SkillName, row.ProficiencyLevel,
-		row.YearsOfExperience, row.CreatedAt, row.UpdatedAt), nil
+	return toUserSkill(row.ID, row.UserID, row.SkillID, row.SkillName, string(row.SkillType),
+		row.SkillLevel, row.Locked, row.CreatedAt, row.UpdatedAt), nil
 }
 
-func (r *repository) Update(ctx context.Context, userID, id string, in UpdateUserSkill) (UserSkill, error) {
+func (r *repository) UpdateLevel(ctx context.Context, userID, id, level string) (UserSkill, error) {
 	uid, rid, err := parseIDs(userID, id)
 	if err != nil {
-		return UserSkill{}, fmt.Errorf("update user skill: %w", err)
+		return UserSkill{}, fmt.Errorf("update user skill level: %w", err)
 	}
-	row, err := r.q.UpdateUserSkill(ctx, userskillsdb.UpdateUserSkillParams{
-		ID:                rid,
-		UserID:            uid,
-		ProficiencyLevel:  userskillsdb.ProficiencyLevel(in.ProficiencyLevel),
-		YearsOfExperience: in.YearsOfExperience,
+	row, err := r.q.UpdateUserSkillLevel(ctx, userskillsdb.UpdateUserSkillLevelParams{
+		ID: rid, UserID: uid, SkillLevel: level,
 	})
-	if err != nil {
-		return UserSkill{}, mapError("update user skill", err)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return UserSkill{}, r.explainNoChange(ctx, "update user skill level", userID, id)
 	}
-	return toUserSkill(row.ID, row.UserID, row.SkillID, row.SkillName, row.ProficiencyLevel,
-		row.YearsOfExperience, row.CreatedAt, row.UpdatedAt), nil
+	if err != nil {
+		return UserSkill{}, mapError("update user skill level", err)
+	}
+	return toUserSkill(row.ID, row.UserID, row.SkillID, row.SkillName, string(row.SkillType),
+		row.SkillLevel, row.Locked, row.CreatedAt, row.UpdatedAt), nil
 }
 
 func (r *repository) Delete(ctx context.Context, userID, id string) error {
@@ -161,14 +160,24 @@ func (r *repository) Delete(ctx context.Context, userID, id string) error {
 	if err != nil {
 		return fmt.Errorf("delete user skill: %w", err)
 	}
-	n, err := r.q.DeleteUserSkill(ctx, userskillsdb.DeleteUserSkillParams{ID: rid, UserID: uid})
+	n, err := r.q.DeleteUnlockedUserSkill(ctx, userskillsdb.DeleteUnlockedUserSkillParams{ID: rid, UserID: uid})
 	if err != nil {
 		return mapError("delete user skill", err)
 	}
 	if n == 0 {
-		return fmt.Errorf("delete user skill: %w", ErrNotFound)
+		return r.explainNoChange(ctx, "delete user skill", userID, id)
 	}
 	return nil
+}
+
+// explainNoChange runs after a guarded write affected no row. The write itself
+// was atomic, so this read only chooses the error: a row the user owns is
+// locked, anything else is not found.
+func (r *repository) explainNoChange(ctx context.Context, op, userID, id string) error {
+	if _, err := r.Get(ctx, userID, id); err != nil {
+		return fmt.Errorf("%s: %w", op, err)
+	}
+	return fmt.Errorf("%s: %w", op, ErrLocked)
 }
 
 func (r *repository) DeleteAll(ctx context.Context, userID string) error {
@@ -192,6 +201,22 @@ func (r *repository) Exists(ctx context.Context, userID string, skillID int64) (
 		return false, mapError("check user skill exists", err)
 	}
 	return ok, nil
+}
+
+func (r *repository) ListAvailable(ctx context.Context, userID string) ([]SkillRef, error) {
+	uid, err := parseUUID(userID)
+	if err != nil {
+		return nil, fmt.Errorf("list available skills: %w", err)
+	}
+	rows, err := r.q.ListAvailableSkills(ctx, uid)
+	if err != nil {
+		return nil, mapError("list available skills", err)
+	}
+	out := make([]SkillRef, 0, len(rows))
+	for _, row := range rows {
+		out = append(out, SkillRef{ID: row.ID, Name: row.Name, Type: string(row.Type)})
+	}
+	return out, nil
 }
 
 // mapError translates driver errors into sentinel errors and wraps the rest.
@@ -231,16 +256,16 @@ func parseIDs(userID, id string) (user, row pgtype.UUID, err error) {
 	return user, row, nil
 }
 
-func toUserSkill(id, userID pgtype.UUID, skillID int64, skillName string, level userskillsdb.ProficiencyLevel,
-	years *float64, createdAt, updatedAt time.Time) UserSkill {
+func toUserSkill(id, userID pgtype.UUID, skillID int64, skillName, skillType, level string, locked bool,
+	createdAt, updatedAt time.Time) UserSkill {
 	return UserSkill{
-		ID:                uuidString(id),
-		UserID:            uuidString(userID),
-		Skill:             SkillRef{ID: skillID, Name: skillName},
-		ProficiencyLevel:  string(level),
-		YearsOfExperience: years,
-		CreatedAt:         createdAt,
-		UpdatedAt:         updatedAt,
+		ID:         uuidString(id),
+		UserID:     uuidString(userID),
+		Skill:      SkillRef{ID: skillID, Name: skillName, Type: skillType},
+		SkillLevel: level,
+		Locked:     locked,
+		CreatedAt:  createdAt,
+		UpdatedAt:  updatedAt,
 	}
 }
 

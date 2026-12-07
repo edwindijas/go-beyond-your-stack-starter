@@ -11,15 +11,17 @@ import (
 
 const (
 	collectionPattern = "/api/v1/users/me/skills"
+	availablePattern  = "/api/v1/users/me/skills/available"
 	itemPattern       = "/api/v1/users/me/skills/{id}"
 )
 
 const (
 	collectionAllow = http.MethodGet + ", " + http.MethodPost
+	availableAllow  = http.MethodGet
 	itemAllow       = http.MethodGet + ", " + http.MethodPut + ", " + http.MethodDelete
 )
 
-// Register maps GET/POST /api/v1/users/me/skills and
+// Register maps GET/POST /api/v1/users/me/skills, GET /api/v1/users/me/skills/available and
 // GET/PUT/DELETE /api/v1/users/me/skills/{id} to controller methods. Any other
 // method gets a 405 envelope with an Allow header. Middleware is applied to
 // each route; the first one is outermost, so Authenticate also guards the 405
@@ -34,6 +36,10 @@ func Register(mux *http.ServeMux, controller *controllers.UserSkillsController, 
 		http.MethodPut:    controller.Update,
 		http.MethodDelete: controller.Delete,
 	})
+	available := dispatch(availableAllow, map[string]http.HandlerFunc{
+		http.MethodGet: controller.ListAvailable,
+	})
+	mux.Handle(availablePattern, middleware.Chain(available, mws...))
 	mux.Handle(collectionPattern, middleware.Chain(collection, mws...))
 	mux.Handle(itemPattern, middleware.Chain(item, mws...))
 }

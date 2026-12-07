@@ -272,6 +272,18 @@ Options considered:
 - **Why:** Mounting the sidebar once above the routes keeps it in place across navigation. Deriving the drawer state avoids a setState-in-effect, and the menu-first Escape matches how people expect nested popovers to close. Inline SVG icons and theme tokens keep the bundle and the styling rules unchanged.
 - **Agent's role:** Spec | Coding
 
+---
+
+### D20. Evolve the existing `user_skills` table instead of recreating it
+
+- **When:** day 5
+- **Area:** Data, Architecture
+- **Context:** The profile page needs each user skill to hold a level (`basic`, `intermediate`, `advanced`) and a `locked` flag. Migration 000011 already created `user_skills` with UUID keys, a `proficiency_level` enum and `years_of_experience`, and a feature and tests already use it.
+- **Options considered:** `CREATE TABLE` a new `user_skills` as the brief describes (fails, the table exists) | drop the old table and create a new one (loses rows, rewrites the feature and its tests) | a second table beside it (two sources of truth) | evolve the table with a new migration (000012) that adds `skill_level` and `locked`, maps old levels, and drops the old columns and enum type
+- **Choice:** Evolve the existing table in migration 000012. `skill_level` is `VARCHAR(20)` with a CHECK, not an enum. Old levels map `beginner` to `basic`, `intermediate` stays, and `advanced` and `expert` become `advanced`. `locked` defaults to `FALSE`. `proficiency_level`, `years_of_experience` and the enum type are dropped. The down migration restores them and maps `basic` back to `beginner`.
+- **Why:** Existing rows, keys, constraints, trigger, feature code and tests are kept, and no data is lost on up. The old fields have no client consumer. The down migration cannot recover years of experience, so that column returns as NULL.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
 
 ---
 

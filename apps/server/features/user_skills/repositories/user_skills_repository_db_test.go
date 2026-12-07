@@ -3,6 +3,7 @@ package repositories_test
 import (
 	"context"
 	"errors"
+	"slices"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -17,8 +18,6 @@ import (
 
 // Integration tests against the real repository and Postgres. They are skipped
 // when neither TEST_DATABASE_URL nor DATABASE_URL is set.
-
-func f64(v float64) *float64 { return &v }
 
 type dbEnv struct {
 	pool *pgxpool.Pool
@@ -54,6 +53,15 @@ func (e *dbEnv) insertSkill(t *testing.T, name string) int64 {
 	return id
 }
 
+// lock marks a user skill as locked with SQL, because the repository has no
+// way to lock rows (assessments are out of scope).
+func (e *dbEnv) lock(t *testing.T, id string) {
+	t.Helper()
+	if _, err := e.pool.Exec(context.Background(), `UPDATE user_skills SET locked = TRUE WHERE id = $1`, id); err != nil {
+		t.Fatalf("lock user skill: %v", err)
+	}
+}
+
 func TestDB_CreateGetListRoundTrip(t *testing.T) {
 	e := newDBEnv(t)
 	ctx := context.Background()
@@ -61,14 +69,14 @@ func TestDB_CreateGetListRoundTrip(t *testing.T) {
 	goID := e.insertSkill(t, "Go")
 	sqlID := e.insertSkill(t, "SQL")
 
-	created, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: sqlID, ProficiencyLevel: "beginner"})
+	created, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: sqlID, SkillLevel: "basic"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: goID, ProficiencyLevel: "expert", YearsOfExperience: f64(2.5)}); err != nil {
+	if _, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: goID, SkillLevel: "advanced"}); err != nil {
 		t.Fatal(err)
 	}
-	if created.UserID != u || created.Skill.Name != "SQL" || created.YearsOfExperience != nil {
+	if created.UserID != u || created.Skill.Name != "SQL" || created.Skill.Type != "language" || created.SkillLevel != "basic" || created.Locked {
 		t.Fatalf("unexpected created row: %+v", created)
 	}
 
@@ -86,53 +94,95 @@ func TestDB_CreateGetListRoundTrip(t *testing.T) {
 	}
 }
 
-func TestDB_YearsNumericRoundTrip(t *testing.T) {
-	e := newDBEnv(t)
-	ctx := context.Background()
-	u := e.insertUser(t, "years@example.com")
-	for i, years := range []float64{0, 0.5, 12.5, 79.9, 80} {
-		skill := e.insertSkill(t, "skill"+string(rune('a'+i)))
-		created, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, ProficiencyLevel: "beginner", YearsOfExperience: f64(years)})
-		if err != nil {
-			t.Fatalf("create %v: %v", years, err)
-		}
-		got, err := e.repo.Get(ctx, u, created.ID)
-		if err != nil || got.YearsOfExperience == nil || *got.YearsOfExperience != years {
-			t.Fatalf("years %v round-tripped as %v (%v)", years, got.YearsOfExperience, err)
-		}
-	}
-}
-
-func TestDB_UpdateReplacesFieldsAndAdvancesUpdatedAt(t *testing.T) {
+func TestDB_UpdateLevelAdvancesUpdatedAt(t *testing.T) {
 	e := newDBEnv(t)
 	ctx := context.Background()
 	u := e.insertUser(t, "u@example.com")
 	skill := e.insertSkill(t, "Go")
-	created, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, ProficiencyLevel: "beginner", YearsOfExperience: f64(3)})
+	created, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, SkillLevel: "basic"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	time.Sleep(10 * time.Millisecond)
 
-	updated, err := e.repo.Update(ctx, u, created.ID, repositories.UpdateUserSkill{ProficiencyLevel: "expert", YearsOfExperience: f64(4.5)})
+	updated, err := e.repo.UpdateLevel(ctx, u, created.ID, "advanced")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if updated.ProficiencyLevel != "expert" || *updated.YearsOfExperience != 4.5 || updated.Skill.ID != skill || updated.UserID != u {
+	if updated.SkillLevel != "advanced" || updated.Locked || updated.Skill.ID != skill || updated.UserID != u {
 		t.Fatalf("unexpected update: %+v", updated)
 	}
 	if !updated.UpdatedAt.After(created.UpdatedAt) || !updated.CreatedAt.Equal(created.CreatedAt) {
 		t.Errorf("timestamps: created %v/%v updated %v/%v", created.CreatedAt, created.UpdatedAt, updated.CreatedAt, updated.UpdatedAt)
 	}
+}
 
-	// Omitted years (nil) replaces the stored value with NULL.
-	cleared, err := e.repo.Update(ctx, u, created.ID, repositories.UpdateUserSkill{ProficiencyLevel: "expert"})
-	if err != nil || cleared.YearsOfExperience != nil {
-		t.Fatalf("clear years: %+v %v", cleared, err)
+func TestDB_LockedRowsAreProtected(t *testing.T) {
+	e := newDBEnv(t)
+	ctx := context.Background()
+	u := e.insertUser(t, "locked@example.com")
+	skill := e.insertSkill(t, "Go")
+	row, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, SkillLevel: "basic"})
+	if err != nil {
+		t.Fatal(err)
 	}
-	var isNull bool
-	if err := e.pool.QueryRow(ctx, `SELECT years_of_experience IS NULL FROM user_skills WHERE id = $1`, created.ID).Scan(&isNull); err != nil || !isNull {
-		t.Fatalf("years not NULL in database: %v %v", isNull, err)
+	e.lock(t, row.ID)
+
+	if _, err := e.repo.UpdateLevel(ctx, u, row.ID, "advanced"); !errors.Is(err, repositories.ErrLocked) {
+		t.Errorf("UpdateLevel on locked: %v", err)
+	}
+	if err := e.repo.Delete(ctx, u, row.ID); !errors.Is(err, repositories.ErrLocked) {
+		t.Errorf("Delete on locked: %v", err)
+	}
+	got, err := e.repo.Get(ctx, u, row.ID)
+	if err != nil || got.SkillLevel != "basic" || !got.Locked {
+		t.Fatalf("locked row changed: %+v %v", got, err)
+	}
+
+	// Unlocking through SQL makes the same operations succeed.
+	if _, err := e.pool.Exec(ctx, `UPDATE user_skills SET locked = FALSE WHERE id = $1`, row.ID); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.repo.UpdateLevel(ctx, u, row.ID, "intermediate"); err != nil {
+		t.Fatalf("UpdateLevel after unlock: %v", err)
+	}
+	if err := e.repo.Delete(ctx, u, row.ID); err != nil {
+		t.Fatalf("Delete after unlock: %v", err)
+	}
+}
+
+func TestDB_ListAvailableExcludesHeldSkills(t *testing.T) {
+	e := newDBEnv(t)
+	ctx := context.Background()
+	a := e.insertUser(t, "avail-a@example.com")
+	b := e.insertUser(t, "avail-b@example.com")
+	goID := e.insertSkill(t, "Go")
+	sqlID := e.insertSkill(t, "SQL")
+	rustID := e.insertSkill(t, "Rust")
+
+	if _, err := e.repo.Create(ctx, a, repositories.NewUserSkill{SkillID: sqlID, SkillLevel: "basic"}); err != nil {
+		t.Fatal(err)
+	}
+	ids := func(user string) []int64 {
+		t.Helper()
+		list, err := e.repo.ListAvailable(ctx, user)
+		if err != nil {
+			t.Fatal(err)
+		}
+		out := make([]int64, 0, len(list))
+		for _, s := range list {
+			out = append(out, s.ID)
+		}
+		return out
+	}
+	if got := ids(a); !slices.Equal(got, []int64{goID, rustID}) {
+		t.Errorf("available for a = %v, want [%d %d] ordered by name", got, goID, rustID)
+	}
+	if got := ids(b); !slices.Equal(got, []int64{goID, rustID, sqlID}) {
+		t.Errorf("available for b = %v, want all three ordered by name", got)
+	}
+	if got, err := e.repo.ListAvailable(ctx, a); err != nil || got[0].Type != "language" {
+		t.Errorf("type missing: %+v %v", got, err)
 	}
 }
 
@@ -142,7 +192,7 @@ func TestDB_OwnershipFilters(t *testing.T) {
 	owner := e.insertUser(t, "owner@example.com")
 	other := e.insertUser(t, "other@example.com")
 	skill := e.insertSkill(t, "Go")
-	row, err := e.repo.Create(ctx, owner, repositories.NewUserSkill{SkillID: skill, ProficiencyLevel: "beginner", YearsOfExperience: f64(1)})
+	row, err := e.repo.Create(ctx, owner, repositories.NewUserSkill{SkillID: skill, SkillLevel: "basic"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -150,8 +200,8 @@ func TestDB_OwnershipFilters(t *testing.T) {
 	if _, err := e.repo.Get(ctx, other, row.ID); !errors.Is(err, repositories.ErrNotFound) {
 		t.Errorf("Get by other: %v", err)
 	}
-	if _, err := e.repo.Update(ctx, other, row.ID, repositories.UpdateUserSkill{ProficiencyLevel: "expert"}); !errors.Is(err, repositories.ErrNotFound) {
-		t.Errorf("Update by other: %v", err)
+	if _, err := e.repo.UpdateLevel(ctx, other, row.ID, "advanced"); !errors.Is(err, repositories.ErrNotFound) {
+		t.Errorf("UpdateLevel by other: %v", err)
 	}
 	if err := e.repo.Delete(ctx, other, row.ID); !errors.Is(err, repositories.ErrNotFound) {
 		t.Errorf("Delete by other: %v", err)
@@ -162,12 +212,15 @@ func TestDB_OwnershipFilters(t *testing.T) {
 	if ok, err := e.repo.Exists(ctx, other, skill); err != nil || ok {
 		t.Errorf("Exists for other: %v %v", ok, err)
 	}
+	if list, err := e.repo.ListAvailable(ctx, other); err != nil || len(list) != 1 {
+		t.Errorf("ListAvailable for other must not see owner's holdings: %+v %v", list, err)
+	}
 	if err := e.repo.DeleteAll(ctx, other); err != nil {
 		t.Errorf("DeleteAll for other: %v", err)
 	}
 
 	got, err := e.repo.Get(ctx, owner, row.ID)
-	if err != nil || got.ProficiencyLevel != "beginner" || *got.YearsOfExperience != 1 || !got.UpdatedAt.Equal(row.UpdatedAt) {
+	if err != nil || got.SkillLevel != "basic" || !got.UpdatedAt.Equal(row.UpdatedAt) {
 		t.Fatalf("row changed by other user's calls: %+v %v", got, err)
 	}
 
@@ -177,6 +230,9 @@ func TestDB_OwnershipFilters(t *testing.T) {
 	}
 	if err := e.repo.Delete(ctx, "nope", row.ID); !errors.Is(err, repositories.ErrNotFound) {
 		t.Errorf("Delete bad user id: %v", err)
+	}
+	if _, err := e.repo.UpdateLevel(ctx, owner, "nope", "basic"); !errors.Is(err, repositories.ErrNotFound) {
+		t.Errorf("UpdateLevel bad id: %v", err)
 	}
 
 	if err := e.repo.DeleteAll(ctx, owner); err != nil {
@@ -194,25 +250,25 @@ func TestDB_UniqueUserSkillConstraint(t *testing.T) {
 	b := e.insertUser(t, "b@example.com")
 	skill := e.insertSkill(t, "Go")
 
-	first, err := e.repo.Create(ctx, a, repositories.NewUserSkill{SkillID: skill, ProficiencyLevel: "beginner"})
+	first, err := e.repo.Create(ctx, a, repositories.NewUserSkill{SkillID: skill, SkillLevel: "basic"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = e.repo.Create(ctx, a, repositories.NewUserSkill{SkillID: skill, ProficiencyLevel: "expert"})
+	_, err = e.repo.Create(ctx, a, repositories.NewUserSkill{SkillID: skill, SkillLevel: "advanced"})
 	if !errors.Is(err, repositories.ErrDuplicate) {
 		t.Fatalf("duplicate: %v", err)
 	}
 	// Another user may hold the same skill.
-	if _, err := e.repo.Create(ctx, b, repositories.NewUserSkill{SkillID: skill, ProficiencyLevel: "beginner"}); err != nil {
+	if _, err := e.repo.Create(ctx, b, repositories.NewUserSkill{SkillID: skill, SkillLevel: "basic"}); err != nil {
 		t.Fatalf("other user: %v", err)
 	}
 	got, err := e.repo.Get(ctx, a, first.ID)
-	if err != nil || got.ProficiencyLevel != "beginner" {
+	if err != nil || got.SkillLevel != "basic" {
 		t.Fatalf("existing row changed: %+v %v", got, err)
 	}
 
 	// The raw constraint rejects it too.
-	_, err = e.pool.Exec(ctx, `INSERT INTO user_skills (user_id, skill_id, proficiency_level) VALUES ($1, $2, 'beginner')`, a, skill)
+	_, err = e.pool.Exec(ctx, `INSERT INTO user_skills (user_id, skill_id, skill_level) VALUES ($1, $2, 'basic')`, a, skill)
 	var pgErr *pgconn.PgError
 	if !errors.As(err, &pgErr) || pgErr.Code != "23505" {
 		t.Fatalf("raw duplicate insert: %v", err)
@@ -222,7 +278,7 @@ func TestDB_UniqueUserSkillConstraint(t *testing.T) {
 func TestDB_ForeignKeyViolationIsSkillNotFound(t *testing.T) {
 	e := newDBEnv(t)
 	u := e.insertUser(t, "fk@example.com")
-	_, err := e.repo.Create(context.Background(), u, repositories.NewUserSkill{SkillID: 424242, ProficiencyLevel: "beginner"})
+	_, err := e.repo.Create(context.Background(), u, repositories.NewUserSkill{SkillID: 424242, SkillLevel: "basic"})
 	if !errors.Is(err, repositories.ErrSkillNotFound) {
 		t.Fatalf("got %v, want ErrSkillNotFound", err)
 	}
@@ -233,7 +289,7 @@ func TestDB_DeleteLeavesSkillRowUnchanged(t *testing.T) {
 	ctx := context.Background()
 	u := e.insertUser(t, "del@example.com")
 	skill := e.insertSkill(t, "Go")
-	row, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, ProficiencyLevel: "beginner"})
+	row, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, SkillLevel: "basic"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -270,7 +326,7 @@ func TestDB_OnDeleteRestrictPreventsDeletingHeldSkill(t *testing.T) {
 	ctx := context.Background()
 	u := e.insertUser(t, "restrict@example.com")
 	skill := e.insertSkill(t, "Go")
-	if _, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, ProficiencyLevel: "beginner"}); err != nil {
+	if _, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, SkillLevel: "basic"}); err != nil {
 		t.Fatal(err)
 	}
 
@@ -304,7 +360,7 @@ func TestDB_ConcurrentDuplicateAdd(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			<-start
-			_, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, ProficiencyLevel: "beginner"})
+			_, err := e.repo.Create(ctx, u, repositories.NewUserSkill{SkillID: skill, SkillLevel: "basic"})
 			switch {
 			case err == nil:
 				successes.Add(1)

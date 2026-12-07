@@ -367,7 +367,7 @@ func TestSkillsRepository_DeleteInUseByUserSkill(t *testing.T) {
 		t.Fatalf("insert user: %v", err)
 	}
 	if _, err := pool.Exec(ctx,
-		`INSERT INTO user_skills (user_id, skill_id, proficiency_level) VALUES ($1, $2, 'beginner')`,
+		`INSERT INTO user_skills (user_id, skill_id, skill_level) VALUES ($1, $2, 'basic')`,
 		userID, s.ID); err != nil {
 		t.Fatalf("insert user_skill: %v", err)
 	}
