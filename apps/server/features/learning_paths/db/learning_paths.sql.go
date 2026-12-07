@@ -409,6 +409,36 @@ func (q *Queries) GetUserPathsByUser(ctx context.Context, userID pgtype.UUID) ([
 	return items, nil
 }
 
+const listTutorableSkills = `-- name: ListTutorableSkills :many
+SELECT id, name, type FROM skills WHERE can_tutor = TRUE ORDER BY name, id
+`
+
+type ListTutorableSkillsRow struct {
+	ID   int64     `json:"id"`
+	Name string    `json:"name"`
+	Type SkillType `json:"type"`
+}
+
+func (q *Queries) ListTutorableSkills(ctx context.Context) ([]ListTutorableSkillsRow, error) {
+	rows, err := q.db.Query(ctx, listTutorableSkills)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListTutorableSkillsRow
+	for rows.Next() {
+		var i ListTutorableSkillsRow
+		if err := rows.Scan(&i.ID, &i.Name, &i.Type); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const updateUserPath = `-- name: UpdateUserPath :one
 WITH updated AS (
     UPDATE user_path AS p

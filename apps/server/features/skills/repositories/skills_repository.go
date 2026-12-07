@@ -20,6 +20,16 @@ type Skill struct {
 	ParentID  *int64
 	CreatedAt time.Time
 	UpdatedAt time.Time
+	Type      string
+	CanTutor  bool
+}
+
+// SeedSkill is the data the seeder writes for one skill.
+type SeedSkill struct {
+	Name     string
+	ParentID *int64
+	Type     string
+	CanTutor bool
 }
 
 var (
@@ -38,6 +48,10 @@ type SkillsRepository interface {
 	// created reports whether a row was inserted; when false, the returned
 	// Skill is the existing row with that name.
 	CreateIfNotExists(ctx context.Context, name string, parentID *int64) (skill Skill, created bool, err error)
+	// Seed inserts a skill with its type and can_tutor flag. When the name
+	// already exists, type and can_tutor are updated and created is false; the
+	// parent is left unchanged.
+	Seed(ctx context.Context, in SeedSkill) (skill Skill, created bool, err error)
 	GetByID(ctx context.Context, id int64) (Skill, error)
 	GetByName(ctx context.Context, name string) (Skill, error)
 	ListAll(ctx context.Context) ([]Skill, error)
@@ -61,6 +75,7 @@ const (
 	opGet          = "get skill"
 	opGetByName    = "get skill by name"
 	opCreateIfNew  = "create skill if not exists"
+	opSeed         = "seed skill"
 	opListAll      = "list all skills"
 	opListRoots    = "list root skills"
 	opListChildren = "list child skills"
@@ -88,6 +103,27 @@ func (r *skillsRepository) CreateIfNotExists(ctx context.Context, name string, p
 	existing, err := r.q.GetSkillByName(ctx, name)
 	if err != nil {
 		return Skill{}, false, mapError(opCreateIfNew, err)
+	}
+	return toSkill(existing), false, nil
+}
+
+func (r *skillsRepository) Seed(ctx context.Context, in SeedSkill) (Skill, bool, error) {
+	typ := skillsdb.SkillType(in.Type)
+	row, err := r.q.SeedSkillIfNotExists(ctx, skillsdb.SeedSkillIfNotExistsParams{
+		Name: in.Name, ParentID: toPgInt8(in.ParentID), Type: typ, CanTutor: in.CanTutor,
+	})
+	if err == nil {
+		return toSkill(row), true, nil
+	}
+	if !errors.Is(err, pgx.ErrNoRows) {
+		return Skill{}, false, mapError(opSeed, err)
+	}
+	// ON CONFLICT DO NOTHING returned no row: refresh the seeded attributes.
+	existing, err := r.q.UpdateSkillAttributesByName(ctx, skillsdb.UpdateSkillAttributesByNameParams{
+		Name: in.Name, Type: typ, CanTutor: in.CanTutor,
+	})
+	if err != nil {
+		return Skill{}, false, mapError(opSeed, err)
 	}
 	return toSkill(existing), false, nil
 }

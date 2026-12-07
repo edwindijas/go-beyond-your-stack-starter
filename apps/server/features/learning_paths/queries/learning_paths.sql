@@ -105,3 +105,6 @@ FROM user_path p
 LEFT JOIN user_path_tasks t ON t.path_id = p.id
 WHERE p.id = $1 AND p.user_id = $2
 GROUP BY p.id;
+
+-- name: ListTutorableSkills :many
+SELECT id, name, type FROM skills WHERE can_tutor = TRUE ORDER BY name, id;

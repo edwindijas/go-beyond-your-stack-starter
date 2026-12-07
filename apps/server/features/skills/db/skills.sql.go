@@ -207,6 +207,39 @@ func (q *Queries) ListRootSkills(ctx context.Context) ([]Skill, error) {
 	return items, nil
 }
 
+const seedSkillIfNotExists = `-- name: SeedSkillIfNotExists :one
+INSERT INTO skills (name, parent_id, type, can_tutor) VALUES ($1, $2, $3, $4)
+ON CONFLICT (name) DO NOTHING
+RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
+`
+
+type SeedSkillIfNotExistsParams struct {
+	Name     string      `json:"name"`
+	ParentID pgtype.Int8 `json:"parent_id"`
+	Type     SkillType   `json:"type"`
+	CanTutor bool        `json:"can_tutor"`
+}
+
+func (q *Queries) SeedSkillIfNotExists(ctx context.Context, arg SeedSkillIfNotExistsParams) (Skill, error) {
+	row := q.db.QueryRow(ctx, seedSkillIfNotExists,
+		arg.Name,
+		arg.ParentID,
+		arg.Type,
+		arg.CanTutor,
+	)
+	var i Skill
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.ParentID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Type,
+		&i.CanTutor,
+	)
+	return i, err
+}
+
 const updateSkill = `-- name: UpdateSkill :one
 UPDATE skills SET name = $2, parent_id = $3 WHERE id = $1 RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
 `
@@ -219,6 +252,31 @@ type UpdateSkillParams struct {
 
 func (q *Queries) UpdateSkill(ctx context.Context, arg UpdateSkillParams) (Skill, error) {
 	row := q.db.QueryRow(ctx, updateSkill, arg.ID, arg.Name, arg.ParentID)
+	var i Skill
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.ParentID,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Type,
+		&i.CanTutor,
+	)
+	return i, err
+}
+
+const updateSkillAttributesByName = `-- name: UpdateSkillAttributesByName :one
+UPDATE skills SET type = $2, can_tutor = $3 WHERE name = $1 RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
+`
+
+type UpdateSkillAttributesByNameParams struct {
+	Name     string    `json:"name"`
+	Type     SkillType `json:"type"`
+	CanTutor bool      `json:"can_tutor"`
+}
+
+func (q *Queries) UpdateSkillAttributesByName(ctx context.Context, arg UpdateSkillAttributesByNameParams) (Skill, error) {
+	row := q.db.QueryRow(ctx, updateSkillAttributesByName, arg.Name, arg.Type, arg.CanTutor)
 	var i Skill
 	err := row.Scan(
 		&i.ID,

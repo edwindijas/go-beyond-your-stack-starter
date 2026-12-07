@@ -45,7 +45,7 @@ func TestLoadEntriesInvalidJSON(t *testing.T) {
 	}
 }
 
-func TestSkillsFilePathPointsAtRepoSkillsJSON(t *testing.T) {
+func TestSkillsFilePathPointsAtLangSkillsJSON(t *testing.T) {
 	// Tests run in features/skills/seeds; the constant is relative to apps/server.
 	p := filepath.Join("..", "..", "..", skillsFilePath)
 	entries, err := loadEntries(p)
@@ -53,15 +53,15 @@ func TestSkillsFilePathPointsAtRepoSkillsJSON(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := orderParentsFirst(entries); err != nil {
-		t.Fatalf("repo skills.json is invalid: %v", err)
+		t.Fatalf("skills file is invalid: %v", err)
 	}
 }
 
-func TestSeedChildBeforeParentUsesGeneratedIDs(t *testing.T) {
+func TestSeedChildBeforeParentWritesTypeAndCanTutor(t *testing.T) {
 	repo := fakerepo.New()
 	res, err := seedFile(t, repo, `[
-		{"id": 225, "name": "Jira", "parent_id": 60},
-		{"id": 60, "name": "Project Management", "parent_id": null}
+		{"name": "PostgreSQL", "parent": "SQL", "type": "database", "can_tutor": true},
+		{"name": "SQL", "parent": null, "type": "language", "can_tutor": false}
 	]`)
 	if err != nil {
 		t.Fatal(err)
@@ -69,38 +69,44 @@ func TestSeedChildBeforeParentUsesGeneratedIDs(t *testing.T) {
 	if res.Inserted != 2 || res.Skipped != 0 {
 		t.Fatalf("res = %+v", res)
 	}
-	pm, _ := repo.GetByName(context.Background(), "Project Management")
-	jira, _ := repo.GetByName(context.Background(), "Jira")
-	if pm.ID == 60 || jira.ID == 225 {
-		t.Fatalf("file ids leaked into database ids: %+v %+v", pm, jira)
+	sql, _ := repo.GetByName(context.Background(), "SQL")
+	pg, _ := repo.GetByName(context.Background(), "PostgreSQL")
+	if pg.ParentID == nil || *pg.ParentID != sql.ID {
+		t.Fatalf("PostgreSQL parent = %v, want %d", pg.ParentID, sql.ID)
 	}
-	if jira.ParentID == nil || *jira.ParentID != pm.ID {
-		t.Fatalf("jira parent = %v, want %d", jira.ParentID, pm.ID)
+	if pg.Type != "database" || !pg.CanTutor || sql.CanTutor {
+		t.Fatalf("attributes = %+v, %+v", pg, sql)
 	}
 }
 
-func TestSeedTwiceInsertsNothingSecondTime(t *testing.T) {
+func TestSeedTwiceInsertsNothingAndRefreshesCanTutor(t *testing.T) {
 	repo := fakerepo.New()
-	const data = `[{"id":1,"name":"A","parent_id":null},{"id":2,"name":"B","parent_id":1}]`
-	if _, err := seedFile(t, repo, data); err != nil {
+	const first = `[{"name":"A","parent":null,"type":"tool","can_tutor":false},{"name":"B","parent":"A","type":"tool","can_tutor":false}]`
+	const second = `[{"name":"A","parent":null,"type":"tool","can_tutor":true},{"name":"B","parent":"A","type":"tool","can_tutor":false}]`
+	if _, err := seedFile(t, repo, first); err != nil {
 		t.Fatal(err)
 	}
-	res, err := seedFile(t, repo, data)
+	res, err := seedFile(t, repo, second)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if res.Inserted != 0 || res.Skipped != 2 {
 		t.Fatalf("second run = %+v, want 0 inserted, 2 skipped", res)
 	}
+	a, _ := repo.GetByName(context.Background(), "A")
+	if !a.CanTutor {
+		t.Fatal("can_tutor was not refreshed on an existing skill")
+	}
 }
 
 func TestOrderRejectsBadData(t *testing.T) {
 	tests := map[string]string{
-		"dangling parent": `[{"id":1,"name":"A","parent_id":9}]`,
-		"cycle":           `[{"id":1,"name":"A","parent_id":2},{"id":2,"name":"B","parent_id":1}]`,
-		"self parent":     `[{"id":1,"name":"A","parent_id":1}]`,
-		"duplicate id":    `[{"id":1,"name":"A","parent_id":null},{"id":1,"name":"B","parent_id":null}]`,
-		"blank name":      `[{"id":1,"name":"  ","parent_id":null}]`,
+		"dangling parent": `[{"name":"A","parent":"Z","type":"tool"}]`,
+		"cycle":           `[{"name":"A","parent":"B","type":"tool"},{"name":"B","parent":"A","type":"tool"}]`,
+		"self parent":     `[{"name":"A","parent":"A","type":"tool"}]`,
+		"duplicate name":  `[{"name":"A","parent":null,"type":"tool"},{"name":"A","parent":null,"type":"tool"}]`,
+		"blank name":      `[{"name":"  ","parent":null,"type":"tool"}]`,
+		"blank type":      `[{"name":"A","parent":null,"type":""}]`,
 	}
 	for name, data := range tests {
 		t.Run(name, func(t *testing.T) {

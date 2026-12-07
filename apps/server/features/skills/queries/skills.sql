@@ -26,3 +26,11 @@ SELECT * FROM skills WHERE name = $1;
 INSERT INTO skills (name, parent_id) VALUES ($1, $2)
 ON CONFLICT (name) DO NOTHING
 RETURNING *;
+
+-- name: SeedSkillIfNotExists :one
+INSERT INTO skills (name, parent_id, type, can_tutor) VALUES ($1, $2, $3, $4)
+ON CONFLICT (name) DO NOTHING
+RETURNING *;
+
+-- name: UpdateSkillAttributesByName :one
+UPDATE skills SET type = $2, can_tutor = $3 WHERE name = $1 RETURNING *;

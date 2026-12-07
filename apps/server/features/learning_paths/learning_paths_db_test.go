@@ -1,4 +1,4 @@
-package learning_paths_test
+package learningpaths_test
 
 import (
 	"context"

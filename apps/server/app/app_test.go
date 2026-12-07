@@ -40,6 +40,9 @@ func (f *fakeSkillsRepo) CreateIfNotExists(ctx context.Context, name string, par
 	return s, err == nil, err
 }
 
+func (f *fakeSkillsRepo) Seed(ctx context.Context, in skillsrepo.SeedSkill) (skillsrepo.Skill, bool, error) {
+	return f.CreateIfNotExists(ctx, in.Name, in.ParentID)
+}
 func (f *fakeSkillsRepo) GetByName(_ context.Context, name string) (skillsrepo.Skill, error) {
 	for _, s := range f.skills {
 		if s.Name == name {

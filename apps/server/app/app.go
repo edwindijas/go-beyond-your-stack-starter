@@ -12,6 +12,7 @@ import (
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/routes"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/auth"
+	learningpaths "github.com/edwindijas/go-beyond-your-stack/apps/server/features/learning_paths"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/profile"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills"
 	skillsrepo "github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills/repositories"
@@ -71,6 +72,7 @@ func buildHandler(repo skillsrepo.SkillsRepository, pool *pgxpool.Pool, authCfg 
 		authFeature.Register,
 		userskills.RegisterRoutes(pool, authFeature.Verifier),
 		profile.RegisterRoutes(pool, authFeature.Verifier),
+		learningpaths.RegisterRoutes(pool, authFeature.Verifier),
 	)
 	return middleware.Chain(router, middleware.Recovery, middleware.Logging)
 }

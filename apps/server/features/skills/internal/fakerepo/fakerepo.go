@@ -20,6 +20,7 @@ const (
 	MethodGetByID      = "GetByID"
 	MethodGetByName    = "GetByName"
 	MethodCreateIfNew  = "CreateIfNotExists"
+	MethodSeed         = "Seed"
 	MethodListAll      = "ListAll"
 	MethodListRoots    = "ListRoots"
 	MethodListChildren = "ListChildren"
@@ -139,6 +140,29 @@ func (r *Repo) CreateIfNotExists(_ context.Context, name string, parentID *int64
 	}
 	now := time.Now().UTC()
 	s := repositories.Skill{ID: r.nextID, Name: name, ParentID: copyID(parentID), CreatedAt: now, UpdatedAt: now}
+	r.nextID++
+	r.skills[s.ID] = s
+	return clone(s), true, nil
+}
+
+func (r *Repo) Seed(_ context.Context, in repositories.SeedSkill) (repositories.Skill, bool, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if err := r.begin(Call{Method: MethodSeed, Name: in.Name, ParentID: copyID(in.ParentID)}); err != nil {
+		return repositories.Skill{}, false, err
+	}
+	for id, s := range r.skills {
+		if s.Name == in.Name {
+			s.Type, s.CanTutor = in.Type, in.CanTutor
+			r.skills[id] = s
+			return clone(s), false, nil
+		}
+	}
+	if err := r.validate(0, in.Name, in.ParentID); err != nil {
+		return repositories.Skill{}, false, err
+	}
+	now := time.Now().UTC()
+	s := repositories.Skill{ID: r.nextID, Name: in.Name, ParentID: copyID(in.ParentID), CreatedAt: now, UpdatedAt: now, Type: in.Type, CanTutor: in.CanTutor}
 	r.nextID++
 	r.skills[s.ID] = s
 	return clone(s), true, nil
