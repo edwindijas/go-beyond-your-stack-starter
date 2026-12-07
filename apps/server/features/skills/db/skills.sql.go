@@ -12,7 +12,7 @@ import (
 )
 
 const createSkill = `-- name: CreateSkill :one
-INSERT INTO skills (name, parent_id) VALUES ($1, $2) RETURNING id, name, parent_id, created_at, updated_at
+INSERT INTO skills (name, parent_id) VALUES ($1, $2) RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
 `
 
 type CreateSkillParams struct {
@@ -29,6 +29,8 @@ func (q *Queries) CreateSkill(ctx context.Context, arg CreateSkillParams) (Skill
 		&i.ParentID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Type,
+		&i.CanTutor,
 	)
 	return i, err
 }
@@ -36,7 +38,7 @@ func (q *Queries) CreateSkill(ctx context.Context, arg CreateSkillParams) (Skill
 const createSkillIfNotExists = `-- name: CreateSkillIfNotExists :one
 INSERT INTO skills (name, parent_id) VALUES ($1, $2)
 ON CONFLICT (name) DO NOTHING
-RETURNING id, name, parent_id, created_at, updated_at
+RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
 `
 
 type CreateSkillIfNotExistsParams struct {
@@ -53,6 +55,8 @@ func (q *Queries) CreateSkillIfNotExists(ctx context.Context, arg CreateSkillIfN
 		&i.ParentID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Type,
+		&i.CanTutor,
 	)
 	return i, err
 }
@@ -70,7 +74,7 @@ func (q *Queries) DeleteSkill(ctx context.Context, id int64) (int64, error) {
 }
 
 const getSkill = `-- name: GetSkill :one
-SELECT id, name, parent_id, created_at, updated_at FROM skills WHERE id = $1
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills WHERE id = $1
 `
 
 func (q *Queries) GetSkill(ctx context.Context, id int64) (Skill, error) {
@@ -82,12 +86,14 @@ func (q *Queries) GetSkill(ctx context.Context, id int64) (Skill, error) {
 		&i.ParentID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Type,
+		&i.CanTutor,
 	)
 	return i, err
 }
 
 const getSkillByName = `-- name: GetSkillByName :one
-SELECT id, name, parent_id, created_at, updated_at FROM skills WHERE name = $1
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills WHERE name = $1
 `
 
 func (q *Queries) GetSkillByName(ctx context.Context, name string) (Skill, error) {
@@ -99,12 +105,14 @@ func (q *Queries) GetSkillByName(ctx context.Context, name string) (Skill, error
 		&i.ParentID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Type,
+		&i.CanTutor,
 	)
 	return i, err
 }
 
 const listAllSkills = `-- name: ListAllSkills :many
-SELECT id, name, parent_id, created_at, updated_at FROM skills ORDER BY name, id
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills ORDER BY name, id
 `
 
 func (q *Queries) ListAllSkills(ctx context.Context) ([]Skill, error) {
@@ -122,6 +130,8 @@ func (q *Queries) ListAllSkills(ctx context.Context) ([]Skill, error) {
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Type,
+			&i.CanTutor,
 		); err != nil {
 			return nil, err
 		}
@@ -134,7 +144,7 @@ func (q *Queries) ListAllSkills(ctx context.Context) ([]Skill, error) {
 }
 
 const listChildSkills = `-- name: ListChildSkills :many
-SELECT id, name, parent_id, created_at, updated_at FROM skills WHERE parent_id = $1 ORDER BY name
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills WHERE parent_id = $1 ORDER BY name
 `
 
 func (q *Queries) ListChildSkills(ctx context.Context, parentID pgtype.Int8) ([]Skill, error) {
@@ -152,6 +162,8 @@ func (q *Queries) ListChildSkills(ctx context.Context, parentID pgtype.Int8) ([]
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Type,
+			&i.CanTutor,
 		); err != nil {
 			return nil, err
 		}
@@ -164,7 +176,7 @@ func (q *Queries) ListChildSkills(ctx context.Context, parentID pgtype.Int8) ([]
 }
 
 const listRootSkills = `-- name: ListRootSkills :many
-SELECT id, name, parent_id, created_at, updated_at FROM skills WHERE parent_id IS NULL ORDER BY name
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills WHERE parent_id IS NULL ORDER BY name
 `
 
 func (q *Queries) ListRootSkills(ctx context.Context) ([]Skill, error) {
@@ -182,6 +194,8 @@ func (q *Queries) ListRootSkills(ctx context.Context) ([]Skill, error) {
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Type,
+			&i.CanTutor,
 		); err != nil {
 			return nil, err
 		}
@@ -194,7 +208,7 @@ func (q *Queries) ListRootSkills(ctx context.Context) ([]Skill, error) {
 }
 
 const updateSkill = `-- name: UpdateSkill :one
-UPDATE skills SET name = $2, parent_id = $3 WHERE id = $1 RETURNING id, name, parent_id, created_at, updated_at
+UPDATE skills SET name = $2, parent_id = $3 WHERE id = $1 RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
 `
 
 type UpdateSkillParams struct {
@@ -212,6 +226,8 @@ func (q *Queries) UpdateSkill(ctx context.Context, arg UpdateSkillParams) (Skill
 		&i.ParentID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Type,
+		&i.CanTutor,
 	)
 	return i, err
 }
