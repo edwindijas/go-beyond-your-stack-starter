@@ -97,4 +97,13 @@ Options considered:
 - **Looking back:** 
 ---
 
+
+### D5. Add steering files
+
+- **When:** day 4
+- **Area:** Tooling
+- **Agent's role:** Planning 
+- **Looking back:** 
+---
+
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
