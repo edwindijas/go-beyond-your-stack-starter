@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
 
@@ -43,12 +44,15 @@ var _ AuthServicer = (*services.AuthService)(nil)
 
 // AuthController handles HTTP requests for the auth feature.
 type AuthController struct {
-	service AuthServicer
+	service        AuthServicer
+	cookieSecure   bool
+	accessTokenTTL time.Duration
 }
 
-// NewAuthController receives the service through its constructor.
-func NewAuthController(service AuthServicer) *AuthController {
-	return &AuthController{service: service}
+// NewAuthController receives the service and the access cookie settings
+// through its constructor.
+func NewAuthController(service AuthServicer, cookieSecure bool, accessTokenTTL time.Duration) *AuthController {
+	return &AuthController{service: service, cookieSecure: cookieSecure, accessTokenTTL: accessTokenTTL}
 }
 
 // SignUp handles POST /auth/signup.
@@ -72,6 +76,7 @@ func (c *AuthController) SignUp(w http.ResponseWriter, r *http.Request) {
 		apperrors.WriteError(w, mapError(err))
 		return
 	}
+	setAccessCookie(w, res.AccessToken, c.accessTokenTTL, c.cookieSecure)
 	response.Write(w, http.StatusCreated, true, "Account created", toAuthResource(res))
 }
 
@@ -87,6 +92,7 @@ func (c *AuthController) SignIn(w http.ResponseWriter, r *http.Request) {
 		apperrors.WriteError(w, mapError(err))
 		return
 	}
+	setAccessCookie(w, res.AccessToken, c.accessTokenTTL, c.cookieSecure)
 	response.Write(w, http.StatusOK, true, "Signed in", toAuthResource(res))
 }
 
@@ -102,6 +108,7 @@ func (c *AuthController) Refresh(w http.ResponseWriter, r *http.Request) {
 		apperrors.WriteError(w, mapError(err))
 		return
 	}
+	setAccessCookie(w, res.AccessToken, c.accessTokenTTL, c.cookieSecure)
 	response.Write(w, http.StatusOK, true, "Token refreshed", toAuthResource(res))
 }
 
@@ -122,6 +129,7 @@ func (c *AuthController) SignOut(w http.ResponseWriter, r *http.Request) {
 		apperrors.WriteError(w, mapError(err))
 		return
 	}
+	clearAccessCookie(w, c.cookieSecure)
 	response.Write(w, http.StatusOK, true, "Signed out", nil)
 }
 

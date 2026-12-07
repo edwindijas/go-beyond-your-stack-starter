@@ -37,6 +37,8 @@ type Config struct {
 	// TrustProxy makes the rate limiter read the client IP from the last
 	// X-Forwarded-For entry.
 	TrustProxy bool
+	// CookieSecure sets the Secure attribute on the auth cookie.
+	CookieSecure bool
 }
 
 // Deps are the feature's dependencies. Set Pool, or Repo for tests (Repo wins).
@@ -88,10 +90,10 @@ func RegisterRoutes(d Deps) Feature {
 		ResetTokenTTL:   d.Config.ResetTokenTTL,
 		BcryptCost:      d.Config.BcryptCost,
 	})
-	controller := controllers.NewAuthController(service)
+	controller := controllers.NewAuthController(service, d.Config.CookieSecure, d.Config.AccessTokenTTL)
 
 	public := []middleware.Middleware{middleware.RateLimit(limiter, middleware.ClientIP(d.Config.TrustProxy))}
-	protected := []middleware.Middleware{middleware.Authenticate(issuer)}
+	protected := []middleware.Middleware{middleware.Authenticate(issuer), middleware.RequireJSONContentType()}
 
 	return Feature{
 		Register: func(mux *http.ServeMux) {

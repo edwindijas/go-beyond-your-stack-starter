@@ -204,7 +204,7 @@ Options considered:
 
 ### D14. Password hashing with bcrypt
 
-- **When:** day 5
+- **When:** day 4
 - **Area:** Security
 - **Context:** The auth feature stores user passwords and must resist offline cracking if the database leaks.
 - **Options considered:** SHA-256 with a salt | argon2id | bcrypt (`golang.org/x/crypto/bcrypt`)
@@ -216,7 +216,7 @@ Options considered:
 
 ### D15. Access tokens as standard-library HS256 JWTs
 
-- **When:** day 5
+- **When:** day 4
 - **Area:** Security, Architecture
 - **Context:** The API needs stateless access tokens that middleware can verify without a database call.
 - **Options considered:** Third-party JWT library | opaque access tokens looked up in the database | HS256 JWT built with `crypto/hmac`, `crypto/sha256` and `encoding/base64`
@@ -228,7 +228,7 @@ Options considered:
 
 ### D16. Refresh token families with reuse detection
 
-- **When:** day 5
+- **When:** day 4
 - **Area:** Security, Data
 - **Context:** Short-lived access tokens need a way to renew a session, and a stolen refresh token should not stay useful.
 - **Options considered:** Long-lived access token | single refresh token per user without rotation | rotating refresh tokens grouped in a family, with reuse detection
@@ -240,12 +240,24 @@ Options considered:
 
 ### D17. In-memory per-IP token-bucket rate limiting
 
-- **When:** day 5
+- **When:** day 4
 - **Area:** Security, Architecture
 - **Context:** Login, registration and password recovery endpoints can be brute-forced or abused.
 - **Options considered:** No limit | limit stored in PostgreSQL | external store such as Redis | in-memory token bucket per client IP in middleware
 - **Choice:** An in-memory token bucket per client IP in a middleware, returning 429 in the standard envelope, with idle buckets removed.
 - **Why:** Needs no new infrastructure and fits the single-instance demo. Limits are lost on restart and not shared between instances, which is acceptable here.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D18. Cookie-based client auth with in-memory refresh token
+
+- **When:** day 5
+- **Area:** Security, Architecture
+- **Context:** The web client must stay signed in and recover from an expired access token without JavaScript being able to read or persist either token, which `localStorage` or `sessionStorage` would allow after an XSS bug.
+- **Options considered:** Both tokens in browser storage | access token in memory only | refresh token in a second HttpOnly cookie | access token in an HttpOnly cookie with the refresh token held in memory, and `Authorization: Bearer` still accepted for non-browser callers
+- **Choice:** Sign-up, sign-in and refresh set the `access_token` cookie (`HttpOnly`, `SameSite=Lax`, `Path=/`, `Secure` from `COOKIE_SECURE`, `Max-Age` equal to the access token TTL, default 30 days). Sign-out clears it. `Authenticate` reads the Bearer header first and falls back to the cookie. Cookie-authenticated POST/PUT/DELETE requests must send `Content-Type: application/json`, otherwise the server returns 415. On the client the refresh token lives in a module-level session store and is lost on reload. On a 401 from a non-auth route, the API client makes one refresh call shared by all concurrent requests (single-flight), then retries the original request once. It skips the refresh when no token is stored, when the retry also returns 401, and for the auth routes.
+- **Why:** `HttpOnly` keeps the access token out of reach of scripts, and nothing is written to browser storage. `SameSite=Lax` blocks cross-site POSTs, and the content-type check adds a second CSRF defence because a cross-site HTML form cannot send `application/json`. Single-flight refresh avoids rotating the token several times at once, which the server's reuse detection (D16) would treat as theft and revoke the family. Keeping Bearer support leaves existing API clients and tests unchanged. The 30-day TTL and sign-in after reload keep the demo simple, at the cost of a longer window if the cookie is stolen.
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---

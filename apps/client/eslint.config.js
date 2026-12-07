@@ -54,7 +54,12 @@ export default tseslint.config(
         {
           patterns: [
             { group: ['@/app', '@/app/**'], message: 'Features must not import app.' },
-            { group: ['@/features/**'], message: 'Features must not import other features.' },
+            {
+              // Exception: the auth feature's public index (route guards) may be used by
+              // other features. Its internals stay private.
+              group: ['@/features/**', '!@/features/auth'],
+              message: 'Features must not import other features (only @/features/auth is allowed).',
+            },
           ],
         },
       ],

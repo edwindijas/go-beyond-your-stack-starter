@@ -1,0 +1,120 @@
+import { z } from 'zod';
+
+import {
+  authDataSchema,
+  envelopeSchema,
+  signInSchema,
+  signUpSchema,
+  userSchema,
+} from '../schemas/authSchemas';
+import { sessionStore } from '../session/sessionStore';
+
+export type SafeUser = z.infer<typeof userSchema>;
+export type AuthData = z.infer<typeof authDataSchema>;
+export type SignInBody = z.output<typeof signInSchema>;
+export type SignUpBody = z.output<typeof signUpSchema>;
+
+const GENERIC_MESSAGE = 'Unexpected response from server';
+
+export class ApiError extends Error {
+  readonly status: number;
+  readonly isNetworkError: boolean;
+
+  constructor(message: string, status: number, isNetworkError = false) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+    this.isNetworkError = isNetworkError;
+  }
+}
+
+// Shared by concurrent 401s so only one refresh call is in flight (Requirement 8.3).
+let refreshPromise: Promise<void> | null = null;
+
+/** Clears the in-flight refresh state. Intended for tests. */
+export const resetRefreshState = (): void => {
+  refreshPromise = null;
+};
+
+// Read at call time so tests can stub the environment.
+const baseUrl = (): string => import.meta.env.VITE_API_BASE_URL ?? '';
+
+const jsonInit = (method: string, body?: unknown): RequestInit => ({
+  method,
+  headers: { 'Content-Type': 'application/json' },
+  ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+});
+
+const parseData = <T>(schema: z.ZodType<T>, data: unknown): T => {
+  const parsed = schema.safeParse(data);
+  if (!parsed.success) {
+    throw new ApiError(GENERIC_MESSAGE, 200);
+  }
+  return parsed.data;
+};
+
+const raw = async (path: string, init: RequestInit): Promise<unknown> => {
+  let res: Response;
+  try {
+    res = await fetch(`${baseUrl()}${path}`, { ...init, credentials: 'include' });
+  } catch {
+    throw new ApiError('Network error', 0, true);
+  }
+  const body: unknown = await res.json().catch(() => null);
+  const envelope = envelopeSchema.safeParse(body);
+  if (!envelope.success) {
+    throw new ApiError(GENERIC_MESSAGE, res.status);
+  }
+  if (!res.ok) {
+    throw new ApiError(envelope.data.message, res.status);
+  }
+  return envelope.data.data;
+};
+
+const doRefresh = async (): Promise<void> => {
+  const token = sessionStore.get();
+  if (!token) {
+    throw new ApiError('Not signed in', 401);
+  }
+  const data = parseData(
+    authDataSchema,
+    await raw('/api/v1/auth/refresh', jsonInit('POST', { refresh_token: token })),
+  );
+  sessionStore.set(data.refresh_token);
+};
+
+const request = async (path: string, init: RequestInit, isAuthRoute = false): Promise<unknown> => {
+  try {
+    return await raw(path, init);
+  } catch (err) {
+    if (!(err instanceof ApiError) || err.status !== 401 || isAuthRoute) {
+      throw err;
+    }
+    if (!sessionStore.get()) {
+      throw err;
+    }
+    refreshPromise ??= doRefresh().finally(() => {
+      refreshPromise = null;
+    });
+    await refreshPromise;
+    // Retry once; a second 401 propagates without another refresh.
+    return raw(path, init);
+  }
+};
+
+const postAuth = async (path: string, body: unknown): Promise<AuthData> => {
+  const data = parseData(authDataSchema, await request(path, jsonInit('POST', body), true));
+  sessionStore.set(data.refresh_token);
+  return data;
+};
+
+export const authApi = {
+  signUp: (body: SignUpBody): Promise<AuthData> => postAuth('/api/v1/auth/signup', body),
+  signIn: (body: SignInBody): Promise<AuthData> => postAuth('/api/v1/auth/signin', body),
+  refresh: (): Promise<void> => doRefresh(),
+  signOut: async (refreshToken: string | null): Promise<void> => {
+    await request('/api/v1/auth/signout', jsonInit('POST', { refresh_token: refreshToken ?? '' }));
+  },
+  getMe: async (): Promise<SafeUser> =>
+    parseData(userSchema, await request('/api/v1/auth/me', { method: 'GET' })),
+};

@@ -43,8 +43,8 @@ func TestNew_AuthDefaults(t *testing.T) {
 	if string(a.JWTSecret) != testJWTSecret {
 		t.Errorf("JWTSecret not read from JWT_SECRET")
 	}
-	if a.AccessTokenTTL != 15*time.Minute {
-		t.Errorf("AccessTokenTTL = %v, want 15m", a.AccessTokenTTL)
+	if a.AccessTokenTTL != 720*time.Hour {
+		t.Errorf("AccessTokenTTL = %v, want 720h", a.AccessTokenTTL)
 	}
 	if a.RefreshTokenTTL != 168*time.Hour {
 		t.Errorf("RefreshTokenTTL = %v, want 168h", a.RefreshTokenTTL)

@@ -52,6 +52,21 @@ src/
 - Add only the subfolders a feature needs (`api/`, `hooks/` and `components/` appear when used).
 - Tests and stories sit beside the code. Shared test setup is in `src/test/`.
 
+### `features/auth` layout
+```
+features/auth/
+  api/              HTTP calls to the auth endpoints
+  schemas/          Zod schemas for forms and responses
+  session/          Session state and provider
+  hooks/            React Query hooks (useQuery/useMutation) wrapping api/
+  components/       Auth UI (forms, route guards) with .styles.ts, stories and tests
+  pages/            Sign-up and sign-in pages
+  auth.routes.tsx   Exports the auth `RouteObject[]`
+  index.ts          Public API: routes, guards and session hooks
+```
+- Other features (for example `dashboard`) may import `@/features/auth`, through its `index.ts` only. Never import `@/features/auth/<subpath>`.
+- This is the only allowed cross-feature import. The exception lives in `apps/client/eslint.config.js`.
+
 ### Client component rules
 - **Styles in a separate file.** Every component with styling keeps its `styled-components` definitions in `<Name>.styles.ts` beside `<Name>.tsx`. The component file contains no `styled.*` calls. This applies to `components/`, `features/<name>/components/`, `features/<name>/pages/` and `layout/`.
 - **`Styled` prefix.** Every styled component is named with the prefix `Styled` (for example `StyledCard`, `StyledTitle`). Transient props keep the `$` prefix.
@@ -68,7 +83,7 @@ components/Card/
 ### Client dependency rules (enforced by ESLint `no-restricted-imports`)
 | Folder | May import |
 |---|---|
-| `features/<name>` | `components`, `layout`, `theme`, itself. Never `app` or other features |
+| `features/<name>` | `components`, `layout`, `theme`, itself. Never `app` or other features, except `@/features/auth` (public `index.ts` only) |
 | `components` | `theme` and itself |
 | `layout` | `theme` and itself |
 | `theme` | itself |

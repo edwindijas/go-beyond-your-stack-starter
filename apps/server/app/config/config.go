@@ -25,11 +25,12 @@ type Config struct {
 // Auth holds the authentication settings.
 type Auth struct {
 	JWTSecret       []byte
-	AccessTokenTTL  time.Duration // ACCESS_TOKEN_TTL, default 15m
+	AccessTokenTTL  time.Duration // ACCESS_TOKEN_TTL, default 720h
 	RefreshTokenTTL time.Duration // REFRESH_TOKEN_TTL, default 168h
 	ResetTokenTTL   time.Duration // RESET_TOKEN_TTL, default 30m
 	BcryptCost      int           // BCRYPT_COST, default 12, range 10..14
 	TrustProxy      bool          // TRUST_PROXY, default false
+	CookieSecure    bool          // COOKIE_SECURE, default false
 }
 
 const (
@@ -82,7 +83,7 @@ func loadAuth() (Auth, error) {
 	}
 	a := Auth{JWTSecret: []byte(secret)}
 	var err error
-	if a.AccessTokenTTL, err = durationEnv("ACCESS_TOKEN_TTL", 15*time.Minute); err != nil {
+	if a.AccessTokenTTL, err = durationEnv("ACCESS_TOKEN_TTL", 720*time.Hour); err != nil {
 		return Auth{}, err
 	}
 	if a.RefreshTokenTTL, err = durationEnv("REFRESH_TOKEN_TTL", 168*time.Hour); err != nil {
@@ -105,6 +106,13 @@ func loadAuth() (Auth, error) {
 			return Auth{}, fmt.Errorf("invalid TRUST_PROXY %q: must be a boolean", v)
 		}
 		a.TrustProxy = b
+	}
+	if v := os.Getenv("COOKIE_SECURE"); v != "" {
+		b, err := strconv.ParseBool(v)
+		if err != nil {
+			return Auth{}, fmt.Errorf("invalid COOKIE_SECURE %q: must be a boolean", v)
+		}
+		a.CookieSecure = b
 	}
 	return a, nil
 }

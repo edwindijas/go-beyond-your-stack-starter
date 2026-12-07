@@ -6,9 +6,9 @@
 - **Database**: PostgreSQL 16 (docker compose) via `pgx/v5`.
 - **Queries**: `sqlc` generates `features/skills/db` from `features/skills/queries/*.sql`. Never hand-edit generated files.
 - **Migrations**: `golang-migrate`, files in `apps/server/migrations/` (`NNNNNN_name.up.sql` and `.down.sql`).
-- **Config**: environment variables (`PORT`, `DATABASE_URL`). See `.env.example`.
+- **Config**: environment variables (`PORT`, `DATABASE_URL`, `COOKIE_SECURE`, `ACCESS_TOKEN_TTL`). `COOKIE_SECURE` (boolean, default `false`) adds the `Secure` attribute to the auth cookie, and an invalid value fails startup. `ACCESS_TOKEN_TTL` defaults to 30 days (`720h`). See `.env.example`.
 - **Tests**: `testing` plus property-based tests with `pgregory.net/rapid` (`*_prop_test.go`).
-- **Client** (`apps/client`): React 19, TypeScript (strict), Vite, `styled-components`, `react-router` (data router, `createBrowserRouter`), Storybook (`@storybook/react-vite`), npm. Tests use Vitest and Testing Library. Lint uses ESLint and Prettier.
+- **Client** (`apps/client`): React 19, TypeScript (strict), Vite, `styled-components`, `react-router` (data router, `createBrowserRouter`), Storybook (`@storybook/react-vite`), npm. Server state uses React Query (`@tanstack/react-query`). Validation uses Zod. Tests use Vitest and Testing Library, with `fast-check` for property-based tests. Lint uses ESLint and Prettier.
 - **Tooling**: Python 3 stdlib-only script `tools/check_snippets.py` (with `test_check_snippets.py`).
 
 ## Commands (run from `apps/server/`)
@@ -41,6 +41,10 @@
 - Style with `styled-components` and theme tokens (`theme.colors`, `theme.spacing`). No hard-coded colors outside `src/theme`. Transient props use a `$` prefix (for example `$variant`).
 - Every reusable component in `src/components` has a `*.stories.tsx` and a `*.test.tsx` beside it.
 - Optional `VITE_API_BASE_URL` is documented in `apps/client/.env.example`. Never put secrets in client env files, because Vite exposes `VITE_*` values to the browser.
+- Server state goes through React Query (`@tanstack/react-query`). Components call `useQuery`/`useMutation` through feature hooks in `features/<name>/hooks/`, never directly.
+- Validate form input and API response shapes with Zod schemas kept in the feature folder (for example `features/<name>/schemas/`).
+- Client property tests use `fast-check` (`*.prop.test.ts(x)` beside the code).
+- Access tokens live in HTTP-only cookies. The client never stores tokens in browser storage (`localStorage`, `sessionStorage`).
 - Run `npm run lint`, `typecheck` and `test` before finishing.
 
 ## Code style and conventions

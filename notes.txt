@@ -9,3 +9,7 @@ apt install golang-migrate
 
 sqlc <check if requires adding cli options>
 brew install sqlc
+
+
+Generate JWT secret
+- openssl rand -base64 32

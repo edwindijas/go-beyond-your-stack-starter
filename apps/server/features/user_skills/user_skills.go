@@ -31,6 +31,6 @@ func RegisterRoutes(conn db.DBTX, verifier middleware.TokenVerifier) func(mux *h
 func RegisterRepository(repo repositories.Repository, verifier middleware.TokenVerifier) func(mux *http.ServeMux) {
 	controller := controllers.NewUserSkillsController(services.New(repo))
 	return func(mux *http.ServeMux) {
-		userskillsroutes.Register(mux, controller, middleware.Authenticate(verifier))
+		userskillsroutes.Register(mux, controller, middleware.Authenticate(verifier), middleware.RequireJSONContentType())
 	}
 }

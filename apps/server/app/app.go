@@ -56,6 +56,7 @@ func authConfig(a config.Auth) auth.Config {
 		ResetTokenTTL:   a.ResetTokenTTL,
 		BcryptCost:      a.BcryptCost,
 		TrustProxy:      a.TrustProxy,
+		CookieSecure:    a.CookieSecure,
 	}
 }
 

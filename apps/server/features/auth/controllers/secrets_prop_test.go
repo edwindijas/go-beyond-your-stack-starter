@@ -46,7 +46,7 @@ func TestSecretsPropResponsesNeverExposeSecrets(t *testing.T) {
 			nil,
 			services.Config{RefreshTokenTTL: 24 * time.Hour, ResetTokenTTL: 30 * time.Minute, BcryptCost: 4},
 		)
-		ctrl := controllers.NewAuthController(svc)
+		ctrl := controllers.NewAuthController(svc, false, time.Hour)
 
 		plain := rapid.StringMatching(`[A-Za-z0-9]{12,30}`).Draw(rt, "token") +
 			rapid.StringMatching(`[A-Za-z0-9 ]{0,30}`).Draw(rt, "rest")
