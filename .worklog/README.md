@@ -202,4 +202,52 @@ Options considered:
 - **Looking back:**
 ---
 
+### D14. Password hashing with bcrypt
+
+- **When:** day 5
+- **Area:** Security
+- **Context:** The auth feature stores user passwords and must resist offline cracking if the database leaks.
+- **Options considered:** SHA-256 with a salt | argon2id | bcrypt (`golang.org/x/crypto/bcrypt`)
+- **Choice:** bcrypt with a per-password salt and a configurable cost, and a constant-time compare on login.
+- **Why:** bcrypt is slow by design, well reviewed and needs no hand-written salt handling. argon2id is stronger but needs tuning of memory and parallelism that this scope does not justify.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D15. Access tokens as standard-library HS256 JWTs
+
+- **When:** day 5
+- **Area:** Security, Architecture
+- **Context:** The API needs stateless access tokens that middleware can verify without a database call.
+- **Options considered:** Third-party JWT library | opaque access tokens looked up in the database | HS256 JWT built with `crypto/hmac`, `crypto/sha256` and `encoding/base64`
+- **Choice:** A small in-repo JWT implementation using only the standard library, HS256 only, short expiry, signature compared in constant time, and the `alg` header checked against HS256 before any claim is trusted.
+- **Why:** Avoids a dependency for a small, fixed format, and pinning the algorithm removes the `alg: none` and algorithm-confusion cases. The signing secret comes from the environment.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D16. Refresh token families with reuse detection
+
+- **When:** day 5
+- **Area:** Security, Data
+- **Context:** Short-lived access tokens need a way to renew a session, and a stolen refresh token should not stay useful.
+- **Options considered:** Long-lived access token | single refresh token per user without rotation | rotating refresh tokens grouped in a family, with reuse detection
+- **Choice:** Refresh tokens are random opaque values and only their SHA-256 hash is stored. Each refresh rotates the token inside its family. Presenting an already-rotated token revokes the whole family. Rotation runs in one transaction.
+- **Why:** A database leak does not expose usable tokens, and reuse of an old token signals theft, so the session ends for both the thief and the owner. SHA-256 is enough because the tokens are high-entropy random values.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D17. In-memory per-IP token-bucket rate limiting
+
+- **When:** day 5
+- **Area:** Security, Architecture
+- **Context:** Login, registration and password recovery endpoints can be brute-forced or abused.
+- **Options considered:** No limit | limit stored in PostgreSQL | external store such as Redis | in-memory token bucket per client IP in middleware
+- **Choice:** An in-memory token bucket per client IP in a middleware, returning 429 in the standard envelope, with idle buckets removed.
+- **Why:** Needs no new infrastructure and fits the single-instance demo. Limits are lost on restart and not shared between instances, which is acceptable here.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

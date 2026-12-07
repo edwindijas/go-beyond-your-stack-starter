@@ -18,6 +18,13 @@ The server reads its settings from environment variables. It does not load `.env
 | Variable | Default | Description |
 |----------|---------|-------------|
 | `PORT`   | `8080`  | Listen port, an integer from 1 to 65535. An invalid value stops startup with an error naming `PORT`. |
+| `DATABASE_URL` | none | PostgreSQL connection string (see Database setup). |
+| `JWT_SECRET` | none, **required** | HMAC key for access tokens, at least 32 bytes. Startup fails if it is missing or shorter. Generate one with `openssl rand -base64 48`. |
+| `ACCESS_TOKEN_TTL` | `15m` | Access token lifetime (Go duration, positive). |
+| `REFRESH_TOKEN_TTL` | `168h` | Refresh token lifetime. |
+| `RESET_TOKEN_TTL` | `30m` | Password reset token lifetime. |
+| `BCRYPT_COST` | `12` | bcrypt cost, 10 to 14. |
+| `TRUST_PROXY` | `false` | When `true`, the rate limiter takes the client IP from `X-Forwarded-For`. Enable it only behind a trusted proxy. |
 
 To use a local `.env` (git-ignored):
 
@@ -26,7 +33,7 @@ cp .env.example .env
 set -a; source .env; set +a
 ```
 
-If `PORT` is unset or empty, the server listens on `8080`. Never put secrets in `.env.example`.
+If `PORT` is unset or empty, the server listens on `8080`. Never put secrets in `.env.example` or in this README; leave `JWT_SECRET` empty there and set a real value only in your own shell or `.env`.
 
 ## Make targets
 
@@ -37,14 +44,14 @@ Run these from `apps/server/`.
 | `make run`   | Runs the server with `go run ./cmd/server`. |
 | `make seed`  | Seeds initial data (`go run ./cmd/seed`): loads the repository-root `skills.json` into `skills`. Safe to re-run; existing names are skipped. Run it from `apps/server` after `make migrate-up`. |
 | `make build` | Compiles the binary to `bin/server`. |
-| `make test`  | Runs all tests with `go test ./...`. |
+| `make test`  | Runs all tests with `go test -p 1 ./...`. |
 | `make lint`  | Fails if `gofmt -l .` lists any file, then runs `go vet ./...`. |
 
 Stop the server with `Ctrl+C` (`SIGINT`) or `SIGTERM`. It stops accepting connections and waits up to 10 seconds for in-flight requests.
 
 ## Database setup (skills feature)
 
-The `skills` feature stores data in PostgreSQL. It is not wired into `app` yet and registers no routes. Run these from `apps/server/`.
+The `skills` and auth features store data in PostgreSQL. Run these from `apps/server/`.
 
 1. Install the tools (both need Go; make sure `$(go env GOPATH)/bin` is on your `PATH`):
 
@@ -70,13 +77,39 @@ The `skills` feature stores data in PostgreSQL. It is not wired into `app` yet a
 If a migration fails partway, `migrate` marks the database as dirty and refuses to run. Fix the cause (by hand in the database or in the migration file), then set the version to the last migration that fully applied and retry:
 
 ```sh
-migrate -path features/skills/migrations -database "$DATABASE_URL" force <version>
+migrate -path migrations -database "$DATABASE_URL" force <version>
 make migrate-up
 ```
 
-### Limitation: migrations are per feature
+### Migrations
 
-`make migrate-*` points at `features/skills/migrations` only. Migrations from another feature that adds a database would not run with these targets. Adding a second feature with migrations means either extending the Makefile with a path per feature or merging the directories. Each feature would also need its own `migrate` version table, because feature directories share one database.
+All migrations live in `migrations/` and run through the `make migrate-*` targets. The auth and user skills features add:
+
+| Migration | Creates |
+|-----------|---------|
+| `000009_create_users` | `users` |
+| `000010_create_auth_tokens` | `refresh_tokens`, `password_reset_tokens` |
+| `000011_create_user_skills` | `user_skills` |
+
+Run `make migrate-up` to apply them and `make migrate-down` to revert one at a time.
+
+## Auth and user skills API
+
+Responses use the standard envelope. Public routes are rate limited per client IP (default 10 requests per minute, burst 5) and answer `429` with `Retry-After`. Protected routes need `Authorization: Bearer <access token>` and answer `401` otherwise.
+
+| Route | Access |
+|-------|--------|
+| `POST /api/v1/auth/signup`, `signin`, `refresh`, `forgot-password`, `reset-password` | Public, rate limited |
+| `POST /api/v1/auth/signout`, `GET /api/v1/auth/me` | Protected |
+| `GET`, `POST /api/v1/users/me/skills` | Protected |
+| `GET`, `PUT`, `DELETE /api/v1/users/me/skills/{id}` | Protected |
+
+Notes and limitations:
+
+- **Signout:** it revokes refresh tokens only. An access token stays valid until it expires (`ACCESS_TOKEN_TTL`).
+- **Rate limiter:** it is in memory, so limits are per process and not shared across server instances.
+- **Password reset email:** the default `LogMailer` does not send email. It logs only the user id, so reset tokens are not delivered. Plug a real `Mailer` in to deliver them.
+- **Deleting a skill:** `DELETE /api/skills/{id}` returns `409` while any user holds that skill.
 
 ## Concepts seeder
 
