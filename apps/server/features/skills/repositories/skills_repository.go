@@ -28,6 +28,7 @@ var (
 	ErrParentNotFound   = errors.New("parent skill not found")
 	ErrHasChildren      = errors.New("skill has child skills")
 	ErrInvalidHierarchy = errors.New("skill cannot be its own parent")
+	ErrInUse            = errors.New("skill is referenced by user skills")
 )
 
 // SkillsRepository provides persistence operations for skills.
@@ -159,6 +160,7 @@ const (
 	constraintNameUnique   = "skills_name_key"
 	constraintParentFK     = "skills_parent_id_fkey"
 	constraintNoSelfParent = "skills_no_self_parent"
+	constraintUserSkillFK  = "user_skills_skill_id_fkey"
 )
 
 // mapError converts pgx/Postgres errors into repository sentinel errors.
@@ -180,6 +182,9 @@ func mapError(op string, err error) error {
 				return ErrDuplicateName
 			}
 		case pgFKViolation:
+			if op == opDelete && pgErr.ConstraintName == constraintUserSkillFK {
+				return ErrInUse
+			}
 			if pgErr.ConstraintName == constraintParentFK {
 				if op == opDelete {
 					return ErrHasChildren
@@ -189,6 +194,9 @@ func mapError(op string, err error) error {
 		case pgRestrictViolation:
 			if op == opDelete && pgErr.ConstraintName == constraintParentFK {
 				return ErrHasChildren
+			}
+			if op == opDelete && pgErr.ConstraintName == constraintUserSkillFK {
+				return ErrInUse
 			}
 		case pgCheckViolation:
 			if pgErr.ConstraintName == constraintNoSelfParent {

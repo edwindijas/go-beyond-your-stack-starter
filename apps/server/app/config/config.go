@@ -7,6 +7,7 @@ import (
 	"log"
 	"os"
 	"strconv"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
@@ -18,7 +19,24 @@ const defaultPort = "8080"
 type Config struct {
 	Port        string
 	DatabaseURL string
+	Auth        Auth
 }
+
+// Auth holds the authentication settings.
+type Auth struct {
+	JWTSecret       []byte
+	AccessTokenTTL  time.Duration // ACCESS_TOKEN_TTL, default 15m
+	RefreshTokenTTL time.Duration // REFRESH_TOKEN_TTL, default 168h
+	ResetTokenTTL   time.Duration // RESET_TOKEN_TTL, default 30m
+	BcryptCost      int           // BCRYPT_COST, default 12, range 10..14
+	TrustProxy      bool          // TRUST_PROXY, default false
+}
+
+const (
+	minJWTSecretBytes = 32
+	minBcryptCost     = 10
+	maxBcryptCost     = 14
+)
 
 // New reads DATABASE_URL, which must be a non-empty string accepted by
 // pgxpool.ParseConfig; its errors never include the value. It also reads
@@ -47,7 +65,60 @@ func New() (Config, error) {
 	if _, err := pgxpool.ParseConfig(dbURL); err != nil {
 		return Config{}, errors.New("invalid DATABASE_URL: not a valid Postgres connection string")
 	}
-	return Config{Port: port, DatabaseURL: dbURL}, nil
+	auth, err := loadAuth()
+	if err != nil {
+		return Config{}, err
+	}
+	return Config{Port: port, DatabaseURL: dbURL, Auth: auth}, nil
+}
+
+// loadAuth reads the authentication settings. JWT_SECRET is required and
+// must be at least 32 bytes; the other settings have defaults. Errors name
+// the variable and never include the secret.
+func loadAuth() (Auth, error) {
+	secret := os.Getenv("JWT_SECRET")
+	if len(secret) < minJWTSecretBytes {
+		return Auth{}, fmt.Errorf("JWT_SECRET is required and must be at least %d bytes", minJWTSecretBytes)
+	}
+	a := Auth{JWTSecret: []byte(secret)}
+	var err error
+	if a.AccessTokenTTL, err = durationEnv("ACCESS_TOKEN_TTL", 15*time.Minute); err != nil {
+		return Auth{}, err
+	}
+	if a.RefreshTokenTTL, err = durationEnv("REFRESH_TOKEN_TTL", 168*time.Hour); err != nil {
+		return Auth{}, err
+	}
+	if a.ResetTokenTTL, err = durationEnv("RESET_TOKEN_TTL", 30*time.Minute); err != nil {
+		return Auth{}, err
+	}
+	a.BcryptCost = 12
+	if v := os.Getenv("BCRYPT_COST"); v != "" {
+		n, err := strconv.Atoi(v)
+		if err != nil || n < minBcryptCost || n > maxBcryptCost {
+			return Auth{}, fmt.Errorf("invalid BCRYPT_COST %q: must be an integer from %d to %d", v, minBcryptCost, maxBcryptCost)
+		}
+		a.BcryptCost = n
+	}
+	if v := os.Getenv("TRUST_PROXY"); v != "" {
+		b, err := strconv.ParseBool(v)
+		if err != nil {
+			return Auth{}, fmt.Errorf("invalid TRUST_PROXY %q: must be a boolean", v)
+		}
+		a.TrustProxy = b
+	}
+	return a, nil
+}
+
+func durationEnv(name string, def time.Duration) (time.Duration, error) {
+	v := os.Getenv(name)
+	if v == "" {
+		return def, nil
+	}
+	d, err := time.ParseDuration(v)
+	if err != nil || d <= 0 {
+		return 0, fmt.Errorf("invalid %s %q: must be a positive duration such as 15m", name, v)
+	}
+	return d, nil
 }
 
 func validatePort(port string) error {

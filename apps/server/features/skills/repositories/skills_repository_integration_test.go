@@ -352,3 +352,30 @@ func TestSkillsRepository_ListAllEmpty(t *testing.T) {
 		t.Fatalf("expected no skills, got %v", names(all))
 	}
 }
+
+func TestSkillsRepository_DeleteInUseByUserSkill(t *testing.T) {
+	pool := testdb.New(t)
+	r := repositories.NewSkillsRepository(pool)
+	ctx := context.Background()
+
+	s := mustCreate(t, r, "Referenced", nil)
+	var userID string
+	err := pool.QueryRow(ctx,
+		`INSERT INTO users (first_name, last_name, email, password_hash)
+		 VALUES ('A', 'B', 'a@example.com', 'hash') RETURNING id`).Scan(&userID)
+	if err != nil {
+		t.Fatalf("insert user: %v", err)
+	}
+	if _, err := pool.Exec(ctx,
+		`INSERT INTO user_skills (user_id, skill_id, proficiency_level) VALUES ($1, $2, 'beginner')`,
+		userID, s.ID); err != nil {
+		t.Fatalf("insert user_skill: %v", err)
+	}
+
+	if err := r.Delete(ctx, s.ID); !errors.Is(err, repositories.ErrInUse) {
+		t.Fatalf("delete referenced skill = %v, want ErrInUse", err)
+	}
+	if _, err := r.GetByID(ctx, s.ID); err != nil {
+		t.Fatalf("skill should still exist: %v", err)
+	}
+}

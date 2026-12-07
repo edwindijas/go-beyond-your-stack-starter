@@ -44,6 +44,7 @@ func TestServiceMapsRepositoryErrors(t *testing.T) {
 		{"parent not found", repositories.ErrParentNotFound, http.StatusUnprocessableEntity, "Parent skill not found", repositories.ErrParentNotFound},
 		{"invalid hierarchy", repositories.ErrInvalidHierarchy, http.StatusUnprocessableEntity, "A skill cannot be its own parent", repositories.ErrInvalidHierarchy},
 		{"wrapped sentinel", fmt.Errorf("ctx: %w", repositories.ErrNotFound), http.StatusNotFound, "Skill not found", repositories.ErrNotFound},
+		{"in use", repositories.ErrInUse, http.StatusConflict, "Skill is in use", repositories.ErrInUse},
 		{"unmapped error", errors.New("pq: connection refused secret"), http.StatusInternalServerError, "Internal server error", nil},
 	}
 

@@ -31,3 +31,34 @@ sql:
             go_type:
               type: "float64"
               pointer: true
+  - engine: "postgresql"
+    schema: "migrations"
+    queries: "features/auth/queries"
+    gen:
+      go:
+        package: "db"
+        out: "features/auth/db"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        overrides:
+          - db_type: "timestamptz"
+            go_type: "time.Time"
+  - engine: "postgresql"
+    schema: "migrations"
+    queries: "features/user_skills/queries"
+    gen:
+      go:
+        package: "db"
+        out: "features/user_skills/db"
+        sql_package: "pgx/v5"
+        emit_json_tags: true
+        overrides:
+          - db_type: "timestamptz"
+            go_type: "time.Time"
+          - db_type: "pg_catalog.numeric"
+            go_type: "float64"
+          - db_type: "pg_catalog.numeric"
+            nullable: true
+            go_type:
+              type: "float64"
+              pointer: true

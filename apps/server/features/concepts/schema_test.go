@@ -107,6 +107,17 @@ func TestMigrationsUpDownUp(t *testing.T) {
 		"000004_create_programming_concepts.down.sql",
 	}
 
+	// This test covers migrations 4-8 only; roll back the auth and
+	// user_skills migrations (9-11) that testdb also applied.
+	for _, name := range []string{
+		"000011_create_user_skills.down.sql",
+		"000010_create_auth_tokens.down.sql",
+		"000009_create_users.down.sql",
+	} {
+		if _, err := pool.Exec(ctx, readMigration(t, name)); err != nil {
+			t.Fatalf("apply %s: %v", name, err)
+		}
+	}
 	fullTables, fullEnums, fullFuncs := schemaObjects(ctx, t, pool)
 	wantFullTables := []string{
 		"concept_learning_objectives", "concept_prerequisites", "concept_related_concepts",

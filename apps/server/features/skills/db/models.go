@@ -100,6 +100,50 @@ func (ns NullLearningAction) Value() (driver.Value, error) {
 	return string(ns.LearningAction), nil
 }
 
+type ProficiencyLevel string
+
+const (
+	ProficiencyLevelBeginner     ProficiencyLevel = "beginner"
+	ProficiencyLevelIntermediate ProficiencyLevel = "intermediate"
+	ProficiencyLevelAdvanced     ProficiencyLevel = "advanced"
+	ProficiencyLevelExpert       ProficiencyLevel = "expert"
+)
+
+func (e *ProficiencyLevel) Scan(src interface{}) error {
+	switch s := src.(type) {
+	case []byte:
+		*e = ProficiencyLevel(s)
+	case string:
+		*e = ProficiencyLevel(s)
+	default:
+		return fmt.Errorf("unsupported scan type for ProficiencyLevel: %T", src)
+	}
+	return nil
+}
+
+type NullProficiencyLevel struct {
+	ProficiencyLevel ProficiencyLevel `json:"proficiency_level"`
+	Valid            bool             `json:"valid"` // Valid is true if ProficiencyLevel is not NULL
+}
+
+// Scan implements the Scanner interface.
+func (ns *NullProficiencyLevel) Scan(value interface{}) error {
+	if value == nil {
+		ns.ProficiencyLevel, ns.Valid = "", false
+		return nil
+	}
+	ns.Valid = true
+	return ns.ProficiencyLevel.Scan(value)
+}
+
+// Value implements the driver Valuer interface.
+func (ns NullProficiencyLevel) Value() (driver.Value, error) {
+	if !ns.Valid {
+		return nil, nil
+	}
+	return string(ns.ProficiencyLevel), nil
+}
+
 type SimilarityRelationship string
 
 const (
@@ -229,6 +273,15 @@ type Construct struct {
 	UpdatedAt   time.Time `json:"updated_at"`
 }
 
+type PasswordResetToken struct {
+	ID        pgtype.UUID        `json:"id"`
+	UserID    pgtype.UUID        `json:"user_id"`
+	TokenHash []byte             `json:"token_hash"`
+	ExpiresAt time.Time          `json:"expires_at"`
+	UsedAt    pgtype.Timestamptz `json:"used_at"`
+	CreatedAt time.Time          `json:"created_at"`
+}
+
 type ProgrammingConcept struct {
 	ID          int64        `json:"id"`
 	Code        string       `json:"code"`
@@ -240,6 +293,17 @@ type ProgrammingConcept struct {
 	ParentID    pgtype.Int8  `json:"parent_id"`
 	CreatedAt   time.Time    `json:"created_at"`
 	UpdatedAt   time.Time    `json:"updated_at"`
+}
+
+type RefreshToken struct {
+	ID         pgtype.UUID        `json:"id"`
+	UserID     pgtype.UUID        `json:"user_id"`
+	FamilyID   pgtype.UUID        `json:"family_id"`
+	TokenHash  []byte             `json:"token_hash"`
+	ExpiresAt  time.Time          `json:"expires_at"`
+	RevokedAt  pgtype.Timestamptz `json:"revoked_at"`
+	ReplacedBy pgtype.UUID        `json:"replaced_by"`
+	CreatedAt  time.Time          `json:"created_at"`
 }
 
 type Skill struct {
@@ -276,4 +340,28 @@ type SkillSimilarityMapping struct {
 type Tag struct {
 	ID   int64  `json:"id"`
 	Name string `json:"name"`
+}
+
+type User struct {
+	ID              pgtype.UUID        `json:"id"`
+	FirstName       string             `json:"first_name"`
+	LastName        string             `json:"last_name"`
+	Username        pgtype.Text        `json:"username"`
+	Email           string             `json:"email"`
+	PasswordHash    string             `json:"password_hash"`
+	IsActive        bool               `json:"is_active"`
+	EmailVerifiedAt pgtype.Timestamptz `json:"email_verified_at"`
+	LastLoginAt     pgtype.Timestamptz `json:"last_login_at"`
+	CreatedAt       time.Time          `json:"created_at"`
+	UpdatedAt       time.Time          `json:"updated_at"`
+}
+
+type UserSkill struct {
+	ID                pgtype.UUID      `json:"id"`
+	UserID            pgtype.UUID      `json:"user_id"`
+	SkillID           int64            `json:"skill_id"`
+	ProficiencyLevel  ProficiencyLevel `json:"proficiency_level"`
+	YearsOfExperience pgtype.Numeric   `json:"years_of_experience"`
+	CreatedAt         time.Time        `json:"created_at"`
+	UpdatedAt         time.Time        `json:"updated_at"`
 }

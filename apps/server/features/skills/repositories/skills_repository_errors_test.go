@@ -29,6 +29,8 @@ func TestMapError(t *testing.T) {
 		{"fk violation on update", opUpdate, pg(pgFKViolation, constraintParentFK), ErrParentNotFound},
 		{"fk violation on delete", opDelete, pg(pgFKViolation, constraintParentFK), ErrHasChildren},
 		{"restrict violation on delete", opDelete, pg(pgRestrictViolation, constraintParentFK), ErrHasChildren},
+		{"restrict violation on delete user skill", opDelete, pg(pgRestrictViolation, constraintUserSkillFK), ErrInUse},
+		{"fk violation on delete user skill", opDelete, pg(pgFKViolation, constraintUserSkillFK), ErrInUse},
 		{"check violation no self parent", opUpdate, pg(pgCheckViolation, constraintNoSelfParent), ErrInvalidHierarchy},
 		{"wrapped pg error", opCreate, fmt.Errorf("exec: %w", pg(pgUniqueViolation, constraintNameUnique)), ErrDuplicateName},
 	}

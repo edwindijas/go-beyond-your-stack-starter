@@ -11,9 +11,11 @@ import (
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/database"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/routes"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/auth"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills"
 	skillsrepo "github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills/repositories"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status"
+	userskills "github.com/edwindijas/go-beyond-your-stack/apps/server/features/user_skills"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -41,14 +43,31 @@ func New(ctx context.Context) (*App, error) {
 		return nil, err
 	}
 
-	return &App{cfg: cfg, pool: pool, handler: buildHandler(skills.NewRepository(pool))}, nil
+	return &App{cfg: cfg, pool: pool, handler: buildHandler(skills.NewRepository(pool), pool, authConfig(cfg.Auth))}, nil
 }
 
-// buildHandler assembles the router and global middleware.
-func buildHandler(repo skillsrepo.SkillsRepository) http.Handler {
+// authConfig converts the application's auth settings into the auth
+// feature's own config type.
+func authConfig(a config.Auth) auth.Config {
+	return auth.Config{
+		JWTSecret:       string(a.JWTSecret),
+		AccessTokenTTL:  a.AccessTokenTTL,
+		RefreshTokenTTL: a.RefreshTokenTTL,
+		ResetTokenTTL:   a.ResetTokenTTL,
+		BcryptCost:      a.BcryptCost,
+		TrustProxy:      a.TrustProxy,
+	}
+}
+
+// buildHandler assembles the router and global middleware. The auth and
+// user_skills features use pool; the skills feature uses repo.
+func buildHandler(repo skillsrepo.SkillsRepository, pool *pgxpool.Pool, authCfg auth.Config) http.Handler {
+	authFeature := auth.RegisterRoutes(auth.Deps{Pool: pool, Config: authCfg})
 	router := routes.NewRouter(
 		status.RegisterRoutes,
 		skills.RegisterRoutes(repo),
+		authFeature.Register,
+		userskills.RegisterRoutes(pool, authFeature.Verifier),
 	)
 	return middleware.Chain(router, middleware.Recovery, middleware.Logging)
 }

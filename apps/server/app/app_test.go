@@ -13,6 +13,7 @@ import (
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/routes"
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/auth"
 	skillsrepo "github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills/repositories"
 )
 
@@ -117,12 +118,13 @@ type testEnvelope struct {
 // tests run without Postgres.
 func newTestApp(t *testing.T) *App {
 	t.Helper()
-	return &App{handler: buildHandler(&fakeSkillsRepo{})}
+	return &App{handler: buildHandler(&fakeSkillsRepo{}, nil, testAuthConfig())}
 }
 
 // New must fail when Postgres is unreachable (Requirements 2.4, 2.6).
 func TestNewFailsWhenDatabaseUnreachable(t *testing.T) {
 	t.Setenv("PORT", "8080")
+	t.Setenv("JWT_SECRET", strings.Repeat("k", 32))
 	t.Setenv("DATABASE_URL", "postgres://u:secret@127.0.0.1:1/db?sslmode=disable")
 	a, err := New(context.Background())
 	if err == nil {
@@ -231,7 +233,7 @@ func TestSkillsEndpointGetThroughFullChain(t *testing.T) {
 	if _, err := repo.Create(context.Background(), "Go", nil); err != nil {
 		t.Fatal(err)
 	}
-	rec := serve(buildHandler(repo), http.MethodGet, "/api/skills")
+	rec := serve(buildHandler(repo, nil, testAuthConfig()), http.MethodGet, "/api/skills")
 
 	if rec.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200", rec.Code)
@@ -296,7 +298,7 @@ func TestSkillsPanicRecoveredAndLoggedLikeStatusRoute(t *testing.T) {
 		mux.HandleFunc("GET /api/status", func(http.ResponseWriter, *http.Request) { panic("boom") })
 	})
 	statusH := middleware.Chain(statusRouter, middleware.Recovery, middleware.Logging)
-	skillsH := buildHandler(&fakeSkillsRepo{panicOnList: true})
+	skillsH := buildHandler(&fakeSkillsRepo{panicOnList: true}, nil, testAuthConfig())
 
 	statusRec, statusLog := logLinesFor(t, statusH, "/api/status")
 	skillsRec, skillsLog := logLinesFor(t, skillsH, "/api/skills")
@@ -321,5 +323,41 @@ func TestSkillsPanicRecoveredAndLoggedLikeStatusRoute(t *testing.T) {
 	}
 	if !strings.Contains(skillsLog, "GET /api/skills 500") {
 		t.Errorf("access log = %q, want GET /api/skills 500", skillsLog)
+	}
+}
+
+func testAuthConfig() auth.Config {
+	return auth.Config{
+		JWTSecret:       strings.Repeat("k", 32),
+		AccessTokenTTL:  15 * time.Minute,
+		RefreshTokenTTL: 168 * time.Hour,
+		ResetTokenTTL:   30 * time.Minute,
+		BcryptCost:      10,
+	}
+}
+
+// The auth and user_skills routes are registered: a protected route without
+// a token returns the 401 envelope, and a malformed sign-in body is rejected
+// by validation rather than falling through to 404.
+func TestAuthAndUserSkillsRoutesRegistered(t *testing.T) {
+	h := newTestApp(t).handler
+
+	rec := serve(h, http.MethodGet, "/api/v1/users/me/skills")
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("GET /api/v1/users/me/skills status = %d, want 401", rec.Code)
+	}
+	if env := decodeEnvelope(t, rec); env.Success {
+		t.Error("success = true, want false")
+	}
+
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/auth/signin", strings.NewReader("not json"))
+	req.Header.Set("Content-Type", "application/json")
+	rec = httptest.NewRecorder()
+	h.ServeHTTP(rec, req)
+	if rec.Code != http.StatusBadRequest && rec.Code != http.StatusUnprocessableEntity {
+		t.Fatalf("POST /api/v1/auth/signin status = %d, want 400 or 422", rec.Code)
+	}
+	if env := decodeEnvelope(t, rec); env.Success {
+		t.Error("success = true, want false")
 	}
 }

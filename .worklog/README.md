@@ -36,7 +36,7 @@ The first command should list the commits for that decision. The second should s
 | | |
 |---|---|
 | Stack you built in | |
-| Interface (API, CLI, UI, other) | |
+| Interface (API, CLI, UI, other) | HTTP API (Go) and a web UI (React, `apps/client`) |
 | Coding agent(s) and model(s) | |
 | LLM used in the agent feature | |
 | Extensions built, if any | |
@@ -187,6 +187,18 @@ Options considered:
 - **Choice:** Update existing rows by natural key, then insert the missing ones, in the same transaction.
 - **Why:** Keeps the deferrable constraint and stable IDs, and avoids the `ON CONFLICT` restriction.
 - **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D13. React frontend scaffold with feature-based structure
+
+- **When:** day 4
+- **Area:** Architecture, Tooling
+- **Context:** The demo needs a UI. The backend is feature-based, and the client should be as easy to navigate.
+- **Options considered:** Layer mirror of the backend (routes, controllers, services) | feature-sliced folders (`app`, `features`, `layout`, `components`, `theme`) | CORS middleware in Go vs a Vite dev proxy
+- **Choice:** Feature-sliced folders with import boundaries enforced by ESLint, Vite + React + TypeScript + styled-components + react-router + Storybook, and a Vite proxy for `/api`.
+- **Why:** Feature slices fit React better than backend layer names, lint rules keep the boundaries from drifting, and the proxy leaves the Go server unchanged.
+- **Agent's role:** Planning | Spec | Coding
 - **Looking back:**
 ---
 

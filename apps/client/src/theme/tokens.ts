@@ -1,0 +1,21 @@
+export const colors = {
+  background: '#ffffff',
+  surface: '#f5f5f5',
+  border: '#e5e5e5',
+  mutedText: '#737373',
+  text: '#0a0a0a',
+  inverse: '#000000',
+} as const;
+
+/** Spacing scale in pixels, in steps of 4px. */
+export const spacing = {
+  xs: '4px',
+  sm: '8px',
+  md: '16px',
+  lg: '24px',
+  xl: '32px',
+} as const;
+
+export const fonts = {
+  body: `system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`,
+} as const;

@@ -59,6 +59,7 @@ func portPropGen() *rapid.Generator[string] {
 // Feature: go-feature-based-backend-init, Property 6: Config classifies PORT by validity
 // **Validates: Requirements 5.3, 5.4**
 func TestProp_ConfigClassifiesPortByValidity(t *testing.T) {
+	setAuthEnv(t)
 	t.Setenv("DATABASE_URL", "postgres://user:pw@localhost:5432/db")
 	rapid.Check(t, func(rt *rapid.T) {
 		port := portPropGen().Draw(rt, "port")

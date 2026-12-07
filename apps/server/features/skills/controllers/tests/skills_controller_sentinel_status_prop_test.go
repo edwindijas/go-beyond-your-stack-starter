@@ -4,11 +4,12 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills/controllers"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills/controllers"
 
 	"pgregory.net/rapid"
 
@@ -26,6 +27,7 @@ var sentinelStatusCases = []sentinelStatusCase{
 	{repositories.ErrNotFound, http.StatusNotFound},
 	{repositories.ErrDuplicateName, http.StatusConflict},
 	{repositories.ErrHasChildren, http.StatusConflict},
+	{repositories.ErrInUse, http.StatusConflict},
 	{repositories.ErrParentNotFound, http.StatusUnprocessableEntity},
 	{repositories.ErrInvalidHierarchy, http.StatusUnprocessableEntity},
 }
