@@ -64,7 +64,7 @@ Commit order matters for the worklog: the first commit that carries code must al
     - Use the `catalogue` package to read concepts. Read `comparison.json` files directly. Load in two passes: all concepts parent-first (resolve `parent_id` through `GetConceptByCode`), then prerequisites, related links, objectives, tags and mappings, each resolving codes to numeric IDs. Skip entries with a null `source` or `target`, and skip directories without a `concept.json`. Assert the counts in A11. Do not assume any numeric ID value
     - _Requirements: A11_
 
-- [-] 6. Final checks
+- [x] 6. Final checks
   - `make lint`, `make test` (with a scratch `TEST_DATABASE_URL`), `make validate-catalogue path=data/programming`, `go build ./...`
   - Confirm `git status` shows no `.env`, `bin/` or `*.fail` files
   - _Requirements: 7.5, A12_
