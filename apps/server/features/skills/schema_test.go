@@ -52,7 +52,14 @@ func TestMigrationUpDownUp(t *testing.T) {
 	pool := testdb.New(t)
 	ctx := context.Background()
 	up := readMigration(t, "000001_create_skills_table.up.sql") + readMigration(t, "000002_skills_unique_name.up.sql")
-	down := readMigration(t, "000002_skills_unique_name.down.sql") + readMigration(t, "000001_create_skills_table.down.sql")
+	// testdb applies every migration, so objects from migrations 4-7 (some
+	// reference skills) must be dropped, newest first, before 2 and 1.
+	down := readMigration(t, "000007_create_skill_similarity_mappings.down.sql") +
+		readMigration(t, "000006_create_tags.down.sql") +
+		readMigration(t, "000005_create_concept_relations.down.sql") +
+		readMigration(t, "000004_create_programming_concepts.down.sql") +
+		readMigration(t, "000002_skills_unique_name.down.sql") +
+		readMigration(t, "000001_create_skills_table.down.sql")
 
 	if !tableExists(ctx, t, pool) {
 		t.Fatal("skills table missing after up")

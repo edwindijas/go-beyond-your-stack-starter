@@ -53,7 +53,23 @@ func New(t *testing.T) *pgxpool.Pool {
 	}
 
 	reset := func() error {
-		_, err := pool.Exec(ctx, "DROP TABLE IF EXISTS skills; DROP TYPE IF EXISTS skill_type; DROP FUNCTION IF EXISTS set_updated_at();")
+		// Tables first (children before parents), then types, then the
+		// function the table triggers depend on.
+		const resetSQL = `
+DROP TABLE IF EXISTS skill_similarity_mappings;
+DROP TABLE IF EXISTS concept_tags;
+DROP TABLE IF EXISTS tags;
+DROP TABLE IF EXISTS concept_learning_objectives;
+DROP TABLE IF EXISTS concept_related_concepts;
+DROP TABLE IF EXISTS concept_prerequisites;
+DROP TABLE IF EXISTS programming_concepts;
+DROP TABLE IF EXISTS skills;
+DROP TYPE IF EXISTS learning_action;
+DROP TYPE IF EXISTS similarity_relationship;
+DROP TYPE IF EXISTS concept_level;
+DROP TYPE IF EXISTS skill_type;
+DROP FUNCTION IF EXISTS set_updated_at();`
+		_, err := pool.Exec(ctx, resetSQL)
 		return err
 	}
 	if err := reset(); err != nil {
