@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/concepts/db"
@@ -15,6 +16,7 @@ import (
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/concepts/repositories"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type fixtureFile struct {
@@ -35,8 +37,14 @@ type fixtureFile struct {
 	} `json:"mappings"`
 }
 
+// languageOf returns the language key of a construct code ("python.function" is "python").
+func languageOf(code string) string {
+	lang, _, _ := strings.Cut(code, ".")
+	return lang
+}
+
 // loadFixture inserts testdata/fixture.json and returns concept IDs by code.
-func loadFixture(ctx context.Context, t *testing.T, q *db.Queries) map[string]int64 {
+func loadFixture(ctx context.Context, t *testing.T, pool *pgxpool.Pool) map[string]int64 {
 	t.Helper()
 	raw, err := os.ReadFile(filepath.Join("testdata", "fixture.json"))
 	if err != nil {
@@ -46,6 +54,7 @@ func loadFixture(ctx context.Context, t *testing.T, q *db.Queries) map[string]in
 	if err := json.Unmarshal(raw, &f); err != nil {
 		t.Fatal(err)
 	}
+	q := db.New(pool)
 	ids := map[string]int64{}
 	for _, c := range f.Concepts {
 		var parent pgtype.Int8
@@ -58,10 +67,20 @@ func loadFixture(ctx context.Context, t *testing.T, q *db.Queries) map[string]in
 		}
 		ids[c.Code] = row.ID
 	}
+	constructs := map[string]construct{}
+	constructFor := func(code string) pgtype.Int8 {
+		c, ok := constructs[code]
+		if !ok {
+			c = mustConstruct(ctx, t, pool, code, languageOf(code))
+			constructs[code] = c
+		}
+		return constructID(c)
+	}
 	for _, m := range f.Mappings {
 		s := m.Scores
 		_, err := q.CreateSimilarityMapping(ctx, db.CreateSimilarityMappingParams{
-			SkillID: ids[m.Skill], Source: m.Source, Target: m.Target,
+			SkillID: ids[m.Skill], SourceLanguage: languageOf(m.Source), TargetLanguage: languageOf(m.Target),
+			SourceConstructID: constructFor(m.Source), TargetConstructID: constructFor(m.Target),
 			ScoresPurpose: s[0], ScoresSyntax: s[1], ScoresSemantics: s[2], ScoresBehaviour: s[3],
 			ScoresMemory: s[4], ScoresTypeSystem: s[5], ScoresRuntime: s[6],
 			OverallSimilarity: m.Overall,
@@ -197,7 +216,7 @@ func TestRelatedConceptsSymmetric(t *testing.T) {
 	pool := testdb.New(t)
 	ctx := context.Background()
 	q := db.New(pool)
-	ids := loadFixture(ctx, t, q)
+	ids := loadFixture(ctx, t, pool)
 	a, b := ids["prog.root"], ids["prog.other"]
 
 	if err := q.AddRelatedConcept(ctx, db.AddRelatedConceptParams{ConceptID: a, RelatedConceptID: b}); err != nil {
@@ -244,7 +263,7 @@ func TestObjectiveOrdering(t *testing.T) {
 	pool := testdb.New(t)
 	ctx := context.Background()
 	q := db.New(pool)
-	ids := loadFixture(ctx, t, q)
+	ids := loadFixture(ctx, t, pool)
 	id := ids["prog.root"]
 
 	var added []db.ConceptLearningObjective
@@ -300,7 +319,7 @@ func TestTagQueries(t *testing.T) {
 	pool := testdb.New(t)
 	ctx := context.Background()
 	q := db.New(pool)
-	ids := loadFixture(ctx, t, q)
+	ids := loadFixture(ctx, t, pool)
 	a, b := ids["prog.root"], ids["prog.other"]
 
 	t1, err := q.UpsertTag(ctx, "loops")
@@ -355,7 +374,7 @@ func TestConceptHierarchy(t *testing.T) {
 	pool := testdb.New(t)
 	ctx := context.Background()
 	q := db.New(pool)
-	ids := loadFixture(ctx, t, q)
+	ids := loadFixture(ctx, t, pool)
 
 	type node struct {
 		code  string
@@ -411,7 +430,7 @@ func TestGetConceptDetail(t *testing.T) {
 	pool := testdb.New(t)
 	ctx := context.Background()
 	q := db.New(pool)
-	ids := loadFixture(ctx, t, q)
+	ids := loadFixture(ctx, t, pool)
 	root, other, childA := ids["prog.root"], ids["prog.other"], ids["prog.root.child-a"]
 
 	if err := q.AddConceptPrerequisite(ctx, db.AddConceptPrerequisiteParams{ConceptID: childA, PrerequisiteConceptID: other}); err != nil {
@@ -484,6 +503,29 @@ func TestGetConceptDetail(t *testing.T) {
 	}
 }
 
+// constructCodes returns every construct code by ID.
+func constructCodes(ctx context.Context, t *testing.T, pool *pgxpool.Pool) map[int64]string {
+	t.Helper()
+	rows, err := pool.Query(ctx, `SELECT id, code FROM constructs`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	out := map[int64]string{}
+	for rows.Next() {
+		var id int64
+		var code string
+		if err := rows.Scan(&id, &code); err != nil {
+			t.Fatal(err)
+		}
+		out[id] = code
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
+	}
+	return out
+}
+
 func requireScores(t *testing.T, m db.SkillSimilarityMapping) {
 	t.Helper()
 	for name, v := range map[string]float64{
@@ -492,7 +534,7 @@ func requireScores(t *testing.T, m db.SkillSimilarityMapping) {
 		"runtime": m.ScoresRuntime,
 	} {
 		if v <= 0 {
-			t.Errorf("mapping %s->%s: score %s not populated (%v)", m.Source, m.Target, name, v)
+			t.Errorf("mapping %s->%s: score %s not populated (%v)", m.SourceLanguage, m.TargetLanguage, name, v)
 		}
 	}
 }
@@ -501,13 +543,21 @@ func TestSimilarityMappingQueries(t *testing.T) {
 	pool := testdb.New(t)
 	ctx := context.Background()
 	q := db.New(pool)
-	ids := loadFixture(ctx, t, q)
+	ids := loadFixture(ctx, t, pool)
 
+	codes := constructCodes(ctx, t, pool)
 	pairs := func(rows []db.SkillSimilarityMapping) []string {
 		out := []string{}
 		for _, r := range rows {
 			requireScores(t, r)
-			out = append(out, r.Source+">"+r.Target)
+			out = append(out, codes[r.SourceConstructID.Int64]+">"+codes[r.TargetConstructID.Int64])
+		}
+		return out
+	}
+	filterPairs := func(rows []db.FilterSimilarityMappingsRow) []string {
+		out := []string{}
+		for _, r := range rows {
+			out = append(out, r.SourceCode.String+">"+r.TargetCode.String)
 		}
 		return out
 	}
@@ -528,7 +578,7 @@ func TestSimilarityMappingQueries(t *testing.T) {
 	if err != nil || !slices.Equal(pairs(byTarget), []string{"java.class>go.struct", "python.class>go.struct"}) {
 		t.Errorf("by target: %v %v", pairs(byTarget), err)
 	}
-	between, err := q.ListSimilarityMappingsBetween(ctx, db.ListSimilarityMappingsBetweenParams{Source: "python.function", Target: "rust.function"})
+	between, err := q.ListSimilarityMappingsBetween(ctx, db.ListSimilarityMappingsBetweenParams{SourceCode: "python.function", TargetCode: "rust.function"})
 	if err != nil || !slices.Equal(pairs(between), []string{"python.function>rust.function"}) {
 		t.Errorf("between: %v %v", pairs(between), err)
 	}
@@ -551,7 +601,7 @@ func TestSimilarityMappingQueries(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		return pairs(rows)
+		return filterPairs(rows)
 	}
 	min := 0.5
 	if got := filter(db.FilterSimilarityMappingsParams{MinOverall: &min}); !slices.Equal(got, []string{"python.function>go.function", "python.function>rust.function"}) {
@@ -573,7 +623,7 @@ func TestSimilarityMappingQueries(t *testing.T) {
 		t.Errorf("skill filter ordered by overall desc: %v", got)
 	}
 	rows, err := q.FilterSimilarityMappings(ctx, db.FilterSimilarityMappingsParams{PageSize: 1, PageOffset: 1})
-	if err != nil || len(rows) != 1 || rows[0].Source != "python.function" || rows[0].Target != "rust.function" {
+	if err != nil || len(rows) != 1 || rows[0].SourceCode.String != "python.function" || rows[0].TargetCode.String != "rust.function" {
 		t.Errorf("paging: %v %v", rows, err)
 	}
 
@@ -582,6 +632,10 @@ func TestSimilarityMappingQueries(t *testing.T) {
 	list, err := repo.ListSimilarity(ctx, repositories.SimilarityFilter{Target: "go.function", MinOverall: &mm})
 	if err != nil || len(list) != 1 || list[0].SkillID != "prog.root" || list[0].Scores.Purpose != 0.91 {
 		t.Errorf("repo list: %+v %v", list, err)
+	}
+	if len(list) == 1 && (list[0].Source == nil || *list[0].Source != "python.function" || list[0].Target == nil || *list[0].Target != "go.function" ||
+		list[0].SourceLanguage != "python" || list[0].TargetLanguage != "go") {
+		t.Errorf("repo list codes: %+v", list[0])
 	}
 	if _, err := repo.ListSimilarity(ctx, repositories.SimilarityFilter{Relationship: "bogus"}); !errors.Is(err, repositories.ErrInvalid) {
 		t.Errorf("bogus relationship: %v", err)

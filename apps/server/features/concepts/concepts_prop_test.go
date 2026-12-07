@@ -45,6 +45,8 @@ func TestScoreRangeProp(t *testing.T) {
 	ctx := context.Background()
 	q := db.New(pool)
 	skill := mustConcept(ctx, t, q, "prog.score", "score", pgtype.Int8{})
+	src := mustConstruct(ctx, t, pool, "python.function", "python")
+	dst := mustConstruct(ctx, t, pool, "go.function", "go")
 
 	rapid.Check(t, func(rt *rapid.T) {
 		if _, err := pool.Exec(ctx, `DELETE FROM skill_similarity_mappings`); err != nil {
@@ -63,7 +65,7 @@ func TestScoreRangeProp(t *testing.T) {
 		}
 		value := float64(thousandths) / 1000
 
-		p := mapping(skill.ID, "python.function", "go.function")
+		p := mappingParams(skill.ID, "python", "go", constructID(src), constructID(dst))
 		field.set(&p, value)
 		row, err := q.CreateSimilarityMapping(ctx, p)
 

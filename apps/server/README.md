@@ -78,6 +78,16 @@ make migrate-up
 
 `make migrate-*` points at `features/skills/migrations` only. Migrations from another feature that adds a database would not run with these targets. Adding a second feature with migrations means either extending the Makefile with a path per feature or merging the directories. Each feature would also need its own `migrate` version table, because feature directories share one database.
 
+## Concepts seeder
+
+`make seed` also loads the programming concepts catalogue into PostgreSQL, after the skills seed. Run `make migrate-up` first.
+
+- `CATALOGUE_DIR` sets the catalogue root. It defaults to `data/programming` (relative to `apps/server`). Set it in your shell or `.env` to seed from another directory.
+- **Transactional:** the whole run is one transaction. Any error or cancelled context rolls back and leaves the database unchanged.
+- **Change-aware:** rows are matched by natural key (for example the concept `code`). Only rows whose values differ are updated, and rows no longer in the catalogue are deleted. IDs of unchanged rows stay the same.
+- **Idempotent:** running it twice on the same catalogue changes nothing on the second run. The log shows per-table counts.
+- **Snippets are out of scope:** `snippets.json` files are not loaded.
+
 ## Calling the status endpoint
 
 Start the server with `make run`, then in another terminal:

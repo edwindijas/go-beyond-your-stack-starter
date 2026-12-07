@@ -64,27 +64,33 @@ type Scores struct {
 }
 
 // SimilarityMapping maps a construct in one language to a construct in
-// another for a concept. SkillID is the concept code.
+// another for a concept. SkillID is the concept code. Source and Target are
+// construct codes. Either is nil when the mapping has no construct on that
+// side (Target is nil for a relationship of "none").
 type SimilarityMapping struct {
 	SkillID           string  `json:"skill_id"`
-	Source            string  `json:"source"`
-	Target            string  `json:"target"`
+	SourceLanguage    string  `json:"source_language"`
+	TargetLanguage    string  `json:"target_language"`
+	Source            *string `json:"source"`
+	Target            *string `json:"target"`
 	Scores            Scores  `json:"scores"`
 	OverallSimilarity float64 `json:"overall_similarity"`
 	Relationship      string  `json:"relationship"`
 	LearningAction    string  `json:"learning_action"`
 }
 
-// SimilarityFilter selects mappings. Zero values mean "no filter". Limit
-// defaults to DefaultLimit when not positive.
+// SimilarityFilter selects mappings. Zero values mean "no filter". Source and
+// Target are construct codes. Limit defaults to DefaultLimit when not positive.
 type SimilarityFilter struct {
-	SkillCode    string
-	Source       string
-	Target       string
-	Relationship string
-	MinOverall   *float64
-	Limit        int
-	Offset       int
+	SkillCode      string
+	SourceLanguage string
+	TargetLanguage string
+	Source         string
+	Target         string
+	Relationship   string
+	MinOverall     *float64
+	Limit          int
+	Offset         int
 }
 
 // DefaultLimit is the page size used when a filter has no positive Limit.
@@ -229,26 +235,20 @@ func (r *conceptsRepository) ListSimilarity(ctx context.Context, f SimilarityFil
 		skillID = pgtype.Int8{Int64: skill.ID, Valid: true}
 	}
 
-	var rows []conceptsdb.SkillSimilarityMapping
-	var err error
-	switch {
-	case f.Source != "" || f.Target != "":
-		rows, err = r.listByConstruct(ctx, f, skillID)
-		if err == nil {
-			rows = page(rows, f.Offset, limit)
-		}
-	default:
-		rows, err = r.q.FilterSimilarityMappings(ctx, conceptsdb.FilterSimilarityMappingsParams{
-			SkillID: skillID,
-			Relationship: conceptsdb.NullSimilarityRelationship{
-				SimilarityRelationship: conceptsdb.SimilarityRelationship(f.Relationship),
-				Valid:                  f.Relationship != "",
-			},
-			MinOverall: f.MinOverall,
-			PageOffset: int32(min(f.Offset, 1<<30)),
-			PageSize:   int32(min(limit, 1<<30)),
-		})
-	}
+	rows, err := r.q.FilterSimilarityMappings(ctx, conceptsdb.FilterSimilarityMappingsParams{
+		SkillID:        skillID,
+		SourceLanguage: optText(f.SourceLanguage),
+		TargetLanguage: optText(f.TargetLanguage),
+		SourceCode:     optText(f.Source),
+		TargetCode:     optText(f.Target),
+		Relationship: conceptsdb.NullSimilarityRelationship{
+			SimilarityRelationship: conceptsdb.SimilarityRelationship(f.Relationship),
+			Valid:                  f.Relationship != "",
+		},
+		MinOverall: f.MinOverall,
+		PageOffset: int32(min(f.Offset, 1<<30)),
+		PageSize:   int32(min(limit, 1<<30)),
+	})
 	if err != nil {
 		return nil, mapError(opSimilarity, err)
 	}
@@ -273,36 +273,15 @@ func (r *conceptsRepository) ListSimilarity(ctx context.Context, f SimilarityFil
 	return out, nil
 }
 
-// listByConstruct reads by source and/or target, then applies the remaining
-// filters in memory because those queries have no other parameters.
-func (r *conceptsRepository) listByConstruct(ctx context.Context, f SimilarityFilter, skillID pgtype.Int8) ([]conceptsdb.SkillSimilarityMapping, error) {
-	var rows []conceptsdb.SkillSimilarityMapping
-	var err error
-	switch {
-	case f.Source != "" && f.Target != "":
-		rows, err = r.q.ListSimilarityMappingsBetween(ctx, conceptsdb.ListSimilarityMappingsBetweenParams{Source: f.Source, Target: f.Target})
-	case f.Source != "":
-		rows, err = r.q.ListSimilarityMappingsBySource(ctx, f.Source)
-	default:
-		rows, err = r.q.ListSimilarityMappingsByTarget(ctx, f.Target)
+func optText(s string) pgtype.Text {
+	return pgtype.Text{String: s, Valid: s != ""}
+}
+
+func optString(t pgtype.Text) *string {
+	if !t.Valid {
+		return nil
 	}
-	if err != nil {
-		return nil, err
-	}
-	kept := rows[:0]
-	for _, row := range rows {
-		if skillID.Valid && row.SkillID != skillID.Int64 {
-			continue
-		}
-		if f.Relationship != "" && string(row.Relationship) != f.Relationship {
-			continue
-		}
-		if f.MinOverall != nil && row.OverallSimilarity < *f.MinOverall {
-			continue
-		}
-		kept = append(kept, row)
-	}
-	return kept, nil
+	return &t.String
 }
 
 func (r *conceptsRepository) DeleteConcept(ctx context.Context, code string) error {
@@ -551,11 +530,13 @@ func toConcept(row conceptsdb.GetConceptDetailByCodeRow) Concept {
 	}
 }
 
-func toMapping(row conceptsdb.SkillSimilarityMapping, skillCode string) SimilarityMapping {
+func toMapping(row conceptsdb.FilterSimilarityMappingsRow, skillCode string) SimilarityMapping {
 	return SimilarityMapping{
-		SkillID: skillCode,
-		Source:  row.Source,
-		Target:  row.Target,
+		SkillID:        skillCode,
+		SourceLanguage: row.SourceLanguage,
+		TargetLanguage: row.TargetLanguage,
+		Source:         optString(row.SourceCode),
+		Target:         optString(row.TargetCode),
 		Scores: Scores{
 			Purpose:    row.ScoresPurpose,
 			Syntax:     row.ScoresSyntax,
@@ -576,12 +557,4 @@ func nonNil(s []string) []string {
 		return []string{}
 	}
 	return s
-}
-
-func page[T any](rows []T, offset, limit int) []T {
-	if offset >= len(rows) {
-		return nil
-	}
-	end := min(offset+limit, len(rows))
-	return rows[offset:end]
 }

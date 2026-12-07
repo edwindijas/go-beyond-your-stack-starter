@@ -1,0 +1,423 @@
+{
+  "pbtResults": {
+    "6.3 Write property test for idempotent re-runs": {
+      "status": "passed",
+      "lastRunTimestamp": 1796653074887
+    },
+    "6.5 Write property test for input order independence": {
+      "status": "passed",
+      "lastRunTimestamp": 1796653335889
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `migrations/000008_constructs_and_mapping_fks.up.sql` and `.down.sql`": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224422
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651237823
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651322789
+      }
+    ],
+    "1.2 Extend `features/concepts/schema_test.go` for the new schema": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224488
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651330620
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651564747
+      }
+    ],
+    "2.1 Rewrite `features/concepts/queries/skill_similarity_mappings.sql` for the new columns": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224550
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651330674
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651564866
+      }
+    ],
+    "2.2 Create `features/concepts/queries/seed.sql` with the set-based seed queries": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224595
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651330865
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651565023
+      }
+    ],
+    "2.3 Run `make sqlc` and fix existing tests that use the old mapping columns": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224640
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651571303
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651848569
+      }
+    ],
+    "3. Checkpoint: build and existing tests": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224684
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651854323
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651981182
+      }
+    ],
+    "4.1 Create `features/concepts/seeds/load.go`": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224729
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651987913
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652127993
+      }
+    ],
+    "4.2 Create `features/concepts/seeds/plan.go` with the pure `buildPlan`": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224770
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651987960
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652128061
+      }
+    ],
+    "4.3 Write unit tests for `buildPlan` in `plan_test.go`": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224817
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652133643
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652374685
+      }
+    ],
+    "4.4 Create `features/concepts/seeds/apply.go`": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224855
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652134153
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652374965
+      }
+    ],
+    "4.5 Create `features/concepts/seeds/seeds.go` with `Run(ctx, DB, Options)`": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224894
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652381269
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652513544
+      }
+    ],
+    "5.1 Register the concepts seeder in `cmd/seed/main.go` after skills": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224935
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652519437
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652708183
+      }
+    ],
+    "5.2 Document the seeder": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651224979
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652519983
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652709012
+      }
+    ],
+    "6.1 Create the test fixtures and integration tests": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651225028
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652520543
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652709528
+      }
+    ],
+    "6.2 Write property test for database equals catalogue": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651225095
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652721048
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653005559
+      }
+    ],
+    "6.3 Write property test for idempotent re-runs": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651225137
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653011782
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653088642
+      }
+    ],
+    "6.4 Write property test for ID stability": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651225178
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653089248
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653228811
+      }
+    ],
+    "6.5 Write property test for input order independence": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651225220
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653229485
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653356856
+      }
+    ],
+    "6.6 Write property test for unresolvable input": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651225262
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653357085
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653543522
+      }
+    ],
+    "6.7 Test the delivered catalogue": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651225303
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653544113
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653640154
+      }
+    ],
+    "6.8 Add `cmd/seed` tests": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651225344
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652721289
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653004984
+      }
+    ],
+    "7. Final checkpoint": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651225380
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653646834
+      },
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653837080
+      }
+    ],
+    "1. Add the constructs and mapping migration": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651564808
+      }
+    ],
+    "2. Update the sqlc queries and generated code": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796651848630
+      }
+    ],
+    "4. Implement the seeder": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652513598
+      }
+    ],
+    "5. Wire the seeder into the command": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796652709065
+      }
+    ],
+    "6. Write tests for the seeder": [
+      {
+        "executionId": "7840f10a-d9c6-4fb7-975c-a2c3ac125d00",
+        "chatSessionId": "sess_9c3abb44-1b4e-4b5e-a0af-9daec3651d04",
+        "timestamp": 1796653640299
+      }
+    ]
+  }
+}

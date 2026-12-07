@@ -7,29 +7,34 @@ package db
 
 import (
 	"context"
+	"time"
 
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
 const createSimilarityMapping = `-- name: CreateSimilarityMapping :one
 INSERT INTO skill_similarity_mappings (
-    skill_id, source, target,
+    skill_id, source_language, target_language,
+    source_construct_id, target_construct_id,
     scores_purpose, scores_syntax, scores_semantics, scores_behaviour,
     scores_memory, scores_type_system, scores_runtime,
     overall_similarity, relationship, learning_action
 ) VALUES (
     $1, $2, $3,
-    $4, $5, $6, $7,
-    $8, $9, $10,
-    $11, $12, $13
+    $4, $5,
+    $6, $7, $8, $9,
+    $10, $11, $12,
+    $13, $14, $15
 )
-RETURNING id, skill_id, source, target, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at
+RETURNING id, skill_id, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at, source_language, target_language, source_construct_id, target_construct_id
 `
 
 type CreateSimilarityMappingParams struct {
 	SkillID           int64                  `json:"skill_id"`
-	Source            string                 `json:"source"`
-	Target            string                 `json:"target"`
+	SourceLanguage    string                 `json:"source_language"`
+	TargetLanguage    string                 `json:"target_language"`
+	SourceConstructID pgtype.Int8            `json:"source_construct_id"`
+	TargetConstructID pgtype.Int8            `json:"target_construct_id"`
 	ScoresPurpose     float64                `json:"scores_purpose"`
 	ScoresSyntax      float64                `json:"scores_syntax"`
 	ScoresSemantics   float64                `json:"scores_semantics"`
@@ -45,8 +50,10 @@ type CreateSimilarityMappingParams struct {
 func (q *Queries) CreateSimilarityMapping(ctx context.Context, arg CreateSimilarityMappingParams) (SkillSimilarityMapping, error) {
 	row := q.db.QueryRow(ctx, createSimilarityMapping,
 		arg.SkillID,
-		arg.Source,
-		arg.Target,
+		arg.SourceLanguage,
+		arg.TargetLanguage,
+		arg.SourceConstructID,
+		arg.TargetConstructID,
 		arg.ScoresPurpose,
 		arg.ScoresSyntax,
 		arg.ScoresSemantics,
@@ -62,8 +69,6 @@ func (q *Queries) CreateSimilarityMapping(ctx context.Context, arg CreateSimilar
 	err := row.Scan(
 		&i.ID,
 		&i.SkillID,
-		&i.Source,
-		&i.Target,
 		&i.ScoresPurpose,
 		&i.ScoresSyntax,
 		&i.ScoresSemantics,
@@ -76,6 +81,10 @@ func (q *Queries) CreateSimilarityMapping(ctx context.Context, arg CreateSimilar
 		&i.LearningAction,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.SourceLanguage,
+		&i.TargetLanguage,
+		&i.SourceConstructID,
+		&i.TargetConstructID,
 	)
 	return i, err
 }
@@ -93,25 +102,63 @@ func (q *Queries) DeleteSimilarityMapping(ctx context.Context, id int64) (int64,
 }
 
 const filterSimilarityMappings = `-- name: FilterSimilarityMappings :many
-SELECT id, skill_id, source, target, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at FROM skill_similarity_mappings
-WHERE ($1::bigint IS NULL OR skill_id = $1)
-  AND ($2::similarity_relationship IS NULL OR relationship = $2)
-  AND ($3::numeric IS NULL OR overall_similarity >= $3)
-ORDER BY overall_similarity DESC, id
-LIMIT $5 OFFSET $4
+SELECT m.id, m.skill_id, m.scores_purpose, m.scores_syntax, m.scores_semantics, m.scores_behaviour, m.scores_memory, m.scores_type_system, m.scores_runtime, m.overall_similarity, m.relationship, m.learning_action, m.created_at, m.updated_at, m.source_language, m.target_language, m.source_construct_id, m.target_construct_id, sc.code AS source_code, tc.code AS target_code
+FROM skill_similarity_mappings m
+LEFT JOIN constructs sc ON sc.id = m.source_construct_id
+LEFT JOIN constructs tc ON tc.id = m.target_construct_id
+WHERE ($1::bigint IS NULL OR m.skill_id = $1)
+  AND ($2::text IS NULL OR m.source_language = $2)
+  AND ($3::text IS NULL OR m.target_language = $3)
+  AND ($4::text IS NULL OR sc.code = $4)
+  AND ($5::text IS NULL OR tc.code = $5)
+  AND ($6::similarity_relationship IS NULL OR m.relationship = $6)
+  AND ($7::numeric IS NULL OR m.overall_similarity >= $7)
+ORDER BY m.overall_similarity DESC, m.id
+LIMIT $9 OFFSET $8
 `
 
 type FilterSimilarityMappingsParams struct {
-	SkillID      pgtype.Int8                `json:"skill_id"`
-	Relationship NullSimilarityRelationship `json:"relationship"`
-	MinOverall   *float64                   `json:"min_overall"`
-	PageOffset   int32                      `json:"page_offset"`
-	PageSize     int32                      `json:"page_size"`
+	SkillID        pgtype.Int8                `json:"skill_id"`
+	SourceLanguage pgtype.Text                `json:"source_language"`
+	TargetLanguage pgtype.Text                `json:"target_language"`
+	SourceCode     pgtype.Text                `json:"source_code"`
+	TargetCode     pgtype.Text                `json:"target_code"`
+	Relationship   NullSimilarityRelationship `json:"relationship"`
+	MinOverall     *float64                   `json:"min_overall"`
+	PageOffset     int32                      `json:"page_offset"`
+	PageSize       int32                      `json:"page_size"`
 }
 
-func (q *Queries) FilterSimilarityMappings(ctx context.Context, arg FilterSimilarityMappingsParams) ([]SkillSimilarityMapping, error) {
+type FilterSimilarityMappingsRow struct {
+	ID                int64                  `json:"id"`
+	SkillID           int64                  `json:"skill_id"`
+	ScoresPurpose     float64                `json:"scores_purpose"`
+	ScoresSyntax      float64                `json:"scores_syntax"`
+	ScoresSemantics   float64                `json:"scores_semantics"`
+	ScoresBehaviour   float64                `json:"scores_behaviour"`
+	ScoresMemory      float64                `json:"scores_memory"`
+	ScoresTypeSystem  float64                `json:"scores_type_system"`
+	ScoresRuntime     float64                `json:"scores_runtime"`
+	OverallSimilarity float64                `json:"overall_similarity"`
+	Relationship      SimilarityRelationship `json:"relationship"`
+	LearningAction    LearningAction         `json:"learning_action"`
+	CreatedAt         time.Time              `json:"created_at"`
+	UpdatedAt         time.Time              `json:"updated_at"`
+	SourceLanguage    string                 `json:"source_language"`
+	TargetLanguage    string                 `json:"target_language"`
+	SourceConstructID pgtype.Int8            `json:"source_construct_id"`
+	TargetConstructID pgtype.Int8            `json:"target_construct_id"`
+	SourceCode        pgtype.Text            `json:"source_code"`
+	TargetCode        pgtype.Text            `json:"target_code"`
+}
+
+func (q *Queries) FilterSimilarityMappings(ctx context.Context, arg FilterSimilarityMappingsParams) ([]FilterSimilarityMappingsRow, error) {
 	rows, err := q.db.Query(ctx, filterSimilarityMappings,
 		arg.SkillID,
+		arg.SourceLanguage,
+		arg.TargetLanguage,
+		arg.SourceCode,
+		arg.TargetCode,
 		arg.Relationship,
 		arg.MinOverall,
 		arg.PageOffset,
@@ -121,14 +168,12 @@ func (q *Queries) FilterSimilarityMappings(ctx context.Context, arg FilterSimila
 		return nil, err
 	}
 	defer rows.Close()
-	var items []SkillSimilarityMapping
+	var items []FilterSimilarityMappingsRow
 	for rows.Next() {
-		var i SkillSimilarityMapping
+		var i FilterSimilarityMappingsRow
 		if err := rows.Scan(
 			&i.ID,
 			&i.SkillID,
-			&i.Source,
-			&i.Target,
 			&i.ScoresPurpose,
 			&i.ScoresSyntax,
 			&i.ScoresSemantics,
@@ -141,6 +186,12 @@ func (q *Queries) FilterSimilarityMappings(ctx context.Context, arg FilterSimila
 			&i.LearningAction,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.SourceLanguage,
+			&i.TargetLanguage,
+			&i.SourceConstructID,
+			&i.TargetConstructID,
+			&i.SourceCode,
+			&i.TargetCode,
 		); err != nil {
 			return nil, err
 		}
@@ -153,7 +204,7 @@ func (q *Queries) FilterSimilarityMappings(ctx context.Context, arg FilterSimila
 }
 
 const getSimilarityMapping = `-- name: GetSimilarityMapping :one
-SELECT id, skill_id, source, target, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at FROM skill_similarity_mappings WHERE id = $1
+SELECT id, skill_id, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at, source_language, target_language, source_construct_id, target_construct_id FROM skill_similarity_mappings WHERE id = $1
 `
 
 func (q *Queries) GetSimilarityMapping(ctx context.Context, id int64) (SkillSimilarityMapping, error) {
@@ -162,8 +213,6 @@ func (q *Queries) GetSimilarityMapping(ctx context.Context, id int64) (SkillSimi
 	err := row.Scan(
 		&i.ID,
 		&i.SkillID,
-		&i.Source,
-		&i.Target,
 		&i.ScoresPurpose,
 		&i.ScoresSyntax,
 		&i.ScoresSemantics,
@@ -176,23 +225,30 @@ func (q *Queries) GetSimilarityMapping(ctx context.Context, id int64) (SkillSimi
 		&i.LearningAction,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.SourceLanguage,
+		&i.TargetLanguage,
+		&i.SourceConstructID,
+		&i.TargetConstructID,
 	)
 	return i, err
 }
 
 const listSimilarityMappingsBetween = `-- name: ListSimilarityMappingsBetween :many
-SELECT id, skill_id, source, target, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at FROM skill_similarity_mappings
-WHERE source = $1 AND target = $2
-ORDER BY skill_id
+SELECT m.id, m.skill_id, m.scores_purpose, m.scores_syntax, m.scores_semantics, m.scores_behaviour, m.scores_memory, m.scores_type_system, m.scores_runtime, m.overall_similarity, m.relationship, m.learning_action, m.created_at, m.updated_at, m.source_language, m.target_language, m.source_construct_id, m.target_construct_id
+FROM skill_similarity_mappings m
+JOIN constructs sc ON sc.id = m.source_construct_id
+JOIN constructs tc ON tc.id = m.target_construct_id
+WHERE sc.code = $1 AND tc.code = $2
+ORDER BY m.skill_id
 `
 
 type ListSimilarityMappingsBetweenParams struct {
-	Source string `json:"source"`
-	Target string `json:"target"`
+	SourceCode string `json:"source_code"`
+	TargetCode string `json:"target_code"`
 }
 
 func (q *Queries) ListSimilarityMappingsBetween(ctx context.Context, arg ListSimilarityMappingsBetweenParams) ([]SkillSimilarityMapping, error) {
-	rows, err := q.db.Query(ctx, listSimilarityMappingsBetween, arg.Source, arg.Target)
+	rows, err := q.db.Query(ctx, listSimilarityMappingsBetween, arg.SourceCode, arg.TargetCode)
 	if err != nil {
 		return nil, err
 	}
@@ -203,8 +259,6 @@ func (q *Queries) ListSimilarityMappingsBetween(ctx context.Context, arg ListSim
 		if err := rows.Scan(
 			&i.ID,
 			&i.SkillID,
-			&i.Source,
-			&i.Target,
 			&i.ScoresPurpose,
 			&i.ScoresSyntax,
 			&i.ScoresSemantics,
@@ -217,6 +271,10 @@ func (q *Queries) ListSimilarityMappingsBetween(ctx context.Context, arg ListSim
 			&i.LearningAction,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.SourceLanguage,
+			&i.TargetLanguage,
+			&i.SourceConstructID,
+			&i.TargetConstructID,
 		); err != nil {
 			return nil, err
 		}
@@ -229,9 +287,9 @@ func (q *Queries) ListSimilarityMappingsBetween(ctx context.Context, arg ListSim
 }
 
 const listSimilarityMappingsBySkill = `-- name: ListSimilarityMappingsBySkill :many
-SELECT id, skill_id, source, target, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at FROM skill_similarity_mappings
+SELECT id, skill_id, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at, source_language, target_language, source_construct_id, target_construct_id FROM skill_similarity_mappings
 WHERE skill_id = $1
-ORDER BY source, target
+ORDER BY source_language, target_language, source_construct_id, target_construct_id
 `
 
 func (q *Queries) ListSimilarityMappingsBySkill(ctx context.Context, skillID int64) ([]SkillSimilarityMapping, error) {
@@ -246,8 +304,6 @@ func (q *Queries) ListSimilarityMappingsBySkill(ctx context.Context, skillID int
 		if err := rows.Scan(
 			&i.ID,
 			&i.SkillID,
-			&i.Source,
-			&i.Target,
 			&i.ScoresPurpose,
 			&i.ScoresSyntax,
 			&i.ScoresSemantics,
@@ -260,6 +316,10 @@ func (q *Queries) ListSimilarityMappingsBySkill(ctx context.Context, skillID int
 			&i.LearningAction,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.SourceLanguage,
+			&i.TargetLanguage,
+			&i.SourceConstructID,
+			&i.TargetConstructID,
 		); err != nil {
 			return nil, err
 		}
@@ -272,11 +332,11 @@ func (q *Queries) ListSimilarityMappingsBySkill(ctx context.Context, skillID int
 }
 
 const listSimilarityMappingsBySkillCode = `-- name: ListSimilarityMappingsBySkillCode :many
-SELECT m.id, m.skill_id, m.source, m.target, m.scores_purpose, m.scores_syntax, m.scores_semantics, m.scores_behaviour, m.scores_memory, m.scores_type_system, m.scores_runtime, m.overall_similarity, m.relationship, m.learning_action, m.created_at, m.updated_at
+SELECT m.id, m.skill_id, m.scores_purpose, m.scores_syntax, m.scores_semantics, m.scores_behaviour, m.scores_memory, m.scores_type_system, m.scores_runtime, m.overall_similarity, m.relationship, m.learning_action, m.created_at, m.updated_at, m.source_language, m.target_language, m.source_construct_id, m.target_construct_id
 FROM programming_concepts c
 JOIN skill_similarity_mappings m ON m.skill_id = c.id
 WHERE c.code = $1
-ORDER BY m.source, m.target
+ORDER BY m.source_language, m.target_language, m.source_construct_id, m.target_construct_id
 `
 
 func (q *Queries) ListSimilarityMappingsBySkillCode(ctx context.Context, code string) ([]SkillSimilarityMapping, error) {
@@ -291,8 +351,6 @@ func (q *Queries) ListSimilarityMappingsBySkillCode(ctx context.Context, code st
 		if err := rows.Scan(
 			&i.ID,
 			&i.SkillID,
-			&i.Source,
-			&i.Target,
 			&i.ScoresPurpose,
 			&i.ScoresSyntax,
 			&i.ScoresSemantics,
@@ -305,6 +363,10 @@ func (q *Queries) ListSimilarityMappingsBySkillCode(ctx context.Context, code st
 			&i.LearningAction,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.SourceLanguage,
+			&i.TargetLanguage,
+			&i.SourceConstructID,
+			&i.TargetConstructID,
 		); err != nil {
 			return nil, err
 		}
@@ -317,13 +379,15 @@ func (q *Queries) ListSimilarityMappingsBySkillCode(ctx context.Context, code st
 }
 
 const listSimilarityMappingsBySource = `-- name: ListSimilarityMappingsBySource :many
-SELECT id, skill_id, source, target, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at FROM skill_similarity_mappings
-WHERE source = $1
-ORDER BY skill_id, target
+SELECT m.id, m.skill_id, m.scores_purpose, m.scores_syntax, m.scores_semantics, m.scores_behaviour, m.scores_memory, m.scores_type_system, m.scores_runtime, m.overall_similarity, m.relationship, m.learning_action, m.created_at, m.updated_at, m.source_language, m.target_language, m.source_construct_id, m.target_construct_id
+FROM skill_similarity_mappings m
+JOIN constructs sc ON sc.id = m.source_construct_id
+WHERE sc.code = $1
+ORDER BY m.skill_id, m.target_language, m.target_construct_id
 `
 
-func (q *Queries) ListSimilarityMappingsBySource(ctx context.Context, source string) ([]SkillSimilarityMapping, error) {
-	rows, err := q.db.Query(ctx, listSimilarityMappingsBySource, source)
+func (q *Queries) ListSimilarityMappingsBySource(ctx context.Context, sourceCode string) ([]SkillSimilarityMapping, error) {
+	rows, err := q.db.Query(ctx, listSimilarityMappingsBySource, sourceCode)
 	if err != nil {
 		return nil, err
 	}
@@ -334,8 +398,6 @@ func (q *Queries) ListSimilarityMappingsBySource(ctx context.Context, source str
 		if err := rows.Scan(
 			&i.ID,
 			&i.SkillID,
-			&i.Source,
-			&i.Target,
 			&i.ScoresPurpose,
 			&i.ScoresSyntax,
 			&i.ScoresSemantics,
@@ -348,6 +410,10 @@ func (q *Queries) ListSimilarityMappingsBySource(ctx context.Context, source str
 			&i.LearningAction,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.SourceLanguage,
+			&i.TargetLanguage,
+			&i.SourceConstructID,
+			&i.TargetConstructID,
 		); err != nil {
 			return nil, err
 		}
@@ -360,13 +426,15 @@ func (q *Queries) ListSimilarityMappingsBySource(ctx context.Context, source str
 }
 
 const listSimilarityMappingsByTarget = `-- name: ListSimilarityMappingsByTarget :many
-SELECT id, skill_id, source, target, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at FROM skill_similarity_mappings
-WHERE target = $1
-ORDER BY skill_id, source
+SELECT m.id, m.skill_id, m.scores_purpose, m.scores_syntax, m.scores_semantics, m.scores_behaviour, m.scores_memory, m.scores_type_system, m.scores_runtime, m.overall_similarity, m.relationship, m.learning_action, m.created_at, m.updated_at, m.source_language, m.target_language, m.source_construct_id, m.target_construct_id
+FROM skill_similarity_mappings m
+JOIN constructs tc ON tc.id = m.target_construct_id
+WHERE tc.code = $1
+ORDER BY m.skill_id, m.source_language, m.source_construct_id
 `
 
-func (q *Queries) ListSimilarityMappingsByTarget(ctx context.Context, target string) ([]SkillSimilarityMapping, error) {
-	rows, err := q.db.Query(ctx, listSimilarityMappingsByTarget, target)
+func (q *Queries) ListSimilarityMappingsByTarget(ctx context.Context, targetCode string) ([]SkillSimilarityMapping, error) {
+	rows, err := q.db.Query(ctx, listSimilarityMappingsByTarget, targetCode)
 	if err != nil {
 		return nil, err
 	}
@@ -377,8 +445,6 @@ func (q *Queries) ListSimilarityMappingsByTarget(ctx context.Context, target str
 		if err := rows.Scan(
 			&i.ID,
 			&i.SkillID,
-			&i.Source,
-			&i.Target,
 			&i.ScoresPurpose,
 			&i.ScoresSyntax,
 			&i.ScoresSemantics,
@@ -391,6 +457,10 @@ func (q *Queries) ListSimilarityMappingsByTarget(ctx context.Context, target str
 			&i.LearningAction,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.SourceLanguage,
+			&i.TargetLanguage,
+			&i.SourceConstructID,
+			&i.TargetConstructID,
 		); err != nil {
 			return nil, err
 		}
@@ -415,7 +485,7 @@ SET scores_purpose     = $1,
     relationship       = $9,
     learning_action    = $10
 WHERE id = $11
-RETURNING id, skill_id, source, target, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at
+RETURNING id, skill_id, scores_purpose, scores_syntax, scores_semantics, scores_behaviour, scores_memory, scores_type_system, scores_runtime, overall_similarity, relationship, learning_action, created_at, updated_at, source_language, target_language, source_construct_id, target_construct_id
 `
 
 type UpdateSimilarityMappingParams struct {
@@ -450,8 +520,6 @@ func (q *Queries) UpdateSimilarityMapping(ctx context.Context, arg UpdateSimilar
 	err := row.Scan(
 		&i.ID,
 		&i.SkillID,
-		&i.Source,
-		&i.Target,
 		&i.ScoresPurpose,
 		&i.ScoresSyntax,
 		&i.ScoresSemantics,
@@ -464,6 +532,10 @@ func (q *Queries) UpdateSimilarityMapping(ctx context.Context, arg UpdateSimilar
 		&i.LearningAction,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.SourceLanguage,
+		&i.TargetLanguage,
+		&i.SourceConstructID,
+		&i.TargetConstructID,
 	)
 	return i, err
 }

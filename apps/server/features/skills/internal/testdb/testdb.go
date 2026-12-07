@@ -57,6 +57,7 @@ func New(t *testing.T) *pgxpool.Pool {
 		// function the table triggers depend on.
 		const resetSQL = `
 DROP TABLE IF EXISTS skill_similarity_mappings;
+DROP TABLE IF EXISTS constructs;
 DROP TABLE IF EXISTS concept_tags;
 DROP TABLE IF EXISTS tags;
 DROP TABLE IF EXISTS concept_learning_objectives;

@@ -154,4 +154,40 @@ Options considered:
 - **Looking back:**
 ---
 
+### D10. Concepts seeder matches by natural key with set-based upserts
+
+- **When:** day 4
+- **Area:** Data, Tooling
+- **Context:** The catalogue seed must be re-runnable, keep IDs of unchanged rows stable, and remove rows that left the catalogue. The catalogue has tens of thousands of mapping rows.
+- **Options considered:** Truncate and reload | row-by-row upsert | match on natural keys, set-based upserts with `unnest` arrays, then delete stale rows, all in one transaction
+- **Choice:** Natural-key matching, set-based upserts guarded by `IS DISTINCT FROM`, and stale-row deletes, all in a single transaction.
+- **Why:** Unchanged rows are not rewritten and keep their IDs, batches keep round trips low, and a failure rolls everything back.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D11. Mapping table uses construct foreign keys and a null target for Empty_Mapping
+
+- **When:** day 4
+- **Area:** Data
+- **Context:** D7 stored mappings by name and skipped entries with no target. The seeder needs those entries stored and linked to real construct rows.
+- **Options considered:** Keep names and skip empty targets | store names and a nullable target name | reshape to construct foreign keys and store `Empty_Mapping` as a null target
+- **Choice:** Mapping rows reference constructs by foreign key. An `Empty_Mapping` is stored with a null target construct.
+- **Why:** Foreign keys keep the data consistent, and keeping empty mappings preserves the "no equivalent" fact. This replaces the "not stored" part of D7.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D12. Objectives use update then insert, not ON CONFLICT
+
+- **When:** day 4
+- **Area:** Data
+- **Context:** The unique constraint on objectives is deferrable, and PostgreSQL does not allow a deferrable constraint as an `ON CONFLICT` arbiter.
+- **Options considered:** Make the constraint non-deferrable | delete and re-insert all objectives | update matching rows, then insert missing ones
+- **Choice:** Update existing rows by natural key, then insert the missing ones, in the same transaction.
+- **Why:** Keeps the deferrable constraint and stable IDs, and avoids the `ON CONFLICT` restriction.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

@@ -219,6 +219,16 @@ type ConceptTag struct {
 	TagID     int64 `json:"tag_id"`
 }
 
+type Construct struct {
+	ID          int64     `json:"id"`
+	Code        string    `json:"code"`
+	Language    string    `json:"language"`
+	Name        string    `json:"name"`
+	Description string    `json:"description"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}
+
 type ProgrammingConcept struct {
 	ID          int64        `json:"id"`
 	Code        string       `json:"code"`
@@ -245,8 +255,6 @@ type Skill struct {
 type SkillSimilarityMapping struct {
 	ID                int64                  `json:"id"`
 	SkillID           int64                  `json:"skill_id"`
-	Source            string                 `json:"source"`
-	Target            string                 `json:"target"`
 	ScoresPurpose     pgtype.Numeric         `json:"scores_purpose"`
 	ScoresSyntax      pgtype.Numeric         `json:"scores_syntax"`
 	ScoresSemantics   pgtype.Numeric         `json:"scores_semantics"`
@@ -259,6 +267,10 @@ type SkillSimilarityMapping struct {
 	LearningAction    LearningAction         `json:"learning_action"`
 	CreatedAt         time.Time              `json:"created_at"`
 	UpdatedAt         time.Time              `json:"updated_at"`
+	SourceLanguage    string                 `json:"source_language"`
+	TargetLanguage    string                 `json:"target_language"`
+	SourceConstructID pgtype.Int8            `json:"source_construct_id"`
+	TargetConstructID pgtype.Int8            `json:"target_construct_id"`
 }
 
 type Tag struct {

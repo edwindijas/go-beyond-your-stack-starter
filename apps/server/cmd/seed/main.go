@@ -12,6 +12,7 @@ import (
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/config"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/database"
+	conceptsseeds "github.com/edwindijas/go-beyond-your-stack/apps/server/features/concepts/seeds"
 	skillsseeds "github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills/seeds"
 )
 
@@ -21,8 +22,26 @@ type seeder struct {
 	run  func(ctx context.Context, pool *pgxpool.Pool) error
 }
 
-var seeders = []seeder{
-	{name: "skills", run: func(ctx context.Context, pool *pgxpool.Pool) error { return skillsseeds.Run(ctx, pool) }},
+// catalogueDirEnv names the environment variable that overrides the concepts
+// catalogue root. When unset, the seeder uses its default root.
+const catalogueDirEnv = "CATALOGUE_DIR"
+
+// seedConcepts runs the concepts seeder. Tests replace it to avoid a database.
+var seedConcepts = func(ctx context.Context, pool *pgxpool.Pool, opts conceptsseeds.Options) error {
+	_, err := conceptsseeds.Run(ctx, pool, opts)
+	return err
+}
+
+// newSeeders returns the seeders in execution order. The concepts seeder runs
+// after the skills seeder. catalogueDir is the concepts catalogue root; empty
+// selects the default.
+func newSeeders(catalogueDir string) []seeder {
+	return []seeder{
+		{name: "skills", run: func(ctx context.Context, pool *pgxpool.Pool) error { return skillsseeds.Run(ctx, pool) }},
+		{name: "concepts", run: func(ctx context.Context, pool *pgxpool.Pool) error {
+			return seedConcepts(ctx, pool, conceptsseeds.Options{Root: catalogueDir})
+		}},
+	}
 }
 
 func main() {
@@ -46,7 +65,14 @@ func run() int {
 	}
 	defer pool.Close()
 
-	for _, s := range seeders {
+	catalogueDir, _ := os.LookupEnv(catalogueDirEnv)
+	return runSeeders(ctx, pool, newSeeders(catalogueDir))
+}
+
+// runSeeders runs each seeder in order and stops at the first failure.
+// It returns 0 on success and 1 otherwise.
+func runSeeders(ctx context.Context, pool *pgxpool.Pool, list []seeder) int {
+	for _, s := range list {
 		log.Printf("seeding %s", s.name)
 		if err := s.run(ctx, pool); err != nil {
 			log.Printf("seed %s failed: %v", s.name, err)
