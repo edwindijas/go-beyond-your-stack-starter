@@ -1,0 +1,349 @@
+{
+  "concept_id": "prog.memory.references",
+  "title": "Practise: References",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply References in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates References. Concept: Aliases or handles that refer to a value held elsewhere, without copying the value itself.",
+  "expected_outcome": "Two names refer to the same list object, so a change through one is visible through the other.",
+  "hints": [
+    "Review the concept: Aliases or handles that refer to a value held elsewhere, without copying the value itself.",
+    "Goal: Explain how a reference differs from a copy of a value.",
+    "Goal: Explain the effect of mutating data through a shared reference."
+  ],
+  "tags": [
+    "aliasing",
+    "copying",
+    "value-semantics"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "java",
+      "csharp",
+      "cpp"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates References?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.paradigms",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.adapter-pattern",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates References?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.memory.reference-counting",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.security",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.paradigms.declarative-programming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates References?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.profiling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.security.secret-management",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.mutexes",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates References?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.authentication",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.memory.alignment",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.solid-principles",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates References?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.threads",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.memory.ownership",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.thread-pools",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.memory.references",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    }
+  ]
+}

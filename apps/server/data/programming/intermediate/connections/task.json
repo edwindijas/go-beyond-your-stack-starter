@@ -1,0 +1,412 @@
+{
+  "concept_id": "prog.databases.connections",
+  "title": "Practise: Database connections",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Database connections in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Database connections. Concept: The communication channels a program opens to a database in order to send queries and receive results.",
+  "expected_outcome": "A connection is opened, used to run queries and then closed.",
+  "hints": [
+    "Review the concept: The communication channels a program opens to a database in order to send queries and receive results.",
+    "Goal: Describe how a program connects to a database.",
+    "Goal: Identify why connections are limited and reused."
+  ],
+  "tags": [
+    "databases",
+    "connections"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Database connections?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.file-handling.directories",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.queues",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Database connections?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.client-server-architecture",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Database connections?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.cookies",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Database connections?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.default-parameters",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.error-types",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Database connections?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.binary-trees",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Database connections?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.sets",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.connections",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-methods",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    }
+  ]
+}

@@ -1,0 +1,733 @@
+{
+  "concept_id": "prog.algorithms.time-and-space-complexity",
+  "title": "Practise: Time and Space Complexity",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Time and Space Complexity in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Time and Space Complexity. Concept: A measure of how the running time and memory use of an algorithm grow as the input size grows.",
+  "expected_outcome": "list.reverse works in place and reversed() builds an iterator.",
+  "hints": [
+    "Review the concept: A measure of how the running time and memory use of an algorithm grow as the input size grows.",
+    "Goal: Explain the difference between time complexity and space complexity.",
+    "Goal: Identify how loops and recursion affect the growth of running time."
+  ],
+  "tags": [
+    "complexity",
+    "performance",
+    "growth"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "typescript",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "cpp",
+      "dart",
+      "go",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Time and Space Complexity?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.time-and-space-complexity",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    }
+  ]
+}

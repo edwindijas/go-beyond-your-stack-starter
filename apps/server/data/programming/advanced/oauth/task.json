@@ -1,0 +1,220 @@
+{
+  "concept_id": "prog.api.oauth",
+  "title": "Practise: OAuth",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply OAuth in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates OAuth. Concept: An authorization framework that lets an application obtain limited access to a resource on a user's behalf.",
+  "expected_outcome": "The app redirects the user to the provider with a random state value and later exchanges the returned code for a token.",
+  "hints": [
+    "Review the concept: An authorization framework that lets an application obtain limited access to a resource on a user's behalf.",
+    "Goal: Explain the roles and flow of OAuth authorization.",
+    "Goal: Choose an OAuth grant type for a given application."
+  ],
+  "tags": [
+    "oauth",
+    "authorization"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "nodejs",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates OAuth?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.cpu-optimisation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.security.output-encoding",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.paradigms",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.memory.memory-leaks",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.devops.operating-system-fundamentals",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates OAuth?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.threads",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.microservice-architecture",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.devops.observability",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.webhooks",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates OAuth?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.reverse-proxies",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.dependency-inversion-principle",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.digital-signatures",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.distributed-systems.service-discovery",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.api-security",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    }
+  ]
+}

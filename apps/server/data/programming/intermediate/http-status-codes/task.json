@@ -1,0 +1,669 @@
+{
+  "concept_id": "prog.networking.http-status-codes",
+  "title": "Practise: HTTP status codes",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply HTTP status codes in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates HTTP status codes. Concept: Numeric codes in an HTTP response that report whether and how a request succeeded.",
+  "expected_outcome": "http.HTTPStatus is an enum of the standard codes.",
+  "hints": [
+    "Review the concept: Numeric codes in an HTTP response that report whether and how a request succeeded.",
+    "Goal: Identify the families of HTTP status codes.",
+    "Goal: Choose a suitable status code for a given outcome."
+  ],
+  "tags": [
+    "networking",
+    "web",
+    "http"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "typescript",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "dart",
+      "go",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates HTTP status codes?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    }
+  ]
+}

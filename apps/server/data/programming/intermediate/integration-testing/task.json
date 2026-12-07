@@ -1,0 +1,540 @@
+{
+  "concept_id": "prog.testing.integration-testing",
+  "title": "Practise: Integration testing",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Integration testing in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Integration testing. Concept: Automated checks that verify that several units work correctly together.",
+  "expected_outcome": "The test uses a real in-memory SQLite database together with the repository code.",
+  "hints": [
+    "Review the concept: Automated checks that verify that several units work correctly together.",
+    "Goal: Explain how integration tests differ from unit tests.",
+    "Goal: Identify the interfaces that an integration test exercises."
+  ],
+  "tags": [
+    "testing",
+    "integration"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "go",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Integration testing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Integration testing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Integration testing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Integration testing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Integration testing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Integration testing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Integration testing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Integration testing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.integration-testing",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    }
+  ]
+}

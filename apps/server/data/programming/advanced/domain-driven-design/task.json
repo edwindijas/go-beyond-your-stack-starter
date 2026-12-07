@@ -1,0 +1,222 @@
+{
+  "concept_id": "prog.architecture.domain-driven-design",
+  "title": "Practise: Domain-Driven Design",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Domain-Driven Design in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Domain-Driven Design. Concept: An approach to modelling software around the business domain, using a shared language and bounded contexts to keep models consistent.",
+  "expected_outcome": "Money is a value object compared by value, and Order is an entity identified by its ID that owns the business rules in domain language.",
+  "hints": [
+    "Review the concept: An approach to modelling software around the business domain, using a shared language and bounded contexts to keep models consistent.",
+    "Goal: Explain the role of ubiquitous language and bounded contexts.",
+    "Goal: Identify entities, value objects and aggregates in a domain model.",
+    "Goal: Design a model that reflects business rules in its code."
+  ],
+  "tags": [
+    "ddd",
+    "domain-modelling",
+    "bounded-context"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "java",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Domain-Driven Design?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.domain-driven-design",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.concurrency-models",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.domain-driven-design",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.domain-driven-design",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.database-optimisation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.jwt",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Domain-Driven Design?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.domain-driven-design",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.network-security",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.domain-driven-design",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.generic-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.authentication",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.dry",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.domain-driven-design",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.design-patterns",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Domain-Driven Design?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.domain-driven-design",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.paradigms.functional-programming",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.domain-driven-design",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.concurrency-models",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.adapter-pattern",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.design-by-contract",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.domain-driven-design",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    }
+  ]
+}

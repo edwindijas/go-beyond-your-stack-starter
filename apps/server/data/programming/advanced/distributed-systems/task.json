@@ -1,0 +1,94 @@
+{
+  "concept_id": "prog.distributed-systems",
+  "title": "Practise: Distributed Systems",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Distributed Systems in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Distributed Systems. Concept: The study of systems whose components run on separate machines and coordinate over a network to act as one.",
+  "expected_outcome": "Machines can fail independently and calls may time out, so the caller handles failure for each remote call instead of assuming success.",
+  "hints": [
+    "Review the concept: The study of systems whose components run on separate machines and coordinate over a network to act as one.",
+    "Goal: Explain what makes a distributed system harder to build than a single-machine one.",
+    "Goal: Identify common failure modes such as partial failure and network delay.",
+    "Goal: Choose techniques that keep a distributed system correct and available."
+  ],
+  "tags": [
+    "distributed",
+    "networking",
+    "reliability"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Distributed Systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.memory.memory-allocation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems.message-queues",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.design-patterns",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.cross-site-scripting",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.functional-programming",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    }
+  ]
+}

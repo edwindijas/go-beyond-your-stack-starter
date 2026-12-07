@@ -1,0 +1,349 @@
+{
+  "concept_id": "prog.distributed-systems.idempotency",
+  "title": "Practise: Idempotency",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Idempotency in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Idempotency. Concept: The property that performing an operation more than once has the same effect as performing it once.",
+  "expected_outcome": "The request id is remembered so repeating the call returns the first result instead of charging twice.",
+  "hints": [
+    "Review the concept: The property that performing an operation more than once has the same effect as performing it once.",
+    "Goal: Explain why idempotent operations make retries safe.",
+    "Goal: Design an operation that uses an idempotency key to ignore duplicates."
+  ],
+  "tags": [
+    "idempotency",
+    "retries",
+    "reliability"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "sql",
+      "javascript",
+      "python",
+      "java",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Idempotency?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.sql-injection",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.database-optimisation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Idempotency?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.advanced-complexity-analysis",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.distributed-systems.fault-tolerance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Idempotency?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.fault-tolerance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.network-security",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.cpu-optimisation",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Idempotency?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.shortest-path-algorithms",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.liskov-substitution-principle",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Idempotency?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.api.oauth",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.tcp",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.profiling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "sql"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    }
+  ]
+}

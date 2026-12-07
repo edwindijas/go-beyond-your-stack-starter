@@ -1,0 +1,476 @@
+{
+  "concept_id": "prog.testing.stubbing",
+  "title": "Practise: Stubbing",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Stubbing in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Stubbing. Concept: Replacing a dependency with a stand-in that returns fixed answers.",
+  "expected_outcome": "A Mock with return_value acts as a stub.",
+  "hints": [
+    "Review the concept: Replacing a dependency with a stand-in that returns fixed answers.",
+    "Goal: Explain how a stub supplies predictable data to a test.",
+    "Goal: Compare a stub with a mock."
+  ],
+  "tags": [
+    "testing",
+    "test-doubles"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "go",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Stubbing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.cookies",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Stubbing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.composition",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Stubbing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Stubbing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.file-handling.permissions",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Stubbing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.default-parameters",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Stubbing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.file-handling.permissions",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Stubbing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.file-handling.text-files",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.stubbing",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    }
+  ]
+}

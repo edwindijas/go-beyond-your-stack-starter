@@ -196,6 +196,33 @@ No key may lie outside the tutor set. A language that cannot express the concept
 - If a language cannot express the concept, omit its key. Never write a fabricated snippet that does not demonstrate the concept.
 - A snippet must not contain secrets, network calls to external hosts, or destructive file operations.
 
+## task.json schema
+Every concept directory also holds an optional practice task beside `snippets.json`. The task holds no copy of the answer. It points to the snippets in `snippets.json`, which stay the single source of truth. Whether a user completed a task is user state and is never stored in the catalogue.
+| Field | Type | Rules |
+|---|---|---|
+| `concept_id` | string | ID of the concept in the same directory. |
+| `title` | string | `Practise: <concept name>`. |
+| `type` | string | `code-writing`. |
+| `optional` | boolean | Always `true`. A user may skip the task. |
+| `difficulty` | string | `beginner`, `intermediate` or `advanced`, from the concept level. |
+| `estimated_minutes` | number | 10, 20 or 35, from the concept level. |
+| `description` | string | What the task is for and when to mark it complete. |
+| `question` | string | The prompt shown to the user. |
+| `expected_outcome` | string | What a correct solution does, from the first sentence of the reference snippet description. |
+| `hints` | string[] | The concept description, then one goal per learning objective. |
+| `tags` | string[] | Copied from the concept. |
+| `answer` | object | `source` (`snippets.json`), `reference_language`, and `languages`, the keys in `snippets.json` that answer the task. |
+
+### `multiple_choice`
+`task.json` also holds a `multiple_choice` array with one question per language key in the concept's `snippets.json`. Each question has exactly one correct option and seven wrong options.
+| Field | Type | Rules |
+|---|---|---|
+| `language` | string | The skill the question tests. |
+| `question` | string | Asks for the snippet in that language that demonstrates the concept. |
+| `options` | object[] | Eight items with ids `a` to `h`. Each has `id` and `source`, a `{concept_id, language}` pointer to a snippet in that concept's `snippets.json`. No code is copied. |
+| `correct_option_id` | string | The option whose `source` is this concept in `language`. |
+Wrong options come first from the same concept in other languages. When the concept has fewer than eight languages, the rest come from other concepts in the same language, preferring the same level. Options with identical code to the correct one are never used. Option order is shuffled by a seed derived from the concept and language, so regenerating gives the same file.
+
 ## Weighting_Formula
 
 `overall_similarity` is the arithmetic mean of the seven dimension scores, rounded to two decimal places:

@@ -1,0 +1,412 @@
+{
+  "concept_id": "prog.concurrency.lightweight-threads",
+  "title": "Practise: Lightweight threads",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Lightweight threads in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Lightweight threads. Concept: Cheap, runtime-scheduled units of execution multiplexed onto a small number of operating system threads.",
+  "expected_outcome": "asyncio tasks run cooperatively on one thread and cost far less than OS threads.",
+  "hints": [
+    "Review the concept: Cheap, runtime-scheduled units of execution multiplexed onto a small number of operating system threads.",
+    "Goal: Describe how lightweight threads are scheduled by a runtime.",
+    "Goal: Compare lightweight threads with operating system threads."
+  ],
+  "tags": [
+    "green-threads",
+    "coroutines"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "java",
+      "csharp",
+      "go",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Lightweight threads?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.api.api-security",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.api-architecture",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Lightweight threads?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.threads",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.cpu-optimisation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Lightweight threads?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.concurrency-models",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.locks",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Lightweight threads?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.locks",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.memory.stack-and-heap-memory",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Lightweight threads?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.divide-and-conquer",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.monolithic-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Lightweight threads?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.concurrency-models",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.distributed-systems.event-streaming",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    }
+  ]
+}

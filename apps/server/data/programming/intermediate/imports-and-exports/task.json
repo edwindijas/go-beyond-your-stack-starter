@@ -1,0 +1,732 @@
+{
+  "concept_id": "prog.modules.imports-and-exports",
+  "title": "Practise: Imports and exports",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Imports and exports in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Imports and exports. Concept: Mechanisms for making selected parts of one code unit available to another.",
+  "expected_outcome": "Every top-level name in a module is importable, and __all__ narrows the public set.",
+  "hints": [
+    "Review the concept: Mechanisms for making selected parts of one code unit available to another.",
+    "Goal: Explain how a unit exposes some names and hides others.",
+    "Goal: Describe how one unit uses code from another."
+  ],
+  "tags": [
+    "modules",
+    "visibility"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "typescript",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "cpp",
+      "dart",
+      "go",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Imports and exports?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.imports-and-exports",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    }
+  ]
+}

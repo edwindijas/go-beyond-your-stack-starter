@@ -1,0 +1,349 @@
+{
+  "concept_id": "prog.architecture.repository-pattern",
+  "title": "Practise: Repository Pattern",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Repository Pattern in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Repository Pattern. Concept: A design pattern that hides data storage behind a collection-like interface so that business logic does not depend on how data is persisted.",
+  "expected_outcome": "The repository hides how users are stored behind add and get, so storage can change without touching callers.",
+  "hints": [
+    "Review the concept: A design pattern that hides data storage behind a collection-like interface so that business logic does not depend on how data is persisted.",
+    "Goal: Explain how a repository separates domain logic from data access.",
+    "Goal: Implement a repository interface with an in-memory and a database version."
+  ],
+  "tags": [
+    "repository",
+    "persistence",
+    "patterns"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "typescript",
+      "java",
+      "csharp",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Repository Pattern?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.output-encoding",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.factory-pattern",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Repository Pattern?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.strategy-pattern",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.liskov-substitution-principle",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Repository Pattern?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.parallel-execution",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.functional-programming",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Repository Pattern?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.reactive-programming",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.thread-pools",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.mutexes",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Repository Pattern?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.api-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.liskov-substitution-principle",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.secure-coding",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    }
+  ]
+}

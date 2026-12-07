@@ -1,0 +1,605 @@
+{
+  "concept_id": "prog.performance.caching",
+  "title": "Practise: Caching",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Caching in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Caching. Concept: Keeping copies of expensive-to-compute or slow-to-fetch results close to where they are used.",
+  "expected_outcome": "lru_cache stores results by argument and evicts the least recently used entries once maxsize is reached.",
+  "hints": [
+    "Review the concept: Keeping copies of expensive-to-compute or slow-to-fetch results close to where they are used.",
+    "Goal: Explain how caching trades memory and freshness for speed.",
+    "Goal: Compare common cache eviction and invalidation strategies."
+  ],
+  "tags": [
+    "performance",
+    "cache",
+    "latency"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "typescript",
+      "java",
+      "php",
+      "csharp",
+      "dart",
+      "go",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Caching?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Caching?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Caching?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Caching?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Caching?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Caching?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Caching?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Caching?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Caching?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    }
+  ]
+}

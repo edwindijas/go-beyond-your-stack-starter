@@ -1,0 +1,284 @@
+{
+  "concept_id": "prog.api.graphql",
+  "title": "Practise: GraphQL",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply GraphQL in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates GraphQL. Concept: A query language and runtime that lets clients request exactly the data they need from a typed schema.",
+  "expected_outcome": "A GraphQL request is a query string plus variables serialised as JSON, and the client selects only the fields it needs.",
+  "hints": [
+    "Review the concept: A query language and runtime that lets clients request exactly the data they need from a typed schema.",
+    "Goal: Explain how a GraphQL schema and query describe requested data.",
+    "Goal: Compare GraphQL with REST for fetching related data."
+  ],
+  "tags": [
+    "graphql",
+    "queries"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "sql",
+      "javascript",
+      "python",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates GraphQL?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.paradigms.declarative-programming",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.security.input-validation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.sql-injection",
+            "language": "sql"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates GraphQL?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.security.authentication",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.greedy-algorithms",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.api.api-architecture",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.memory.garbage-collection",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates GraphQL?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.distributed-transactions",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.service-discovery",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.gateways",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.secure-coding",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates GraphQL?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.api.api-contract-design",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.api-security",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.cpu-optimisation",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    }
+  ]
+}

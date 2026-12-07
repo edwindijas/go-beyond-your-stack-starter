@@ -1,0 +1,220 @@
+{
+  "concept_id": "prog.networking.network-protocols",
+  "title": "Practise: Network protocols",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Network protocols in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Network protocols. Concept: Agreed rules that define how networked systems format, send and interpret messages.",
+  "expected_outcome": "Both ends follow an agreed text format of request line, headers and blank line, which is what makes them interoperable.",
+  "hints": [
+    "Review the concept: Agreed rules that define how networked systems format, send and interpret messages.",
+    "Goal: Explain why networked systems rely on shared protocols.",
+    "Goal: Compare protocols that operate at different network layers."
+  ],
+  "tags": [
+    "protocols",
+    "layers"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "nodejs",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Network protocols?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.deadlocks",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.advanced-complexity-analysis",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.connection-pooling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.imperative-programming",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Network protocols?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.parallel-execution",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.reverse-proxies",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.jwt",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.secure-communication",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Network protocols?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.event-driven-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.advanced-trees",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.benchmarking",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.udp",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.single-responsibility-principle",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    }
+  ]
+}

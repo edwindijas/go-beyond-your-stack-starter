@@ -1,0 +1,221 @@
+{
+  "concept_id": "prog.distributed-systems.circuit-breakers",
+  "title": "Practise: Circuit Breakers",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Circuit Breakers in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Circuit Breakers. Concept: A resilience pattern that stops calls to a failing dependency after repeated errors and retries after a cool-down period.",
+  "expected_outcome": "After repeated failures the breaker opens and rejects calls immediately, then allows a trial call once the reset time passes.",
+  "hints": [
+    "Review the concept: A resilience pattern that stops calls to a failing dependency after repeated errors and retries after a cool-down period.",
+    "Goal: Describe the closed, open and half-open states of a circuit breaker.",
+    "Goal: Implement a circuit breaker around a remote call."
+  ],
+  "tags": [
+    "resilience",
+    "patterns",
+    "failure"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Circuit Breakers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.proxies",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.security.output-encoding",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.memory.memory-leaks",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.api-architecture",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.adapter-pattern",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Circuit Breakers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.security.csrf",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.advanced-complexity-analysis",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.lazy-loading",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.solid-principles",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Circuit Breakers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.layered-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.open-closed-principle",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.thread-pools",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    }
+  ]
+}

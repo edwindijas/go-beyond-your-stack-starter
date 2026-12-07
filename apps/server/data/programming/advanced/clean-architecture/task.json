@@ -1,0 +1,285 @@
+{
+  "concept_id": "prog.architecture.clean-architecture",
+  "title": "Practise: Clean Architecture",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Clean Architecture in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Clean Architecture. Concept: An architectural style that arranges code in concentric layers so that business rules depend on nothing outside them.",
+  "expected_outcome": "The use case depends on an abstraction owned by the inner layer, and the storage detail in the outer layer implements it.",
+  "hints": [
+    "Review the concept: An architectural style that arranges code in concentric layers so that business rules depend on nothing outside them.",
+    "Goal: Describe the layers of clean architecture and the dependency rule between them.",
+    "Goal: Design a feature so that its business rules are independent of frameworks and databases."
+  ],
+  "tags": [
+    "clean-architecture",
+    "layers",
+    "dependency-rule"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "typescript",
+      "java",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Clean Architecture?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.fault-tolerance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.security.secure-communication",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.devops.environment-variables",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Clean Architecture?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.open-closed-principle",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.dependency-inversion-principle",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.hexagonal-architecture",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Clean Architecture?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.tls",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.single-responsibility-principle",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Clean Architecture?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.divide-and-conquer",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.output-encoding",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.connection-pooling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.synchronization",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    }
+  ]
+}

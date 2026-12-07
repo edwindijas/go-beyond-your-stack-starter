@@ -1,0 +1,732 @@
+{
+  "concept_id": "prog.functions.function-composition",
+  "title": "Practise: Function composition",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Function composition in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Function composition. Concept: The combination of simple functions so that the output of one becomes the input of the next to build a more complex operation.",
+  "expected_outcome": "functools.reduce can fold a list of functions into one.",
+  "hints": [
+    "Review the concept: The combination of simple functions so that the output of one becomes the input of the next to build a more complex operation.",
+    "Goal: Describe how composing functions builds a larger operation from small parts.",
+    "Goal: Identify the order in which composed functions run."
+  ],
+  "tags": [
+    "functions",
+    "composition"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "typescript",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "cpp",
+      "dart",
+      "go",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Function composition?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.function-composition",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    }
+  ]
+}

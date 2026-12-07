@@ -1,0 +1,221 @@
+{
+  "concept_id": "prog.devops.shell-scripting",
+  "title": "Practise: Shell scripting",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Shell scripting in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Shell scripting. Concept: Automating tasks by writing sequences of commands that a command interpreter runs.",
+  "expected_outcome": "Python can run commands and check their exit status, but a shell script expresses command pipelines more directly.",
+  "hints": [
+    "Review the concept: Automating tasks by writing sequences of commands that a command interpreter runs.",
+    "Goal: Explain how pipes and redirection combine small commands.",
+    "Goal: Identify risks such as unquoted input and unchecked failures in scripts."
+  ],
+  "tags": [
+    "shell",
+    "automation",
+    "scripting"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "nodejs",
+      "bash"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Shell scripting?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.devops.shell-scripting",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.concurrency-models",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.hexagonal-architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.devops.shell-scripting",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.memory.memory-leaks",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.devops.shell-scripting",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.distributed-systems.cap-theorem",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Shell scripting?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.devops.shell-scripting",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.tcp",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.websockets",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.devops.shell-scripting",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.devops.shell-scripting",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.hashing-algorithms",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.reactive-programming",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Shell scripting?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.devops.shell-scripting",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.devops.shell-scripting",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.devops.compilers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.hashing-algorithms",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.devops",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.secret-management",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.devops.command-line-interfaces",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.devops.shell-scripting",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    }
+  ]
+}

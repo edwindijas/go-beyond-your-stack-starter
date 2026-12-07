@@ -1,0 +1,797 @@
+{
+  "concept_id": "prog.functions.basic-recursion",
+  "title": "Practise: Basic recursion",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "An optional exercise to check that you can apply Basic recursion in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Basic recursion. Concept: A function that solves a problem by calling itself on a smaller version of that problem until a base case stops it",
+  "expected_outcome": "Computes 5 factorial with a function that calls itself on a smaller number until it reaches a base case, giving 120.",
+  "hints": [
+    "Review the concept: A function that solves a problem by calling itself on a smaller version of that problem until a base case stops it",
+    "Goal: Explain the roles of the base case and the recursive case.",
+    "Goal: Apply the base case and recursive case to a simple factorial function."
+  ],
+  "tags": [
+    "recursion",
+    "base-case",
+    "functions"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "typescript",
+      "python",
+      "java",
+      "csharp",
+      "cpp",
+      "go",
+      "kotlin",
+      "dart",
+      "php",
+      "bash",
+      "sql"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Basic recursion?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.functions.basic-recursion",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    }
+  ]
+}

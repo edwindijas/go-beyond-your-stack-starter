@@ -1,0 +1,222 @@
+{
+  "concept_id": "prog.architecture",
+  "title": "Practise: Software Architecture",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Software Architecture in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Software Architecture. Concept: The high-level structure of a software system, its components, their responsibilities and the principles that guide how they fit together.",
+  "expected_outcome": "Storage, business rules and the caller are separate components that talk only through small interfaces.",
+  "hints": [
+    "Review the concept: The high-level structure of a software system, its components, their responsibilities and the principles that guide how they fit together.",
+    "Goal: Explain why architectural decisions shape maintainability and change.",
+    "Goal: Compare common architectural styles by their trade-offs.",
+    "Goal: Choose a structure that fits the size and needs of a system."
+  ],
+  "tags": [
+    "architecture",
+    "design",
+    "structure"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "typescript",
+      "java"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Software Architecture?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.security.encryption",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.api.webhooks",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.reactive-programming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.lazy-loading",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Software Architecture?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.solid-principles",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.open-closed-principle",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.generic-programming",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.design-patterns",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Software Architecture?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.api.middleware",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.cross-site-scripting",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.memory.memory-leaks",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "concept_id": "prog.performance",
+  "title": "Practise: Performance and optimisation",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Performance and optimisation in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Performance and optimisation. Concept: The study of how fast and efficiently software runs and how to improve it without breaking correctness.",
+  "expected_outcome": "Measuring with timeit compares two versions of the same work so an optimisation is judged on numbers.",
+  "hints": [
+    "Review the concept: The study of how fast and efficiently software runs and how to improve it without breaking correctness.",
+    "Goal: Explain why performance work starts with measurement.",
+    "Goal: Identify the main resources that limit performance."
+  ],
+  "tags": [
+    "performance",
+    "overview"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "java",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Performance and optimisation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.websockets",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.graph-algorithms",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.benchmarking",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Performance and optimisation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.api.jwt",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.liskov-substitution-principle",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Performance and optimisation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.network-security",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.thread-pools",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.udp",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.solid-principles",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Performance and optimisation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.devops.environment-variables",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.message-passing-channels",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.memory.memory-safety",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    }
+  ]
+}

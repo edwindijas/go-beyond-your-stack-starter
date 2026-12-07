@@ -1,0 +1,158 @@
+{
+  "concept_id": "prog.distributed-systems.cap-theorem",
+  "title": "Practise: CAP Theorem",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply CAP Theorem in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates CAP Theorem. Concept: The result that a distributed data store cannot guarantee consistency, availability and partition tolerance all at once during a network partition.",
+  "expected_outcome": "During a partition a CP store refuses the write to stay consistent, while an AP store accepts it and lets replicas diverge.",
+  "hints": [
+    "Review the concept: The result that a distributed data store cannot guarantee consistency, availability and partition tolerance all at once during a network partition.",
+    "Goal: Explain the meaning of consistency, availability and partition tolerance.",
+    "Goal: Analyse how a system behaves when a network partition occurs.",
+    "Goal: Choose between consistency and availability for a given requirement."
+  ],
+  "tags": [
+    "cap",
+    "partitions",
+    "trade-offs"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates CAP Theorem?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.proxies",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems.cap-theorem",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.shortest-path-algorithms",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.retry-strategies",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.middleware",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.distributed-systems.cap-theorem",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.backtracking",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates CAP Theorem?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.cap-theorem",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.mutexes",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems.cap-theorem",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.deadlocks",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.message-queues",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.atomic-operations",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.memory",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "concept_id": "prog.concurrency.semaphores",
+  "title": "Practise: Semaphores",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Semaphores in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Semaphores. Concept: Counters that limit how many threads may access a shared resource at the same time.",
+  "expected_outcome": "The semaphore counts free slots so only two workers run the guarded section at once and the others wait.",
+  "hints": [
+    "Review the concept: Counters that limit how many threads may access a shared resource at the same time.",
+    "Goal: Explain how a semaphore controls access to a limited resource.",
+    "Goal: Compare semaphores with mutexes."
+  ],
+  "tags": [
+    "semaphore",
+    "synchronization"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "java",
+      "csharp",
+      "cpp",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Semaphores?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.authorization",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.security.output-encoding",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Semaphores?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.deadlocks",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.paradigms.imperative-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Semaphores?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.design-by-contract",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.memory.garbage-collection",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.single-responsibility-principle",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Semaphores?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.synchronization",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance.benchmarking",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.paradigms.generic-programming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Semaphores?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.concurrency.atomic-operations",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.network-protocols",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.semaphores",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    }
+  ]
+}

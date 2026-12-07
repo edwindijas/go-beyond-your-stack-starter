@@ -1,0 +1,925 @@
+{
+  "concept_id": "prog.fundamentals.comments-and-documentation",
+  "title": "Practise: Comments and documentation",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "An optional exercise to check that you can apply Comments and documentation in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Comments and documentation. Concept: Explanatory text written alongside or apart from code to describe its purpose, usage and reasoning for other readers.",
+  "expected_outcome": "Marks a line with a comment that the language ignores and attaches a documentation comment that tools can read.",
+  "hints": [
+    "Review the concept: Explanatory text written alongside or apart from code to describe its purpose, usage and reasoning for other readers.",
+    "Goal: Explain the purpose of comments and documentation.",
+    "Goal: Identify when a comment adds value and when it is redundant."
+  ],
+  "tags": [
+    "comments",
+    "documentation",
+    "readability"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "typescript",
+      "python",
+      "java",
+      "csharp",
+      "cpp",
+      "go",
+      "kotlin",
+      "dart",
+      "php",
+      "bash",
+      "sql",
+      "css",
+      "html"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "html"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "css"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "html"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "html"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "css"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "html"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "css"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "html"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "css"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "html"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "css"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "css"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "css"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "html"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "css",
+      "question": "Which snippet is the CSS example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "css"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "html",
+      "question": "Which snippet is the HTML example that demonstrates Comments and documentation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "html"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.comments-and-documentation",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    }
+  ]
+}

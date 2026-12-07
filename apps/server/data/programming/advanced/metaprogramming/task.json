@@ -1,0 +1,349 @@
+{
+  "concept_id": "prog.paradigms.metaprogramming",
+  "title": "Practise: Metaprogramming",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Metaprogramming in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Metaprogramming. Concept: A technique in which programs generate, inspect or transform other programs, or themselves.",
+  "expected_outcome": "A decorator adds a method to a class when it is defined, and type() builds a whole class at run time.",
+  "hints": [
+    "Review the concept: A technique in which programs generate, inspect or transform other programs, or themselves.",
+    "Goal: Describe how code can generate or transform code.",
+    "Goal: Compare compile-time and run-time metaprogramming."
+  ],
+  "tags": [
+    "code-generation",
+    "macros",
+    "templates"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "java",
+      "php",
+      "cpp"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Metaprogramming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.authorization",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.observer-pattern",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Metaprogramming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.lightweight-threads",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.dry",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.cpu-optimisation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Metaprogramming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.network-security",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.rate-limiting",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.distributed-systems.idempotency",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Metaprogramming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.adapter-pattern",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.middleware",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Metaprogramming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.mutexes",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.adapter-pattern",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.generic-programming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    }
+  ]
+}

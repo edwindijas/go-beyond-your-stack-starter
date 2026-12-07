@@ -1,0 +1,349 @@
+{
+  "concept_id": "prog.algorithms.dynamic-programming",
+  "title": "Practise: Dynamic Programming",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Dynamic Programming in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Dynamic Programming. Concept: A technique that solves a problem by combining stored solutions to overlapping subproblems.",
+  "expected_outcome": "Memoisation stores each subproblem result so fib(n) is computed once per n instead of exponentially often.",
+  "hints": [
+    "Review the concept: A technique that solves a problem by combining stored solutions to overlapping subproblems.",
+    "Goal: Identify overlapping subproblems and optimal substructure.",
+    "Goal: Implement a solution with memoization or tabulation."
+  ],
+  "tags": [
+    "memoization",
+    "tabulation",
+    "optimisation"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "java",
+      "cpp",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Dynamic Programming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.rate-limiting",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.kiss",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.backtracking",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Dynamic Programming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.monolithic-architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Dynamic Programming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.devops.operating-system-fundamentals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.shortest-path-algorithms",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.rate-limiting",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Dynamic Programming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.concurrency.locks",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.memory.memory-allocation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Dynamic Programming?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.memory-optimisation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.processes",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.microservice-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    }
+  ]
+}

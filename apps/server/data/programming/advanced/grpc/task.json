@@ -1,0 +1,220 @@
+{
+  "concept_id": "prog.api.grpc",
+  "title": "Practise: gRPC",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply gRPC in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates gRPC. Concept: An RPC framework that uses typed service contracts and binary messages over HTTP/2.",
+  "expected_outcome": "A .proto file defines the contract and the generated base class is subclassed to implement the method.",
+  "hints": [
+    "Review the concept: An RPC framework that uses typed service contracts and binary messages over HTTP/2.",
+    "Goal: Describe how gRPC defines services with typed contracts.",
+    "Goal: Choose gRPC for efficient service-to-service communication."
+  ],
+  "tags": [
+    "grpc",
+    "protobuf"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "java",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates gRPC?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.udp",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.cap-theorem",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.distributed-systems.eventual-consistency",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.monolithic-architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates gRPC?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.functional-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.lazy-loading",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.race-conditions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.input-validation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.connection-pooling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates gRPC?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.factory-pattern",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.message-queues",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.grpc",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.dynamic-programming",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.lazy-loading",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    }
+  ]
+}

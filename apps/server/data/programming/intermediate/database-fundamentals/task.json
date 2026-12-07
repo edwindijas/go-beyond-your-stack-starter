@@ -1,0 +1,284 @@
+{
+  "concept_id": "prog.databases.database-fundamentals",
+  "title": "Practise: Database fundamentals",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Database fundamentals in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Database fundamentals. Concept: The basic ideas of persistent data storage, including data models, queries and the role of a database management system.",
+  "expected_outcome": "Parameter placeholders keep values separate from the SQL text.",
+  "hints": [
+    "Review the concept: The basic ideas of persistent data storage, including data models, queries and the role of a database management system.",
+    "Goal: Understand what a database stores and why applications use one.",
+    "Goal: Compare a database with storing data in plain files."
+  ],
+  "tags": [
+    "databases",
+    "storage"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "sql",
+      "python",
+      "nodejs",
+      "php"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Database fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.async.synchronous-execution",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.tables-and-records",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.migrations",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Database fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.api-consumption",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.testing.mocking",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.async.asynchronous-execution",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.text-encoding",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Database fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.polymorphism",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.modules.namespaces",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.migrations",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.defensive-programming",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Database fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.json",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.file-handling.deserialization",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.sql-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.http-methods",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    }
+  ]
+}

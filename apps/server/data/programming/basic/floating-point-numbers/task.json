@@ -1,0 +1,797 @@
+{
+  "concept_id": "prog.data-types.floating-point-numbers",
+  "title": "Practise: Floating-point numbers",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "An optional exercise to check that you can apply Floating-point numbers in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Floating-point numbers. Concept: Approximate representation of numbers with fractional parts, which can introduce small rounding errors",
+  "expected_outcome": "Adds 0.1 and 0.2 as binary floating-point numbers, which gives 0.30000000000000004 rather than exactly 0.3.",
+  "hints": [
+    "Review the concept: Approximate representation of numbers with fractional parts, which can introduce small rounding errors",
+    "Goal: Explain why floating-point arithmetic can give inexact results.",
+    "Goal: Choose when to avoid comparing floating-point values for exact equality."
+  ],
+  "tags": [
+    "floating-point",
+    "precision",
+    "numeric"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "typescript",
+      "python",
+      "java",
+      "csharp",
+      "cpp",
+      "go",
+      "kotlin",
+      "dart",
+      "php",
+      "bash",
+      "sql"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Floating-point numbers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.floating-point-numbers",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    }
+  ]
+}

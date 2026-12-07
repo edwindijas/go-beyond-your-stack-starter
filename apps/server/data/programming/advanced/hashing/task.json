@@ -1,0 +1,413 @@
+{
+  "concept_id": "prog.security.hashing",
+  "title": "Practise: Cryptographic hashing",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Cryptographic hashing in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Cryptographic hashing. Concept: A one-way function that maps data of any size to a fixed-size digest used for integrity checks and password storage.",
+  "expected_outcome": "A dictionary hashes each key to find its slot, so lookup does not scan all entries.",
+  "hints": [
+    "Review the concept: A one-way function that maps data of any size to a fixed-size digest used for integrity checks and password storage.",
+    "Goal: Explain the properties of a cryptographic hash function.",
+    "Goal: Describe why passwords are stored with salted, slow hashes."
+  ],
+  "tags": [
+    "security",
+    "cryptography",
+    "digest"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "sql",
+      "javascript",
+      "python",
+      "java",
+      "cpp",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Cryptographic hashing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.graphql",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Cryptographic hashing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.middleware",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.divide-and-conquer",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Cryptographic hashing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.memory.reference-counting",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.middleware",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "sql"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Cryptographic hashing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.eventual-consistency",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.concurrency.deadlocks",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "sql"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Cryptographic hashing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.mutexes",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.backtracking",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Cryptographic hashing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.memory.garbage-collection",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.distributed-computing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    }
+  ]
+}

@@ -1,0 +1,733 @@
+{
+  "concept_id": "prog.oop.inheritance",
+  "title": "Practise: Inheritance",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Inheritance in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Inheritance. Concept: A mechanism by which one class acquires the data and behaviour of another class and can extend it.",
+  "expected_outcome": "A subclass lists its parent in parentheses and can have several parents.",
+  "hints": [
+    "Review the concept: A mechanism by which one class acquires the data and behaviour of another class and can extend it.",
+    "Goal: Explain how a subclass reuses and extends a parent class.",
+    "Goal: Identify when an is-a relationship justifies inheritance."
+  ],
+  "tags": [
+    "oop",
+    "inheritance",
+    "reuse"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "typescript",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "cpp",
+      "dart",
+      "go",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Inheritance?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.oop.inheritance",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    }
+  ]
+}

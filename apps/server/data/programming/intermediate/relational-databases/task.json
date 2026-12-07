@@ -1,0 +1,284 @@
+{
+  "concept_id": "prog.databases.relational-databases",
+  "title": "Practise: Relational databases",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Relational databases in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Relational databases. Concept: Databases that organise data into related tables and enforce a fixed structure for each table.",
+  "expected_outcome": "sqlite3 is a relational database engine available in the standard library.",
+  "hints": [
+    "Review the concept: Databases that organise data into related tables and enforce a fixed structure for each table.",
+    "Goal: Describe how a relational database organises data into related tables.",
+    "Goal: Identify the benefits of a fixed schema."
+  ],
+  "tags": [
+    "databases",
+    "relational"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "sql",
+      "python",
+      "nodejs",
+      "php"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Relational databases?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.sql-fundamentals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.ip-addresses",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.primary-and-foreign-keys",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.databases.crud",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Relational databases?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.binary-search-trees",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.modules.dependency-management",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.file-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.algorithms.algorithm-analysis",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Relational databases?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.async.synchronous-execution",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.linked-lists",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.modules.semantic-versioning",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Relational databases?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.file-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.http-status-codes",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.file-handling.reading-files",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.databases.relational-databases",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.testing.mocking",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    }
+  ]
+}

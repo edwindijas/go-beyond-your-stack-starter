@@ -1,0 +1,413 @@
+{
+  "concept_id": "prog.networking.authentication-fundamentals",
+  "title": "Practise: Authentication fundamentals",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Authentication fundamentals in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Authentication fundamentals. Concept: Verifying who a client is before a server grants access to protected resources.",
+  "expected_outcome": "hashlib.scrypt derives a hash from the password and a random salt.",
+  "hints": [
+    "Review the concept: Verifying who a client is before a server grants access to protected resources.",
+    "Goal: Explain the difference between authentication and authorization.",
+    "Goal: Identify common ways a client proves its identity."
+  ],
+  "tags": [
+    "networking",
+    "security",
+    "identity"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Authentication fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.databases.database-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.api-development",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Authentication fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.binary-search",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.rest-apis",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Authentication fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.algorithms.insertion-sort",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.sessions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Authentication fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.error-propagation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.http-headers",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Authentication fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.oop.object-instances",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.higher-order-functions",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Authentication fundamentals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.file-handling.json-files",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.networking.cookies",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.authentication-fundamentals",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    }
+  ]
+}

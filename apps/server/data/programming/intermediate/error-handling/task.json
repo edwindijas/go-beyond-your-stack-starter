@@ -1,0 +1,795 @@
+{
+  "concept_id": "prog.error-handling",
+  "title": "Practise: Error handling",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Error handling in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Error handling. Concept: Detecting, reporting and recovering from failures that occur while a program runs.",
+  "expected_outcome": "raise signals the failure and except handles it.",
+  "hints": [
+    "Review the concept: Detecting, reporting and recovering from failures that occur while a program runs.",
+    "Goal: Understand how programs signal and recover from failures."
+  ],
+  "tags": [
+    "errors",
+    "reliability"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "typescript",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "cpp",
+      "dart",
+      "go",
+      "bash",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Error handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "concept_id": "prog.networking.ssl",
+  "title": "Practise: SSL",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply SSL in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates SSL. Concept: The deprecated predecessor of TLS that is still named in many tools and certificates.",
+  "expected_outcome": "SSL is the predecessor of TLS and is insecure.",
+  "hints": [
+    "Review the concept: The deprecated predecessor of TLS that is still named in many tools and certificates.",
+    "Goal: Explain how SSL relates to TLS.",
+    "Goal: Recognise why SSL versions are no longer considered secure."
+  ],
+  "tags": [
+    "ssl",
+    "legacy"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "go",
+      "bash"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates SSL?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.security.cross-site-scripting",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.paradigms.generic-programming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.synchronization",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.api-security",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.profiling",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates SSL?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.api.api-contract-design",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.memory.memory-leaks",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.clean-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.advanced-trees",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.shortest-path-algorithms",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates SSL?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.devops.operating-system-fundamentals",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.benchmarking",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.hashing-algorithms",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.secret-management",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.devops.processes-and-signals",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    }
+  ]
+}

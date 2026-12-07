@@ -1,0 +1,796 @@
+{
+  "concept_id": "prog.error-handling.assertions",
+  "title": "Practise: Assertions",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Assertions in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Assertions. Concept: Statements that check a condition assumed to be true and stop the program when it is not.",
+  "expected_outcome": "assert raises AssertionError when the condition is false, unless Python runs with -O.",
+  "hints": [
+    "Review the concept: Statements that check a condition assumed to be true and stop the program when it is not.",
+    "Goal: Explain how an assertion documents and checks an assumption.",
+    "Goal: Compare assertions with normal error handling."
+  ],
+  "tags": [
+    "assertions",
+    "verification"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "typescript",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "cpp",
+      "dart",
+      "go",
+      "bash",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Assertions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.error-handling.assertions",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    }
+  ]
+}

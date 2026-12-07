@@ -1,0 +1,349 @@
+{
+  "concept_id": "prog.paradigms.reflection",
+  "title": "Practise: Reflection",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Reflection in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Reflection. Concept: The ability of a running program to inspect and modify its own structure, such as types, members and calls.",
+  "expected_outcome": "The program lists the members of an object, calls a method by name and sets an attribute by name at run time.",
+  "hints": [
+    "Review the concept: The ability of a running program to inspect and modify its own structure, such as types, members and calls.",
+    "Goal: Explain what a program can learn about itself at run time.",
+    "Goal: Describe the costs and risks of using reflection."
+  ],
+  "tags": [
+    "introspection",
+    "runtime",
+    "types"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "python",
+      "java",
+      "csharp",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Reflection?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.middleware",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.distributed-systems.cap-theorem",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.backtracking",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Reflection?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.hashing-algorithms",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.architecture.repository-pattern",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.webhooks",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Reflection?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.devops.environment-variables",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.hexagonal-architecture",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Reflection?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.concurrency.synchronization",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.concurrency.parallel-execution",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.benchmarking",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Reflection?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.circuit-breakers",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.devops.operating-system-fundamentals",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.interface-segregation-principle",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    }
+  ]
+}

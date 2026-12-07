@@ -1,0 +1,94 @@
+{
+  "concept_id": "prog.distributed-systems.distributed-transactions",
+  "title": "Practise: Distributed Transactions",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Distributed Transactions in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Distributed Transactions. Concept: Operations that must update data on several separate services or databases so that they succeed or fail together.",
+  "expected_outcome": "Two-phase commit asks every service to prepare, then commits only if all agree.",
+  "hints": [
+    "Review the concept: Operations that must update data on several separate services or databases so that they succeed or fail together.",
+    "Goal: Explain why atomic commits are hard across independent systems.",
+    "Goal: Compare two-phase commit with the saga approach.",
+    "Goal: Choose a strategy for keeping multi-service updates consistent."
+  ],
+  "tags": [
+    "transactions",
+    "saga",
+    "consistency"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Distributed Transactions?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.paradigms.imperative-programming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.distributed-transactions",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.shortest-path-algorithms",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.factory-pattern",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.algorithms.greedy-algorithms",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.openid-connect",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.distributed-systems.message-queues",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.networking.ssl",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    }
+  ]
+}

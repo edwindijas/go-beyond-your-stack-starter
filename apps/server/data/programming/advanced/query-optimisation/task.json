@@ -1,0 +1,221 @@
+{
+  "concept_id": "prog.performance.query-optimisation",
+  "title": "Practise: Query optimisation",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Query optimisation in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Query optimisation. Concept: Rewriting queries and choosing access paths so that a database answers a request with less work.",
+  "expected_outcome": "The query plan changes from a full scan to an index search once the filtered column is indexed.",
+  "hints": [
+    "Review the concept: Rewriting queries and choosing access paths so that a database answers a request with less work.",
+    "Goal: Read a query execution plan to find expensive steps.",
+    "Goal: Explain how indexes and query structure change the work a database performs."
+  ],
+  "tags": [
+    "performance",
+    "queries",
+    "execution-plan"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "sql",
+      "python",
+      "java"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Query optimisation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.paradigms.declarative-programming",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.sql-injection",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.security.input-validation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.performance.database-optimisation",
+            "language": "sql"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Query optimisation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.security.authentication",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.paradigms.generic-programming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.api-versioning",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.event-streaming",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.security.secure-coding",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Query optimisation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.architecture.adapter-pattern",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.generic-programming",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.fault-tolerance",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.caching",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.gateways",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    }
+  ]
+}

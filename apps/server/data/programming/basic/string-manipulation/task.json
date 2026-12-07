@@ -1,0 +1,797 @@
+{
+  "concept_id": "prog.data-structures.string-manipulation",
+  "title": "Practise: String manipulation",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "An optional exercise to check that you can apply String manipulation in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates String manipulation. Concept: Changing or examining a string, for example by slicing, searching, replacing or changing its case",
+  "expected_outcome": "Converts the text hello world to upper case and keeps its first five characters, printing HELLO.",
+  "hints": [
+    "Review the concept: Changing or examining a string, for example by slicing, searching, replacing or changing its case",
+    "Goal: Describe common operations that extract or transform parts of a string.",
+    "Goal: Apply string operations to reshape a piece of text."
+  ],
+  "tags": [
+    "strings",
+    "slicing",
+    "searching"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "typescript",
+      "python",
+      "java",
+      "csharp",
+      "cpp",
+      "go",
+      "kotlin",
+      "dart",
+      "php",
+      "bash",
+      "sql"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates String manipulation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-structures.string-manipulation",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    }
+  ]
+}

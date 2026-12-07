@@ -1,0 +1,860 @@
+{
+  "concept_id": "prog.fundamentals.date-and-time-handling",
+  "title": "Practise: Date and time handling",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "intermediate",
+  "estimated_minutes": 20,
+  "description": "An optional exercise to check that you can apply Date and time handling in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Date and time handling. Concept: Representing, comparing and formatting points in time and durations across time zones.",
+  "expected_outcome": "datetime has timezone-aware values and timedelta for arithmetic.",
+  "hints": [
+    "Review the concept: Representing, comparing and formatting points in time and durations across time zones.",
+    "Goal: Explain why time zones and calendars complicate date handling.",
+    "Goal: Describe how a point in time is stored and compared."
+  ],
+  "tags": [
+    "time",
+    "dates"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "sql",
+      "javascript",
+      "python",
+      "typescript",
+      "nodejs",
+      "java",
+      "php",
+      "csharp",
+      "cpp",
+      "dart",
+      "go",
+      "bash",
+      "kotlin"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "nodejs",
+      "question": "Which snippet is the Node.js example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "nodejs"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "sql"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Date and time handling?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "php"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.date-and-time-handling",
+            "language": "nodejs"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    }
+  ]
+}

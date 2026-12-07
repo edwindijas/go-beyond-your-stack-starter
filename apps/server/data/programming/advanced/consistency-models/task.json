@@ -1,0 +1,93 @@
+{
+  "concept_id": "prog.distributed-systems.consistency-models",
+  "title": "Practise: Consistency Models",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Consistency Models in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Consistency Models. Concept: Formal guarantees that describe which values reads may return in a replicated system, from strong to weak.",
+  "expected_outcome": "A read from a lagging follower returns stale data until replication runs, illustrating a weaker model than strong consistency.",
+  "hints": [
+    "Review the concept: Formal guarantees that describe which values reads may return in a replicated system, from strong to weak.",
+    "Goal: Compare strong, sequential, causal and eventual consistency.",
+    "Goal: Choose a consistency level based on the needs of an operation."
+  ],
+  "tags": [
+    "consistency",
+    "replication",
+    "guarantees"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Consistency Models?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.advanced-trees",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.hashing-algorithms",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.concurrency.synchronization",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.architecture.microservice-architecture",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.api.webhooks",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.distributed-systems.consistency-models",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.networking.reverse-proxies",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.architecture.hexagonal-architecture",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    }
+  ]
+}

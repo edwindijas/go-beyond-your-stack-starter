@@ -1,0 +1,93 @@
+{
+  "concept_id": "prog.devops.build-systems",
+  "title": "Practise: Build systems",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Build systems in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Build systems. Concept: Tools that turn source code and dependencies into runnable artifacts through a repeatable, ordered process.",
+  "expected_outcome": "A script that stops on the first error and rebuilds all outputs from sources, the core of a repeatable build.",
+  "hints": [
+    "Review the concept: Tools that turn source code and dependencies into runnable artifacts through a repeatable, ordered process.",
+    "Goal: Describe how a build system uses dependencies between steps to avoid repeated work.",
+    "Goal: Explain why builds should be reproducible."
+  ],
+  "tags": [
+    "build",
+    "artifacts",
+    "reproducibility"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "bash",
+    "languages": [
+      "bash"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Build systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.devops.docker",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.algorithms.hashing-algorithms",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.devops.command-line-interfaces",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.devops.cloud-computing",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.devops.compilers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.devops.build-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.devops.containers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.imperative-programming",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    }
+  ]
+}

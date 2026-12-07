@@ -1,0 +1,157 @@
+{
+  "concept_id": "prog.distributed-systems.distributed-computing",
+  "title": "Practise: Distributed Computing",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Distributed Computing in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Distributed Computing. Concept: The practice of dividing work across multiple networked computers that coordinate to solve a problem or provide a service.",
+  "expected_outcome": "Work is split into chunks, computed independently by workers and combined.",
+  "hints": [
+    "Review the concept: The practice of dividing work across multiple networked computers that coordinate to solve a problem or provide a service.",
+    "Goal: Explain how work and data are spread across several machines.",
+    "Goal: Identify the challenges of partial failure, latency and the lack of shared memory."
+  ],
+  "tags": [
+    "distributed",
+    "coordination",
+    "scalability"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Distributed Computing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.gateways",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.distributed-systems.distributed-computing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.balanced-trees",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.performance",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.distributed-computing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.algorithms.divide-and-conquer",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.api.api-contract-design",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.reactive-programming",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Distributed Computing?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.distributed-systems.distributed-computing",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.event-driven-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.performance.lazy-loading",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.distributed-systems.distributed-computing",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.architecture.observer-pattern",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.api.webhooks",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.architecture.solid-principles",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.api-architecture",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    }
+  ]
+}

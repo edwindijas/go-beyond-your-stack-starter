@@ -1,0 +1,733 @@
+{
+  "concept_id": "prog.fundamentals.numeral-systems",
+  "title": "Practise: Numeral systems",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "An optional exercise to check that you can apply Numeral systems in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Numeral systems. Concept: Ways of writing numbers using a fixed set of digits and a base, such as decimal, binary, octal and hexadecimal.",
+  "expected_outcome": "Writes the same kind of number in hexadecimal, binary and octal notation and prints each as a decimal value.",
+  "hints": [
+    "Review the concept: Ways of writing numbers using a fixed set of digits and a base, such as decimal, binary, octal and hexadecimal.",
+    "Goal: Explain how positional numeral systems work.",
+    "Goal: Apply conversion between decimal, binary and hexadecimal notation."
+  ],
+  "tags": [
+    "numeral-systems",
+    "base",
+    "hexadecimal"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "typescript",
+      "python",
+      "java",
+      "csharp",
+      "cpp",
+      "go",
+      "kotlin",
+      "dart",
+      "php",
+      "bash"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Numeral systems?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "php"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.numeral-systems",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    }
+  ]
+}

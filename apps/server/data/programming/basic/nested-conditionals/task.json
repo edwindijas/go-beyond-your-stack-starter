@@ -1,0 +1,797 @@
+{
+  "concept_id": "prog.control-flow.nested-conditionals",
+  "title": "Practise: Nested conditionals",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "An optional exercise to check that you can apply Nested conditionals in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Nested conditionals. Concept: Conditionals placed inside the blocks of other conditionals so that a second decision depends on the first",
+  "expected_outcome": "Checks the age first and only then checks for a license inside the adult branch.",
+  "hints": [
+    "Review the concept: Conditionals placed inside the blocks of other conditionals so that a second decision depends on the first",
+    "Goal: Describe the execution of nested conditionals.",
+    "Goal: Describe how to flatten a deeply nested conditional."
+  ],
+  "tags": [
+    "nesting",
+    "conditionals",
+    "readability"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "typescript",
+      "python",
+      "java",
+      "csharp",
+      "cpp",
+      "go",
+      "kotlin",
+      "dart",
+      "php",
+      "bash",
+      "sql"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "sql"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "sql"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "sql"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "php",
+      "question": "Which snippet is the PHP example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "b"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "php"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "sql",
+      "question": "Which snippet is the SQL example that demonstrates Nested conditionals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "php"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.control-flow.nested-conditionals",
+            "language": "sql"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    }
+  ]
+}

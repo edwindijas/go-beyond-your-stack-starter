@@ -1,0 +1,157 @@
+{
+  "concept_id": "prog.memory.ownership",
+  "title": "Practise: Ownership",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Ownership in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Ownership. Concept: A rule-based model in which each value has a single owner responsible for it, and the value is released when the owner ends.",
+  "expected_outcome": "Go has no ownership rules in the type system.",
+  "hints": [
+    "Review the concept: A rule-based model in which each value has a single owner responsible for it, and the value is released when the owner ends.",
+    "Goal: Explain how single ownership determines when memory is released.",
+    "Goal: Apply ownership, borrowing and moving rules to a simple program."
+  ],
+  "tags": [
+    "ownership",
+    "borrowing",
+    "lifetimes"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "go",
+    "languages": [
+      "cpp",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Ownership?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.memory.ownership",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.memory.garbage-collection",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.algorithms.shortest-path-algorithms",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.metaprogramming",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.memory.ownership",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.memory.memory-safety",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.security.hashing",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.atomic-operations",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Ownership?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.api.webhooks",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.liskov-substitution-principle",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.memory.ownership",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.paradigms.generic-programming",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.memory.ownership",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.architecture.event-driven-architecture",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.algorithms.shortest-path-algorithms",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.paradigms.reflection",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    }
+  ]
+}

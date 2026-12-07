@@ -1,0 +1,349 @@
+{
+  "concept_id": "prog.fundamentals.compilation-and-interpretation",
+  "title": "Practise: Compilation and interpretation",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "An optional exercise to check that you can apply Compilation and interpretation in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Compilation and interpretation. Concept: The two broad ways source code is turned into running behaviour: translating ahead of time or executing step by step.",
+  "expected_outcome": "Prints one line from a program that must be translated into an executable or intermediate form before it can run, with the build command in the first comment.",
+  "hints": [
+    "Review the concept: The two broad ways source code is turned into running behaviour: translating ahead of time or executing step by step.",
+    "Goal: Explain the difference between compiling and interpreting a program.",
+    "Goal: Compare the trade-offs of ahead-of-time and on-demand translation."
+  ],
+  "tags": [
+    "compiler",
+    "interpreter",
+    "translation"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "go",
+    "languages": [
+      "typescript",
+      "java",
+      "csharp",
+      "cpp",
+      "go"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Compilation and interpretation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.operators.operator-precedence",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.control-flow.conditionals",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.operators.equality",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Compilation and interpretation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.functions.parameters",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.input-output",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Compilation and interpretation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.input-output.standard-output",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.control-flow.conditionals",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.loops.infinite-loops",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Compilation and interpretation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-structures",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.loops.nested-loops",
+            "language": "cpp"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Compilation and interpretation?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.input-output.console-output",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.loops.break-and-continue",
+            "language": "go"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.fundamentals.compilation-and-interpretation",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    }
+  ]
+}

@@ -1,0 +1,733 @@
+{
+  "concept_id": "prog.variables-and-constants.scope",
+  "title": "Practise: Variable scope",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "An optional exercise to check that you can apply Variable scope in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Variable scope. Concept: The region of a program in which a variable name can be used and refers to a particular variable",
+  "expected_outcome": "Updates an outer variable from inside a nested scope that has its own short-lived variable named bonus.",
+  "hints": [
+    "Review the concept: The region of a program in which a variable name can be used and refers to a particular variable",
+    "Goal: Explain what determines where a variable can be accessed.",
+    "Goal: Identify the scope of a variable in a program outline."
+  ],
+  "tags": [
+    "scope",
+    "visibility",
+    "variables"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "javascript",
+      "typescript",
+      "python",
+      "java",
+      "csharp",
+      "cpp",
+      "go",
+      "kotlin",
+      "dart",
+      "bash",
+      "css"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "csharp"
+          }
+        }
+      ],
+      "correct_option_id": "h"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "go"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "go"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "kotlin",
+      "question": "Which snippet is the Kotlin example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "f"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "css",
+      "question": "Which snippet is the CSS example that demonstrates Variable scope?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "java"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "css"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "kotlin"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.variables-and-constants.scope",
+            "language": "go"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    }
+  ]
+}

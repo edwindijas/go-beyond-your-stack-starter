@@ -1,0 +1,92 @@
+{
+  "concept_id": "prog.devops",
+  "title": "Practise: Development and deployment",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Development and deployment in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Development and deployment. Concept: The tools and practices that build, ship and run software, from the operating system to automated delivery and monitoring.",
+  "expected_outcome": "Automation chains test and package steps and stops at the first failure so a broken build is never shipped.",
+  "hints": [
+    "Review the concept: The tools and practices that build, ship and run software, from the operating system to automated delivery and monitoring.",
+    "Goal: Describe how code travels from a developer machine to a running production system.",
+    "Goal: Identify the main tools involved in building, deploying and operating software."
+  ],
+  "tags": [
+    "devops",
+    "overview"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "bash",
+    "languages": [
+      "bash"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Development and deployment?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.devops",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.architecture.dry",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.devops.cloud-computing",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.devops.compilers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.security.encryption",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.devops.monitoring",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.devops.build-systems",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.devops.containers",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    }
+  ]
+}

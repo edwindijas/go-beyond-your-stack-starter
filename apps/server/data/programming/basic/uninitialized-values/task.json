@@ -1,0 +1,541 @@
+{
+  "concept_id": "prog.data-types.uninitialized-values",
+  "title": "Practise: Uninitialized values",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "An optional exercise to check that you can apply Uninitialized values in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Uninitialized values. Concept: The state of a variable that has been declared but not yet given a value, which may be undefined or arbitrary",
+  "expected_outcome": "Reads a number that was declared but never explicitly assigned.",
+  "hints": [
+    "Review the concept: The state of a variable that has been declared but not yet given a value, which may be undefined or arbitrary",
+    "Goal: Explain what can happen when an uninitialized variable is read.",
+    "Goal: Compare an uninitialized value with a null value."
+  ],
+  "tags": [
+    "uninitialized",
+    "undefined",
+    "bugs"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "javascript",
+    "languages": [
+      "javascript",
+      "typescript",
+      "java",
+      "csharp",
+      "cpp",
+      "go",
+      "dart",
+      "bash"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "javascript",
+      "question": "Which snippet is the JavaScript example that demonstrates Uninitialized values?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "typescript",
+      "question": "Which snippet is the TypeScript example that demonstrates Uninitialized values?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "java"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "go"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "java",
+      "question": "Which snippet is the Java example that demonstrates Uninitialized values?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "go"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "typescript"
+          }
+        }
+      ],
+      "correct_option_id": "c"
+    },
+    {
+      "language": "csharp",
+      "question": "Which snippet is the C# example that demonstrates Uninitialized values?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "a"
+    },
+    {
+      "language": "cpp",
+      "question": "Which snippet is the C++ example that demonstrates Uninitialized values?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "go"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "java"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example that demonstrates Uninitialized values?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "java"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "dart"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    },
+    {
+      "language": "dart",
+      "question": "Which snippet is the Dart example that demonstrates Uninitialized values?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "javascript"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "java"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    },
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Uninitialized values?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "java"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "dart"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "csharp"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "go"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "cpp"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "typescript"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.data-types.uninitialized-values",
+            "language": "javascript"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    }
+  ]
+}

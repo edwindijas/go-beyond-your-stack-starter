@@ -1,0 +1,94 @@
+{
+  "concept_id": "prog.devops.compiler-and-interpreter-internals",
+  "title": "Practise: Compiler and interpreter internals",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Compiler and interpreter internals in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Compiler and interpreter internals. Concept: The internal stages of language implementations, from lexing and parsing to optimisation and code generation or execution.",
+  "expected_outcome": "A lexer, a recursive-descent parser that builds an AST, and a tree-walking evaluator show the main stages of an interpreter.",
+  "hints": [
+    "Review the concept: The internal stages of language implementations, from lexing and parsing to optimisation and code generation or execution.",
+    "Goal: Explain how lexing, parsing and syntax trees represent source code.",
+    "Goal: Compare how compilers, interpreters and virtual machines execute programs."
+  ],
+  "tags": [
+    "compilers",
+    "interpreters",
+    "parsing",
+    "virtual-machines"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "python",
+    "languages": [
+      "python"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "python",
+      "question": "Which snippet is the Python example that demonstrates Compiler and interpreter internals?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.algorithms.hashing-algorithms",
+            "language": "python"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.networking.tcp",
+            "language": "python"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.encryption",
+            "language": "python"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.devops.compiler-and-interpreter-internals",
+            "language": "python"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.distributed-systems.distributed-caching",
+            "language": "python"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.performance.query-optimisation",
+            "language": "python"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.threads",
+            "language": "python"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.api.rest-design-principles",
+            "language": "python"
+          }
+        }
+      ],
+      "correct_option_id": "d"
+    }
+  ]
+}

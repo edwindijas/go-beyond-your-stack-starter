@@ -1,0 +1,93 @@
+{
+  "concept_id": "prog.devops.deployment-strategies",
+  "title": "Practise: Deployment strategies",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Deployment strategies in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Deployment strategies. Concept: Approaches for releasing new versions of software to users while limiting risk and downtime.",
+  "expected_outcome": "The new version runs next to the old one and traffic moves only after a health check, so rollback is just switching back.",
+  "hints": [
+    "Review the concept: Approaches for releasing new versions of software to users while limiting risk and downtime.",
+    "Goal: Compare rolling, blue-green and canary deployments.",
+    "Goal: Explain how rollback and feature flags reduce release risk."
+  ],
+  "tags": [
+    "deployment",
+    "release",
+    "rollback"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "bash",
+    "languages": [
+      "bash"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Deployment strategies?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.devops.cloud-computing",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.devops",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.secret-management",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.devops.ci-cd",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.devops.environment-variables",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.paradigms.imperative-programming",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.devops.deployment-strategies",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.concurrency.processes",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "g"
+    }
+  ]
+}

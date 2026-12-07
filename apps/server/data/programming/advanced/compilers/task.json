@@ -1,0 +1,93 @@
+{
+  "concept_id": "prog.devops.compilers",
+  "title": "Practise: Compilers",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "advanced",
+  "estimated_minutes": 35,
+  "description": "An optional exercise to check that you can apply Compilers in code. Mark it complete when your solution matches the reference answer.",
+  "question": "Write a short, runnable program in a language you are learning that demonstrates Compilers. Concept: Programs that translate source code written in one language into another form, usually executable machine code or bytecode.",
+  "expected_outcome": "The compiler translates source into a native executable in one step and the result then runs without it.",
+  "hints": [
+    "Review the concept: Programs that translate source code written in one language into another form, usually executable machine code or bytecode.",
+    "Goal: Describe the main stages a compiler performs.",
+    "Goal: Compare ahead-of-time and just-in-time compilation."
+  ],
+  "tags": [
+    "compilers",
+    "translation",
+    "machine-code"
+  ],
+  "answer": {
+    "source": "snippets.json",
+    "reference_language": "bash",
+    "languages": [
+      "bash"
+    ]
+  },
+  "multiple_choice": [
+    {
+      "language": "bash",
+      "question": "Which snippet is the Bash example that demonstrates Compilers?",
+      "options": [
+        {
+          "id": "a",
+          "source": {
+            "concept_id": "prog.devops.deployment-strategies",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "b",
+          "source": {
+            "concept_id": "prog.devops.cloud-computing",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "c",
+          "source": {
+            "concept_id": "prog.security.encryption",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "d",
+          "source": {
+            "concept_id": "prog.devops.containers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "e",
+          "source": {
+            "concept_id": "prog.devops.compilers",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "f",
+          "source": {
+            "concept_id": "prog.devops.operating-system-fundamentals",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "g",
+          "source": {
+            "concept_id": "prog.concurrency.processes",
+            "language": "bash"
+          }
+        },
+        {
+          "id": "h",
+          "source": {
+            "concept_id": "prog.devops.build-systems",
+            "language": "bash"
+          }
+        }
+      ],
+      "correct_option_id": "e"
+    }
+  ]
+}
