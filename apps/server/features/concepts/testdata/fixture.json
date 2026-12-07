@@ -1,0 +1,15 @@
+{
+  "concepts": [
+    {"code": "prog.root", "slug": "root", "level": "basic", "parent": ""},
+    {"code": "prog.root.child-a", "slug": "child-a", "level": "basic", "parent": "prog.root"},
+    {"code": "prog.root.child-b", "slug": "child-b", "level": "intermediate", "parent": "prog.root"},
+    {"code": "prog.root.child-a.grand", "slug": "grand", "level": "advanced", "parent": "prog.root.child-a"},
+    {"code": "prog.other", "slug": "other", "level": "basic", "parent": ""}
+  ],
+  "mappings": [
+    {"skill": "prog.root", "source": "python.function", "target": "go.function", "scores": [0.91, 0.82, 0.73, 0.64, 0.55, 0.46, 0.37], "overall": 0.9, "relationship": "equivalent", "action": "ignore"},
+    {"skill": "prog.root", "source": "python.function", "target": "rust.function", "scores": [0.6, 0.6, 0.6, 0.6, 0.6, 0.6, 0.6], "overall": 0.6, "relationship": "similar", "action": "adapt"},
+    {"skill": "prog.other", "source": "python.class", "target": "go.struct", "scores": [0.3, 0.2, 0.3, 0.2, 0.3, 0.2, 0.3], "overall": 0.3, "relationship": "partial", "action": "adapt_and_fill_gaps"},
+    {"skill": "prog.other", "source": "java.class", "target": "go.struct", "scores": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], "overall": 0.1, "relationship": "different", "action": "new"}
+  ]
+}
