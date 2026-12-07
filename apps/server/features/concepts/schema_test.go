@@ -110,6 +110,8 @@ func TestMigrationsUpDownUp(t *testing.T) {
 	// This test covers migrations 4-8 only; roll back the auth and
 	// user_skills migrations (9-11) that testdb also applied.
 	for _, name := range []string{
+		"000014_create_user_path_tasks.down.sql",
+		"000013_create_user_path.down.sql",
 		"000011_create_user_skills.down.sql",
 		"000010_create_auth_tokens.down.sql",
 		"000009_create_users.down.sql",

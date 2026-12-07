@@ -56,6 +56,8 @@ func New(t *testing.T) *pgxpool.Pool {
 		// Tables first (children before parents), then types, then the
 		// function the table triggers depend on.
 		const resetSQL = `
+DROP TABLE IF EXISTS user_path_tasks;
+DROP TABLE IF EXISTS user_path;
 DROP TABLE IF EXISTS user_skills;
 DROP TABLE IF EXISTS password_reset_tokens;
 DROP TABLE IF EXISTS refresh_tokens;

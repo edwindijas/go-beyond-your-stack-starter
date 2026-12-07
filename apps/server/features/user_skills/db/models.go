@@ -312,6 +312,24 @@ type User struct {
 	UpdatedAt       time.Time          `json:"updated_at"`
 }
 
+type UserPath struct {
+	ID        int64       `json:"id"`
+	UserID    pgtype.UUID `json:"user_id"`
+	SkillID   int64       `json:"skill_id"`
+	Completed bool        `json:"completed"`
+	StartedAt time.Time   `json:"started_at"`
+	UpdatedAt time.Time   `json:"updated_at"`
+}
+
+type UserPathTask struct {
+	ID        int64     `json:"id"`
+	PathID    int64     `json:"path_id"`
+	ConceptID int64     `json:"concept_id"`
+	Completed bool      `json:"completed"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
 type UserSkill struct {
 	ID         pgtype.UUID `json:"id"`
 	UserID     pgtype.UUID `json:"user_id"`

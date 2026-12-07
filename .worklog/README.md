@@ -287,4 +287,14 @@ Options considered:
 
 ---
 
+### D21. Learning path tables follow the existing key types and enforce ownership in SQL
+- **When:** day 5
+- **Area:** Data, Architecture
+- **Context:** The brief proposes `user_path` and `user_path_tasks` with `BIGSERIAL` keys and `user_id BIGINT`. In this schema `users.id` is `UUID`, and the other tables use `BIGINT GENERATED ALWAYS AS IDENTITY` and a `set_updated_at` trigger. The concepts table is `programming_concepts`.
+- **Options considered:** Copy the brief literally (the `user_id` foreign key fails on a UUID target) | match the existing types and conventions | check ownership in a service layer only | check ownership inside each SQL statement
+- **Choice:** Migrations 000013 and 000014 use `user_id UUID`, identity keys, `skill_id` and `concept_id` as `BIGINT`, and the `updated_at` trigger. Every task query joins `user_path` and filters on `user_id`, so a non-owner gets no row. `UpdateUserPath` sets `completed = true` only when the path has no incomplete task, in the same statement. Nothing completes a path automatically. Queries live in `features/learning_paths/queries`, and the five `testdb` helpers and two down-migration lists in tests drop the new tables first.
+- **Why:** The foreign key types must match their targets. Ownership in the statement removes a check-then-write race and keeps the rule in one place. A manual completion that ignores open tasks would leave a path and its tasks disagreeing.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
