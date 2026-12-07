@@ -475,13 +475,14 @@ func resolve(ctx context.Context, q *conceptsdb.Queries, code string) (int64, er
 }
 
 const (
-	pgUniqueViolation = "23505"
-	pgFKViolation     = "23503"
-	pgCheckViolation  = "23514"
+	pgUniqueViolation   = "23505"
+	pgFKViolation       = "23503"
+	pgRestrictViolation = "23001" // ON DELETE RESTRICT (not NO ACTION) reports this instead of 23503
+	pgCheckViolation    = "23514"
 )
 
 // mapError converts pgx/Postgres errors into repository sentinel errors. A
-// foreign key violation on delete means the concept still has children. Other
+// foreign key or restrict violation on delete means the concept still has children. Other
 // errors are wrapped with the operation name.
 func mapError(op string, err error) error {
 	if err == nil {
@@ -495,7 +496,7 @@ func mapError(op string, err error) error {
 		switch pgErr.Code {
 		case pgUniqueViolation:
 			return fmt.Errorf("%s: %w: %s", op, ErrDuplicate, pgErr.ConstraintName)
-		case pgFKViolation:
+		case pgFKViolation, pgRestrictViolation:
 			if op == opDelete {
 				return fmt.Errorf("%s: %w", op, ErrHasChildren)
 			}
