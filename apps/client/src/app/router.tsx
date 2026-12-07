@@ -1,14 +1,36 @@
-import { createBrowserRouter, type RouteObject } from 'react-router';
-import { authRoutes } from '@/features/auth';
+import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
+import { assessmentsRoutes } from '@/features/assessments';
+import { authRoutes, RequireAuth } from '@/features/auth';
 import { dashboardRoutes } from '@/features/dashboard';
+import { learningPathsRoutes } from '@/features/learning-paths';
+import { progressRoutes } from '@/features/progress';
+import { settingsRoutes } from '@/features/settings';
+import { skillsRoutes } from '@/features/skills';
 import { Shell } from '@/layout/shell';
+import { AuthenticatedLayout } from './AuthenticatedLayout';
 import { NotFoundPage } from './NotFoundPage';
 
 export const routes: RouteObject[] = [
+  { index: true, element: <Navigate to="/dashboard" replace /> },
   {
-    path: '/',
+    Component: RequireAuth,
+    children: [
+      {
+        Component: AuthenticatedLayout,
+        children: [
+          ...dashboardRoutes,
+          ...skillsRoutes,
+          ...learningPathsRoutes,
+          ...assessmentsRoutes,
+          ...progressRoutes,
+          ...settingsRoutes,
+        ],
+      },
+    ],
+  },
+  {
     Component: Shell,
-    children: [...dashboardRoutes, ...authRoutes, { path: '*', Component: NotFoundPage }],
+    children: [...authRoutes, { path: '*', Component: NotFoundPage }],
   },
 ];
 

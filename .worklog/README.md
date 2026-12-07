@@ -252,7 +252,7 @@ Options considered:
 
 ### D18. Cookie-based client auth with in-memory refresh token
 
-- **When:** day 5
+- **When:** day 4
 - **Area:** Security, Architecture
 - **Context:** The web client must stay signed in and recover from an expired access token without JavaScript being able to read or persist either token, which `localStorage` or `sessionStorage` would allow after an XSS bug.
 - **Options considered:** Both tokens in browser storage | access token in memory only | refresh token in a second HttpOnly cookie | access token in an HttpOnly cookie with the refresh token held in memory, and `Authorization: Bearer` still accepted for non-browser callers
@@ -260,6 +260,19 @@ Options considered:
 - **Why:** `HttpOnly` keeps the access token out of reach of scripts, and nothing is written to browser storage. `SameSite=Lax` blocks cross-site POSTs, and the content-type check adds a second CSRF defence because a cross-site HTML form cannot send `application/json`. Single-flight refresh avoids rotating the token several times at once, which the server's reuse detection (D16) would treat as theft and revoke the family. Keeping Bearer support leaves existing API clients and tests unchanged. The 30-day TTL and sign-in after reload keep the demo simple, at the cost of a longer window if the cookie is stolen.
 - **Agent's role:** Spec | Coding
 - **Looking back:**
+---
+
+### D19. Authenticated sidebar shell with a mobile drawer
+
+- **When:** day 5
+- **Area:** Architecture, UI
+- **Context:** After sign-in the user needs one frame for the product pages, with navigation, a user menu and logout. The old shell only had a header and a logout button on the dashboard.
+- **Options considered:** Keep the header shell and add links | one shell for every route | a separate frame for signed-in routes (sidebar plus content) behind `RequireAuth`, with the header shell kept for sign-in, sign-up and not-found
+- **Choice:** `AuthenticatedLayout` renders `AppShell` (sidebar, and below 1024px a top bar with a drawer) under `RequireAuth`. Eight scaffold pages (Overview, My Skills, Learning Paths, Assessments, Progress, Edit Profile, Edit Skills, Account Settings) show a heading and "Hello World!". `/` redirects to `/dashboard`, and `RequireGuest` sends signed-in users to `/dashboard`. Active navigation uses `NavLink` with `end`. The drawer state is derived from the pathname it was opened on, so a route change closes it without an effect. Escape closes the user menu first, then the drawer. Logout always ends on `/signin`, even if the sign-out request fails. No new dependencies.
+- **Why:** Mounting the sidebar once above the routes keeps it in place across navigation. Deriving the drawer state avoids a setState-in-effect, and the menu-first Escape matches how people expect nested popovers to close. Inline SVG icons and theme tokens keep the bundle and the styling rules unchanged.
+- **Agent's role:** Spec | Coding
+
+
 ---
 
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

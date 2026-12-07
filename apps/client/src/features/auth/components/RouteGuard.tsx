@@ -18,6 +18,6 @@ export const RequireAuth = () => {
 export const RequireGuest = () => {
   const { state } = useAuth();
   if (state === 'loading') return <Loading />;
-  if (state === 'authenticated') return <Navigate to="/" replace />;
+  if (state === 'authenticated') return <Navigate to="/dashboard" replace />;
   return <Outlet />;
 };

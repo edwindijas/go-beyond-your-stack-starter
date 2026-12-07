@@ -3,11 +3,11 @@ import { createMemoryRouter, RouterProvider } from 'react-router';
 import { ThemeProvider } from 'styled-components';
 import { vi } from 'vitest';
 import { theme } from '@/theme';
-import type { AuthState } from '../hooks/useAuth';
-import { useAuth } from '../hooks/useAuth';
-import { RequireAuth, RequireGuest } from './RouteGuard';
+import type { AuthState } from '../../hooks/useAuth';
+import { useAuth } from '../../hooks/useAuth';
+import { RequireAuth, RequireGuest } from '../RouteGuard';
 
-vi.mock('../hooks/useAuth');
+vi.mock('../../hooks/useAuth');
 
 const mockState = (state: AuthState) => {
   vi.mocked(useAuth).mockReturnValue({ state } as ReturnType<typeof useAuth>);
@@ -24,6 +24,7 @@ const renderAt = (path: string) => {
         element: <RequireGuest />,
         children: [{ path: '/signin', element: <p>Sign in page</p> }],
       },
+      { path: '/dashboard', element: <p>Dashboard page</p> },
       { path: '*', element: <p>Not found page</p> },
     ],
     { initialEntries: [path] },
@@ -73,11 +74,11 @@ describe('RouteGuard', () => {
       expect(router.state.location.pathname).toBe('/signin');
     });
 
-    it('redirects to / when authenticated', () => {
+    it('redirects to /dashboard when authenticated', () => {
       mockState('authenticated');
       const router = renderAt('/signin');
-      expect(router.state.location.pathname).toBe('/');
-      expect(screen.getByText('Home page')).toBeInTheDocument();
+      expect(router.state.location.pathname).toBe('/dashboard');
+      expect(screen.getByText('Dashboard page')).toBeInTheDocument();
     });
 
     it('renders the guest route when unauthenticated', () => {
