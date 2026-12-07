@@ -106,4 +106,52 @@ Options considered:
 - **Looking back:** 
 ---
 
+### D6. Concepts feature and sqlc layout
+
+- **When:** day 4
+- **Area:** Architecture, Data, Tooling
+- **Context:** The programming concepts catalogue needs database tables and queries next to the existing `skills` feature.
+- **Options considered:** Put queries in `features/skills` | second sqlc config file | new feature with its own `db/` and `queries/` and a second `sql` entry in the existing `sqlc.yaml`
+- **Choice:** New feature `features/concepts` with its own generated `db/`, and a second `sql` entry in `sqlc.yaml`.
+- **Why:** Matches one folder per feature, features do not import each other, and keeps one sqlc config.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D7. Directional similarity mappings
+
+- **When:** day 4
+- **Area:** Data
+- **Context:** `comparison.json` maps a source construct to a target construct, and 6,808 reverse pairs have different scores each way. 16,296 entries have `target: null`.
+- **Options considered:** One row per unordered pair | nullable `target` column | one row per (skill, source, target) and no row when there is no target
+- **Choice:** One directional row per (skill, source, target). Entries with a null target are not stored, and a missing mapping means "no equivalent, learn new".
+- **Why:** Keeps the data as it is, lookups by source or target need no `OR`, and the unique key stays meaningful because NULLs never collide.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D8. Score column type
+
+- **When:** day 4
+- **Area:** Data
+- **Context:** Similarity scores are in [0,1] with at most two decimals.
+- **Options considered:** `REAL` | `DOUBLE PRECISION` | `NUMERIC` as `pgtype.Numeric` | `NUMERIC(4,3)` with a range check, mapped to `float64` by a sqlc override
+- **Choice:** `NUMERIC(4,3)` with `CHECK BETWEEN 0 AND 1`, mapped to `float64`.
+- **Why:** Exact decimals in storage and plain floats in Go. Rounding error is below 0.0005.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D9. Numeric concept key with a unique `code`
+
+- **When:** day 4
+- **Area:** Data
+- **Context:** Concepts are identified by `prog.*` strings in the catalogue, but the brief asked for a numeric key.
+- **Options considered:** Keep the string as primary key | numeric key and drop the string | numeric `BIGINT` identity key plus the string kept as `code`
+- **Choice:** `programming_concepts.id` is a `BIGINT` identity and the `prog.*` string is stored as `code` (`NOT NULL UNIQUE`).
+- **Why:** Numeric foreign keys are smaller and match `skills`. The string stays the identifier in catalogue files and any API.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
