@@ -333,6 +333,18 @@ type Tag struct {
 	Name string `json:"name"`
 }
 
+type TaskSubmission struct {
+	ID        int64       `json:"id"`
+	UserID    pgtype.UUID `json:"user_id"`
+	PathID    int64       `json:"path_id"`
+	TaskID    int64       `json:"task_id"`
+	ConceptID int64       `json:"concept_id"`
+	Language  string      `json:"language"`
+	Code      string      `json:"code"`
+	Status    string      `json:"status"`
+	CreatedAt time.Time   `json:"created_at"`
+}
+
 type User struct {
 	ID              pgtype.UUID        `json:"id"`
 	FirstName       string             `json:"first_name"`

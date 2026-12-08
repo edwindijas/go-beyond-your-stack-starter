@@ -128,6 +128,24 @@ func TestOldCompletionRouteIsRetired(t *testing.T) {
 	}
 }
 
+func TestSubmissionRoutesMethodNotAllowed(t *testing.T) {
+	mux, task := quizServer(t)
+	cases := []struct {
+		path, method, allow string
+	}{
+		{task + "/submissions", http.MethodGet, "POST"},
+		{task + "/submissions", http.MethodDelete, "POST"},
+		{task + "/submissions/latest", http.MethodPost, "GET"},
+		{task + "/submissions/latest", http.MethodPut, "GET"},
+	}
+	for _, tc := range cases {
+		rec := ovDo(mux, tc.method, tc.path, ovOwner, `{}`)
+		if rec.Code != http.StatusMethodNotAllowed || rec.Header().Get("Allow") != tc.allow {
+			t.Errorf("%s %s: got %d Allow=%q, want 405 Allow=%q", tc.method, tc.path, rec.Code, rec.Header().Get("Allow"), tc.allow)
+		}
+	}
+}
+
 func overviewDetailBody(t *testing.T, mux *http.ServeMux, task string) string {
 	t.Helper()
 	rec := ovDo(mux, http.MethodGet, task+"/overview", ovOwner, "")
@@ -186,15 +204,17 @@ func TestOverviewHasDetailAndNoAnswerKeys(t *testing.T) {
 
 	var env struct {
 		Data struct {
-			Detail map[string]json.RawMessage `json:"detail"`
+			Task struct {
+				Definition map[string]json.RawMessage `json:"definition"`
+			} `json:"task"`
 		} `json:"data"`
 	}
 	if err := json.Unmarshal([]byte(body), &env); err != nil {
 		t.Fatal(err)
 	}
 	for _, k := range []string{"description", "question", "hints"} {
-		if _, ok := env.Data.Detail[k]; !ok {
-			t.Errorf("detail lacks %q: %s", k, body)
+		if _, ok := env.Data.Task.Definition[k]; !ok {
+			t.Errorf("definition lacks %q: %s", k, body)
 		}
 	}
 	for _, key := range []string{`"answer"`, `"multiple_choice"`, `"correct_option_id"`, `"correct_option"`} {

@@ -5,16 +5,18 @@ import { ThemeProvider } from 'styled-components';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AuthProvider } from '@/features/auth';
 import { learningPathsApi } from '@/features/learning-paths/api/learningPathsApi';
-import {
-  makeProgress,
-  makeTask,
-} from '@/features/learning-paths/components/__tests__/testdata/tasks';
-import type { TaskOverview } from '@/features/learning-paths/schemas/overviewSchemas';
+import { makeWorkspaceOverview } from '@/features/learning-paths/pages/__tests__/testdata/taskOverview';
 import { theme } from '@/theme';
 import { routes } from '../router';
 
 vi.mock('@/features/learning-paths/api/learningPathsApi', () => ({
-  learningPathsApi: { getTaskOverview: vi.fn(), getQuestion: vi.fn(), submitAnswer: vi.fn() },
+  learningPathsApi: {
+    getTaskWorkspaceOverview: vi.fn(),
+    getLatestSubmission: vi.fn(),
+    getQuestion: vi.fn(),
+    submitAnswer: vi.fn(),
+    submitCode: vi.fn(),
+  },
 }));
 const api = vi.mocked(learningPathsApi);
 
@@ -29,19 +31,6 @@ const user = {
   last_login_at: null,
   created_at: '2024-01-01T00:00:00Z',
   updated_at: '2024-01-01T00:00:00Z',
-};
-
-const overview: TaskOverview = {
-  task: makeTask(2, { status: 'current' }),
-  detail: { description: 'Write a loop.', question: 'Which loops?', hints: ['Think for'] },
-  path: { id: 7, name: 'Go path' },
-  progress: makeProgress(),
-  current: makeTask(2, { status: 'current' }),
-  previous_task_id: 1,
-  next_task_id: 3,
-  upcoming: [],
-  completed: [],
-  structure: [],
 };
 
 function renderAt(path: string) {
@@ -59,7 +48,7 @@ function renderAt(path: string) {
   return router;
 }
 
-describe('router: task lesson and solve routes', () => {
+describe('router: task page and solve redirect', () => {
   beforeEach(() => {
     vi.resetAllMocks();
     vi.stubGlobal(
@@ -78,30 +67,26 @@ describe('router: task lesson and solve routes', () => {
         ),
       ),
     );
-    api.getTaskOverview.mockResolvedValue(overview);
-    api.getQuestion.mockResolvedValue({
-      question: 'Which loops?',
-      options: [{ id: 'a', code: 'for {}' }],
-    });
+    api.getTaskWorkspaceOverview.mockResolvedValue(makeWorkspaceOverview());
+    api.getLatestSubmission.mockResolvedValue(null);
   });
 
   afterEach(() => {
     vi.unstubAllGlobals();
   });
 
-  it('renders the solve page inside the shell at the solve route', async () => {
-    const router = renderAt('/learning-path/user/7/task/2/solve');
-    expect(await screen.findByText('Write a loop.')).toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: 'Submit Answer' })).toBeInTheDocument();
-    expect(screen.getByRole('main')).toContainElement(screen.getByText('Write a loop.'));
-    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/2/solve');
-    expect(api.getTaskOverview).toHaveBeenCalledWith(7, 2);
+  it('renders the task page inside the shell at the task route', async () => {
+    const router = renderAt('/learning-path/user/7/task/2');
+    expect(await screen.findByText('Your Solution')).toBeInTheDocument();
+    expect(screen.getByRole('main')).toContainElement(screen.getByText('Your Solution'));
+    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/2');
+    expect(api.getTaskWorkspaceOverview).toHaveBeenCalledWith(7, 2);
   });
 
-  it('renders the lesson page at the task route with a Submit Task action', async () => {
-    renderAt('/learning-path/user/7/task/2');
-    expect(await screen.findByRole('button', { name: 'Submit Task' })).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'Current task' })).not.toBeInTheDocument();
+  it('redirects the solve route to the task route', async () => {
+    const router = renderAt('/learning-path/user/7/task/2/solve');
+    expect(await screen.findByText('Your Solution')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/2');
   });
 
   it.each([
@@ -112,6 +97,6 @@ describe('router: task lesson and solve routes', () => {
   ])('shows not found for invalid ids at %s without calling the API', async (path) => {
     renderAt(path);
     expect(await screen.findByText(/couldn't find that task/)).toBeInTheDocument();
-    expect(api.getTaskOverview).not.toHaveBeenCalled();
+    expect(api.getTaskWorkspaceOverview).not.toHaveBeenCalled();
   });
 });

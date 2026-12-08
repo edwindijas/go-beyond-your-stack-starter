@@ -124,14 +124,22 @@ func lpsvcSolve(t lpsvcTB, repo *fakerepo.Repo, s *Service, ctx context.Context,
 	if err != nil {
 		t.Fatalf("ListPathTasks: %v", err)
 	}
+	// A task is locked until every earlier task is completed, so solve those
+	// first.
 	var defID *int64
-	for _, r := range rows {
+	for _, r := range orderTasks(toTaskRows(rows)) {
 		if r.ID == taskID {
 			defID = r.TaskID
+			break
+		}
+		if !r.Completed && r.TaskID != nil {
+			if _, err := lpsvcSolve(t, repo, s, ctx, userID, pathID, r.ID); err != nil {
+				return Verdict{}, err
+			}
 		}
 	}
 	if defID == nil {
-		return s.SubmitAnswer(ctx, pathID, taskID, "a")
+		return s.SubmitAnswer(ctx, pathID, taskID, "a", "")
 	}
 	right := repositories.SnippetRef{ConceptCode: "prog.right", Language: "go"}
 	wrong := repositories.SnippetRef{ConceptCode: "prog.wrong", Language: "go"}
@@ -142,7 +150,7 @@ func lpsvcSolve(t lpsvcTB, repo *fakerepo.Repo, s *Service, ctx context.Context,
 		Language: "go", Question: "Which?", CorrectOptionID: "a",
 		Options: []repositories.QuizOption{{ID: "a", Source: right}, {ID: "b", Source: wrong}},
 	}}})
-	return s.SubmitAnswer(ctx, pathID, taskID, "a")
+	return s.SubmitAnswer(ctx, pathID, taskID, "a", "")
 }
 
 func lpsvcMustSolve(t lpsvcTB, repo *fakerepo.Repo, s *Service, ctx context.Context, userID string, pathID, taskID int64) TaskOverview {
@@ -321,13 +329,13 @@ func TestLpsvcContinueAndNextTask(t *testing.T) {
 	}
 
 	done := lpsvcMustSolve(t, repo, s, ctx, "u1", pathID, tasks[0].ID)
-	if !done.Task.Completed || done.Task.CompletedAt == nil || done.Task.Status != TaskStatusCompleted {
-		t.Fatalf("task = %+v", done.Task)
+	if !done.Task.Completed || done.Task.CompletedAt == nil || done.Access != AccessCompleted {
+		t.Fatalf("task = %+v access = %q", done.Task, done.Access)
 	}
-	if done.Current == nil || done.Current.ID != tasks[1].ID || done.NextTaskID == nil || *done.NextTaskID != tasks[1].ID {
-		t.Fatalf("current = %+v next = %v, want task %d", done.Current, done.NextTaskID, tasks[1].ID)
+	if done.CurrentTaskID == nil || *done.CurrentTaskID != tasks[1].ID {
+		t.Fatalf("current = %v, want task %d", done.CurrentTaskID, tasks[1].ID)
 	}
-	if done.PreviousTaskID != nil || len(done.Completed) != 1 || len(done.Upcoming) != 1 {
+	if done.Previous != nil || done.Next == nil || done.Next.ID != tasks[1].ID || done.Next.Access != AccessCurrent {
 		t.Fatalf("overview = %+v", done)
 	}
 
@@ -364,7 +372,7 @@ func TestLpsvcFullyCompletedPath(t *testing.T) {
 		t.Fatalf("progress = %+v", ov.Progress)
 	}
 	last, _ := s.GetTaskOverview(ctx, start.Path.ID, tasks[len(tasks)-1].ID)
-	if last.Current != nil || last.NextTaskID != nil || len(last.Completed) != 3 || len(last.Upcoming) != 0 {
+	if last.CurrentTaskID != nil || last.Next != nil || last.Previous == nil || last.Access != AccessCompleted || last.Position.Index != 3 {
 		t.Fatalf("last task overview = %+v", last)
 	}
 }
@@ -391,10 +399,10 @@ func TestLpsvcRemovedTaskDefinition(t *testing.T) {
 		t.Fatalf("scope = %+v", ov.Course.Scope)
 	}
 	// A task without a definition has no question, so it cannot be completed.
-	if _, err := s.SubmitAnswer(ctx, start.Path.ID, tasks[0].ID, "a"); !errors.Is(err, ErrQuestionNotFound) {
+	if _, err := s.SubmitAnswer(ctx, start.Path.ID, tasks[0].ID, "a", ""); !errors.Is(err, ErrQuestionNotFound) {
 		t.Fatalf("SubmitAnswer err = %v, want ErrQuestionNotFound", err)
 	}
-	if to, err := s.GetTaskOverview(ctx, start.Path.ID, tasks[0].ID); err != nil || to.Task.Task != nil || to.Task.Completed {
+	if to, err := s.GetTaskOverview(ctx, start.Path.ID, tasks[0].ID); err != nil || to.Task.Definition != nil || to.Task.Completed {
 		t.Fatalf("GetTaskOverview = %+v, %v", to.Task, err)
 	}
 }
@@ -418,7 +426,7 @@ func TestLpsvcAnotherUsersPath(t *testing.T) {
 	if _, err := s.GetTaskOverview(other, pathID, tasks[0].ID); !errors.Is(err, ErrPathNotFound) {
 		t.Fatalf("GetTaskOverview err = %v", err)
 	}
-	if _, err := s.SubmitAnswer(other, pathID, tasks[0].ID, "a"); !errors.Is(err, ErrTaskNotFound) {
+	if _, err := s.SubmitAnswer(other, pathID, tasks[0].ID, "a", ""); !errors.Is(err, ErrPathNotFound) {
 		t.Fatalf("SubmitAnswer err = %v", err)
 	}
 	// A task of the owner's path is not found through the other user's own path.
@@ -456,22 +464,37 @@ func TestLpsvcTaskOverviewDetail(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := &TaskDetail{Description: desc, Question: q, Hints: []string{"h1", "h2"}}
-	if ov.Detail == nil || !reflect.DeepEqual(ov.Detail, want) {
-		t.Fatalf("detail = %+v, want %+v", ov.Detail, want)
+	d := ov.Task.Definition
+	if d == nil || d.Description != desc || d.Question != q || !reflect.DeepEqual(d.Hints, []string{"h1", "h2"}) {
+		t.Fatalf("definition = %+v", d)
 	}
+	if ov.Next == nil || ov.Next.Access != AccessLocked || ov.Next.Title != nil {
+		t.Fatalf("next = %+v, want locked without title", ov.Next)
+	}
+	raw, _ := json.Marshal(ov)
+	for _, k := range []string{`"answer"`, `"multiple_choice"`, `"progress"`, `"upcoming"`} {
+		if strings.Contains(string(raw), k) {
+			t.Fatalf("overview must not carry %s: %s", k, raw)
+		}
+	}
+	// A locked task is refused.
+	var locked *TaskLockedError
+	if _, err := s.GetTaskOverview(ctx, start.Path.ID, tasks[2].ID); !errors.As(err, &locked) || locked.CurrentTaskID != tasks[0].ID {
+		t.Fatalf("locked err = %v", err)
+	}
+	lpsvcMustSolve(t, repo, s, ctx, "owner", start.Path.ID, tasks[0].ID)
 	// A definition without hints encodes hints as [], not null.
 	ov, _ = s.GetTaskOverview(ctx, start.Path.ID, tasks[1].ID)
-	if ov.Detail == nil || ov.Detail.Hints == nil || len(ov.Detail.Hints) != 0 {
-		t.Fatalf("detail = %+v, want empty hints", ov.Detail)
+	if ov.Task.Definition == nil || ov.Task.Definition.Hints == nil || len(ov.Task.Definition.Hints) != 0 {
+		t.Fatalf("definition = %+v, want empty hints", ov.Task.Definition)
 	}
-	// No definition: detail is null.
+	if ov.Previous == nil || ov.Previous.Access != AccessCompleted || ov.Next == nil || ov.Next.Title != nil {
+		t.Fatalf("neighbours = %+v, %+v", ov.Previous, ov.Next)
+	}
+	lpsvcMustSolve(t, repo, s, ctx, "owner", start.Path.ID, tasks[1].ID)
+	// No definition: definition is null.
 	ov, _ = s.GetTaskOverview(ctx, start.Path.ID, tasks[2].ID)
-	if ov.Detail != nil {
-		t.Fatalf("detail = %+v, want nil", ov.Detail)
-	}
-	raw, _ := json.Marshal(ov.Upcoming)
-	if strings.Contains(string(raw), "detail") {
-		t.Fatalf("list items must not carry detail: %s", raw)
+	if ov.Task.Definition != nil {
+		t.Fatalf("definition = %+v, want nil", ov.Task.Definition)
 	}
 }

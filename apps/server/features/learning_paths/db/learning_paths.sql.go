@@ -94,6 +94,56 @@ func (q *Queries) CompleteUserPathTaskInPath(ctx context.Context, arg CompleteUs
 	return result.RowsAffected(), nil
 }
 
+const createTaskSubmission = `-- name: CreateTaskSubmission :one
+INSERT INTO task_submissions (user_id, path_id, task_id, concept_id, language, code)
+SELECT p.user_id, t.path_id, t.id, t.concept_id, $1, $2
+FROM user_path_tasks t
+JOIN user_path p ON p.id = t.path_id
+WHERE t.id = $3 AND t.path_id = $4
+  AND t.concept_id = $5 AND p.user_id = $6
+RETURNING id, language, code, status, created_at
+`
+
+type CreateTaskSubmissionParams struct {
+	Language  string      `json:"language"`
+	Code      string      `json:"code"`
+	TaskID    int64       `json:"task_id"`
+	PathID    int64       `json:"path_id"`
+	ConceptID int64       `json:"concept_id"`
+	UserID    pgtype.UUID `json:"user_id"`
+}
+
+type CreateTaskSubmissionRow struct {
+	ID        int64     `json:"id"`
+	Language  string    `json:"language"`
+	Code      string    `json:"code"`
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+// Stores a pending submission only when the task is in the path, belongs to
+// the concept and the path is the user's, so a non-owner gets no row. There is
+// no update or delete query: submissions are append-only.
+func (q *Queries) CreateTaskSubmission(ctx context.Context, arg CreateTaskSubmissionParams) (CreateTaskSubmissionRow, error) {
+	row := q.db.QueryRow(ctx, createTaskSubmission,
+		arg.Language,
+		arg.Code,
+		arg.TaskID,
+		arg.PathID,
+		arg.ConceptID,
+		arg.UserID,
+	)
+	var i CreateTaskSubmissionRow
+	err := row.Scan(
+		&i.ID,
+		&i.Language,
+		&i.Code,
+		&i.Status,
+		&i.CreatedAt,
+	)
+	return i, err
+}
+
 const createUserPath = `-- name: CreateUserPath :one
 WITH inserted AS (
     INSERT INTO user_path (user_id, skill_id)
@@ -289,6 +339,42 @@ func (q *Queries) DeleteUserPathTask(ctx context.Context, arg DeleteUserPathTask
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const getLatestTaskSubmission = `-- name: GetLatestTaskSubmission :one
+SELECT id, language, code, status, created_at
+FROM task_submissions
+WHERE task_id = $1 AND path_id = $2 AND user_id = $3
+ORDER BY created_at DESC, id DESC
+LIMIT 1
+`
+
+type GetLatestTaskSubmissionParams struct {
+	TaskID int64       `json:"task_id"`
+	PathID int64       `json:"path_id"`
+	UserID pgtype.UUID `json:"user_id"`
+}
+
+type GetLatestTaskSubmissionRow struct {
+	ID        int64     `json:"id"`
+	Language  string    `json:"language"`
+	Code      string    `json:"code"`
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+// The newest submission of the user for the task. No row when there is none.
+func (q *Queries) GetLatestTaskSubmission(ctx context.Context, arg GetLatestTaskSubmissionParams) (GetLatestTaskSubmissionRow, error) {
+	row := q.db.QueryRow(ctx, getLatestTaskSubmission, arg.TaskID, arg.PathID, arg.UserID)
+	var i GetLatestTaskSubmissionRow
+	err := row.Scan(
+		&i.ID,
+		&i.Language,
+		&i.Code,
+		&i.Status,
+		&i.CreatedAt,
+	)
+	return i, err
 }
 
 const getTaskQuizSource = `-- name: GetTaskQuizSource :one
@@ -814,7 +900,11 @@ SELECT t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at, t
        ct.title AS task_title, ct.task_type AS task_type,
        ct.difficulty AS task_difficulty, ct.estimated_minutes AS task_estimated_minutes,
        ct.expected_outcome AS task_expected_outcome, ct.description AS task_description,
-       ct.question AS task_question, ct.hints AS task_hints
+       ct.question AS task_question, ct.hints AS task_hints,
+       ct.tags AS task_tags,
+       (ct.answer->'languages')::jsonb AS task_languages,
+       COALESCE(ct.answer->>'reference_language', '')::text AS task_reference_language,
+       COALESCE(jsonb_array_length(ct.multiple_choice) > 0, FALSE)::boolean AS has_choice_question
 FROM user_path_tasks t
 JOIN user_path p ON p.id = t.path_id
 JOIN programming_concepts c ON c.id = t.concept_id
@@ -829,28 +919,32 @@ type ListUserPathTasksDetailedParams struct {
 }
 
 type ListUserPathTasksDetailedRow struct {
-	ID                   int64              `json:"id"`
-	PathID               int64              `json:"path_id"`
-	ConceptID            int64              `json:"concept_id"`
-	Completed            bool               `json:"completed"`
-	CreatedAt            time.Time          `json:"created_at"`
-	UpdatedAt            time.Time          `json:"updated_at"`
-	TaskID               pgtype.Int8        `json:"task_id"`
-	Sequence             int32              `json:"sequence"`
-	CompletedAt          pgtype.Timestamptz `json:"completed_at"`
-	ConceptName          string             `json:"concept_name"`
-	ConceptDescription   string             `json:"concept_description"`
-	ConceptLevel         ConceptLevel       `json:"concept_level"`
-	ConceptCategory      string             `json:"concept_category"`
-	ConceptParentID      pgtype.Int8        `json:"concept_parent_id"`
-	TaskTitle            pgtype.Text        `json:"task_title"`
-	TaskType             pgtype.Text        `json:"task_type"`
-	TaskDifficulty       pgtype.Text        `json:"task_difficulty"`
-	TaskEstimatedMinutes pgtype.Int4        `json:"task_estimated_minutes"`
-	TaskExpectedOutcome  pgtype.Text        `json:"task_expected_outcome"`
-	TaskDescription      pgtype.Text        `json:"task_description"`
-	TaskQuestion         pgtype.Text        `json:"task_question"`
-	TaskHints            []byte             `json:"task_hints"`
+	ID                    int64              `json:"id"`
+	PathID                int64              `json:"path_id"`
+	ConceptID             int64              `json:"concept_id"`
+	Completed             bool               `json:"completed"`
+	CreatedAt             time.Time          `json:"created_at"`
+	UpdatedAt             time.Time          `json:"updated_at"`
+	TaskID                pgtype.Int8        `json:"task_id"`
+	Sequence              int32              `json:"sequence"`
+	CompletedAt           pgtype.Timestamptz `json:"completed_at"`
+	ConceptName           string             `json:"concept_name"`
+	ConceptDescription    string             `json:"concept_description"`
+	ConceptLevel          ConceptLevel       `json:"concept_level"`
+	ConceptCategory       string             `json:"concept_category"`
+	ConceptParentID       pgtype.Int8        `json:"concept_parent_id"`
+	TaskTitle             pgtype.Text        `json:"task_title"`
+	TaskType              pgtype.Text        `json:"task_type"`
+	TaskDifficulty        pgtype.Text        `json:"task_difficulty"`
+	TaskEstimatedMinutes  pgtype.Int4        `json:"task_estimated_minutes"`
+	TaskExpectedOutcome   pgtype.Text        `json:"task_expected_outcome"`
+	TaskDescription       pgtype.Text        `json:"task_description"`
+	TaskQuestion          pgtype.Text        `json:"task_question"`
+	TaskHints             []byte             `json:"task_hints"`
+	TaskTags              []byte             `json:"task_tags"`
+	TaskLanguages         []byte             `json:"task_languages"`
+	TaskReferenceLanguage string             `json:"task_reference_language"`
+	HasChoiceQuestion     bool               `json:"has_choice_question"`
 }
 
 // Same as GetUserPathTasks plus completion time, task outcome and description,
@@ -887,6 +981,10 @@ func (q *Queries) ListUserPathTasksDetailed(ctx context.Context, arg ListUserPat
 			&i.TaskDescription,
 			&i.TaskQuestion,
 			&i.TaskHints,
+			&i.TaskTags,
+			&i.TaskLanguages,
+			&i.TaskReferenceLanguage,
+			&i.HasChoiceQuestion,
 		); err != nil {
 			return nil, err
 		}

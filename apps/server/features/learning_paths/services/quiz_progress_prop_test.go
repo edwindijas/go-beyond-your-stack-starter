@@ -36,10 +36,12 @@ func TestProperty4_CorrectSubmissionUpdatesProgress(t *testing.T) {
 		}
 
 		// Reach an arbitrary state by solving some tasks first, keeping one open.
+		// Tasks unlock in order, so complete a prefix.
 		for i := range items {
-			if i < len(items)-1 && rapid.Bool().Draw(t, "preComplete") {
-				lpsvcMustSolve(t, repo, s, ctx, "user-a", pid, items[i].ID)
+			if i == len(items)-1 || !rapid.Bool().Draw(t, "preComplete") {
+				break
 			}
+			lpsvcMustSolve(t, repo, s, ctx, "user-a", pid, items[i].ID)
 		}
 
 		before, err := s.ListTasks(ctx, pid)
@@ -54,7 +56,7 @@ func TestProperty4_CorrectSubmissionUpdatesProgress(t *testing.T) {
 		if len(open) == 0 {
 			t.Skip("no open task")
 		}
-		target := before[open[rapid.IntRange(0, len(open)-1).Draw(t, "open")]]
+		target := before[open[0]] // only the current task is unlocked
 
 		v := lpsvcMustSolve(t, repo, s, ctx, "user-a", pid, target.ID)
 		if !v.Task.Completed || v.Task.CompletedAt == nil {

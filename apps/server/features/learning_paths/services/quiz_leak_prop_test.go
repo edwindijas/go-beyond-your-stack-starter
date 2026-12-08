@@ -73,7 +73,7 @@ func TestP5ResponsesNeverLeakTheAnswer(t *testing.T) {
 		}})
 
 		// Question response.
-		q, err := s.GetQuestion(ctx, res.Path.ID, *res.NextTaskID)
+		q, err := s.GetQuestion(ctx, res.Path.ID, *res.NextTaskID, "")
 		if err != nil {
 			rt.Fatalf("GetQuestion: %v", err)
 		}
@@ -104,7 +104,7 @@ func TestP5ResponsesNeverLeakTheAnswer(t *testing.T) {
 		}
 
 		// Incorrect verdict.
-		v, err := s.SubmitAnswer(ctx, res.Path.ID, *res.NextTaskID, opts[wrongIdx].ID)
+		v, err := s.SubmitAnswer(ctx, res.Path.ID, *res.NextTaskID, opts[wrongIdx].ID, "")
 		if err != nil {
 			rt.Fatalf("SubmitAnswer: %v", err)
 		}

@@ -54,7 +54,7 @@ func TestProp_QuestionOptionsCarryIDAndCode(tt *testing.T) {
 			{Language: "go", Question: "Which?", CorrectOptionID: opts[0].id, Options: stored},
 		}})
 
-		q, err := s.GetQuestion(ctx, res.Path.ID, *res.NextTaskID)
+		q, err := s.GetQuestion(ctx, res.Path.ID, *res.NextTaskID, "")
 		if err != nil {
 			t.Fatalf("GetQuestion: %v", err)
 		}

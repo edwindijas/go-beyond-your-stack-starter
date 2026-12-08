@@ -7,13 +7,11 @@ import { learningPathsApi } from '../../api/learningPathsApi';
 import {
   overviewFixture,
   startResultFixture,
-  taskOverviewFixture,
 } from '../../schemas/__tests__/testdata/overviewFixtures';
 import { learningPathsKeys } from '../learningPathsKeys';
 import { useOverview } from '../useOverview';
 import { usePreview } from '../usePreview';
 import { useStartPath } from '../useStartPath';
-import { useTaskOverview } from '../useTaskOverview';
 
 const setup = () => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -78,32 +76,6 @@ describe('usePreview', () => {
     const { result } = renderHook(() => usePreview(2), { wrapper });
     await waitFor(() => expect(result.current.isError).toBe(true));
     expect(result.current.error?.message).toBe('bad');
-  });
-});
-
-describe('useTaskOverview', () => {
-  it('returns the task overview', async () => {
-    const spy = vi
-      .spyOn(learningPathsApi, 'getTaskOverview')
-      .mockResolvedValue(taskOverviewFixture);
-    const { wrapper } = setup();
-    const { result } = renderHook(() => useTaskOverview(4, 7), { wrapper });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data).toEqual(taskOverviewFixture);
-    expect(spy).toHaveBeenCalledWith(4, 7);
-  });
-
-  it('stays idle when either id is null and maps 404 errors', async () => {
-    const spy = vi
-      .spyOn(learningPathsApi, 'getTaskOverview')
-      .mockRejectedValue(new ApiError('Not found', 404));
-    const { wrapper } = setup();
-    const idle = renderHook(() => useTaskOverview(4, null), { wrapper });
-    expect(idle.result.current.fetchStatus).toBe('idle');
-    expect(spy).not.toHaveBeenCalled();
-    const { result } = renderHook(() => useTaskOverview(4, 99), { wrapper });
-    await waitFor(() => expect(result.current.isError).toBe(true));
-    expect((result.current.error as ApiError).status).toBe(404);
   });
 });
 

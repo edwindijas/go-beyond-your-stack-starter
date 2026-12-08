@@ -28,17 +28,26 @@ func TestProperty2_IncorrectSubmissionsChangeNothing(t *testing.T) {
 		if err != nil || len(rows) == 0 {
 			t.Fatalf("ListPathTasks: %d rows, %v", len(rows), err)
 		}
-
-		// Complete a random subset so the task state varies (open and done).
-		for _, r := range rows {
-			if rapid.Bool().Draw(t, "preSolve") {
-				if _, err := lpsvcSolve(t, repo, s, ctx, "user-a", res.Path.ID, r.ID); err != nil {
-					t.Fatalf("pre-solve: %v", err)
-				}
+		// Solve a prefix in Task_Order. The target is then the current task,
+		// or any completed task when all are done.
+		ordered := orderTasks(toTaskRows(rows))
+		solved := 0
+		for _, r := range ordered {
+			if !rapid.Bool().Draw(t, "preSolve") {
+				break
 			}
+			if _, err := lpsvcSolve(t, repo, s, ctx, "user-a", res.Path.ID, r.ID); err != nil {
+				t.Fatalf("pre-solve: %v", err)
+			}
+			solved++
+		}
+		var target TaskRow
+		if solved < len(ordered) {
+			target = ordered[solved]
+		} else {
+			target = rapid.SampledFrom(ordered).Draw(t, "target")
 		}
 
-		target := rapid.SampledFrom(rows).Draw(t, "target")
 		if target.TaskID == nil {
 			t.Fatalf("target task has no definition")
 		}
@@ -65,7 +74,7 @@ func TestProperty2_IncorrectSubmissionsChangeNothing(t *testing.T) {
 
 		for range rapid.IntRange(1, 3).Draw(t, "submissions") {
 			wrong := rapid.SampledFrom(p2Without(ids, correct)).Draw(t, "wrong")
-			v, err := s.SubmitAnswer(ctx, res.Path.ID, target.ID, wrong)
+			v, err := s.SubmitAnswer(ctx, res.Path.ID, target.ID, wrong, "")
 			if err != nil {
 				t.Fatalf("SubmitAnswer(%q): %v", wrong, err)
 			}

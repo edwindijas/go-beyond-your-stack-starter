@@ -71,27 +71,67 @@ type TaskPathRef struct {
 	Name string `json:"name"`
 }
 
-// TaskDetail is the lesson text of a task. It never carries the answer or
-// the multiple choice options.
-type TaskDetail struct {
-	Description string   `json:"description"`
-	Question    string   `json:"question"`
-	Hints       []string `json:"hints"`
+// TaskConceptView is the concept part of a TaskView.
+type TaskConceptView struct {
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	Level       string `json:"level"`
+	Category    string `json:"category"`
 }
 
-// TaskOverview is one task in the context of its path. Detail is nil when the
+// TaskDefinitionView is the part of a task definition that the learner may
+// see. It has no answer and no multiple choice members, so it cannot carry
+// them.
+type TaskDefinitionView struct {
+	Title             string   `json:"title"`
+	Type              string   `json:"type"`
+	Difficulty        string   `json:"difficulty"`
+	EstimatedMinutes  int32    `json:"estimated_minutes"`
+	Description       string   `json:"description"`
+	Question          string   `json:"question"`
+	ExpectedOutcome   string   `json:"expected_outcome"`
+	Hints             []string `json:"hints"`
+	Tags              []string `json:"tags"`
+	Languages         []string `json:"languages"`
+	ReferenceLanguage string   `json:"reference_language"`
+	HasChoiceQuestion bool     `json:"has_choice_question"`
+}
+
+// TaskView is one task as the task page shows it. Definition is nil when the
 // task has no definition.
+type TaskView struct {
+	ID          int64               `json:"id"`
+	Completed   bool                `json:"completed"`
+	CompletedAt *time.Time          `json:"completed_at"`
+	Concept     TaskConceptView     `json:"concept"`
+	Definition  *TaskDefinitionView `json:"definition"`
+}
+
+// TaskNeighbour is a compact reference to the previous or next task. Title is
+// nil when the neighbour is locked.
+type TaskNeighbour struct {
+	ID     int64   `json:"id"`
+	Title  *string `json:"title"`
+	Access Access  `json:"access"`
+}
+
+// TaskPosition is the place of a task in Task_Order, counted from 1. It
+// labels the navigator ("Task 3 of 12") and nothing else.
+type TaskPosition struct {
+	Index int `json:"index"`
+	Total int `json:"total"`
+}
+
+// TaskOverview is one accessible task in the context of its path.
+// CurrentTaskID is nil when every task is completed.
 type TaskOverview struct {
-	Task           TaskItem         `json:"task"`
-	Detail         *TaskDetail      `json:"detail"`
-	Path           TaskPathRef      `json:"path"`
-	Progress       Progress         `json:"progress"`
-	Current        *TaskItem        `json:"current"`
-	PreviousTaskID *int64           `json:"previous_task_id"`
-	NextTaskID     *int64           `json:"next_task_id"`
-	Upcoming       []TaskItem       `json:"upcoming"`
-	Completed      []TaskItem       `json:"completed"`
-	Structure      []StructureGroup `json:"structure"`
+	Task          TaskView       `json:"task"`
+	Path          TaskPathRef    `json:"path"`
+	Access        Access         `json:"access"`
+	CurrentTaskID *int64         `json:"current_task_id"`
+	Previous      *TaskNeighbour `json:"previous"`
+	Next          *TaskNeighbour `json:"next"`
+	Position      TaskPosition   `json:"position"`
 }
 
 // StartResult is the outcome of StartPath.
@@ -115,6 +155,8 @@ func toTaskRows(rows []repositories.TaskRow) []TaskRow {
 			TaskTitle:       r.TaskTitle, TaskType: r.TaskType, TaskDifficulty: r.TaskDifficulty,
 			TaskDescription: r.TaskDescription, TaskQuestion: r.TaskQuestion, TaskHints: r.TaskHints,
 			ExpectedOutcome: r.ExpectedOutcome, EstimatedMinutes: r.EstimatedMinutes,
+			Languages: r.Languages, ReferenceLanguage: r.ReferenceLanguage,
+			Tags: r.Tags, HasChoiceQuestion: r.HasChoiceQuestion,
 		}
 	}
 	return out
@@ -322,7 +364,8 @@ func (s *Service) GetProgress(ctx context.Context, pathID int64) (ProgressView, 
 
 // GetTaskOverview returns one task with its path context. A task that is
 // missing, in another path or in another user's path gives ErrTaskNotFound,
-// and a path that is not the caller's gives ErrPathNotFound.
+// a path that is not the caller's gives ErrPathNotFound, and a task after the
+// Current_Task gives *TaskLockedError.
 func (s *Service) GetTaskOverview(ctx context.Context, pathID, taskID int64) (TaskOverview, error) {
 	uid, err := requireUser(ctx)
 	if err != nil {
@@ -335,60 +378,83 @@ func (s *Service) GetTaskOverview(ctx context.Context, pathID, taskID int64) (Ta
 }
 
 func (s *Service) taskOverview(ctx context.Context, uid string, pathID, taskID int64) (TaskOverview, error) {
+	task, ordered, access, err := s.requireAccessible(ctx, uid, pathID, taskID)
+	if err != nil {
+		return TaskOverview{}, err
+	}
 	path, err := s.repo.GetPath(ctx, uid, pathID)
 	if err != nil {
 		return TaskOverview{}, err
 	}
-	tasks, err := s.loadTasks(ctx, uid, pathID)
-	if err != nil {
-		return TaskOverview{}, err
-	}
-	items := statusOf(tasks)
-	prev, next, ok := neighbours(orderTasks(tasks), taskID)
-	if !ok {
-		return TaskOverview{}, ErrTaskNotFound
-	}
+	accessOf := computeAccess(ordered)
 	out := TaskOverview{
-		Path:           TaskPathRef{ID: path.ID, Name: path.SkillName},
-		Progress:       computeProgress(tasks),
-		PreviousTaskID: prev,
-		NextTaskID:     next,
-		Upcoming:       []TaskItem{},
-		Completed:      []TaskItem{},
-		Structure:      buildStructure(tasks),
+		Task:     taskView(task),
+		Path:     TaskPathRef{ID: path.ID, Name: path.SkillName},
+		Access:   access,
+		Position: TaskPosition{Total: len(ordered)},
 	}
-	for i := range items {
-		it := items[i]
-		if it.ID == taskID {
-			out.Task = it
-			out.Detail = taskDetail(tasks, taskID)
+	if cur, ok := firstIncomplete(ordered); ok {
+		id := cur.ID
+		out.CurrentTaskID = &id
+	}
+	for i, t := range ordered {
+		if t.ID != taskID {
+			continue
 		}
-		switch it.Status {
-		case TaskStatusCurrent:
-			out.Current = &items[i]
-		case TaskStatusCompleted:
-			out.Completed = append(out.Completed, it)
-		default:
-			out.Upcoming = append(out.Upcoming, it)
+		out.Position.Index = i + 1
+		if i > 0 {
+			out.Previous = neighbour(ordered[i-1], accessOf)
+		}
+		if i < len(ordered)-1 {
+			out.Next = neighbour(ordered[i+1], accessOf)
 		}
 	}
 	return out, nil
 }
 
-// taskDetail returns the lesson text of the task, or nil when the task has no
-// definition.
-func taskDetail(tasks []TaskRow, taskID int64) *TaskDetail {
-	for _, t := range tasks {
-		if t.ID != taskID {
-			continue
-		}
-		if t.TaskID == nil {
-			return nil
-		}
-		hints := append([]string{}, t.TaskHints...)
-		return &TaskDetail{Description: deref(t.TaskDescription), Question: deref(t.TaskQuestion), Hints: hints}
+// neighbour builds the compact reference to t. A locked task hides its title.
+func neighbour(t TaskRow, accessOf map[int64]Access) *TaskNeighbour {
+	n := &TaskNeighbour{ID: t.ID, Access: accessOf[t.ID]}
+	if n.Access != AccessLocked && t.TaskTitle != nil {
+		title := *t.TaskTitle
+		n.Title = &title
 	}
-	return nil
+	return n
+}
+
+// taskView maps a row to the learner-visible task. Definition is nil when the
+// row has no task definition.
+func taskView(t TaskRow) TaskView {
+	v := TaskView{
+		ID:          t.ID,
+		Completed:   t.Completed,
+		CompletedAt: t.CompletedAt,
+		Concept: TaskConceptView{
+			Name: t.ConceptName, Description: t.ConceptDescription,
+			Level: t.ConceptLevel, Category: t.ConceptCategory,
+		},
+	}
+	if t.TaskID == nil {
+		return v
+	}
+	d := &TaskDefinitionView{
+		Title:             deref(t.TaskTitle),
+		Type:              deref(t.TaskType),
+		Difficulty:        deref(t.TaskDifficulty),
+		Description:       deref(t.TaskDescription),
+		Question:          deref(t.TaskQuestion),
+		ExpectedOutcome:   deref(t.ExpectedOutcome),
+		Hints:             append([]string{}, t.TaskHints...),
+		Tags:              append([]string{}, t.Tags...),
+		Languages:         append([]string{}, t.Languages...),
+		ReferenceLanguage: deref(t.ReferenceLanguage),
+		HasChoiceQuestion: t.HasChoiceQuestion,
+	}
+	if t.EstimatedMinutes != nil {
+		d.EstimatedMinutes = *t.EstimatedMinutes
+	}
+	v.Definition = d
+	return v
 }
 
 // gapView builds the gap section from the analysis and the grouped concepts.

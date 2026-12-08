@@ -60,7 +60,7 @@ func TestP3CompletionMonotonicProp(t *testing.T) {
 
 		prev := observe()
 		for i, id := range ids {
-			_, _ = s.SubmitAnswer(ctx, pathID, taskID, id)
+			_, _ = s.SubmitAnswer(ctx, pathID, taskID, id, "")
 			cur := observe()
 			if prev.Completed && !cur.Completed {
 				rt.Fatalf("step %d (%q): completed went from true to false", i, id)

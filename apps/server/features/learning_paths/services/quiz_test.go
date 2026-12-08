@@ -32,7 +32,7 @@ func TestSelectQuestion(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			q, ok := selectQuestion(tt.src)
+			q, ok := selectQuestion(tt.src, "")
 			if ok != (tt.want != "") || q.Language != tt.want {
 				t.Fatalf("got (%q, %v), want %q", q.Language, ok, tt.want)
 			}
@@ -72,7 +72,7 @@ func TestGetQuestion(t *testing.T) {
 	t.Run("returns options with id and code only", func(t *testing.T) {
 		s, pid, tid, set := quizSetup(t)
 		set("go", true)
-		q, err := s.GetQuestion(ctx, pid, tid)
+		q, err := s.GetQuestion(ctx, pid, tid, "")
 		if err != nil {
 			t.Fatalf("GetQuestion: %v", err)
 		}
@@ -92,7 +92,7 @@ func TestGetQuestion(t *testing.T) {
 	t.Run("uses reference language when skill has none", func(t *testing.T) {
 		s, pid, tid, set := quizSetup(t)
 		set("python", true)
-		if _, err := s.GetQuestion(ctx, pid, tid); err != nil {
+		if _, err := s.GetQuestion(ctx, pid, tid, ""); err != nil {
 			t.Fatalf("GetQuestion: %v", err)
 		}
 	})
@@ -100,7 +100,7 @@ func TestGetQuestion(t *testing.T) {
 	t.Run("no matching question", func(t *testing.T) {
 		s, pid, tid, set := quizSetup(t)
 		set("rust", true)
-		if _, err := s.GetQuestion(ctx, pid, tid); !errors.Is(err, ErrQuestionNotFound) {
+		if _, err := s.GetQuestion(ctx, pid, tid, ""); !errors.Is(err, ErrQuestionNotFound) {
 			t.Fatalf("err = %v, want ErrQuestionNotFound", err)
 		}
 	})
@@ -109,7 +109,7 @@ func TestGetQuestion(t *testing.T) {
 		repo, _, s := lpsvcFixture([]lpsvcConcept{{id: 10, level: levelBasic, tasks: 1, bare: true}})
 		_ = repo
 		res := lpsvcMustStart(t, s, ctx)
-		if _, err := s.GetQuestion(ctx, res.Path.ID, *res.NextTaskID); !errors.Is(err, ErrQuestionNotFound) {
+		if _, err := s.GetQuestion(ctx, res.Path.ID, *res.NextTaskID, ""); !errors.Is(err, ErrQuestionNotFound) {
 			t.Fatalf("err = %v, want ErrQuestionNotFound", err)
 		}
 	})
@@ -117,7 +117,7 @@ func TestGetQuestion(t *testing.T) {
 	t.Run("missing snippet is internal", func(t *testing.T) {
 		s, pid, tid, set := quizSetup(t)
 		set("go", false)
-		_, err := s.GetQuestion(ctx, pid, tid)
+		_, err := s.GetQuestion(ctx, pid, tid, "")
 		if !errors.Is(err, ErrSnippetMissing) || errors.Is(err, ErrQuestionNotFound) {
 			t.Fatalf("err = %v, want ErrSnippetMissing", err)
 		}
@@ -126,16 +126,16 @@ func TestGetQuestion(t *testing.T) {
 	t.Run("not found, other user, invalid ids, no user", func(t *testing.T) {
 		s, pid, tid, set := quizSetup(t)
 		set("go", true)
-		if _, err := s.GetQuestion(ctx, pid, tid+99); !errors.Is(err, ErrTaskNotFound) {
+		if _, err := s.GetQuestion(ctx, pid, tid+99, ""); !errors.Is(err, ErrTaskNotFound) {
 			t.Fatalf("missing task err = %v", err)
 		}
-		if _, err := s.GetQuestion(lpsvcCtx(t, "u2"), pid, tid); !errors.Is(err, ErrTaskNotFound) {
+		if _, err := s.GetQuestion(lpsvcCtx(t, "u2"), pid, tid, ""); !errors.Is(err, ErrPathNotFound) {
 			t.Fatalf("other user err = %v", err)
 		}
-		if _, err := s.GetQuestion(ctx, 0, tid); !errors.Is(err, ErrInvalidID) {
+		if _, err := s.GetQuestion(ctx, 0, tid, ""); !errors.Is(err, ErrInvalidID) {
 			t.Fatalf("invalid id err = %v", err)
 		}
-		if _, err := s.GetQuestion(context.Background(), pid, tid); !errors.Is(err, ErrUnauthorized) {
+		if _, err := s.GetQuestion(context.Background(), pid, tid, ""); !errors.Is(err, ErrUnauthorized) {
 			t.Fatalf("no user err = %v", err)
 		}
 	})
@@ -147,18 +147,18 @@ func TestSubmitAnswer(t *testing.T) {
 	t.Run("correct answer completes the task", func(t *testing.T) {
 		s, pid, tid, set := quizSetup(t)
 		set("go", true)
-		v, err := s.SubmitAnswer(ctx, pid, tid, "b")
+		v, err := s.SubmitAnswer(ctx, pid, tid, "b", "")
 		if err != nil {
 			t.Fatalf("SubmitAnswer: %v", err)
 		}
 		if !v.Correct || v.Explanation != "Y in go: secret-desc-y" {
 			t.Fatalf("unexpected verdict %+v", v)
 		}
-		if v.Task == nil || v.Task.Task.ID != tid || v.Task.Task.Status != TaskStatusCompleted {
+		if v.Task == nil || v.Task.Task.ID != tid || !v.Task.Task.Completed || v.Task.Access != AccessCompleted {
 			t.Fatalf("want completed task overview, got %+v", v.Task)
 		}
 		// Submitting again stays correct and keeps the task completed.
-		v, err = s.SubmitAnswer(ctx, pid, tid, "b")
+		v, err = s.SubmitAnswer(ctx, pid, tid, "b", "")
 		if err != nil || !v.Correct || v.Task == nil {
 			t.Fatalf("resubmit: %+v, %v", v, err)
 		}
@@ -167,7 +167,7 @@ func TestSubmitAnswer(t *testing.T) {
 	t.Run("incorrect answer changes nothing and hides the right one", func(t *testing.T) {
 		s, pid, tid, set := quizSetup(t)
 		set("go", true)
-		v, err := s.SubmitAnswer(ctx, pid, tid, "a")
+		v, err := s.SubmitAnswer(ctx, pid, tid, "a", "")
 		if err != nil {
 			t.Fatalf("SubmitAnswer: %v", err)
 		}
@@ -181,7 +181,7 @@ func TestSubmitAnswer(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if o.Task.Status == TaskStatusCompleted {
+		if o.Task.Completed {
 			t.Fatal("task completed by a wrong answer")
 		}
 	})
@@ -190,12 +190,12 @@ func TestSubmitAnswer(t *testing.T) {
 		s, pid, tid, set := quizSetup(t)
 		set("go", true)
 		for _, id := range []string{"", "z", "B"} {
-			if _, err := s.SubmitAnswer(ctx, pid, tid, id); !errors.Is(err, ErrInvalidOption) {
+			if _, err := s.SubmitAnswer(ctx, pid, tid, id, ""); !errors.Is(err, ErrInvalidOption) {
 				t.Fatalf("option %q: err = %v, want ErrInvalidOption", id, err)
 			}
 		}
 		o, err := s.GetTaskOverview(ctx, pid, tid)
-		if err != nil || o.Task.Status == TaskStatusCompleted {
+		if err != nil || o.Task.Completed {
 			t.Fatalf("task must stay open: %+v, %v", o.Task, err)
 		}
 	})
@@ -203,25 +203,25 @@ func TestSubmitAnswer(t *testing.T) {
 	t.Run("errors", func(t *testing.T) {
 		s, pid, tid, set := quizSetup(t)
 		set("rust", true)
-		if _, err := s.SubmitAnswer(ctx, pid, tid, "b"); !errors.Is(err, ErrQuestionNotFound) {
+		if _, err := s.SubmitAnswer(ctx, pid, tid, "b", ""); !errors.Is(err, ErrQuestionNotFound) {
 			t.Fatalf("no question err = %v", err)
 		}
 		s2, pid2, tid2, set2 := quizSetup(t)
 		set2("go", false)
-		if _, err := s2.SubmitAnswer(ctx, pid2, tid2, "b"); !errors.Is(err, ErrSnippetMissing) {
+		if _, err := s2.SubmitAnswer(ctx, pid2, tid2, "b", ""); !errors.Is(err, ErrSnippetMissing) {
 			t.Fatalf("missing snippet err = %v", err)
 		}
 		set("go", true)
-		if _, err := s.SubmitAnswer(ctx, pid, tid+99, "b"); !errors.Is(err, ErrTaskNotFound) {
+		if _, err := s.SubmitAnswer(ctx, pid, tid+99, "b", ""); !errors.Is(err, ErrTaskNotFound) {
 			t.Fatalf("missing task err = %v", err)
 		}
-		if _, err := s.SubmitAnswer(lpsvcCtx(t, "u2"), pid, tid, "b"); !errors.Is(err, ErrTaskNotFound) {
+		if _, err := s.SubmitAnswer(lpsvcCtx(t, "u2"), pid, tid, "b", ""); !errors.Is(err, ErrPathNotFound) {
 			t.Fatalf("other user err = %v", err)
 		}
-		if _, err := s.SubmitAnswer(ctx, pid, 0, "b"); !errors.Is(err, ErrInvalidID) {
+		if _, err := s.SubmitAnswer(ctx, pid, 0, "b", ""); !errors.Is(err, ErrInvalidID) {
 			t.Fatalf("invalid id err = %v", err)
 		}
-		if _, err := s.SubmitAnswer(context.Background(), pid, tid, "b"); !errors.Is(err, ErrUnauthorized) {
+		if _, err := s.SubmitAnswer(context.Background(), pid, tid, "b", ""); !errors.Is(err, ErrUnauthorized) {
 			t.Fatalf("no user err = %v", err)
 		}
 	})

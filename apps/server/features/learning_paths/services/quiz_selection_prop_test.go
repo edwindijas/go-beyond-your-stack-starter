@@ -55,7 +55,7 @@ func TestProp_SelectQuestionByLanguage(t *testing.T) {
 			want, ok = find(src.ReferenceLanguage)
 		}
 
-		got, gotOK := selectQuestion(src)
+		got, gotOK := selectQuestion(src, "")
 		if gotOK != ok {
 			t.Fatalf("found = %v, want %v (src %+v)", gotOK, ok, src)
 		}

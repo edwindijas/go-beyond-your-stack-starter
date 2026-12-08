@@ -27,13 +27,35 @@ type Servicer interface {
 	ListTasks(ctx context.Context, pathID int64) ([]services.TaskItem, error)
 	GetProgress(ctx context.Context, pathID int64) (services.ProgressView, error)
 	GetTaskOverview(ctx context.Context, pathID, taskID int64) (services.TaskOverview, error)
-	GetQuestion(ctx context.Context, pathID, taskID int64) (services.Question, error)
-	SubmitAnswer(ctx context.Context, pathID, taskID int64, optionID string) (services.Verdict, error)
+	GetQuestion(ctx context.Context, pathID, taskID int64, language string) (services.Question, error)
+	SubmitAnswer(ctx context.Context, pathID, taskID int64, optionID, language string) (services.Verdict, error)
+	CreateSubmission(ctx context.Context, pathID, taskID int64, language, code string) (services.Submission, error)
+	LatestSubmission(ctx context.Context, pathID, taskID int64) (services.Submission, error)
 }
+
+// createSubmissionRequest is the body of POST .../tasks/{taskId}/submissions.
+type createSubmissionRequest struct {
+	Language string `json:"language"`
+	Code     string `json:"code"`
+}
+
+// submissionCreatedResource is the 201 body. It leaves out the code.
+type submissionCreatedResource struct {
+	ID        int64     `json:"id"`
+	Language  string    `json:"language"`
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"created_at"`
+}
+
+// maxSubmissionBodyBytes caps a submission body. 20000 runes take at most
+// 80000 bytes as UTF-8, and JSON escapes add some more.
+const maxSubmissionBodyBytes = 100 << 10
 
 // submitAnswerRequest is the body of POST .../tasks/{taskId}/answer.
 type submitAnswerRequest struct {
 	OptionID string `json:"option_id"`
+	// Language is optional; empty keeps the task's default language.
+	Language string `json:"language"`
 }
 
 // maxBodyBytes caps a request body.
@@ -232,7 +254,7 @@ func (c *Controller) GetQuestion(w http.ResponseWriter, r *http.Request) {
 		apperrors.WriteError(w, mapError(err))
 		return
 	}
-	q, err := c.service.GetQuestion(r.Context(), pathID, taskID)
+	q, err := c.service.GetQuestion(r.Context(), pathID, taskID, r.URL.Query().Get("language"))
 	if err != nil {
 		apperrors.WriteError(w, mapTaskError(err))
 		return
@@ -252,12 +274,49 @@ func (c *Controller) SubmitAnswer(w http.ResponseWriter, r *http.Request) {
 		apperrors.WriteError(w, err)
 		return
 	}
-	v, err := c.service.SubmitAnswer(r.Context(), pathID, taskID, req.OptionID)
+	v, err := c.service.SubmitAnswer(r.Context(), pathID, taskID, req.OptionID, req.Language)
 	if err != nil {
 		apperrors.WriteError(w, mapTaskError(err))
 		return
 	}
 	response.Write(w, http.StatusOK, true, "Answer checked", v)
+}
+
+// CreateSubmission handles POST /api/v1/users/me/paths/{pathId}/tasks/{taskId}/submissions.
+func (c *Controller) CreateSubmission(w http.ResponseWriter, r *http.Request) {
+	pathID, taskID, err := pathAndTaskIDs(r)
+	if err != nil {
+		apperrors.WriteError(w, mapError(err))
+		return
+	}
+	var req createSubmissionRequest
+	if err := decodeBodyLimit(w, r, &req, maxSubmissionBodyBytes); err != nil {
+		apperrors.WriteError(w, err)
+		return
+	}
+	s, err := c.service.CreateSubmission(r.Context(), pathID, taskID, req.Language, req.Code)
+	if err != nil {
+		apperrors.WriteError(w, mapTaskError(err))
+		return
+	}
+	response.Write(w, http.StatusCreated, true, "Submission created", submissionCreatedResource{
+		ID: s.ID, Language: s.Language, Status: s.Status, CreatedAt: s.CreatedAt,
+	})
+}
+
+// LatestSubmission handles GET /api/v1/users/me/paths/{pathId}/tasks/{taskId}/submissions/latest.
+func (c *Controller) LatestSubmission(w http.ResponseWriter, r *http.Request) {
+	pathID, taskID, err := pathAndTaskIDs(r)
+	if err != nil {
+		apperrors.WriteError(w, mapError(err))
+		return
+	}
+	s, err := c.service.LatestSubmission(r.Context(), pathID, taskID)
+	if err != nil {
+		apperrors.WriteError(w, mapTaskError(err))
+		return
+	}
+	response.Write(w, http.StatusOK, true, "Submission retrieved", s)
 }
 
 // pathValueID parses a positive int64 path parameter.
@@ -282,7 +341,12 @@ func pathAndTaskIDs(r *http.Request) (pathID, taskID int64, err error) {
 // decodeBody strictly decodes one JSON object (at most maxBodyBytes, no
 // unknown fields) into dst.
 func decodeBody(w http.ResponseWriter, r *http.Request, dst any) error {
-	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBodyBytes))
+	return decodeBodyLimit(w, r, dst, maxBodyBytes)
+}
+
+// decodeBodyLimit is decodeBody with a caller-chosen size limit.
+func decodeBodyLimit(w http.ResponseWriter, r *http.Request, dst any, limit int64) error {
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, limit))
 	dec.DisallowUnknownFields()
 	err := dec.Decode(dst)
 	if err == nil {
@@ -318,6 +382,13 @@ func mapTaskError(err error) error {
 // mapError converts service sentinel errors to *apperrors.AppError. Unknown
 // errors become a generic 500 whose cause is logged but not returned.
 func mapError(err error) error {
+	var locked *services.TaskLockedError
+	if errors.As(err, &locked) {
+		// The locked task is the caller's own, so naming the current task
+		// leaks nothing. The body carries no title or question.
+		return apperrors.NewWithData(http.StatusForbidden, "Complete your current task first",
+			map[string]int64{"current_task_id": locked.CurrentTaskID}, nil)
+	}
 	switch {
 	case errors.Is(err, services.ErrUnauthorized):
 		return apperrors.New(http.StatusUnauthorized, "Unauthorized", err)
@@ -333,6 +404,14 @@ func mapError(err error) error {
 		return apperrors.New(http.StatusNotFound, "Question not found", nil)
 	case errors.Is(err, services.ErrInvalidOption):
 		return apperrors.New(http.StatusUnprocessableEntity, "option_id is not an option of this question", nil)
+	case errors.Is(err, services.ErrInvalidLanguage):
+		return apperrors.New(http.StatusUnprocessableEntity, "language is not available for this task", nil)
+	case errors.Is(err, services.ErrInvalidSubmission):
+		return apperrors.New(http.StatusUnprocessableEntity, "Invalid submission", nil)
+	case errors.Is(err, services.ErrTaskCompleted):
+		return apperrors.New(http.StatusConflict, "Task already completed", nil)
+	case errors.Is(err, services.ErrSubmissionNotFound):
+		return apperrors.New(http.StatusNotFound, "Submission not found", nil)
 	case errors.Is(err, services.ErrNothingToLearn):
 		return apperrors.New(http.StatusUnprocessableEntity, "Nothing to learn", nil)
 	case errors.Is(err, services.ErrInvalidTimezone):

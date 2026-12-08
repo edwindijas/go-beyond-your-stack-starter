@@ -31,38 +31,26 @@ export interface QuizPanelProps {
   completed: boolean;
   /** Called once after the server accepts a correct answer. */
   onSolved?: () => void;
-  /** Called whenever a submission starts or finishes. */
-  onPendingChange?: (pending: boolean) => void;
+  /** Language of the question to show and to check the answer against. */
+  language?: string;
 }
 
-/** Multiple-choice panel shared by the quiz modal and the solve page. */
+/** Multiple-choice panel for one task. */
 export const QuizPanel = ({
   pathId,
   taskId,
   nextTaskId,
   completed,
   onSolved,
-  onPendingChange,
+  language,
 }: QuizPanelProps) => {
-  const question = useQuestion(pathId, taskId);
+  const question = useQuestion(pathId, taskId, language);
   const submit = useSubmitAnswer();
   const [selected, setSelected] = useState<string | null>(null);
   const onSolvedRef = useRef(onSolved);
   useEffect(() => {
     onSolvedRef.current = onSolved;
   }, [onSolved]);
-
-  const pending = submit.isPending;
-  const onPendingChangeRef = useRef(onPendingChange);
-  useEffect(() => {
-    onPendingChangeRef.current = onPendingChange;
-  }, [onPendingChange]);
-  useEffect(() => {
-    onPendingChangeRef.current?.(pending);
-    return () => {
-      if (pending) onPendingChangeRef.current?.(false);
-    };
-  }, [pending]);
 
   const verdict = submit.data;
   const solved = completed || verdict?.correct === true;
@@ -92,12 +80,12 @@ export const QuizPanel = ({
 
   const { data } = question;
   const locked = phase === 'submitting' || phase === 'correct' || phase === 'incorrect';
-  const nextId = verdict?.task ? verdict.task.next_task_id : nextTaskId;
+  const nextId = verdict?.task ? (verdict.task.next?.id ?? null) : nextTaskId;
 
   const handleSubmit = () => {
     if (selected === null) return;
     submit.mutate(
-      { pathId, taskId, optionId: selected },
+      { pathId, taskId, optionId: selected, language },
       {
         onSuccess: (result) => {
           if (result.correct) onSolvedRef.current?.();

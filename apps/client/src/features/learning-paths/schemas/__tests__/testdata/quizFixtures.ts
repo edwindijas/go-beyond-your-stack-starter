@@ -1,5 +1,5 @@
 import type { Question, Verdict } from '../../quizSchemas';
-import { taskOverviewFixture } from './overviewFixtures';
+import { taskWorkspaceOverviewFixture } from './taskFixtures';
 
 export const questionFixture: Question = {
   question: 'Which snippet starts a goroutine?',
@@ -18,5 +18,5 @@ export const incorrectVerdictFixture: Verdict = {
 export const correctVerdictFixture: Verdict = {
   correct: true,
   explanation: 'Goroutines: runs f concurrently.',
-  task: taskOverviewFixture,
+  task: taskWorkspaceOverviewFixture,
 };

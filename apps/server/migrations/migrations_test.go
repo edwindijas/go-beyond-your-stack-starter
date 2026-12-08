@@ -1208,3 +1208,146 @@ func TestMigration19ConceptSnippets(t *testing.T) {
 		t.Fatalf("re-apply up 19: %v", err)
 	}
 }
+
+// Validates: Requirements 13.1, 13.2, 13.3, 13.4, 13.5
+func TestMigration20TaskSubmissions(t *testing.T) {
+	ctx, c := scratchConn(t)
+	all := loadMigrations(t)
+	var upTo19 []migration
+	var m20 migration
+	for _, m := range all {
+		switch {
+		case m.version <= 19:
+			upTo19 = append(upTo19, m)
+		case m.version == 20:
+			m20 = m
+		}
+	}
+	if m20.name == "" {
+		t.Fatal("migration 20 not found")
+	}
+	apply(t, ctx, c, upTo19)
+	if tableExists(t, ctx, c, "task_submissions") {
+		t.Fatal("task_submissions present before migration 20")
+	}
+	if _, err := c.Exec(ctx, m20.up); err != nil {
+		t.Fatalf("up 20: %v", err)
+	}
+
+	want := map[string]col{
+		"id": {"bigint", "NO"}, "user_id": {"uuid", "NO"}, "path_id": {"bigint", "NO"},
+		"task_id": {"bigint", "NO"}, "concept_id": {"bigint", "NO"}, "language": {"text", "NO"},
+		"code": {"text", "NO"}, "status": {"text", "NO"},
+		"created_at": {"timestamp with time zone", "NO"},
+	}
+	got := columns(t, ctx, c, "task_submissions")
+	if len(got) != len(want) {
+		t.Errorf("got %d columns, want %d", len(got), len(want))
+	}
+	for name, w := range want {
+		if g, ok := got[name]; !ok {
+			t.Errorf("task_submissions.%s missing", name)
+		} else if g != w {
+			t.Errorf("task_submissions.%s = %+v, want %+v", name, g, w)
+		}
+	}
+
+	// Foreign key to user_path_tasks with ON DELETE CASCADE.
+	var action string
+	if err := c.QueryRow(ctx,
+		`SELECT con.confdeltype::text FROM pg_constraint con
+		 JOIN pg_class r ON r.oid = con.conrelid
+		 JOIN pg_class f ON f.oid = con.confrelid
+		 JOIN pg_namespace n ON n.oid = r.relnamespace
+		 JOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = ANY (con.conkey)
+		 WHERE con.contype = 'f' AND n.nspname = current_schema()
+		   AND r.relname = 'task_submissions' AND a.attname = 'task_id'
+		   AND f.relname = 'user_path_tasks'`).Scan(&action); err != nil {
+		t.Fatalf("foreign key: %v", err)
+	}
+	if action != "c" {
+		t.Errorf("fk delete action = %s, want c", action)
+	}
+
+	var uid string
+	if err := c.QueryRow(ctx,
+		`INSERT INTO users (first_name, last_name, email, password_hash)
+		 VALUES ('A', 'B', 'sub@example.com', 'h') RETURNING id::text`).Scan(&uid); err != nil {
+		t.Fatal(err)
+	}
+	var skillID, cid, pathID, taskID int64
+	if err := c.QueryRow(ctx,
+		`INSERT INTO skills (name) VALUES ('Go') RETURNING id`).Scan(&skillID); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.QueryRow(ctx,
+		`INSERT INTO programming_concepts (code, name, slug, description, level, category)
+		 VALUES ('prog.basic.loops', 'N', 'loops', 'D', 'basic', 'cat') RETURNING id`).Scan(&cid); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.QueryRow(ctx,
+		`INSERT INTO user_path (user_id, skill_id) VALUES ($1::uuid, $2) RETURNING id`, uid, skillID).Scan(&pathID); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.QueryRow(ctx,
+		`INSERT INTO user_path_tasks (path_id, concept_id) VALUES ($1, $2) RETURNING id`, pathID, cid).Scan(&taskID); err != nil {
+		t.Fatal(err)
+	}
+
+	insert := `INSERT INTO task_submissions (user_id, path_id, task_id, concept_id, language, code, status)
+	           VALUES ($1::uuid, $2, $3, $4, $5, $6, $7)`
+	// Default status is pending.
+	var status string
+	if err := c.QueryRow(ctx,
+		`INSERT INTO task_submissions (user_id, path_id, task_id, concept_id, language, code)
+		 VALUES ($1::uuid, $2, $3, $4, 'go', 'x := 1') RETURNING status`,
+		uid, pathID, taskID, cid).Scan(&status); err != nil || status != "pending" {
+		t.Fatalf("default status = %q (err=%v), want pending", status, err)
+	}
+	for _, s := range []string{"pending", "verified", "rejected"} {
+		if _, err := c.Exec(ctx, insert, uid, pathID, taskID, cid, "go", "x := 1", s); err != nil {
+			t.Errorf("status %q rejected: %v", s, err)
+		}
+	}
+	failing := []struct {
+		name string
+		args []any
+		code string
+	}{
+		{"invalid status", []any{uid, pathID, taskID, cid, "go", "x", "approved"}, "23514"},
+		{"blank code", []any{uid, pathID, taskID, cid, "go", " \n", "pending"}, "23514"},
+		{"blank language", []any{uid, pathID, taskID, cid, " ", "x", "pending"}, "23514"},
+		{"unknown task", []any{uid, pathID, taskID + 1000, cid, "go", "x", "pending"}, "23503"},
+	}
+	for _, f := range failing {
+		_, err := c.Exec(ctx, insert, f.args...)
+		if got := sqlState(err); got != f.code {
+			t.Errorf("%s: SQLSTATE %q (err=%v), want %s", f.name, got, err, f.code)
+		}
+	}
+
+	// Deleting the task cascades to its submissions.
+	if _, err := c.Exec(ctx, `DELETE FROM user_path_tasks WHERE id = $1`, taskID); err != nil {
+		t.Fatal(err)
+	}
+	var n int
+	if err := c.QueryRow(ctx, `SELECT count(*) FROM task_submissions`).Scan(&n); err != nil || n != 0 {
+		t.Errorf("submissions after task delete = %d (err=%v), want 0", n, err)
+	}
+
+	// Down drops only the table.
+	if _, err := c.Exec(ctx, m20.down); err != nil {
+		t.Fatalf("down 20: %v", err)
+	}
+	if tableExists(t, ctx, c, "task_submissions") {
+		t.Error("task_submissions still present after down")
+	}
+	for _, tbl := range []string{"users", "user_path", "user_path_tasks"} {
+		if !tableExists(t, ctx, c, tbl) {
+			t.Errorf("table %s missing after down 20", tbl)
+		}
+	}
+	if _, err := c.Exec(ctx, m20.up); err != nil {
+		t.Fatalf("re-apply up 20: %v", err)
+	}
+}

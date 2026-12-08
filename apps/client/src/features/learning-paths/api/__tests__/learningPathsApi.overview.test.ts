@@ -4,7 +4,6 @@ import { learningPathsApi } from '../learningPathsApi';
 import {
   overviewFixture,
   startResultFixture,
-  taskOverviewFixture,
   progressFixture,
   taskFixture,
 } from '../../schemas/__tests__/testdata/overviewFixtures';
@@ -56,12 +55,6 @@ describe('learningPathsApi overview calls', () => {
     expect(String(fetchMock.mock.calls[1]?.[0])).toBe('/api/v1/users/me/paths/4/progress');
   });
 
-  it('getTaskOverview requests the task overview URL', async () => {
-    fetchMock.mockResolvedValueOnce(envelope(200, taskOverviewFixture));
-    await expect(learningPathsApi.getTaskOverview(4, 7)).resolves.toEqual(taskOverviewFixture);
-    expect(lastCall().url).toBe('/api/v1/users/me/paths/4/tasks/7/overview');
-  });
-
   it('startPath posts the target skill id', async () => {
     fetchMock.mockResolvedValueOnce(envelope(200, startResultFixture));
     await expect(learningPathsApi.startPath(2)).resolves.toEqual(startResultFixture);
@@ -86,6 +79,6 @@ describe('learningPathsApi overview calls', () => {
 
   it('maps a network failure to an ApiError', async () => {
     fetchMock.mockRejectedValueOnce(new TypeError('offline'));
-    await expect(learningPathsApi.getTaskOverview(4, 7)).rejects.toBeInstanceOf(ApiError);
+    await expect(learningPathsApi.getOverview(4)).rejects.toBeInstanceOf(ApiError);
   });
 });

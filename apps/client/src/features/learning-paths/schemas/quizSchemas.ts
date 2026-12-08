@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { taskOverviewSchema } from './overviewSchemas';
+import { taskOverviewSchema } from './taskSchemas';
 
 export const questionSchema = z.object({
   question: z.string(),

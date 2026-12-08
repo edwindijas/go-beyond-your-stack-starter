@@ -19,12 +19,17 @@ const GENERIC_MESSAGE = 'Unexpected response from server';
 export class ApiError extends Error {
   readonly status: number;
   readonly isNetworkError: boolean;
+  /** The `data` member of the error envelope, when the server sent one. */
+  readonly data?: unknown;
 
-  constructor(message: string, status: number, isNetworkError = false) {
+  constructor(message: string, status: number, isNetworkError = false, data?: unknown) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.isNetworkError = isNetworkError;
+    if (data !== undefined && data !== null) {
+      this.data = data;
+    }
   }
 }
 
@@ -66,7 +71,7 @@ const raw = async (path: string, init: RequestInit): Promise<unknown> => {
     throw new ApiError(GENERIC_MESSAGE, res.status);
   }
   if (!res.ok) {
-    throw new ApiError(envelope.data.message, res.status);
+    throw new ApiError(envelope.data.message, res.status, false, envelope.data.data);
   }
   return envelope.data.data;
 };

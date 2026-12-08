@@ -181,6 +181,10 @@ func TestProperty11_ReadsDoNotMutate(t *testing.T) {
 			func() error { _, err := s.GetProgress(ctx, start.Path.ID); return err },
 			func() error {
 				_, err := s.GetTaskOverview(ctx, start.Path.ID, items[rapid.IntRange(0, len(items)-1).Draw(t, "task")].ID)
+				var locked *TaskLockedError
+				if errors.As(err, &locked) {
+					return nil // a locked task is refused, which is not a failure here
+				}
 				return err
 			},
 			func() error { _, err := s.PreviewPath(ctx, lpsvcSkillID); return err },
@@ -222,7 +226,7 @@ func TestProperty12_CrossUserIsolation(t *testing.T) {
 			"tasks":    func(pid, _ int64) error { _, err := s.ListTasks(other, pid); return err },
 			"progress": func(pid, _ int64) error { _, err := s.GetProgress(other, pid); return err },
 			"task":     func(pid, tid int64) error { _, err := s.GetTaskOverview(other, pid, tid); return err },
-			"complete": func(pid, tid int64) error { _, err := s.SubmitAnswer(other, pid, tid, "a"); return err },
+			"complete": func(pid, tid int64) error { _, err := s.SubmitAnswer(other, pid, tid, "a", ""); return err },
 		}
 		for name, c := range calls {
 			foreign, missing := c(pathID, taskID), c(missingPath, missingTask)

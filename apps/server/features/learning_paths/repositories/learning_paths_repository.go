@@ -90,6 +90,24 @@ type TaskRow struct {
 	TaskHints        []string
 	ExpectedOutcome  *string
 	EstimatedMinutes *int32
+
+	// Languages and ReferenceLanguage come from the task's answer data,
+	// Tags from its tags. HasChoiceQuestion is true when the task stores at
+	// least one multiple-choice question. All are zero for a row without a
+	// task definition.
+	Languages         []string
+	ReferenceLanguage *string
+	Tags              []string
+	HasChoiceQuestion bool
+}
+
+// Submission is one stored code submission of a user.
+type Submission struct {
+	ID        int64
+	Language  string
+	Code      string
+	Status    string
+	CreatedAt time.Time
 }
 
 // SnippetRef points at the snippet of a concept in one language.
@@ -192,6 +210,15 @@ type Repository interface {
 	// task keeps its completion time. Returns ErrTaskNotFound when the task is
 	// not in that path or the path is not the user's.
 	CompleteTask(ctx context.Context, userID string, pathID, taskID int64) error
+	// CreateSubmission stores a pending submission of the user. conceptID must
+	// be the concept of the task. It returns ErrTaskNotFound when the task is
+	// not in that path, does not belong to that concept, or the path is not
+	// the user's. Submissions are never updated or deleted.
+	CreateSubmission(ctx context.Context, userID string, pathID, taskID, conceptID int64, language, code string) (Submission, error)
+	// LatestSubmission returns the user's newest submission for the task. The
+	// bool is false, with a nil error, when there is none. Other users'
+	// submissions are never returned.
+	LatestSubmission(ctx context.Context, userID string, pathID, taskID int64) (Submission, bool, error)
 }
 
 // txBeginner starts a transaction. A *pgxpool.Pool satisfies it.
@@ -428,6 +455,10 @@ func (r *repository) ListPathTasks(ctx context.Context, userID string, pathID in
 			TaskHints:          decodeHints(row.TaskHints),
 			ExpectedOutcome:    textPtr(row.TaskExpectedOutcome),
 			EstimatedMinutes:   int4Ptr(row.TaskEstimatedMinutes),
+			Languages:          decodeStrings(row.TaskLanguages),
+			ReferenceLanguage:  emptyToNil(row.TaskReferenceLanguage),
+			Tags:               decodeStrings(row.TaskTags),
+			HasChoiceQuestion:  row.HasChoiceQuestion,
 		})
 	}
 	return out, nil
@@ -533,15 +564,26 @@ func (r *repository) ListSnippets(ctx context.Context, refs []SnippetRef) (map[S
 	return out, nil
 }
 
-func decodeHints(raw []byte) []string {
+func decodeHints(raw []byte) []string { return decodeStrings(raw) }
+
+// decodeStrings decodes a JSON array of strings. NULL, empty and malformed
+// data give nil.
+func decodeStrings(raw []byte) []string {
 	if len(raw) == 0 {
 		return nil
 	}
-	var hints []string
-	if err := json.Unmarshal(raw, &hints); err != nil {
+	var out []string
+	if err := json.Unmarshal(raw, &out); err != nil {
 		return nil
 	}
-	return hints
+	return out
+}
+
+func emptyToNil(s string) *string {
+	if s == "" {
+		return nil
+	}
+	return &s
 }
 
 func (r *repository) CompleteTask(ctx context.Context, userID string, pathID, taskID int64) error {
@@ -635,4 +677,36 @@ func (r *repository) ListLearningDays(ctx context.Context, userID, tz string) ([
 		}
 	}
 	return out, nil
+}
+
+func (r *repository) CreateSubmission(ctx context.Context, userID string, pathID, taskID, conceptID int64, language, code string) (Submission, error) {
+	uid, err := parseUserID(userID)
+	if err != nil {
+		return Submission{}, err
+	}
+	row, err := r.q.CreateTaskSubmission(ctx, db.CreateTaskSubmissionParams{
+		Language: language, Code: code, TaskID: taskID, PathID: pathID, ConceptID: conceptID, UserID: uid,
+	})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return Submission{}, ErrTaskNotFound
+	}
+	if err != nil {
+		return Submission{}, fmt.Errorf("create submission: %w", err)
+	}
+	return Submission{ID: row.ID, Language: row.Language, Code: row.Code, Status: row.Status, CreatedAt: row.CreatedAt}, nil
+}
+
+func (r *repository) LatestSubmission(ctx context.Context, userID string, pathID, taskID int64) (Submission, bool, error) {
+	uid, err := parseUserID(userID)
+	if err != nil {
+		return Submission{}, false, err
+	}
+	row, err := r.q.GetLatestTaskSubmission(ctx, db.GetLatestTaskSubmissionParams{TaskID: taskID, PathID: pathID, UserID: uid})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return Submission{}, false, nil
+	}
+	if err != nil {
+		return Submission{}, false, fmt.Errorf("latest submission: %w", err)
+	}
+	return Submission{ID: row.ID, Language: row.Language, Code: row.Code, Status: row.Status, CreatedAt: row.CreatedAt}, true, nil
 }

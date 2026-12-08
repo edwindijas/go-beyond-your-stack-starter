@@ -43,7 +43,7 @@ func TestP7ExplanationComesFromChosenOption(t *testing.T) {
 			{Language: "go", Question: "Which?", CorrectOptionID: opts[correctIdx].ID, Options: opts},
 		}})
 
-		v, err := s.SubmitAnswer(ctx, res.Path.ID, *res.NextTaskID, opts[chosenIdx].ID)
+		v, err := s.SubmitAnswer(ctx, res.Path.ID, *res.NextTaskID, opts[chosenIdx].ID, "")
 		if err != nil {
 			rt.Fatalf("SubmitAnswer: %v", err)
 		}

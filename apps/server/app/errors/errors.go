@@ -16,11 +16,18 @@ type AppError struct {
 	StatusCode int
 	Message    string
 	Err        error
+	// Data is written as the envelope data. It is nil for most errors.
+	Data any
 }
 
 // New builds an AppError. cause may be nil.
 func New(statusCode int, message string, cause error) *AppError {
 	return &AppError{StatusCode: statusCode, Message: message, Err: cause}
+}
+
+// NewWithData builds an AppError that also writes data in the envelope.
+func NewWithData(statusCode int, message string, data any, cause error) *AppError {
+	return &AppError{StatusCode: statusCode, Message: message, Err: cause, Data: data}
 }
 
 // Error implements the error interface.
@@ -45,7 +52,7 @@ func WriteError(w http.ResponseWriter, err error) {
 		if appErr.Err != nil {
 			log.Printf("apperrors: %v", appErr)
 		}
-		response.Write(w, appErr.StatusCode, false, appErr.Message, nil)
+		response.Write(w, appErr.StatusCode, false, appErr.Message, appErr.Data)
 		return
 	}
 	log.Printf("apperrors: unhandled error: %v", err)

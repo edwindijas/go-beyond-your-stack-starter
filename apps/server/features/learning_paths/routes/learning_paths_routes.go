@@ -35,6 +35,10 @@ func Register(mux *http.ServeMux, controller *controllers.Controller, mws ...mid
 	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}/answer", middleware.Chain(methods(map[string]http.HandlerFunc{
 		http.MethodPost: controller.SubmitAnswer,
 	}), mws...))
+	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}/submissions", middleware.Chain(methods(map[string]http.HandlerFunc{
+		http.MethodPost: controller.CreateSubmission,
+	}), mws...))
+	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}/submissions/latest", middleware.Chain(getOnly(controller.LatestSubmission), mws...))
 	// No method is allowed here since PUT was retired.
 	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}", middleware.Chain(methods(map[string]http.HandlerFunc{}), mws...))
 }

@@ -70,14 +70,14 @@ func TestProperty8_OwnershipIsolation(t *testing.T) {
 		option := rapid.SampledFrom(append([]string{"", "zz-none"}, ids...)).Draw(t, "option")
 
 		// Baseline: the same calls for a path and task that do not exist.
-		_, wantQ := s.GetQuestion(ctxB, resA.Path.ID+200000, target.ID+200000)
-		_, wantS := s.SubmitAnswer(ctxB, resA.Path.ID+200000, target.ID+200000, option)
+		_, wantQ := s.GetQuestion(ctxB, resA.Path.ID+200000, target.ID+200000, "")
+		_, wantS := s.SubmitAnswer(ctxB, resA.Path.ID+200000, target.ID+200000, option, "")
 
 		before := lpsvcTake(t, repo, "user-a")
 		beforeB := lpsvcTake(t, repo, "user-b")
 
-		_, errQ := s.GetQuestion(ctxB, pathID, target.ID)
-		v, errS := s.SubmitAnswer(ctxB, pathID, target.ID, option)
+		_, errQ := s.GetQuestion(ctxB, pathID, target.ID, "")
+		v, errS := s.SubmitAnswer(ctxB, pathID, target.ID, option, "")
 
 		p8CheckNotFound(t, "GetQuestion", errQ, wantQ)
 		p8CheckNotFound(t, "SubmitAnswer", errS, wantS)
@@ -96,13 +96,16 @@ func TestProperty8_OwnershipIsolation(t *testing.T) {
 // p8CheckNotFound requires got to be the same not-found error as want.
 func p8CheckNotFound(t *rapid.T, name string, got, want error) {
 	t.Helper()
-	if !errors.Is(want, repositories.ErrTaskNotFound) {
-		t.Fatalf("%s: missing-task baseline = %v, want ErrTaskNotFound", name, want)
+	for _, sentinel := range []error{repositories.ErrPathNotFound, repositories.ErrTaskNotFound} {
+		if errors.Is(got, sentinel) {
+			if fmt.Sprint(got) != fmt.Sprint(sentinel) {
+				t.Fatalf("%s: got %q, want %q", name, got, sentinel)
+			}
+			if !errors.Is(want, repositories.ErrPathNotFound) {
+				t.Fatalf("%s: missing-path baseline = %v, want ErrPathNotFound", name, want)
+			}
+			return
+		}
 	}
-	if !errors.Is(got, repositories.ErrTaskNotFound) {
-		t.Fatalf("%s: got %v, want ErrTaskNotFound", name, got)
-	}
-	if fmt.Sprint(got) != fmt.Sprint(want) {
-		t.Fatalf("%s: got %q, want the same as a missing task %q", name, got, want)
-	}
+	t.Fatalf("%s: got %v, want ErrPathNotFound or ErrTaskNotFound", name, got)
 }

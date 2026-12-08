@@ -1,7 +1,7 @@
 import fc from 'fast-check';
 import { describe, it } from 'vitest';
 import { questionSchema, verdictSchema } from '../quizSchemas';
-import { taskOverviewFixture } from './testdata/overviewFixtures';
+import { taskWorkspaceOverviewFixture } from './testdata/taskFixtures';
 
 const questionArb = fc.record({
   question: fc.string(),
@@ -13,7 +13,7 @@ const questionArb = fc.record({
 const verdictArb = fc.record({
   correct: fc.boolean(),
   explanation: fc.string(),
-  task: fc.constantFrom(null, taskOverviewFixture),
+  task: fc.constantFrom(null, taskWorkspaceOverviewFixture),
 });
 
 describe('quiz schema properties', () => {

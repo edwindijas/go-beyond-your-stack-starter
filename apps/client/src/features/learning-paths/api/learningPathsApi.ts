@@ -15,13 +15,20 @@ import {
   progressViewSchema,
   startResultSchema,
   taskItemSchema,
-  taskOverviewSchema,
   type Overview,
   type ProgressView,
   type StartResult,
   type TaskItem,
-  type TaskOverview,
 } from '../schemas/overviewSchemas';
+import {
+  latestSubmissionResponseSchema,
+  submissionResponseSchema,
+  taskOverviewSchema as taskWorkspaceOverviewSchema,
+  type LatestSubmissionResponse,
+  type SubmissionRequest,
+  type SubmissionResponse,
+  type TaskWorkspaceOverview,
+} from '../schemas/taskSchemas';
 import { questionSchema, verdictSchema, type Question, type Verdict } from '../schemas/quizSchemas';
 
 const SKILLS_PATH = '/api/v1/learning-paths/skills';
@@ -77,25 +84,64 @@ export const learningPathsApi = {
       progressViewSchema,
       await apiRequest(`${USER_PATHS_PATH}/${pathId}/progress`, { method: 'GET' }),
     ),
-  getTaskOverview: async (pathId: number, taskId: number): Promise<TaskOverview> =>
+  /** Slim task overview used by the task workspace. A locked task is a 403 with `data.current_task_id`. */
+  getTaskWorkspaceOverview: async (
+    pathId: number,
+    taskId: number,
+  ): Promise<TaskWorkspaceOverview> =>
     parseData(
-      taskOverviewSchema,
+      taskWorkspaceOverviewSchema,
       await apiRequest(`${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/overview`, {
         method: 'GET',
       }),
     ),
-  getQuestion: async (pathId: number, taskId: number): Promise<Question> =>
-    parseData(
+  getQuestion: async (pathId: number, taskId: number, language?: string): Promise<Question> => {
+    const query = language ? `?language=${encodeURIComponent(language)}` : '';
+    return parseData(
       questionSchema,
-      await apiRequest(`${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/question`, {
+      await apiRequest(`${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/question${query}`, {
         method: 'GET',
       }),
-    ),
-  submitAnswer: async (pathId: number, taskId: number, optionId: string): Promise<Verdict> =>
+    );
+  },
+  submitAnswer: async (
+    pathId: number,
+    taskId: number,
+    optionId: string,
+    language?: string,
+  ): Promise<Verdict> =>
     parseData(
       verdictSchema,
       await jsonRequest('POST', `${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/answer`, {
         option_id: optionId,
+        ...(language ? { language } : {}),
       }),
     ),
+  /** Stores a code submission. It never completes the task. */
+  submitCode: async (
+    pathId: number,
+    taskId: number,
+    body: SubmissionRequest,
+  ): Promise<SubmissionResponse> =>
+    parseData(
+      submissionResponseSchema,
+      await jsonRequest('POST', `${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/submissions`, body),
+    ),
+  /** Latest stored submission, or `null` when there is none (404). */
+  getLatestSubmission: async (
+    pathId: number,
+    taskId: number,
+  ): Promise<LatestSubmissionResponse | null> => {
+    try {
+      return parseData(
+        latestSubmissionResponseSchema,
+        await apiRequest(`${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/submissions/latest`, {
+          method: 'GET',
+        }),
+      );
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 404) return null;
+      throw error;
+    }
+  },
 };

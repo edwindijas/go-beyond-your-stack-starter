@@ -235,7 +235,7 @@ CREATE TRIGGER fail_path_sync BEFORE UPDATE ON user_path
 		t.Fatalf("install trigger: %v", err)
 	}
 	t.Cleanup(func() {
-		_, _ = f.pool.Exec(context.Background(), `DROP TABLE IF EXISTS user_path_tasks; DROP TABLE IF EXISTS user_path CASCADE; DROP FUNCTION IF EXISTS fail_path_sync()`)
+		_, _ = f.pool.Exec(context.Background(), `DROP TABLE IF EXISTS task_submissions; DROP TABLE IF EXISTS user_path_tasks; DROP TABLE IF EXISTS user_path CASCADE; DROP FUNCTION IF EXISTS fail_path_sync()`)
 	})
 
 	err := f.repo.CompleteTask(ctx, user, p.ID, id)

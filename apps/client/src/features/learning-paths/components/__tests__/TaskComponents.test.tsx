@@ -6,52 +6,10 @@ import { CompletedTasks } from '../CompletedTasks';
 import { CurrentTaskCard } from '../CurrentTaskCard';
 import { LearningPathTimeline } from '../LearningPathTimeline';
 import { TaskNavigation } from '../TaskNavigation';
-import { TaskProgressSummary } from '../TaskProgressSummary';
 import { UpcomingTasks } from '../UpcomingTasks';
-import { makeProgress, makeTask } from './testdata/tasks';
+import { makeTask } from './testdata/tasks';
 
 const wrap = (ui: React.ReactElement) => render(<ThemeProvider theme={theme}>{ui}</ThemeProvider>);
-
-describe('TaskProgressSummary', () => {
-  it('shows name, counts and last activity', () => {
-    wrap(<TaskProgressSummary pathName="Go" progress={makeProgress()} />);
-    expect(screen.getByRole('heading', { name: 'Go' })).toBeInTheDocument();
-    expect(screen.getByText('25%')).toBeInTheDocument();
-    expect(screen.getByText('Last activity: 2026-03-02')).toBeInTheDocument();
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
-  });
-
-  it('shows the completed state', () => {
-    wrap(
-      <TaskProgressSummary
-        pathName="Go"
-        progress={makeProgress({
-          completed_tasks: 4,
-          remaining_tasks: 0,
-          progress_percentage: 100,
-        })}
-      />,
-    );
-    expect(screen.getByRole('status')).toHaveTextContent('All tasks completed');
-  });
-
-  it('shows the empty state', () => {
-    wrap(
-      <TaskProgressSummary
-        pathName="Go"
-        progress={makeProgress({
-          total_tasks: 0,
-          completed_tasks: 0,
-          remaining_tasks: 0,
-          progress_percentage: 0,
-          last_activity_at: null,
-        })}
-      />,
-    );
-    expect(screen.getByText('This path has no tasks yet.')).toBeInTheDocument();
-    expect(screen.queryByText(/Last activity/)).not.toBeInTheDocument();
-  });
-});
 
 describe('CurrentTaskCard', () => {
   const task = makeTask(2, { status: 'current' });

@@ -114,6 +114,11 @@ type TaskRow struct {
 	TaskHints        []string
 	ExpectedOutcome  *string
 	EstimatedMinutes *int32
+
+	Languages         []string
+	ReferenceLanguage *string
+	Tags              []string
+	HasChoiceQuestion bool
 }
 
 // Progress summarises the completion of a path.

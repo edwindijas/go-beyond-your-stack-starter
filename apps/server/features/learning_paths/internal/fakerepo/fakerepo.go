@@ -26,9 +26,19 @@ type Repo struct {
 	langs    map[int64]string                  // skill language by skill id
 	snippets map[repositories.SnippetRef]repositories.Snippet
 
+	submissions []submission
+	nextSubID   int64
+
 	paths  []*path
 	nextID int64
 	now    func() time.Time
+}
+
+type submission struct {
+	userID string
+	pathID int64
+	taskID int64
+	repositories.Submission
 }
 
 type path struct {
@@ -48,6 +58,7 @@ func New() *Repo {
 		langs:       map[int64]string{},
 		snippets:    map[repositories.SnippetRef]repositories.Snippet{},
 		nextID:      1,
+		nextSubID:   1,
 		now:         time.Now,
 	}
 }
@@ -327,6 +338,12 @@ func (r *Repo) findBySkill(userID string, skillID int64) *path {
 }
 
 func copyRow(t repositories.TaskRow) repositories.TaskRow {
+	t.Languages = append([]string(nil), t.Languages...)
+	t.Tags = append([]string(nil), t.Tags...)
+	if t.ReferenceLanguage != nil {
+		v := *t.ReferenceLanguage
+		t.ReferenceLanguage = &v
+	}
 	if t.CompletedAt != nil {
 		c := *t.CompletedAt
 		t.CompletedAt = &c
@@ -415,4 +432,41 @@ func (r *Repo) SetCompletedAt(userID string, pathID, taskID int64, at time.Time)
 		}
 	}
 	return false
+}
+
+// CreateSubmission stores a pending submission of the user's task. Like the
+// PostgreSQL version it returns ErrTaskNotFound for a task outside the user's
+// path or of another concept.
+func (r *Repo) CreateSubmission(_ context.Context, userID string, pathID, taskID, conceptID int64, language, code string) (repositories.Submission, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	p := r.owned(userID, pathID)
+	if p == nil {
+		return repositories.Submission{}, repositories.ErrTaskNotFound
+	}
+	for _, t := range p.tasks {
+		if t.ID != taskID || t.ConceptID != conceptID {
+			continue
+		}
+		s := repositories.Submission{
+			ID: r.nextSubID, Language: language, Code: code, Status: "pending", CreatedAt: r.now(),
+		}
+		r.nextSubID++
+		r.submissions = append(r.submissions, submission{userID: userID, pathID: pathID, taskID: taskID, Submission: s})
+		return s, nil
+	}
+	return repositories.Submission{}, repositories.ErrTaskNotFound
+}
+
+// LatestSubmission returns the user's newest submission for the task.
+func (r *Repo) LatestSubmission(_ context.Context, userID string, pathID, taskID int64) (repositories.Submission, bool, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	for i := len(r.submissions) - 1; i >= 0; i-- {
+		s := r.submissions[i]
+		if s.userID == userID && s.pathID == pathID && s.taskID == taskID {
+			return s.Submission, true, nil
+		}
+	}
+	return repositories.Submission{}, false, nil
 }

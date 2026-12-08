@@ -162,7 +162,11 @@ SELECT t.*, c.name AS concept_name, c.description AS concept_description,
        ct.title AS task_title, ct.task_type AS task_type,
        ct.difficulty AS task_difficulty, ct.estimated_minutes AS task_estimated_minutes,
        ct.expected_outcome AS task_expected_outcome, ct.description AS task_description,
-       ct.question AS task_question, ct.hints AS task_hints
+       ct.question AS task_question, ct.hints AS task_hints,
+       ct.tags AS task_tags,
+       (ct.answer->'languages')::jsonb AS task_languages,
+       COALESCE(ct.answer->>'reference_language', '')::text AS task_reference_language,
+       COALESCE(jsonb_array_length(ct.multiple_choice) > 0, FALSE)::boolean AS has_choice_question
 FROM user_path_tasks t
 JOIN user_path p ON p.id = t.path_id
 JOIN programming_concepts c ON c.id = t.concept_id
@@ -254,3 +258,23 @@ FROM user_path_tasks t
 JOIN user_path p ON p.id = t.path_id
 WHERE p.user_id = sqlc.arg(user_id) AND t.completed AND t.completed_at IS NOT NULL
 ORDER BY day DESC;
+
+-- name: CreateTaskSubmission :one
+-- Stores a pending submission only when the task is in the path, belongs to
+-- the concept and the path is the user's, so a non-owner gets no row. There is
+-- no update or delete query: submissions are append-only.
+INSERT INTO task_submissions (user_id, path_id, task_id, concept_id, language, code)
+SELECT p.user_id, t.path_id, t.id, t.concept_id, sqlc.arg(language), sqlc.arg(code)
+FROM user_path_tasks t
+JOIN user_path p ON p.id = t.path_id
+WHERE t.id = sqlc.arg(task_id) AND t.path_id = sqlc.arg(path_id)
+  AND t.concept_id = sqlc.arg(concept_id) AND p.user_id = sqlc.arg(user_id)
+RETURNING id, language, code, status, created_at;
+
+-- name: GetLatestTaskSubmission :one
+-- The newest submission of the user for the task. No row when there is none.
+SELECT id, language, code, status, created_at
+FROM task_submissions
+WHERE task_id = sqlc.arg(task_id) AND path_id = sqlc.arg(path_id) AND user_id = sqlc.arg(user_id)
+ORDER BY created_at DESC, id DESC
+LIMIT 1;

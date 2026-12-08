@@ -457,4 +457,47 @@ Options considered:
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---
+### D36. Task order is enforced on the server with 403 and `current_task_id`
+- **When:** day 5
+- **Area:** API, Security
+- **Context:** The workspace opens one task per page. A learner could type the URL of a later task, and a client-only lock would not stop a direct API call.
+- **Options considered:** Hide locked tasks in the client only | respond 404 for locked tasks | respond 403 with the id of the current task
+- **Choice:** The server computes the access of each task (`locked`, `current`, `completed`) from the existing order. The task overview, question, answer and submission endpoints answer 403 "Complete your current task first" for a locked task, with `current_task_id` in `data`. The response carries no task content, and nothing is changed.
+- **Why:** The rule holds for every caller. 403 tells the client the task exists and lets it send the learner to the task to finish first, which 404 would hide.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D37. Code submissions are stored as `pending` and never complete a task
+- **When:** day 5
+- **Area:** Data, API
+- **Context:** Code-writing tasks need a place to send source code, but no verification of that code exists yet.
+- **Options considered:** Mark the task complete on submit | do not store code until verification exists | store each submission as `pending` and leave completion alone
+- **Choice:** A new `task_submissions` table (migration only adds the table) stores the code, language and a status limited to `pending`, `verified` and `rejected`. This feature creates only `pending`, and `completed` and `completed_at` stay unchanged.
+- **Why:** Completing on submit would let anyone skip a task by sending any text. Storing the code now means a later verification step can read it and set the status without a data change.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D38. Multiple choice is the interim verification rule for code-writing tasks
+- **When:** day 5
+- **Area:** Product, API
+- **Context:** Every task in the catalogue has a multiple-choice question per language, and code verification is out of scope. A code-writing task with no way to finish would block the learner at the current task, because of D36.
+- **Options considered:** Leave code-writing tasks uncompletable | complete on submission | keep the correct multiple-choice answer as the only verification rule and show it beside the editor
+- **Choice:** A correct multiple-choice answer remains the only way to set Verified_Completion, including for code-writing tasks. The workspace shows the question next to the editor.
+- **Why:** The learner can always progress, and the server still decides completion. The rule is replaced when code verification exists.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D39. CodeMirror 6 as the code editor
+- **When:** day 5
+- **Area:** UI, Tooling
+- **Context:** The workspace needs an editor with syntax highlighting, line numbers, a monospaced font and indentation. No editor library is installed in `apps/client`.
+- **Options considered:** A plain `textarea` | Monaco editor | CodeMirror 6
+- **Choice:** CodeMirror 6 (`@codemirror/*` packages) wrapped in a reusable `CodeEditor` component in `src/components`, with language support loaded per selected language.
+- **Why:** It is modular and much smaller than Monaco, works with React 19 and keyboard and screen readers, and a `textarea` has no highlighting.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
