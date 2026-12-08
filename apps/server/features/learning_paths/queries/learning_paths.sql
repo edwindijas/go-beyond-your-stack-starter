@@ -74,7 +74,8 @@ WHERE t.id = $1 AND p.user_id = $2;
 -- name: UpdateUserPathTask :one
 WITH updated AS (
     UPDATE user_path_tasks AS t
-    SET completed = $3
+    SET completed = $3,
+        completed_at = CASE WHEN $3 THEN COALESCE(t.completed_at, now()) ELSE NULL END
     FROM user_path p
     WHERE t.id = $1 AND p.id = t.path_id AND p.user_id = $2
     RETURNING t.*
@@ -86,7 +87,8 @@ FROM updated JOIN programming_concepts c ON c.id = updated.concept_id;
 -- name: CompleteUserPathTask :one
 WITH updated AS (
     UPDATE user_path_tasks AS t
-    SET completed = TRUE
+    SET completed = TRUE,
+        completed_at = COALESCE(t.completed_at, now())
     FROM user_path p
     WHERE t.id = $1 AND p.id = t.path_id AND p.user_id = $2
     RETURNING t.*
@@ -138,3 +140,48 @@ WITH new_path AS (
 SELECT np.*, s.name AS skill_name, s.type AS skill_type,
        (SELECT COUNT(*) FROM assigned)::bigint AS task_count
 FROM new_path np JOIN skills s ON s.id = np.skill_id;
+
+-- name: LockUserSkillPath :exec
+-- Serialises concurrent starts for one user and skill until the transaction ends.
+SELECT pg_advisory_xact_lock(hashtextextended(sqlc.arg(user_id)::text || ':' || sqlc.arg(skill_id)::text, 0));
+
+-- name: GetUserPathBySkill :one
+-- The oldest path wins when legacy duplicates exist.
+SELECT p.*, s.name AS skill_name, s.type AS skill_type
+FROM user_path p JOIN skills s ON s.id = p.skill_id
+WHERE p.user_id = $1 AND p.skill_id = $2
+ORDER BY p.started_at, p.id
+LIMIT 1;
+
+-- name: ListUserPathTasksDetailed :many
+-- Same as GetUserPathTasks plus completion time, task outcome and description,
+-- and the concept's parent. Returns no rows when the path is not the user's.
+SELECT t.*, c.name AS concept_name, c.description AS concept_description,
+       c.level AS concept_level, c.category AS concept_category,
+       c.parent_id AS concept_parent_id,
+       ct.title AS task_title, ct.task_type AS task_type,
+       ct.difficulty AS task_difficulty, ct.estimated_minutes AS task_estimated_minutes,
+       ct.expected_outcome AS task_expected_outcome, ct.description AS task_description
+FROM user_path_tasks t
+JOIN user_path p ON p.id = t.path_id
+JOIN programming_concepts c ON c.id = t.concept_id
+LEFT JOIN concept_tasks ct ON ct.id = t.task_id
+WHERE t.path_id = $1 AND p.user_id = $2
+ORDER BY t.sequence, t.id;
+
+-- name: SetUserPathTaskCompleted :execrows
+-- Affects no row when the task is not in that path or the path is not the user's.
+UPDATE user_path_tasks AS t
+SET completed = sqlc.arg(completed)::boolean,
+    completed_at = CASE WHEN sqlc.arg(completed)::boolean THEN COALESCE(t.completed_at, now()) ELSE NULL END
+FROM user_path p
+WHERE t.id = sqlc.arg(task_id) AND t.path_id = sqlc.arg(path_id)
+  AND p.id = t.path_id AND p.user_id = sqlc.arg(user_id);
+
+-- name: SyncUserPathCompleted :exec
+-- A path is completed when none of its tasks is incomplete.
+UPDATE user_path AS p
+SET completed = NOT EXISTS (
+    SELECT 1 FROM user_path_tasks t WHERE t.path_id = p.id AND NOT t.completed
+)
+WHERE p.id = $1 AND p.user_id = $2;

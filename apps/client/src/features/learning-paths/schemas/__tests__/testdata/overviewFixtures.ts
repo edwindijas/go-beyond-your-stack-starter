@@ -1,0 +1,108 @@
+import type {
+  Overview,
+  Progress,
+  StartResult,
+  TaskItem,
+  TaskOverview,
+} from '../../overviewSchemas';
+
+export const progressFixture: Progress = {
+  total_tasks: 4,
+  completed_tasks: 1,
+  remaining_tasks: 3,
+  progress_percentage: 25,
+  last_activity_at: '2026-01-02T10:00:00Z',
+};
+
+const concept = {
+  id: 11,
+  name: 'Goroutines',
+  description: 'Lightweight threads',
+  level: 'basic' as const,
+  category: 'concurrency',
+};
+
+export const taskFixture: TaskItem = {
+  id: 7,
+  position: 1,
+  status: 'current',
+  completed: false,
+  completed_at: null,
+  concept,
+  task: {
+    title: 'Spawn a goroutine',
+    difficulty: 'easy',
+    estimated_minutes: 20,
+    expected_outcome: 'A goroutine prints a line',
+    type: 'exercise',
+  },
+};
+
+export const overviewFixture: Overview = {
+  path: {
+    id: 4,
+    skill: { id: 2, name: 'Go', type: 'language', language: 'go' },
+    completed: false,
+    started_at: '2026-01-01T09:00:00Z',
+  },
+  course: {
+    name: 'Go',
+    description: 'Learn Go',
+    language: 'go',
+    difficulty: 'basic',
+    scope: { tasks: 4, concepts: 3, estimated_minutes: 120 },
+  },
+  gap: {
+    empty: false,
+    existing_skills: [{ name: 'Python', level: 'advanced' }],
+    target_skill: { id: 2, name: 'Go' },
+    current_level: 'advanced',
+    target_level: 'intermediate',
+    groups: {
+      basic: [
+        {
+          ...concept,
+          learning_status: 'new',
+          learning_action: 'learn',
+          explanation: 'Differs from threads',
+          addressed: true,
+        },
+      ],
+      intermediate: [],
+      advanced: [],
+    },
+    known: [],
+    how_addressed: 'By tasks',
+  },
+  progress: progressFixture,
+  stage: 'basic',
+  action: 'continue',
+  next_task_id: 7,
+};
+
+export const taskOverviewFixture: TaskOverview = {
+  task: taskFixture,
+  path: { id: 4, name: 'Go' },
+  progress: progressFixture,
+  current: taskFixture,
+  previous_task_id: null,
+  next_task_id: 8,
+  upcoming: [],
+  completed: [],
+  structure: [
+    {
+      category: 'concurrency',
+      level: 'basic',
+      total: 1,
+      completed: 0,
+      concepts: [{ id: 11, name: 'Goroutines', completed: false }],
+    },
+  ],
+};
+
+export const startResultFixture: StartResult = {
+  path: overviewFixture.path!,
+  created: true,
+  task_count: 4,
+  next_task_id: 7,
+};

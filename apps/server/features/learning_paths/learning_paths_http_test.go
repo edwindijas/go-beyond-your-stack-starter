@@ -27,10 +27,11 @@ func (httpVerifier) VerifyAccessToken(token string) (string, error) {
 }
 
 type stubRepo struct {
-	gotUser     string
-	gotSkill    int64
-	gotConcepts []int64
-	err         error
+	repositories.Repository // overview methods are unimplemented and panic if called
+	gotUser                 string
+	gotSkill                int64
+	gotConcepts             []int64
+	err                     error
 }
 
 func (s *stubRepo) CreatePathWithTasks(_ context.Context, userID string, skillID int64, conceptIDs []int64) (repositories.GeneratedPath, error) {
@@ -41,12 +42,31 @@ func (s *stubRepo) CreatePathWithTasks(_ context.Context, userID string, skillID
 	}, s.err
 }
 
+func (s *stubRepo) StartPath(_ context.Context, userID string, skillID int64, conceptIDs []int64) (repositories.StartedPath, error) {
+	s.gotUser, s.gotSkill, s.gotConcepts = userID, skillID, conceptIDs
+	return repositories.StartedPath{
+		GeneratedPath: repositories.GeneratedPath{
+			UserPath:  repositories.UserPath{ID: 9, SkillID: skillID, SkillName: "Go", SkillType: "language", StartedAt: time.Unix(0, 0).UTC()},
+			TaskCount: int64(len(conceptIDs)),
+		},
+		Created: true,
+	}, s.err
+}
+
+func (s *stubRepo) ListPathTasks(context.Context, string, int64) ([]repositories.TaskRow, error) {
+	return nil, s.err
+}
+
 type stubGap struct {
 	ids []int64
 	err error
 }
 
 func (g stubGap) MissingConceptIDs(context.Context, int64) ([]int64, error) { return g.ids, g.err }
+
+func (g stubGap) Analyze(context.Context, int64) (services.GapAnalysis, error) {
+	return services.GapAnalysis{}, g.err
+}
 
 func (s *stubRepo) ListTutorableSkills(context.Context) ([]repositories.SkillRef, error) {
 	return []repositories.SkillRef{{ID: 1, Name: "Go", Type: "language"}}, s.err

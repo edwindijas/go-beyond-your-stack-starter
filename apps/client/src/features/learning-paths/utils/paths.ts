@@ -5,3 +5,6 @@ export const newPathRoute = (skillId: number): string => `/learning-path/path/${
 export const userPathRoute = (userPathId: number): string => `/learning-path/user/${userPathId}`;
 
 export const LISTING_ROUTE = '/learning-paths';
+/** Route to one task of a started path. */
+export const taskRoute = (userPathId: number, taskId: number): string =>
+  `/learning-path/user/${userPathId}/task/${taskId}`;

@@ -930,3 +930,140 @@ func TestMigration16ConceptsSupportedOrder(t *testing.T) {
 		t.Fatalf("re-apply up 16: %v", err)
 	}
 }
+
+// Validates: Requirements 7.6, 7.7, 12.7
+func TestMigration18TaskCompletedAt(t *testing.T) {
+	ctx, c := scratchConn(t)
+	all := loadMigrations(t)
+
+	var upTo17 []migration
+	var m18 migration
+	for _, m := range all {
+		switch {
+		case m.version <= 17:
+			upTo17 = append(upTo17, m)
+		case m.version == 18:
+			m18 = m
+		}
+	}
+	if m18.name == "" {
+		t.Fatal("migration 18 not found")
+	}
+	apply(t, ctx, c, upTo17)
+
+	fixture, err := os.ReadFile(filepath.Join("testdata", "user_path_tasks_backfill.sql"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Exec(ctx, string(fixture)); err != nil {
+		t.Fatalf("load fixture: %v", err)
+	}
+
+	type row struct {
+		completed   bool
+		completedAt *time.Time
+		updatedAt   time.Time
+	}
+	read := func(withCompletedAt bool) map[string]row {
+		sel := "NULL::timestamptz"
+		if withCompletedAt {
+			sel = "t.completed_at"
+		}
+		rows, err := c.Query(ctx,
+			`SELECT pc.slug, t.completed, `+sel+`, t.updated_at
+			 FROM user_path_tasks t JOIN programming_concepts pc ON pc.id = t.concept_id`)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer rows.Close()
+		out := map[string]row{}
+		for rows.Next() {
+			var slug string
+			var r row
+			if err := rows.Scan(&slug, &r.completed, &r.completedAt, &r.updatedAt); err != nil {
+				t.Fatal(err)
+			}
+			out[slug] = r
+		}
+		if err := rows.Err(); err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	before := read(false)
+	if len(before) != 3 {
+		t.Fatalf("fixture rows = %d, want 3", len(before))
+	}
+
+	// Up: nullable column, backfill, check constraint.
+	if _, err := c.Exec(ctx, m18.up); err != nil {
+		t.Fatalf("up 18: %v", err)
+	}
+	if got := columns(t, ctx, c, "user_path_tasks")["completed_at"]; got != (col{"timestamp with time zone", "YES"}) {
+		t.Errorf("completed_at = %+v, want timestamptz nullable", got)
+	}
+	after := read(true)
+	for slug, b := range before {
+		a := after[slug]
+		if !a.updatedAt.Equal(b.updatedAt) {
+			t.Errorf("%s: updated_at changed by backfill: %v -> %v", slug, b.updatedAt, a.updatedAt)
+		}
+		switch {
+		case b.completed && (a.completedAt == nil || !a.completedAt.Equal(b.updatedAt)):
+			t.Errorf("%s: completed_at = %v, want %v", slug, a.completedAt, b.updatedAt)
+		case !b.completed && a.completedAt != nil:
+			t.Errorf("%s: completed_at = %v for an open task, want NULL", slug, a.completedAt)
+		}
+	}
+
+	// The trigger is active again after the backfill.
+	if _, err := c.Exec(ctx, `SELECT pg_sleep(0.01)`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Exec(ctx, `UPDATE user_path_tasks SET completed = FALSE, completed_at = NULL WHERE completed`); err != nil {
+		t.Fatal(err)
+	}
+	for slug, r := range read(true) {
+		if before[slug].completed && !r.updatedAt.After(before[slug].updatedAt) {
+			t.Errorf("%s: updated_at trigger not restored", slug)
+		}
+	}
+
+	// Check constraint: an open task cannot carry a completion time.
+	_, err = c.Exec(ctx, `UPDATE user_path_tasks SET completed = FALSE, completed_at = now() WHERE true`)
+	if sqlState(err) != "23514" {
+		t.Errorf("open task with completed_at: SQLSTATE %q (err=%v), want 23514", sqlState(err), err)
+	}
+	if _, err := c.Exec(ctx, `UPDATE user_path_tasks SET completed = TRUE, completed_at = now() WHERE true`); err != nil {
+		t.Errorf("completed task with completed_at rejected: %v", err)
+	}
+	if _, err := c.Exec(ctx, `UPDATE user_path_tasks SET completed = TRUE, completed_at = NULL WHERE true`); err != nil {
+		t.Errorf("completed task without completed_at rejected: %v", err)
+	}
+
+	// Down: column and constraint are gone, rows are kept.
+	if _, err := c.Exec(ctx, m18.down); err != nil {
+		t.Fatalf("down 18: %v", err)
+	}
+	if _, ok := columns(t, ctx, c, "user_path_tasks")["completed_at"]; ok {
+		t.Error("completed_at still present after down")
+	}
+	var leftovers, n int
+	if err := c.QueryRow(ctx,
+		`SELECT count(*) FROM pg_constraint
+		 WHERE conname = 'user_path_tasks_completed_at_consistent'
+		   AND connamespace = current_schema()::regnamespace`).Scan(&leftovers); err != nil {
+		t.Fatal(err)
+	}
+	if leftovers != 0 {
+		t.Error("check constraint still present after down")
+	}
+	if err := c.QueryRow(ctx, `SELECT count(*) FROM user_path_tasks`).Scan(&n); err != nil || n != 3 {
+		t.Errorf("rows after down = %d (err=%v), want 3", n, err)
+	}
+
+	// Re-apply works after the rollback.
+	if _, err := c.Exec(ctx, m18.up); err != nil {
+		t.Fatalf("re-apply up 18: %v", err)
+	}
+}

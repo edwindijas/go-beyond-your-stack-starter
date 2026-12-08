@@ -347,14 +347,15 @@ type UserPath struct {
 }
 
 type UserPathTask struct {
-	ID        int64       `json:"id"`
-	PathID    int64       `json:"path_id"`
-	ConceptID int64       `json:"concept_id"`
-	Completed bool        `json:"completed"`
-	CreatedAt time.Time   `json:"created_at"`
-	UpdatedAt time.Time   `json:"updated_at"`
-	TaskID    pgtype.Int8 `json:"task_id"`
-	Sequence  int32       `json:"sequence"`
+	ID          int64              `json:"id"`
+	PathID      int64              `json:"path_id"`
+	ConceptID   int64              `json:"concept_id"`
+	Completed   bool               `json:"completed"`
+	CreatedAt   time.Time          `json:"created_at"`
+	UpdatedAt   time.Time          `json:"updated_at"`
+	TaskID      pgtype.Int8        `json:"task_id"`
+	Sequence    int32              `json:"sequence"`
+	CompletedAt pgtype.Timestamptz `json:"completed_at"`
 }
 
 type UserSkill struct {

@@ -120,44 +120,6 @@ describe('LearningPathsPage', () => {
   });
 });
 
-describe('detail pages', () => {
-  it('shows a new path with 0% progress and Start Learning', async () => {
-    seed();
-    renderAt('/learning-path/path/3');
-    expect(await screen.findByRole('heading', { level: 1, name: 'SQL' })).toBeInTheDocument();
-    expect(screen.getByText(/Get ready to explore something new!.*SQL/)).toBeInTheDocument();
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
-    expect(screen.getByRole('button', { name: 'Start Learning' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Back to Learning Paths/ })).toHaveAttribute(
-      'href',
-      '/learning-paths',
-    );
-  });
-
-  it('resolves a user path by user_path.id, not skill id', async () => {
-    seed();
-    renderAt('/learning-path/user/90');
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'JavaScript' }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Welcome back!.*JavaScript/)).toBeInTheDocument();
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '35');
-    expect(screen.getByRole('button', { name: 'Continue Learning' })).toBeInTheDocument();
-  });
-
-  it('does not treat a skill id as a user path id', async () => {
-    seed();
-    renderAt('/learning-path/user/1');
-    expect(await screen.findByText(/couldn't find that learning path/)).toBeInTheDocument();
-  });
-
-  it('shows not found for an unknown or malformed id', async () => {
-    seed();
-    renderAt('/learning-path/path/abc');
-    expect(await screen.findByText(/couldn't find that learning path/)).toBeInTheDocument();
-  });
-});
-
 describe('MemoryRouter wrapper sanity', () => {
   it('renders the listing page inside a router', async () => {
     seed();

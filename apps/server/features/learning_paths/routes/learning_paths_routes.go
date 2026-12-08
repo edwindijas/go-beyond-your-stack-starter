@@ -24,13 +24,22 @@ func Register(mux *http.ServeMux, controller *controllers.Controller, mws ...mid
 		http.MethodGet:  controller.ListUserPaths,
 		http.MethodPost: controller.GeneratePath,
 	}), mws...))
+	// The literal "preview" is more specific than {pathId} and wins in ServeMux.
+	mux.Handle(pathsPattern+"/preview", middleware.Chain(getOnly(controller.PreviewPath), mws...))
+	mux.Handle(pathsPattern+"/{pathId}/overview", middleware.Chain(getOnly(controller.GetOverview), mws...))
+	mux.Handle(pathsPattern+"/{pathId}/tasks", middleware.Chain(getOnly(controller.ListTasks), mws...))
+	mux.Handle(pathsPattern+"/{pathId}/progress", middleware.Chain(getOnly(controller.GetProgress), mws...))
+	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}/overview", middleware.Chain(getOnly(controller.GetTaskOverview), mws...))
+	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}", middleware.Chain(methods(map[string]http.HandlerFunc{
+		http.MethodPut: controller.SetTaskCompleted,
+	}), mws...))
 }
 
 // methods dispatches by HTTP method and answers 405 with an Allow header for
 // any other.
 func methods(handlers map[string]http.HandlerFunc) http.Handler {
 	allow := make([]string, 0, len(handlers))
-	for _, m := range []string{http.MethodGet, http.MethodPost} {
+	for _, m := range []string{http.MethodGet, http.MethodPost, http.MethodPut} {
 		if _, ok := handlers[m]; ok {
 			allow = append(allow, m)
 		}

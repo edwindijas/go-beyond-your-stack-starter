@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { ApiError, apiRequest } from '@/features/auth';
+import { ApiError, apiRequest, jsonRequest } from '@/features/auth';
 import {
   learnableSkillSchema,
   userPathSchema,
@@ -10,6 +10,18 @@ import {
   type UserSkill,
 } from '../schemas/learningPathsSchemas';
 
+import {
+  overviewSchema,
+  progressViewSchema,
+  startResultSchema,
+  taskItemSchema,
+  taskOverviewSchema,
+  type Overview,
+  type ProgressView,
+  type StartResult,
+  type TaskItem,
+  type TaskOverview,
+} from '../schemas/overviewSchemas';
 const SKILLS_PATH = '/api/v1/learning-paths/skills';
 const USER_PATHS_PATH = '/api/v1/users/me/paths';
 const USER_SKILLS_PATH = '/api/v1/users/me/skills';
@@ -36,4 +48,47 @@ export const learningPathsApi = {
   /** The signed-in user's `user_skills` rows. */
   listUserSkills: async (): Promise<UserSkill[]> =>
     parseData(z.array(userSkillSchema), await apiRequest(USER_SKILLS_PATH, { method: 'GET' })),
+  /** Idempotent start of a path for a skill. */
+  startPath: async (skillId: number): Promise<StartResult> =>
+    parseData(
+      startResultSchema,
+      await jsonRequest('POST', USER_PATHS_PATH, { target_skill_id: skillId }),
+    ),
+  /** Overview of a skill the user has not started. */
+  getPreview: async (skillId: number): Promise<Overview> =>
+    parseData(
+      overviewSchema,
+      await apiRequest(`${USER_PATHS_PATH}/preview?skill_id=${skillId}`, { method: 'GET' }),
+    ),
+  getOverview: async (pathId: number): Promise<Overview> =>
+    parseData(
+      overviewSchema,
+      await apiRequest(`${USER_PATHS_PATH}/${pathId}/overview`, { method: 'GET' }),
+    ),
+  listTasks: async (pathId: number): Promise<TaskItem[]> =>
+    parseData(
+      z.array(taskItemSchema),
+      await apiRequest(`${USER_PATHS_PATH}/${pathId}/tasks`, { method: 'GET' }),
+    ),
+  getProgress: async (pathId: number): Promise<ProgressView> =>
+    parseData(
+      progressViewSchema,
+      await apiRequest(`${USER_PATHS_PATH}/${pathId}/progress`, { method: 'GET' }),
+    ),
+  getTaskOverview: async (pathId: number, taskId: number): Promise<TaskOverview> =>
+    parseData(
+      taskOverviewSchema,
+      await apiRequest(`${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/overview`, {
+        method: 'GET',
+      }),
+    ),
+  setTaskCompleted: async (
+    pathId: number,
+    taskId: number,
+    completed: boolean,
+  ): Promise<TaskOverview> =>
+    parseData(
+      taskOverviewSchema,
+      await jsonRequest('PUT', `${USER_PATHS_PATH}/${pathId}/tasks/${taskId}`, { completed }),
+    ),
 };

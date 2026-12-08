@@ -400,4 +400,16 @@ Options considered:
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---
+
+### D31. Record task completion time in a nullable `completed_at`, with a check constraint
+
+- **When:** day 5
+- **Area:** Data
+- **Context:** The learning path overview shows when each task was completed and the last activity on a path. `user_path_tasks` only had a `completed` flag and `updated_at`, which changes on any edit.
+- **Options considered:** Use `updated_at` as the completion time | a separate completion events table | a nullable `completed_at` column on `user_path_tasks`
+- **Choice:** Migration 000018 adds `completed_at TIMESTAMPTZ NULL`, backfills it from `updated_at` for completed rows with the `updated_at` trigger paused so the backfill does not rewrite `updated_at`, and adds the check `completed OR completed_at IS NULL`. The down migration drops the constraint and the column.
+- **Why:** `updated_at` also moves when a task is reopened or reordered, so it cannot answer "when was this completed". One column keeps the data next to the flag, and the check stops an open task from holding a completion time. The backfill is an approximation for rows completed before the column existed.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
