@@ -1,0 +1,7 @@
+{
+  "go": {
+    "language": "go",
+    "code": "package main\n\nfunc isAdult(age int) bool {\n\treturn age >= 18\n}\n\nfunc main() {\n\t_ = isAdult(20)\n}",
+    "description": "Hides the rule age >= 18 behind the name isAdult."
+  }
+}
