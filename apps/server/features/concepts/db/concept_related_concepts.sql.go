@@ -28,7 +28,7 @@ func (q *Queries) AddRelatedConcept(ctx context.Context, arg AddRelatedConceptPa
 }
 
 const listRelatedConcepts = `-- name: ListRelatedConcepts :many
-SELECT c.id, c.code, c.name, c.slug, c.description, c.level, c.category, c.parent_id, c.created_at, c.updated_at
+SELECT c.id, c.code, c.name, c.slug, c.description, c.level, c.category, c.parent_id, c.created_at, c.updated_at, c.catalogue, c.supported, c.learning_order
 FROM concept_related_concepts r
 JOIN programming_concepts c ON c.id = r.related_concept_id
 WHERE r.concept_id = $1
@@ -55,6 +55,9 @@ func (q *Queries) ListRelatedConcepts(ctx context.Context, conceptID int64) ([]P
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Catalogue,
+			&i.Supported,
+			&i.LearningOrder,
 		); err != nil {
 			return nil, err
 		}

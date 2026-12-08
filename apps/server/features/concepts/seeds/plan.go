@@ -28,6 +28,9 @@ type constructRow struct {
 type conceptRow struct {
 	code, name, slug, description, level, category string
 	parentCode                                     *string
+	catalogue                                      string
+	supported                                      []string
+	learningOrder                                  int
 }
 
 type objectiveRow struct {
@@ -87,6 +90,8 @@ func buildPlan(src *source) (*plan, error) {
 		row := conceptRow{
 			code: c.ID, name: c.Name, slug: c.Slug, description: c.Description,
 			level: c.Level, category: c.Category,
+			catalogue: "programming", supported: supportedOrUniversal(c.Supported),
+			learningOrder: c.LearningOrder,
 		}
 		if c.ParentID != nil {
 			if _, ok := known[*c.ParentID]; !ok {
@@ -234,4 +239,12 @@ func uniqueSorted(in []string) []string {
 // unresolved builds an ErrUnresolved error naming the concept and the code.
 func unresolved(conceptCode, kind, code string) error {
 	return fmt.Errorf("concept %s: %s %q not found: %w", conceptCode, kind, code, ErrUnresolved)
+}
+
+// supportedOrUniversal returns supported, or the universal marker when it is empty.
+func supportedOrUniversal(supported []string) []string {
+	if len(supported) == 0 {
+		return []string{"*"}
+	}
+	return supported
 }

@@ -76,7 +76,7 @@ func (q *Queries) ListConceptTags(ctx context.Context, conceptID int64) ([]Tag, 
 }
 
 const listConceptsByTag = `-- name: ListConceptsByTag :many
-SELECT c.id, c.code, c.name, c.slug, c.description, c.level, c.category, c.parent_id, c.created_at, c.updated_at
+SELECT c.id, c.code, c.name, c.slug, c.description, c.level, c.category, c.parent_id, c.created_at, c.updated_at, c.catalogue, c.supported, c.learning_order
 FROM tags t
 JOIN concept_tags ct ON ct.tag_id = t.id
 JOIN programming_concepts c ON c.id = ct.concept_id
@@ -104,6 +104,9 @@ func (q *Queries) ListConceptsByTag(ctx context.Context, name string) ([]Program
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Catalogue,
+			&i.Supported,
+			&i.LearningOrder,
 		); err != nil {
 			return nil, err
 		}

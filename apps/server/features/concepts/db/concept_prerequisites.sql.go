@@ -26,7 +26,7 @@ func (q *Queries) AddConceptPrerequisite(ctx context.Context, arg AddConceptPrer
 }
 
 const listConceptDependents = `-- name: ListConceptDependents :many
-SELECT c.id, c.code, c.name, c.slug, c.description, c.level, c.category, c.parent_id, c.created_at, c.updated_at
+SELECT c.id, c.code, c.name, c.slug, c.description, c.level, c.category, c.parent_id, c.created_at, c.updated_at, c.catalogue, c.supported, c.learning_order
 FROM concept_prerequisites p
 JOIN programming_concepts c ON c.id = p.concept_id
 WHERE p.prerequisite_concept_id = $1
@@ -53,6 +53,9 @@ func (q *Queries) ListConceptDependents(ctx context.Context, prerequisiteConcept
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Catalogue,
+			&i.Supported,
+			&i.LearningOrder,
 		); err != nil {
 			return nil, err
 		}
@@ -65,7 +68,7 @@ func (q *Queries) ListConceptDependents(ctx context.Context, prerequisiteConcept
 }
 
 const listConceptPrerequisites = `-- name: ListConceptPrerequisites :many
-SELECT c.id, c.code, c.name, c.slug, c.description, c.level, c.category, c.parent_id, c.created_at, c.updated_at
+SELECT c.id, c.code, c.name, c.slug, c.description, c.level, c.category, c.parent_id, c.created_at, c.updated_at, c.catalogue, c.supported, c.learning_order
 FROM concept_prerequisites p
 JOIN programming_concepts c ON c.id = p.prerequisite_concept_id
 WHERE p.concept_id = $1
@@ -92,6 +95,9 @@ func (q *Queries) ListConceptPrerequisites(ctx context.Context, conceptID int64)
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Catalogue,
+			&i.Supported,
+			&i.LearningOrder,
 		); err != nil {
 			return nil, err
 		}

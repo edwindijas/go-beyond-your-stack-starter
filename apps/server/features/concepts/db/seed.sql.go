@@ -310,23 +310,29 @@ func (q *Queries) UpdateObjectives(ctx context.Context, arg UpdateObjectivesPara
 
 const upsertConceptsBase = `-- name: UpsertConceptsBase :many
 WITH input AS (
-    SELECT DISTINCT ON (code) code, name, slug, description, level, category
-    FROM (SELECT ($1::text[])[g.i] AS code, ($2::text[])[g.i] AS name, ($3::text[])[g.i] AS slug, ($4::text[])[g.i] AS description, ($5::text[])[g.i] AS level, ($6::text[])[g.i] AS category FROM generate_series(1, cardinality($1::text[])) AS g(i)) AS t
+    SELECT DISTINCT ON (code) code, name, slug, description, level, category,
+           catalogue, string_to_array(supported_list, ',')::text[] AS supported, learning_order
+    FROM (SELECT ($1::text[])[g.i] AS code, ($2::text[])[g.i] AS name, ($3::text[])[g.i] AS slug, ($4::text[])[g.i] AS description, ($5::text[])[g.i] AS level, ($6::text[])[g.i] AS category, ($7::text[])[g.i] AS catalogue, ($8::text[])[g.i] AS supported_list, ($9::int[])[g.i] AS learning_order FROM generate_series(1, cardinality($1::text[])) AS g(i)) AS t
     ORDER BY code
 ),
 written AS (
-    INSERT INTO programming_concepts (code, name, slug, description, level, category)
-    SELECT code, name, slug, description, level::concept_level, category FROM input
+    INSERT INTO programming_concepts (code, name, slug, description, level, category, catalogue, supported, learning_order)
+    SELECT code, name, slug, description, level::concept_level, category, catalogue, supported, learning_order FROM input
     ON CONFLICT (code) DO UPDATE
-    SET name        = EXCLUDED.name,
-        slug        = EXCLUDED.slug,
-        description = EXCLUDED.description,
-        level       = EXCLUDED.level,
-        category    = EXCLUDED.category
+    SET name           = EXCLUDED.name,
+        slug           = EXCLUDED.slug,
+        description    = EXCLUDED.description,
+        level          = EXCLUDED.level,
+        category       = EXCLUDED.category,
+        catalogue      = EXCLUDED.catalogue,
+        supported      = EXCLUDED.supported,
+        learning_order = EXCLUDED.learning_order
     WHERE (programming_concepts.name, programming_concepts.slug, programming_concepts.description,
-           programming_concepts.level, programming_concepts.category)
+           programming_concepts.level, programming_concepts.category, programming_concepts.catalogue,
+           programming_concepts.supported, programming_concepts.learning_order)
         IS DISTINCT FROM (EXCLUDED.name, EXCLUDED.slug, EXCLUDED.description,
-                          EXCLUDED.level, EXCLUDED.category)
+                          EXCLUDED.level, EXCLUDED.category, EXCLUDED.catalogue,
+                          EXCLUDED.supported, EXCLUDED.learning_order)
     RETURNING id, code, (xmax = 0) AS inserted
 )
 SELECT w.code::text AS code, w.id::bigint AS id, w.inserted::boolean AS inserted, true AS changed
@@ -339,12 +345,15 @@ WHERE NOT EXISTS (SELECT 1 FROM written w WHERE w.id = c.id)
 `
 
 type UpsertConceptsBaseParams struct {
-	Codes        []string `json:"codes"`
-	Names        []string `json:"names"`
-	Slugs        []string `json:"slugs"`
-	Descriptions []string `json:"descriptions"`
-	Levels       []string `json:"levels"`
-	Categories   []string `json:"categories"`
+	Codes          []string `json:"codes"`
+	Names          []string `json:"names"`
+	Slugs          []string `json:"slugs"`
+	Descriptions   []string `json:"descriptions"`
+	Levels         []string `json:"levels"`
+	Categories     []string `json:"categories"`
+	Catalogues     []string `json:"catalogues"`
+	SupportedLists []string `json:"supported_lists"`
+	LearningOrders []int32  `json:"learning_orders"`
 }
 
 type UpsertConceptsBaseRow struct {
@@ -355,6 +364,7 @@ type UpsertConceptsBaseRow struct {
 }
 
 // Does not touch parent_id; SetConceptParents runs after every concept exists.
+// supported_lists holds each concept's supported slugs joined with commas.
 func (q *Queries) UpsertConceptsBase(ctx context.Context, arg UpsertConceptsBaseParams) ([]UpsertConceptsBaseRow, error) {
 	rows, err := q.db.Query(ctx, upsertConceptsBase,
 		arg.Codes,
@@ -363,6 +373,9 @@ func (q *Queries) UpsertConceptsBase(ctx context.Context, arg UpsertConceptsBase
 		arg.Descriptions,
 		arg.Levels,
 		arg.Categories,
+		arg.Catalogues,
+		arg.SupportedLists,
+		arg.LearningOrders,
 	)
 	if err != nil {
 		return nil, err

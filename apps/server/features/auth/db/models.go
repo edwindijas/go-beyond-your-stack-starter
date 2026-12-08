@@ -239,16 +239,19 @@ type PasswordResetToken struct {
 }
 
 type ProgrammingConcept struct {
-	ID          int64        `json:"id"`
-	Code        string       `json:"code"`
-	Name        string       `json:"name"`
-	Slug        string       `json:"slug"`
-	Description string       `json:"description"`
-	Level       ConceptLevel `json:"level"`
-	Category    string       `json:"category"`
-	ParentID    pgtype.Int8  `json:"parent_id"`
-	CreatedAt   time.Time    `json:"created_at"`
-	UpdatedAt   time.Time    `json:"updated_at"`
+	ID            int64        `json:"id"`
+	Code          string       `json:"code"`
+	Name          string       `json:"name"`
+	Slug          string       `json:"slug"`
+	Description   string       `json:"description"`
+	Level         ConceptLevel `json:"level"`
+	Category      string       `json:"category"`
+	ParentID      pgtype.Int8  `json:"parent_id"`
+	CreatedAt     time.Time    `json:"created_at"`
+	UpdatedAt     time.Time    `json:"updated_at"`
+	Catalogue     string       `json:"catalogue"`
+	Supported     []string     `json:"supported"`
+	LearningOrder int32        `json:"learning_order"`
 }
 
 type RefreshToken struct {

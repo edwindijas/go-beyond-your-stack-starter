@@ -37,24 +37,31 @@ WHERE NOT EXISTS (SELECT 1 FROM written w WHERE w.id = c.id);
 
 -- name: UpsertConceptsBase :many
 -- Does not touch parent_id; SetConceptParents runs after every concept exists.
+-- supported_lists holds each concept's supported slugs joined with commas.
 WITH input AS (
-    SELECT DISTINCT ON (code) code, name, slug, description, level, category
-    FROM (SELECT (@codes::text[])[g.i] AS code, (@names::text[])[g.i] AS name, (@slugs::text[])[g.i] AS slug, (@descriptions::text[])[g.i] AS description, (@levels::text[])[g.i] AS level, (@categories::text[])[g.i] AS category FROM generate_series(1, cardinality(@codes::text[])) AS g(i)) AS t
+    SELECT DISTINCT ON (code) code, name, slug, description, level, category,
+           catalogue, string_to_array(supported_list, ',')::text[] AS supported, learning_order
+    FROM (SELECT (@codes::text[])[g.i] AS code, (@names::text[])[g.i] AS name, (@slugs::text[])[g.i] AS slug, (@descriptions::text[])[g.i] AS description, (@levels::text[])[g.i] AS level, (@categories::text[])[g.i] AS category, (@catalogues::text[])[g.i] AS catalogue, (@supported_lists::text[])[g.i] AS supported_list, (@learning_orders::int[])[g.i] AS learning_order FROM generate_series(1, cardinality(@codes::text[])) AS g(i)) AS t
     ORDER BY code
 ),
 written AS (
-    INSERT INTO programming_concepts (code, name, slug, description, level, category)
-    SELECT code, name, slug, description, level::concept_level, category FROM input
+    INSERT INTO programming_concepts (code, name, slug, description, level, category, catalogue, supported, learning_order)
+    SELECT code, name, slug, description, level::concept_level, category, catalogue, supported, learning_order FROM input
     ON CONFLICT (code) DO UPDATE
-    SET name        = EXCLUDED.name,
-        slug        = EXCLUDED.slug,
-        description = EXCLUDED.description,
-        level       = EXCLUDED.level,
-        category    = EXCLUDED.category
+    SET name           = EXCLUDED.name,
+        slug           = EXCLUDED.slug,
+        description    = EXCLUDED.description,
+        level          = EXCLUDED.level,
+        category       = EXCLUDED.category,
+        catalogue      = EXCLUDED.catalogue,
+        supported      = EXCLUDED.supported,
+        learning_order = EXCLUDED.learning_order
     WHERE (programming_concepts.name, programming_concepts.slug, programming_concepts.description,
-           programming_concepts.level, programming_concepts.category)
+           programming_concepts.level, programming_concepts.category, programming_concepts.catalogue,
+           programming_concepts.supported, programming_concepts.learning_order)
         IS DISTINCT FROM (EXCLUDED.name, EXCLUDED.slug, EXCLUDED.description,
-                          EXCLUDED.level, EXCLUDED.category)
+                          EXCLUDED.level, EXCLUDED.category, EXCLUDED.catalogue,
+                          EXCLUDED.supported, EXCLUDED.learning_order)
     RETURNING id, code, (xmax = 0) AS inserted
 )
 SELECT w.code::text AS code, w.id::bigint AS id, w.inserted::boolean AS inserted, true AS changed
@@ -64,7 +71,6 @@ SELECT c.code, c.id, false, false
 FROM programming_concepts c
 JOIN input i ON i.code = c.code
 WHERE NOT EXISTS (SELECT 1 FROM written w WHERE w.id = c.id);
-
 -- name: SetConceptParents :execrows
 -- A parent_ids entry of 0 means "no parent".
 UPDATE programming_concepts AS c

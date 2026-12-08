@@ -3,6 +3,7 @@ package seeds
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/concepts/db"
 )
@@ -185,12 +186,15 @@ func applyConcepts(ctx context.Context, q *db.Queries, p *plan, res *Result) (id
 	err = batches(len(p.concepts), func(lo, hi int) error {
 		rows := p.concepts[lo:hi]
 		arg := db.UpsertConceptsBaseParams{
-			Codes:        make([]string, 0, len(rows)),
-			Names:        make([]string, 0, len(rows)),
-			Slugs:        make([]string, 0, len(rows)),
-			Descriptions: make([]string, 0, len(rows)),
-			Levels:       make([]string, 0, len(rows)),
-			Categories:   make([]string, 0, len(rows)),
+			Codes:          make([]string, 0, len(rows)),
+			Names:          make([]string, 0, len(rows)),
+			Slugs:          make([]string, 0, len(rows)),
+			Descriptions:   make([]string, 0, len(rows)),
+			Levels:         make([]string, 0, len(rows)),
+			Categories:     make([]string, 0, len(rows)),
+			Catalogues:     make([]string, 0, len(rows)),
+			SupportedLists: make([]string, 0, len(rows)),
+			LearningOrders: make([]int32, 0, len(rows)),
 		}
 		for _, r := range rows {
 			arg.Codes = append(arg.Codes, r.code)
@@ -199,6 +203,10 @@ func applyConcepts(ctx context.Context, q *db.Queries, p *plan, res *Result) (id
 			arg.Descriptions = append(arg.Descriptions, r.description)
 			arg.Levels = append(arg.Levels, r.level)
 			arg.Categories = append(arg.Categories, r.category)
+			arg.Catalogues = append(arg.Catalogues, r.catalogue)
+			// Slugs never contain a comma, so a joined list is unambiguous.
+			arg.SupportedLists = append(arg.SupportedLists, strings.Join(supportedOrUniversal(r.supported), ","))
+			arg.LearningOrders = append(arg.LearningOrders, int32(r.learningOrder))
 		}
 		out, err := q.UpsertConceptsBase(ctx, arg)
 		if err != nil {

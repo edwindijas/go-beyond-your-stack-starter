@@ -14,7 +14,7 @@ import (
 const createConcept = `-- name: CreateConcept :one
 INSERT INTO programming_concepts (code, name, slug, description, level, category, parent_id)
 VALUES ($1, $2, $3, $4, $5, $6, $7)
-RETURNING id, code, name, slug, description, level, category, parent_id, created_at, updated_at
+RETURNING id, code, name, slug, description, level, category, parent_id, created_at, updated_at, catalogue, supported, learning_order
 `
 
 type CreateConceptParams struct {
@@ -49,6 +49,9 @@ func (q *Queries) CreateConcept(ctx context.Context, arg CreateConceptParams) (P
 		&i.ParentID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Catalogue,
+		&i.Supported,
+		&i.LearningOrder,
 	)
 	return i, err
 }
@@ -66,7 +69,7 @@ func (q *Queries) DeleteConcept(ctx context.Context, id int64) (int64, error) {
 }
 
 const getConcept = `-- name: GetConcept :one
-SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at FROM programming_concepts WHERE id = $1
+SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at, catalogue, supported, learning_order FROM programming_concepts WHERE id = $1
 `
 
 func (q *Queries) GetConcept(ctx context.Context, id int64) (ProgrammingConcept, error) {
@@ -83,12 +86,15 @@ func (q *Queries) GetConcept(ctx context.Context, id int64) (ProgrammingConcept,
 		&i.ParentID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Catalogue,
+		&i.Supported,
+		&i.LearningOrder,
 	)
 	return i, err
 }
 
 const getConceptByCode = `-- name: GetConceptByCode :one
-SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at FROM programming_concepts WHERE code = $1
+SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at, catalogue, supported, learning_order FROM programming_concepts WHERE code = $1
 `
 
 func (q *Queries) GetConceptByCode(ctx context.Context, code string) (ProgrammingConcept, error) {
@@ -105,6 +111,9 @@ func (q *Queries) GetConceptByCode(ctx context.Context, code string) (Programmin
 		&i.ParentID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Catalogue,
+		&i.Supported,
+		&i.LearningOrder,
 	)
 	return i, err
 }
@@ -225,7 +234,7 @@ func (q *Queries) GetConceptHierarchy(ctx context.Context, arg GetConceptHierarc
 }
 
 const listChildConcepts = `-- name: ListChildConcepts :many
-SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at FROM programming_concepts
+SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at, catalogue, supported, learning_order FROM programming_concepts
 WHERE parent_id = $1::bigint
 ORDER BY id
 `
@@ -250,6 +259,9 @@ func (q *Queries) ListChildConcepts(ctx context.Context, parentID int64) ([]Prog
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Catalogue,
+			&i.Supported,
+			&i.LearningOrder,
 		); err != nil {
 			return nil, err
 		}
@@ -262,7 +274,7 @@ func (q *Queries) ListChildConcepts(ctx context.Context, parentID int64) ([]Prog
 }
 
 const listConcepts = `-- name: ListConcepts :many
-SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at FROM programming_concepts
+SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at, catalogue, supported, learning_order FROM programming_concepts
 ORDER BY id
 LIMIT $2 OFFSET $1
 `
@@ -292,6 +304,9 @@ func (q *Queries) ListConcepts(ctx context.Context, arg ListConceptsParams) ([]P
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Catalogue,
+			&i.Supported,
+			&i.LearningOrder,
 		); err != nil {
 			return nil, err
 		}
@@ -304,7 +319,7 @@ func (q *Queries) ListConcepts(ctx context.Context, arg ListConceptsParams) ([]P
 }
 
 const listConceptsByCategoryAndLevel = `-- name: ListConceptsByCategoryAndLevel :many
-SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at FROM programming_concepts
+SELECT id, code, name, slug, description, level, category, parent_id, created_at, updated_at, catalogue, supported, learning_order FROM programming_concepts
 WHERE category = $1 AND level = $2
 ORDER BY id
 LIMIT $4 OFFSET $3
@@ -342,6 +357,9 @@ func (q *Queries) ListConceptsByCategoryAndLevel(ctx context.Context, arg ListCo
 			&i.ParentID,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.Catalogue,
+			&i.Supported,
+			&i.LearningOrder,
 		); err != nil {
 			return nil, err
 		}
@@ -361,7 +379,7 @@ SET name        = $1,
     category    = $4,
     parent_id   = $5
 WHERE id = $6
-RETURNING id, code, name, slug, description, level, category, parent_id, created_at, updated_at
+RETURNING id, code, name, slug, description, level, category, parent_id, created_at, updated_at, catalogue, supported, learning_order
 `
 
 type UpdateConceptParams struct {
@@ -394,6 +412,9 @@ func (q *Queries) UpdateConcept(ctx context.Context, arg UpdateConceptParams) (P
 		&i.ParentID,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Catalogue,
+		&i.Supported,
+		&i.LearningOrder,
 	)
 	return i, err
 }
