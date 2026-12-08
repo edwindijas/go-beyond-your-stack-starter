@@ -69,7 +69,11 @@ type Result struct {
 func Validate(root, langDir string, strict bool) Result {
 	_ = strict
 	entries, issues := Load(root)
+	for i := range entries {
+		entries[i].Catalogue = programmingCatalogue
+	}
 	issues = append(issues, ValidateEntries(entries)...)
+	issues = append(issues, checkSupported(entries, loadSkillSlugs(filepath.Join(langDir, "skills.json")), false)...)
 
 	langs, langIssues := LoadLanguages(filepath.Join(langDir, "skills.json"))
 	issues = append(issues, langIssues...)
