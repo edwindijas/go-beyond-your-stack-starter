@@ -17,7 +17,7 @@ const renderShell = () =>
             }
           >
             <Route path="/dashboard" element={<p>dashboard page</p>} />
-            <Route path="/skills" element={<p>skills page</p>} />
+            <Route path="/learning-paths" element={<p>paths page</p>} />
           </Route>
         </Routes>
       </MemoryRouter>
@@ -76,7 +76,7 @@ describe('AppShell drawer', () => {
     renderShell();
     await user.click(getToggle());
     const link = within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', {
-      name: 'My Skills',
+      name: 'Learning Paths',
     });
     link.focus();
     await user.keyboard('{Escape}');
@@ -104,10 +104,10 @@ describe('AppShell drawer', () => {
     await user.click(getToggle());
     await user.click(
       within(screen.getByRole('navigation', { name: 'Main' })).getByRole('link', {
-        name: 'My Skills',
+        name: 'Learning Paths',
       }),
     );
-    expect(screen.getByText('skills page')).toBeInTheDocument();
+    expect(screen.getByText('paths page')).toBeInTheDocument();
     expect(getToggle()).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByTestId('drawer-backdrop')).not.toBeInTheDocument();
   });

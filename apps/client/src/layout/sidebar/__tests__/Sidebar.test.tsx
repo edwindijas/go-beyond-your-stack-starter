@@ -23,12 +23,11 @@ describe('Sidebar', () => {
     expect(aside.firstElementChild).toBe(brand);
   });
 
-  it('renders six nav items in order with their hrefs', () => {
+  it('renders five nav items in order with their hrefs', () => {
     renderSidebar();
     const links = within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link');
     expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
       ['Overview', '/dashboard'],
-      ['My Skills', '/skills'],
       ['Learning Paths', '/learning-paths'],
       ['Skill Gap', '/skill-gap'],
       ['Assessments', '/assessments'],
