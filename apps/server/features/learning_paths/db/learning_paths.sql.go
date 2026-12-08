@@ -755,7 +755,9 @@ func (q *Queries) ListSnippetsByPointers(ctx context.Context, arg ListSnippetsBy
 }
 
 const listTutorableSkills = `-- name: ListTutorableSkills :many
-SELECT id, name, type FROM skills WHERE can_tutor = TRUE ORDER BY name, id
+SELECT id, name, type FROM skills
+WHERE can_tutor = TRUE AND language_slug IS NOT NULL AND language_slug <> ''
+ORDER BY name, id
 `
 
 type ListTutorableSkillsRow struct {
@@ -764,6 +766,7 @@ type ListTutorableSkillsRow struct {
 	Type SkillType `json:"type"`
 }
 
+// Only programming languages: a path needs a language slug to build its tasks.
 func (q *Queries) ListTutorableSkills(ctx context.Context) ([]ListTutorableSkillsRow, error) {
 	rows, err := q.db.Query(ctx, listTutorableSkills)
 	if err != nil {

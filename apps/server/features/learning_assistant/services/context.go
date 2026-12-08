@@ -33,8 +33,12 @@ type LearningContext struct {
 	// Languages lists the languages the task offers, ReferenceLanguage the
 	// default one. ProgrammingLanguage is the one the learner has selected,
 	// when it is one of Languages, otherwise the reference language.
-	Languages           []string
-	ReferenceLanguage   string
+	Languages         []string
+	ReferenceLanguage string
+	// PathLanguage is the language of the learning path. It is used when the
+	// request names no language, so the chat matches the language the learner
+	// solves the task in.
+	PathLanguage        string
 	ProgrammingLanguage string
 }
 
@@ -57,11 +61,17 @@ func (c LearningContext) withDefaults(selected string) LearningContext {
 }
 
 // resolveLanguage never trusts the client: a language outside the task's list
-// is ignored.
+// is ignored. The order is the selected language, the path language, the
+// reference language, then the first language of the task.
 func (c LearningContext) resolveLanguage(selected string) string {
-	for _, l := range c.Languages {
-		if strings.EqualFold(l, selected) {
-			return l
+	for _, want := range []string{selected, c.PathLanguage} {
+		if want == "" {
+			continue
+		}
+		for _, l := range c.Languages {
+			if strings.EqualFold(l, want) {
+				return l
+			}
 		}
 	}
 	if c.ReferenceLanguage != "" {

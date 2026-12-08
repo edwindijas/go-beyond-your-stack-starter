@@ -175,7 +175,7 @@ type Repository interface {
 	// completed a task, in the IANA time zone tz, newest first. Each value is
 	// midnight UTC of the local date. Only completion times count.
 	ListLearningDays(ctx context.Context, userID, tz string) ([]time.Time, error)
-	// ListTutorableSkills returns every skill with can_tutor set.
+	// ListTutorableSkills returns every skill with can_tutor set and a language slug.
 	ListTutorableSkills(ctx context.Context) ([]SkillRef, error)
 	// ListUserPaths returns the user's paths, newest first.
 	ListUserPaths(ctx context.Context, userID string) ([]UserPath, error)

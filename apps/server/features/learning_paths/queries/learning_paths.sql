@@ -114,7 +114,10 @@ WHERE p.id = $1 AND p.user_id = $2
 GROUP BY p.id;
 
 -- name: ListTutorableSkills :many
-SELECT id, name, type FROM skills WHERE can_tutor = TRUE ORDER BY name, id;
+-- Only programming languages: a path needs a language slug to build its tasks.
+SELECT id, name, type FROM skills
+WHERE can_tutor = TRUE AND language_slug IS NOT NULL AND language_slug <> ''
+ORDER BY name, id;
 -- name: CreateUserPathWithTasks :one
 -- Creates a path and assigns every seeded task of the given concepts in one
 -- statement, so a failure leaves no half-built path. sequence follows the

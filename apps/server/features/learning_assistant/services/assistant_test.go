@@ -261,3 +261,25 @@ func TestChatKeepsConversationProperty(t *testing.T) {
 		}
 	})
 }
+
+func TestResolveLanguageOrder(t *testing.T) {
+	lc := LearningContext{
+		Languages:         []string{"go", "python", "csharp"},
+		ReferenceLanguage: "python",
+		PathLanguage:      "csharp",
+	}
+	for name, tc := range map[string]struct{ selected, want string }{
+		"selected wins":              {"go", "go"},
+		"path language when none":    {"", "csharp"},
+		"unknown selection ignored":  {"ruby", "csharp"},
+		"case insensitive selection": {"GO", "go"},
+	} {
+		if got := lc.resolveLanguage(tc.selected); got != tc.want {
+			t.Errorf("%s: got %q, want %q", name, got, tc.want)
+		}
+	}
+	lc.PathLanguage = "ruby"
+	if got := lc.resolveLanguage(""); got != "python" {
+		t.Errorf("path language outside the task: got %q, want python", got)
+	}
+}

@@ -57,7 +57,10 @@ describe('TaskPage assistant', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Your Solution')).toBeInTheDocument();
     expect(api.chatWithAssistant).toHaveBeenCalledTimes(1);
-    expect(api.chatWithAssistant).toHaveBeenCalledWith(7, 2, { messages: [] });
+    expect(api.chatWithAssistant).toHaveBeenCalledWith(7, 2, {
+      messages: [],
+      language: 'go',
+    });
   });
 
   it('does not ask the assistant when the task cannot be opened', async () => {

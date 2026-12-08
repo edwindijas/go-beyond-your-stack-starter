@@ -69,11 +69,14 @@ export const useLearningAssistant = ({
   const mutation = useMutation<AssistantMessage, Error, ChatVariables>({
     mutationFn: ({ messages, includeCode }) => {
       dispatch({ type: 'requested' });
-      const draft = includeCode ? getDraft?.() : undefined;
-      const code = draft ? limitCode(draft.code) : undefined;
+      // The language is always sent, so the introduction matches the selected
+      // language too. The code is sent only when the learner asks for it.
+      const draft = getDraft?.();
+      const code = includeCode && draft ? limitCode(draft.code) : undefined;
       return learningPathsApi.chatWithAssistant(pathId, taskId, {
         messages: buildHistory(messages),
-        ...(code ? { code, language: draft?.language } : {}),
+        ...(draft?.language ? { language: draft.language } : {}),
+        ...(code ? { code } : {}),
       });
     },
     onSuccess: (reply) => {

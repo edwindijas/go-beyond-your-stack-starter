@@ -36,6 +36,7 @@ func (s assistantTaskSource) LearningContext(ctx context.Context, pathID, taskID
 		ConceptDescription: t.Task.Concept.Description,
 		ConceptLevel:       t.Task.Concept.Level,
 		SkillName:          t.Path.Name,
+		PathLanguage:       t.Path.Language,
 	}
 	if d := t.Task.Definition; d != nil {
 		lc.TaskTitle = d.Title

@@ -72,7 +72,12 @@ describe('useLearningAssistant', () => {
     expect(result.current.messages.map((m) => m.content)).toEqual(['Intro', 'Why?', 'Answer']);
   });
 
-  it('leaves the code out when asked to', async () => {
+  it('sends the language with the introduction request', async () => {
+    const chat = vi.spyOn(learningPathsApi, 'chatWithAssistant').mockResolvedValue(reply('Intro'));
+    await mountReady(() => ({ language: 'csharp', code: 'x' }), chat);
+    expect(chat).toHaveBeenCalledWith(3, 9, { messages: [], language: 'csharp' });
+  });
+  it('leaves the code out but keeps the language when asked to', async () => {
     const { result, chat } = await mountReady(() => ({ language: 'go', code: 'secret' }));
     chat.mockResolvedValueOnce(reply('A'));
     act(() => result.current.send('hi', false));
@@ -82,6 +87,7 @@ describe('useLearningAssistant', () => {
         { role: 'assistant', content: 'Intro' },
         { role: 'user', content: 'hi' },
       ],
+      language: 'go',
     });
   });
 
