@@ -12,13 +12,7 @@ import (
 // issue, sorted by (Path, Message). Issues from Load are not included; the
 // caller merges them.
 func ValidateEntries(entries []Entry) []Issue {
-	var issues []Issue
-	issues = append(issues, checkSchema(entries)...)
-	issues = append(issues, checkNaming(entries)...)
-	issues = append(issues, checkRefs(entries)...)
-	issues = append(issues, checkGraph(entries)...)
-	SortIssues(issues)
-	return issues
+	return ValidateEntriesWith(entries, nil)
 }
 
 // SortIssues sorts issues in place by path, then message.

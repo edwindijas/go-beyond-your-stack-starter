@@ -15,7 +15,10 @@ import (
 // then ignored by the hierarchy comparison so one bad ID does not cascade.
 // When several files declare the same id, the first file in path order stands
 // for that id in the lookups. The result is not sorted; ValidateEntries sorts it.
-func checkRefs(entries []Entry) []Issue {
+//
+// extraIDs holds concept IDs from other catalogues that count as existing
+// targets. It may be nil.
+func checkRefs(entries []Entry, extraIDs map[string]bool) []Issue {
 	var issues []Issue
 
 	// byID maps each id to the first entry (in path order) that declares it.
@@ -52,15 +55,15 @@ func checkRefs(entries []Entry) []Issue {
 			case *c.ParentID == c.ID:
 				issues = append(issues, Issue{Path: e.Path, Message: fmt.Sprintf("field %q references the concept itself (%q)", "parent_id", c.ID)})
 			default:
-				if _, ok := byID[*c.ParentID]; !ok {
+				if _, ok := byID[*c.ParentID]; !ok && !extraIDs[*c.ParentID] {
 					issues = append(issues, Issue{Path: e.Path, Message: fmt.Sprintf("field %q references missing concept %q", "parent_id", *c.ParentID)})
 				}
 			}
 		}
 
-		issues = append(issues, checkRefList(e, "prerequisites", c.Prerequisites, byID)...)
-		issues = append(issues, checkRefList(e, "sub_concepts", c.SubConcepts, byID)...)
-		issues = append(issues, checkRefList(e, "related_concepts", c.RelatedConcepts, byID)...)
+		issues = append(issues, checkRefList(e, "prerequisites", c.Prerequisites, byID, extraIDs)...)
+		issues = append(issues, checkRefList(e, "sub_concepts", c.SubConcepts, byID, extraIDs)...)
+		issues = append(issues, checkRefList(e, "related_concepts", c.RelatedConcepts, byID, extraIDs)...)
 		issues = append(issues, duplicateIssues(e, "tags", c.Tags)...)
 
 		// sub_concepts must equal the set of children. Entries that are missing
@@ -104,7 +107,7 @@ func checkRefs(entries []Entry) []Issue {
 
 // checkRefList reports duplicates, self references and missing targets for one
 // array field of references.
-func checkRefList(e Entry, field string, refs []string, byID map[string]Entry) []Issue {
+func checkRefList(e Entry, field string, refs []string, byID map[string]Entry, extraIDs map[string]bool) []Issue {
 	issues := duplicateIssues(e, field, refs)
 	reported := make(map[string]bool)
 	for _, r := range refs {
@@ -116,7 +119,7 @@ func checkRefList(e Entry, field string, refs []string, byID map[string]Entry) [
 			issues = append(issues, Issue{Path: e.Path, Message: fmt.Sprintf("field %q references the concept itself (%q)", field, r)})
 			continue
 		}
-		if _, ok := byID[r]; !ok {
+		if _, ok := byID[r]; !ok && !extraIDs[r] {
 			issues = append(issues, Issue{Path: e.Path, Message: fmt.Sprintf("field %q references missing concept %q", field, r)})
 		}
 	}
@@ -136,5 +139,18 @@ func duplicateIssues(e Entry, field string, values []string) []Issue {
 		}
 		seen[v] = true
 	}
+	return issues
+}
+
+// ValidateEntriesWith is ValidateEntries with a set of extra concept IDs that
+// count as existing reference targets, for example the programming concepts
+// that a skill catalogue may reference. extraIDs may be nil.
+func ValidateEntriesWith(entries []Entry, extraIDs map[string]bool) []Issue {
+	var issues []Issue
+	issues = append(issues, checkSchema(entries)...)
+	issues = append(issues, checkNaming(entries)...)
+	issues = append(issues, checkRefs(entries, extraIDs)...)
+	issues = append(issues, checkGraph(entries)...)
+	SortIssues(issues)
 	return issues
 }

@@ -6,15 +6,49 @@ import (
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
 )
 
 // namingIDPattern is the required ID format: "prog." followed by one or more
 // dot-separated slug segments.
 var namingIDPattern = regexp.MustCompile(`^prog(\.[a-z0-9]+(-[a-z0-9]+)*)+$`)
 
-// ValidID reports whether id matches the concept ID format.
+// ValidID reports whether id matches the programming concept ID format.
 func ValidID(id string) bool {
 	return namingIDPattern.MatchString(id)
+}
+
+// idPrefix returns the required first ID segment for a catalogue. An empty
+// catalogue name is the programming catalogue.
+func idPrefix(cat string) string {
+	if cat == "" || cat == programmingCatalogue {
+		return "prog"
+	}
+	return cat
+}
+
+// idPatterns caches one compiled ID pattern per prefix.
+var (
+	idPatternsMu sync.Mutex
+	idPatterns   = map[string]*regexp.Regexp{}
+)
+
+// validIDIn reports whether id matches the ID format of the catalogue:
+// "prog" for programming, the skill slug otherwise, then one or more
+// dot-separated lowercase slug segments.
+func validIDIn(cat, id string) bool {
+	prefix := idPrefix(cat)
+	if prefix == "prog" {
+		return namingIDPattern.MatchString(id)
+	}
+	idPatternsMu.Lock()
+	re, ok := idPatterns[prefix]
+	if !ok {
+		re = regexp.MustCompile(`^` + regexp.QuoteMeta(prefix) + `(\.[a-z0-9]+(-[a-z0-9]+)*)+$`)
+		idPatterns[prefix] = re
+	}
+	idPatternsMu.Unlock()
+	return re.MatchString(id)
 }
 
 // checkNaming runs the naming, path and uniqueness checks: ID format, last ID
@@ -26,9 +60,9 @@ func checkNaming(entries []Entry) []Issue {
 	for _, e := range entries {
 		c := e.Concept
 
-		if !ValidID(c.ID) {
+		if !validIDIn(e.Catalogue, c.ID) {
 			issues = append(issues, Issue{Path: e.Path, Message: fmt.Sprintf(
-				"field \"id\" %q is invalid: must be \"prog.\" followed by dot-separated lowercase slug segments", c.ID)})
+				"field \"id\" %q is invalid: must be \"%s.\" followed by dot-separated lowercase slug segments", c.ID, idPrefix(e.Catalogue))})
 		} else {
 			last := c.ID[strings.LastIndex(c.ID, ".")+1:]
 			if last != c.Slug {
