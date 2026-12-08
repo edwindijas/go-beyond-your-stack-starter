@@ -817,3 +817,116 @@ func TestMigration15LanguageSlug(t *testing.T) {
 		t.Fatalf("re-apply up 15: %v", err)
 	}
 }
+
+// Validates: Requirements 8.2, 8.6
+func TestMigration16ConceptsSupportedOrder(t *testing.T) {
+	ctx, c := scratchConn(t)
+	all := loadMigrations(t)
+
+	var upTo15 []migration
+	var m16 migration
+	for _, m := range all {
+		switch {
+		case m.version <= 15:
+			upTo15 = append(upTo15, m)
+		case m.version == 16:
+			m16 = m
+		}
+	}
+	if m16.name == "" {
+		t.Fatal("migration 16 not found")
+	}
+	apply(t, ctx, c, upTo15)
+
+	insert := `INSERT INTO programming_concepts (code, name, slug, description, level, category)
+		VALUES ($1, 'N', $2, 'D', 'basic', 'cat')`
+	if _, err := c.Exec(ctx, insert, "prog.basic.loops", "loops"); err != nil {
+		t.Fatal(err)
+	}
+	// Old schema: (level, slug) is unique across catalogues.
+	if _, err := c.Exec(ctx, insert, "react.basic.loops", "loops"); sqlState(err) != "23514" {
+		t.Errorf("pre-migration non-prog code: SQLSTATE %q, want 23514", sqlState(err))
+	}
+
+	if _, err := c.Exec(ctx, m16.up); err != nil {
+		t.Fatalf("up 16: %v", err)
+	}
+
+	// Existing rows keep valid defaults.
+	var cat string
+	var supported []string
+	var order int
+	if err := c.QueryRow(ctx,
+		`SELECT catalogue, supported, learning_order FROM programming_concepts WHERE code = 'prog.basic.loops'`,
+	).Scan(&cat, &supported, &order); err != nil {
+		t.Fatal(err)
+	}
+	if cat != "programming" || len(supported) != 1 || supported[0] != "*" || order != 0 {
+		t.Errorf("defaults = %q %v %d", cat, supported, order)
+	}
+
+	// Skill rows insert, including the same (level, slug) as a programming row.
+	skillInsert := `INSERT INTO programming_concepts (code, name, slug, description, level, category, catalogue, supported, learning_order)
+		VALUES ($1, 'N', $2, 'D', 'basic', 'cat', $3, $4, $5)`
+	if _, err := c.Exec(ctx, skillInsert, "react.basic.loops", "loops", "react", []string{"react"}, 10); err != nil {
+		t.Errorf("skill row rejected: %v", err)
+	}
+	if _, err := c.Exec(ctx, skillInsert, "c++.basic.templates", "templates", "c++", []string{"c++"}, 1); err != nil {
+		t.Errorf("c++ code rejected: %v", err)
+	}
+	// Unique within a catalogue, and code stays globally unique.
+	if _, err := c.Exec(ctx, skillInsert, "react.advanced.loops", "loops", "react", []string{"react"}, 1); sqlState(err) != "23505" {
+		t.Errorf("duplicate (catalogue, level, slug): %v", err)
+	}
+	if _, err := c.Exec(ctx, skillInsert, "prog.basic.loops", "loops", "vue", []string{"react"}, 1); sqlState(err) != "23505" {
+		t.Errorf("duplicate code: %v", err)
+	}
+
+	// Malformed codes and bad values are still rejected.
+	bad := []struct {
+		name, code, slug string
+		supported        []string
+		order            int
+	}{
+		{"uppercase code", "React.basic.x", "x", []string{"react"}, 1},
+		{"no dot segment", "react", "react", []string{"react"}, 1},
+		{"space in prefix", "re act.basic.x", "x", []string{"react"}, 1},
+		{"empty segment", "react..x", "x", []string{"react"}, 1},
+		{"trailing dash segment", "react.basic.x-", "x-", []string{"react"}, 1},
+		{"code not ending with slug", "react.basic.y", "x", []string{"react"}, 1},
+		{"empty supported", "react.basic.z", "z", []string{}, 1},
+		{"negative order", "react.basic.w", "w", []string{"react"}, -1},
+	}
+	for _, b := range bad {
+		_, err := c.Exec(ctx, skillInsert, b.code, b.slug, "react", b.supported, b.order)
+		if sqlState(err) != "23514" {
+			t.Errorf("%s: SQLSTATE %q (err=%v), want 23514", b.name, sqlState(err), err)
+		}
+	}
+
+	// Down removes skill rows and restores the old schema.
+	if _, err := c.Exec(ctx, m16.down); err != nil {
+		t.Fatalf("down 16: %v", err)
+	}
+	var n int
+	if err := c.QueryRow(ctx, `SELECT count(*) FROM programming_concepts`).Scan(&n); err != nil || n != 1 {
+		t.Errorf("rows after down = %d (err=%v), want 1", n, err)
+	}
+	cols := columns(t, ctx, c, "programming_concepts")
+	for _, gone := range []string{"catalogue", "supported", "learning_order"} {
+		if _, ok := cols[gone]; ok {
+			t.Errorf("column %s still present after down", gone)
+		}
+	}
+	if _, err := c.Exec(ctx, insert, "react.basic.loops", "loops"); sqlState(err) != "23514" {
+		t.Errorf("non-prog code after down: SQLSTATE %q, want 23514", sqlState(err))
+	}
+	if _, err := c.Exec(ctx, insert, "prog.intermediate.loops", "loops"); sqlState(err) != "23505" {
+		t.Errorf("(level, slug) unique after down: SQLSTATE %q, want 23505", sqlState(err))
+	}
+
+	// Re-apply works after the rollback.
+	if _, err := c.Exec(ctx, m16.up); err != nil {
+		t.Fatalf("re-apply up 16: %v", err)
+	}
+}

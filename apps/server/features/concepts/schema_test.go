@@ -533,7 +533,7 @@ func TestConceptConstraints(t *testing.T) {
 		constraint string
 	}{
 		{"malformed code", func(p *db.CreateConceptParams) { p.Code = "Prog.bad"; p.Slug = "bad" }, sqlstateCheck, "programming_concepts_code_format"},
-		{"code without prog prefix", func(p *db.CreateConceptParams) { p.Code = "other.x"; p.Slug = "x" }, sqlstateCheck, "programming_concepts_code_format"},
+		{"code with uppercase prefix", func(p *db.CreateConceptParams) { p.Code = "Other.x"; p.Slug = "x" }, sqlstateCheck, "programming_concepts_code_format"},
 		{"code and slug mismatch", func(p *db.CreateConceptParams) { p.Code = "prog.one"; p.Slug = "two" }, sqlstateCheck, "programming_concepts_code_ends_with_slug"},
 		{"non kebab slug", func(p *db.CreateConceptParams) { p.Code = "prog.a.b"; p.Slug = "a.b" }, sqlstateCheck, "programming_concepts_slug_format"},
 		{"non kebab category", func(p *db.CreateConceptParams) { p.Category = "Not Kebab" }, sqlstateCheck, "programming_concepts_category_format"},
@@ -547,7 +547,7 @@ func TestConceptConstraints(t *testing.T) {
 		{"duplicate level and slug", func(p *db.CreateConceptParams) {
 			p.Code = "prog.other.base"
 			p.Slug = base.Slug
-		}, sqlstateUnique, "programming_concepts_level_slug_key"},
+		}, sqlstateUnique, "programming_concepts_catalogue_level_slug_key"},
 		{"unknown parent", func(p *db.CreateConceptParams) { p.ParentID = pgtype.Int8{Int64: base.ID + 9999, Valid: true} }, sqlstateForeignKey, "programming_concepts_parent_id_fkey"},
 	}
 	for i, tc := range tests {
