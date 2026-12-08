@@ -16,6 +16,8 @@ export interface SolutionWorkspaceProps {
   definition: TaskDefinition | null;
   /** Called when a submission is refused because the task is locked. */
   onLocked?: () => void;
+  /** Called with the selected language and code whenever either changes. */
+  onDraftChange?: (draft: { language: string; code: string }) => void;
 }
 
 /** "Your Solution": renders nothing when the task has no definition. */
@@ -34,8 +36,13 @@ const WorkspaceContent = ({
   nextTaskId,
   definition,
   onLocked,
+  onDraftChange,
 }: WorkspaceContentProps) => {
   const drafts = useDrafts(definition.languages, definition.reference_language);
+  const { language: draftLanguage, code: draftCode } = drafts;
+  useEffect(() => {
+    onDraftChange?.({ language: draftLanguage, code: draftCode });
+  }, [onDraftChange, draftLanguage, draftCode]);
   const hasCodeInterface = definition.type in workspaceRegistry;
   const entries = interfacesFor(definition);
   const latest = useLatestSubmission(

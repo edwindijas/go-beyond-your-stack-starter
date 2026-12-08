@@ -21,6 +21,11 @@ import {
   type TaskItem,
 } from '../schemas/overviewSchemas';
 import {
+  assistantChatResponseSchema,
+  type AssistantChatRequest,
+  type AssistantMessage,
+} from '../schemas/assistantSchemas';
+import {
   latestSubmissionResponseSchema,
   submissionResponseSchema,
   taskOverviewSchema as taskWorkspaceOverviewSchema,
@@ -144,4 +149,18 @@ export const learningPathsApi = {
       throw error;
     }
   },
+  /** One turn with the learning assistant. The conversation is never stored on the server. */
+  chatWithAssistant: async (
+    pathId: number,
+    taskId: number,
+    body: AssistantChatRequest,
+  ): Promise<AssistantMessage> =>
+    parseData(
+      assistantChatResponseSchema,
+      await jsonRequest(
+        'POST',
+        `${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/assistant/chat`,
+        body,
+      ),
+    ).message,
 };

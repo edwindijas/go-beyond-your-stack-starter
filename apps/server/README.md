@@ -4,7 +4,7 @@ A minimal Go backend with a feature-based layout. It uses only the standard libr
 
 ## Prerequisites
 
-- Go 1.23 or later (`go.mod` declares `go 1.23`; routing patterns like `GET /api/status` need Go 1.22+).
+- Go 1.25 or later (`go.mod` declares `go 1.25.0`, required by the `goai` LLM SDK).
 - `make`.
 
 No other tools are needed. `pgregory.net/rapid` is used by the property-based tests only and is fetched by `go test`.
@@ -21,6 +21,10 @@ The server reads its settings from environment variables. It does not load `.env
 | `DATABASE_URL` | none | PostgreSQL connection string (see Database setup). |
 | `JWT_SECRET` | none, **required** | HMAC key for access tokens, at least 32 bytes. Startup fails if it is missing or shorter. Generate one with `openssl rand -base64 48`. |
 | `ACCESS_TOKEN_TTL` | `15m` | Access token lifetime (Go duration, positive). |
+| `LLM_PROVIDER` | `openai-compat` | `openai-compat`, `anthropic` or `gemini`. |
+| `LLM_BASE_URL` | | API endpoint. Required for `openai-compat`, optional for the others. |
+| `LLM_API_KEY` | | API key. Empty or `none` for local models. Never sent to the browser or logged. |
+| `LLM_MODEL` | | Exact model id. Empty switches the learning assistant off (503). |
 | `REFRESH_TOKEN_TTL` | `168h` | Refresh token lifetime. |
 | `RESET_TOKEN_TTL` | `30m` | Password reset token lifetime. |
 | `BCRYPT_COST` | `12` | bcrypt cost, 10 to 14. |

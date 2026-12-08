@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/edwindijas/go-beyond-your-stack/apps/server/internal/llm"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/joho/godotenv"
 )
@@ -20,6 +21,10 @@ type Config struct {
 	Port        string
 	DatabaseURL string
 	Auth        Auth
+	// LLM selects the language model. It is read from LLM_PROVIDER,
+	// LLM_BASE_URL, LLM_API_KEY and LLM_MODEL and validated by llm.NewModel.
+	// An empty LLM_MODEL switches the learning assistant off.
+	LLM llm.LLMConfig
 }
 
 // Auth holds the authentication settings.
@@ -70,7 +75,7 @@ func New() (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
-	return Config{Port: port, DatabaseURL: dbURL, Auth: auth}, nil
+	return Config{Port: port, DatabaseURL: dbURL, Auth: auth, LLM: llm.ConfigFromEnv()}, nil
 }
 
 // loadAuth reads the authentication settings. JWT_SECRET is required and

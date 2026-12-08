@@ -17,6 +17,7 @@ vi.mock('../../api/learningPathsApi', () => ({
     getQuestion: vi.fn(),
     submitAnswer: vi.fn(),
     submitCode: vi.fn(),
+    chatWithAssistant: vi.fn(),
   },
 }));
 const api = vi.mocked(learningPathsApi);
@@ -43,6 +44,45 @@ const renderAt = (url: string) => {
 beforeEach(() => {
   vi.resetAllMocks();
   api.getLatestSubmission.mockResolvedValue(null);
+  api.chatWithAssistant.mockResolvedValue({ role: 'assistant', content: 'Welcome to loops.' });
+});
+
+describe('TaskPage assistant', () => {
+  it('shows the assistant beside the task and asks it to introduce the task', async () => {
+    api.getTaskWorkspaceOverview.mockResolvedValue(makeWorkspaceOverview());
+    renderAt('/learning-path/user/7/task/2');
+    expect(await screen.findByText('Welcome to loops.')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'AI Learning Assistant', hidden: true }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Your Solution')).toBeInTheDocument();
+    expect(api.chatWithAssistant).toHaveBeenCalledTimes(1);
+    expect(api.chatWithAssistant).toHaveBeenCalledWith(7, 2, { messages: [] });
+  });
+
+  it('does not ask the assistant when the task cannot be opened', async () => {
+    api.getTaskWorkspaceOverview.mockRejectedValue(
+      new ApiError('Complete your current task first', 403, false, { current_task_id: 9 }),
+    );
+    renderAt('/learning-path/user/7/task/2');
+    await screen.findByText('This task is locked');
+    expect(api.chatWithAssistant).not.toHaveBeenCalled();
+  });
+
+  it('switches between the task and the assistant with the tabs', async () => {
+    api.getTaskWorkspaceOverview.mockResolvedValue(makeWorkspaceOverview());
+    renderAt('/learning-path/user/7/task/2');
+    await screen.findByText('Welcome to loops.');
+    const tab = screen.getByRole('tab', { name: 'Assistant' });
+    expect(tab).toHaveAttribute('aria-selected', 'false');
+    tab.click();
+    expect(
+      await screen.findByRole('tab', { name: 'Assistant', selected: true }),
+    ).toBeInTheDocument();
+    // The conversation stays mounted when the learner switches tabs.
+    expect(screen.getByText('Welcome to loops.')).toBeInTheDocument();
+    expect(api.chatWithAssistant).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe('TaskPage', () => {

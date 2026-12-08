@@ -501,3 +501,23 @@ Options considered:
 - **Looking back:**
 ---
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.
+### D40. LLM access through goai behind `internal/llm`, chats kept out of the database
+- **When:** day 5
+- **Area:** Architecture, Agent feature
+- **Context:** The learning assistant needs one LLM integration that other AI features can reuse, must work with OpenAI-compatible servers, Anthropic and Gemini, and must not store learner conversations.
+- **Options considered:** Call each provider's HTTP API by hand | one SDK with provider packages (`goai`) | persist chats in new tables
+- **Choice:** `github.com/zendev-sh/goai` behind `internal/llm` (`NewModel` from env settings, `Service.Generate` with a timeout and mapped errors). The model is built once at startup. An empty `LLM_MODEL` switches the assistant off and its endpoint answers 503, so the rest of the app still runs. The browser holds the conversation and sends it with each request, and the server limits message count and length. `goai` needs Go 1.25, so `go.mod` moves from 1.23 to 1.25.0.
+- **Why:** One SDK removes three hand-written clients and gives timeouts and retries. Stateless chats need no tables and hold less learner data. Provider text is logged on the server and never returned, so a failing LLM shows a short retryable error and keeps the task page usable.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+### D41. The assistant is its own feature, fed by an adapter over the learning_paths service
+- **When:** day 5
+- **Area:** Architecture, Security
+- **Context:** The assistant must know the task, concept and learner level, only for tasks the learner may open, and features must not import each other.
+- **Options considered:** Add the endpoint inside `learning_paths` | let the client send the task text | new `learning_assistant` feature with a `TaskSource` interface wired in `app`
+- **Choice:** `features/learning_assistant` defines `TaskSource`. `app/assistant_source.go` implements it with `GetTaskOverview` and `GetOverview` of the existing service, so path ownership and task locking come from one place (404 for foreign paths, 403 with `current_task_id` for locked tasks). The request carries only messages, code and language. Task facts come from the server, learner code goes only into the last user message, and the system prompt is built from the prompt files.
+- **Why:** A client-supplied description could be forged to steer the model. Reusing the task service avoids a second copy of the access rules.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---

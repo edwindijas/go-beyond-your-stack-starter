@@ -1,11 +1,12 @@
 # Tech
 
 ## Stack
-- **Language**: Go 1.23 (module `github.com/edwindijas/go-beyond-your-stack/apps/server`).
+- **Language**: Go 1.25 (`go.mod` declares `go 1.25.0`, which the `goai` dependency requires; module `github.com/edwindijas/go-beyond-your-stack/apps/server`).
 - **HTTP**: standard library `net/http` with `ServeMux` method patterns (e.g. `GET /api/status`). No web framework.
 - **Database**: PostgreSQL 16 (docker compose) via `pgx/v5`.
 - **Queries**: `sqlc` generates `features/skills/db` from `features/skills/queries/*.sql`. Never hand-edit generated files.
 - **Migrations**: `golang-migrate`, files in `apps/server/migrations/` (`NNNNNN_name.up.sql` and `.down.sql`).
+- **LLM**: `github.com/zendev-sh/goai` (provider packages `compat`, `anthropic`, `google`) behind `apps/server/internal/llm`. The model is built once at startup from `LLM_PROVIDER`, `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`. An empty `LLM_MODEL` switches the learning assistant off (its endpoint answers 503). Prompts are Markdown files in `internal/llm/prompts/<agent>/`. Chats are never stored.
 - **Config**: environment variables (`PORT`, `DATABASE_URL`, `COOKIE_SECURE`, `ACCESS_TOKEN_TTL`). `COOKIE_SECURE` (boolean, default `false`) adds the `Secure` attribute to the auth cookie, and an invalid value fails startup. `ACCESS_TOKEN_TTL` defaults to 30 days (`720h`). See `.env.example`.
 - **Tests**: `testing` plus property-based tests with `pgregory.net/rapid` (`*_prop_test.go`).
 - **Client** (`apps/client`): React 19, TypeScript (strict), Vite, `styled-components`, `react-router` (data router, `createBrowserRouter`), Storybook (`@storybook/react-vite`), npm. Server state uses React Query (`@tanstack/react-query`). Validation uses Zod. Tests use Vitest and Testing Library, with `fast-check` for property-based tests. Lint uses ESLint and Prettier.

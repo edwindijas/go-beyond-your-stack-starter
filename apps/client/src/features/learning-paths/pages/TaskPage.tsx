@@ -1,7 +1,9 @@
 import { useQueryClient } from '@tanstack/react-query';
+import { useCallback, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import { ApiError } from '@/features/auth';
 import { HintsPanel } from '../components/HintsPanel';
+import { LearningAssistant } from '../components/learning-assistant';
 import { LessonHeader } from '../components/LessonHeader';
 import { LockedNotice } from '../components/LockedNotice';
 import { QueryError } from '../components/QueryError';
@@ -15,11 +17,16 @@ import { lockErrorDataSchema } from '../schemas/taskSchemas';
 import { parseId } from '../utils/parseId';
 import { LISTING_ROUTE } from '../utils/paths';
 import {
+  StyledAssistantPane,
   StyledBackLink,
   StyledReadingColumn,
   StyledStateBlock,
   StyledStateText,
+  StyledTaskLayout,
   StyledTaskPage,
+  StyledViewTab,
+  StyledViewTabs,
+  type TaskView,
 } from './TaskPage.styles';
 
 const NotFound = () => (
@@ -43,6 +50,13 @@ export function TaskPage() {
   const pathId = parseId(params.userPathId);
   const taskId = parseId(params.taskId);
   const query = useTaskWorkspaceOverview(pathId, taskId);
+  const [view, setView] = useState<TaskView>('task');
+  // The assistant reads the code when a message is sent, so typing does not re-render the page.
+  const draftRef = useRef({ language: '', code: '' });
+  const onDraftChange = useCallback((draft: { language: string; code: string }) => {
+    draftRef.current = draft;
+  }, []);
+  const getDraft = useCallback(() => draftRef.current, []);
 
   if (pathId === null || taskId === null) {
     return <NotFound />;
@@ -70,33 +84,64 @@ export function TaskPage() {
   };
 
   return (
-    <StyledTaskPage>
-      <LessonHeader
-        userPathId={pathId}
-        pathName={path.name}
-        conceptName={concept.name}
-        conceptDescription={concept.description}
-        level={concept.level}
-        estimatedMinutes={definition?.estimated_minutes ?? null}
-        completed={task.completed}
-      />
-      <StyledReadingColumn>
-        <TaskBrief
-          definition={definition}
-          conceptName={concept.name}
-          conceptDescription={concept.description}
-        />
-        {definition && <HintsPanel hints={definition.hints} />}
-      </StyledReadingColumn>
-      <SolutionWorkspace
-        pathId={pathId}
-        taskId={taskId}
-        completed={task.completed}
-        nextTaskId={next?.id ?? null}
-        definition={definition}
-        onLocked={onLocked}
-      />
-      <TaskNavigator userPathId={pathId} previous={previous} next={next} position={position} />
-    </StyledTaskPage>
+    <>
+      <StyledViewTabs role="tablist" aria-label="Task view">
+        <StyledViewTab
+          type="button"
+          role="tab"
+          aria-selected={view === 'task'}
+          onClick={() => setView('task')}
+        >
+          Task
+        </StyledViewTab>
+        <StyledViewTab
+          type="button"
+          role="tab"
+          aria-selected={view === 'assistant'}
+          onClick={() => setView('assistant')}
+        >
+          Assistant
+        </StyledViewTab>
+      </StyledViewTabs>
+      <StyledTaskLayout>
+        <StyledTaskPage $view={view}>
+          <LessonHeader
+            userPathId={pathId}
+            pathName={path.name}
+            conceptName={concept.name}
+            conceptDescription={concept.description}
+            level={concept.level}
+            estimatedMinutes={definition?.estimated_minutes ?? null}
+            completed={task.completed}
+          />
+          <StyledReadingColumn>
+            <TaskBrief
+              definition={definition}
+              conceptName={concept.name}
+              conceptDescription={concept.description}
+            />
+            {definition && <HintsPanel hints={definition.hints} />}
+          </StyledReadingColumn>
+          <SolutionWorkspace
+            pathId={pathId}
+            taskId={taskId}
+            completed={task.completed}
+            nextTaskId={next?.id ?? null}
+            definition={definition}
+            onLocked={onLocked}
+            onDraftChange={onDraftChange}
+          />
+          <TaskNavigator userPathId={pathId} previous={previous} next={next} position={position} />
+        </StyledTaskPage>
+        <StyledAssistantPane $view={view}>
+          <LearningAssistant
+            key={`${pathId}-${taskId}`}
+            pathId={pathId}
+            taskId={taskId}
+            getDraft={getDraft}
+          />
+        </StyledAssistantPane>
+      </StyledTaskLayout>
+    </>
   );
 }
