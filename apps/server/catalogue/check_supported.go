@@ -19,10 +19,9 @@ const programmingCatalogue = "programming"
 // entries of one catalogue root (Requirements 1.1 to 1.4 and 1.7). known holds
 // the skill slugs from skills.json.
 //
-// strictOrder controls a missing learning_order. The loader cannot tell a
-// missing value from 0, and while the field is transitional it warns about
-// absence. With strictOrder false, 0 is therefore skipped here; negative
-// values are always errors. With strictOrder true, 0 is an error too.
+// strictOrder makes a learning_order of 0 an error. The loader requires the
+// key, so 0 means the file holds an explicit 0. Negative values are always
+// errors.
 func checkSupported(entries []Entry, known map[string]bool, strictOrder bool) []Issue {
 	var issues []Issue
 	add := func(e Entry, format string, args ...any) {

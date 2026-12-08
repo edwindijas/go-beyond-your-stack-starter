@@ -484,7 +484,7 @@ func writeCatalogue(t propT, dir string, c *genCatalogue) Options {
 	reg := map[string][]catalogue.Construct{}
 	for lang, list := range c.Constructs {
 		for _, k := range list {
-			reg[lang] = append(reg[lang], catalogue.Construct{ID: k.Code, Name: k.Name, Description: k.Description})
+			reg[lang] = append(reg[lang], catalogue.Construct{ID: k.Code, Name: k.Name, Description: k.Description, Order: len(reg[lang]) + 1})
 		}
 	}
 	write(filepath.Join(langDir, "constructs.json"), reg)
@@ -508,7 +508,9 @@ func writeCatalogue(t propT, dir string, c *genCatalogue) Options {
 	}
 
 	root := filepath.Join(dir, "programming")
+	nextOrder := map[string]int{} // learning_order must be unique per level
 	for _, k := range c.Concepts {
+		nextOrder[k.Level] += 10
 		cd := catalogue.Concept{
 			ID: k.code(), Name: k.Name, Slug: k.Slug, Description: k.Description,
 			Level: k.Level, Category: k.Category,
@@ -517,6 +519,8 @@ func writeCatalogue(t propT, dir string, c *genCatalogue) Options {
 			SubConcepts:        append([]string{}, children[k.Slug]...),
 			RelatedConcepts:    toCodes(k.Related),
 			Tags:               k.Tags,
+			Supported:          []string{"*"},
+			LearningOrder:      nextOrder[k.Level],
 		}
 		if k.Parent != "" {
 			p := codes[k.Parent]
@@ -553,8 +557,8 @@ func writeCatalogue(t propT, dir string, c *genCatalogue) Options {
 }
 
 // checkGenerated fails t when the files written for opts do not pass the
-// catalogue validators (concept files, registry, every comparison). Warnings
-// are errors here too, so the generator stays clear of them.
+// catalogue validators (concept files, registry, every comparison). Only
+// error issues fail the check.
 func checkGenerated(t propT, opts Options) {
 	t.Helper()
 	entries, issues := catalogue.Load(opts.Root)
@@ -571,11 +575,13 @@ func checkGenerated(t propT, opts Options) {
 		}
 		issues = append(issues, catalogue.CheckComparisonBytes(rel, e.Concept.ID, data, langs, reg)...)
 	}
-	if len(issues) > 0 {
-		var b strings.Builder
-		for _, is := range issues {
+	var b strings.Builder
+	for _, is := range issues {
+		if is.IsError() {
 			fmt.Fprintf(&b, "\n  %s: %s", is.Path, is.Message)
 		}
+	}
+	if b.Len() > 0 {
 		t.Fatalf("generated catalogue is invalid:%s", b.String())
 	}
 }

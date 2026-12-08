@@ -15,7 +15,7 @@ data/programming/<level>/<slug>/concept.json
 
 ## Schema
 
-Every file has exactly these fields (the 12 original fields plus `supported` and `learning_order`). While the data is being backfilled, a missing `supported` defaults to `["*"]` and a missing `learning_order` is reported, both as warnings. Unknown fields are errors.
+Every file has exactly these fields (the 12 original fields plus `supported` and `learning_order`). Both new fields are required, and a missing one is an error. `learning_order` must be at least 1. Unknown fields are errors.
 
 | Field | Type | Rules |
 |---|---|---|

@@ -67,7 +67,7 @@ func Validate(root, langDir string, strict bool) Result {
 		entries[i].Catalogue = programmingCatalogue
 	}
 	issues = append(issues, ValidateEntries(entries)...)
-	issues = append(issues, checkSupported(entries, loadSkillSlugs(filepath.Join(langDir, "skills.json")), false)...)
+	issues = append(issues, checkSupported(entries, loadSkillSlugs(filepath.Join(langDir, "skills.json")), true)...)
 
 	langs, langIssues := LoadLanguages(filepath.Join(langDir, "skills.json"))
 	issues = append(issues, langIssues...)
