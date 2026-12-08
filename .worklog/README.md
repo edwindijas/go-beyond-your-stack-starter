@@ -412,4 +412,14 @@ Options considered:
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---
+### D32. Dashboard streak counts `completed_at` days in the user's time zone, aggregated on the server
+- **When:** day 5
+- **Area:** API, Data, Architecture
+- **Context:** The dashboard needs statistics, a learning streak and a weekly activity view. The brief suggested `updated_at` of completed tasks as the activity signal. `updated_at` also changes when a task is reopened, so it would count unrelated updates. The "local calendar day" depends on the user's time zone.
+- **Options considered:** Use `updated_at` | use `completed_at` (D31) | return raw timestamps and compute the streak in the browser | return aggregates from one endpoint
+- **Choice:** `GET /api/v1/users/me/dashboard?tz=<IANA name>` in the `learning_paths` feature. It runs two queries: per-path task counts with last completion and next task, and the distinct local days of `completed_at` (`AT TIME ZONE`). The service computes the stats, the current and longest streak and the Monday to Sunday week. An unknown zone gives 422. A streak stays alive until the end of the day after the last learning day. No new tables or columns.
+- **Why:** `completed_at` is set only on completion and cleared on reopen, so only real completions count. The server sends a few counters instead of every task, and every query filters by the caller's user id.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

@@ -15,7 +15,7 @@ const (
 	pathsPattern  = "/api/v1/users/me/paths"
 )
 
-// Register maps GET /api/v1/learning-paths/skills, and GET and POST /api/v1/users/me/paths.
+// Register maps GET /api/v1/learning-paths/skills, GET /api/v1/users/me/dashboard, and GET and POST /api/v1/users/me/paths.
 // Any other method gets a 405 envelope with an Allow header. The first
 // middleware is outermost, so Authenticate also guards the 405 answers.
 func Register(mux *http.ServeMux, controller *controllers.Controller, mws ...middleware.Middleware) {
@@ -24,6 +24,7 @@ func Register(mux *http.ServeMux, controller *controllers.Controller, mws ...mid
 		http.MethodGet:  controller.ListUserPaths,
 		http.MethodPost: controller.GeneratePath,
 	}), mws...))
+	mux.Handle("/api/v1/users/me/dashboard", middleware.Chain(getOnly(controller.GetDashboard), mws...))
 	// The literal "preview" is more specific than {pathId} and wins in ServeMux.
 	mux.Handle(pathsPattern+"/preview", middleware.Chain(getOnly(controller.PreviewPath), mws...))
 	mux.Handle(pathsPattern+"/{pathId}/overview", middleware.Chain(getOnly(controller.GetOverview), mws...))

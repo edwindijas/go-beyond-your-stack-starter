@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	_ "time/tzdata" // lets time.LoadLocation work in minimal images
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app"
 )

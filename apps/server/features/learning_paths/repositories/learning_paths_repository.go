@@ -89,8 +89,26 @@ type TaskRow struct {
 	EstimatedMinutes *int32
 }
 
+// PathStats is the task aggregate of one path. NextTaskID is the first
+// incomplete task in Task_Order and LastCompletedAt the latest completion time;
+// both are nil when there is none.
+type PathStats struct {
+	UserPath
+	TotalTasks      int64
+	CompletedTasks  int64
+	LastCompletedAt *time.Time
+	NextTaskID      *int64
+}
+
 // Repository reads and writes learning path data.
 type Repository interface {
+	// ListPathStats returns one aggregate per path of the user, newest first,
+	// computed in one query. Paths without tasks are included.
+	ListPathStats(ctx context.Context, userID string) ([]PathStats, error)
+	// ListLearningDays returns the distinct calendar days on which the user
+	// completed a task, in the IANA time zone tz, newest first. Each value is
+	// midnight UTC of the local date. Only completion times count.
+	ListLearningDays(ctx context.Context, userID, tz string) ([]time.Time, error)
 	// ListTutorableSkills returns every skill with can_tutor set.
 	ListTutorableSkills(ctx context.Context) ([]SkillRef, error)
 	// ListUserPaths returns the user's paths, newest first.
@@ -408,4 +426,47 @@ func timePtr(v pgtype.Timestamptz) *time.Time {
 		return nil
 	}
 	return &v.Time
+}
+
+func (r *repository) ListPathStats(ctx context.Context, userID string) ([]PathStats, error) {
+	uid, err := parseUserID(userID)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := r.q.ListUserPathStats(ctx, uid)
+	if err != nil {
+		return nil, fmt.Errorf("list path stats: %w", err)
+	}
+	out := make([]PathStats, 0, len(rows))
+	for _, row := range rows {
+		out = append(out, PathStats{
+			UserPath: UserPath{
+				ID: row.ID, SkillID: row.SkillID, SkillName: row.SkillName,
+				SkillType: string(row.SkillType), StartedAt: row.StartedAt,
+			},
+			TotalTasks:      row.TotalTasks,
+			CompletedTasks:  row.CompletedTasks,
+			LastCompletedAt: timePtr(row.LastCompletedAt),
+			NextTaskID:      int8Ptr(row.NextTaskID),
+		})
+	}
+	return out, nil
+}
+
+func (r *repository) ListLearningDays(ctx context.Context, userID, tz string) ([]time.Time, error) {
+	uid, err := parseUserID(userID)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := r.q.ListUserLearningDays(ctx, db.ListUserLearningDaysParams{Tz: tz, UserID: uid})
+	if err != nil {
+		return nil, fmt.Errorf("list learning days: %w", err)
+	}
+	out := make([]time.Time, 0, len(rows))
+	for _, d := range rows {
+		if d.Valid {
+			out = append(out, d.Time)
+		}
+	}
+	return out, nil
 }

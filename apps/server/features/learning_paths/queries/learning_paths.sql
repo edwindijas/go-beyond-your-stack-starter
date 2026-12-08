@@ -185,3 +185,45 @@ SET completed = NOT EXISTS (
     SELECT 1 FROM user_path_tasks t WHERE t.path_id = p.id AND NOT t.completed
 )
 WHERE p.id = $1 AND p.user_id = $2;
+
+-- name: ListUserPathStats :many
+-- One row per path of the user, with task counts, the latest completion time and
+-- the Next_Task (first incomplete task by sequence, then id). Paths without
+-- tasks are included with zero counts and NULL times and ids.
+WITH mine AS (
+    SELECT id FROM user_path WHERE user_id = $1
+), next_task AS (
+    SELECT DISTINCT ON (t.path_id) t.path_id, t.id AS task_id
+    FROM user_path_tasks t JOIN mine m ON m.id = t.path_id
+    WHERE NOT t.completed
+    ORDER BY t.path_id, t.sequence, t.id
+), last_done AS (
+    SELECT DISTINCT ON (t.path_id) t.path_id, t.completed_at
+    FROM user_path_tasks t JOIN mine m ON m.id = t.path_id
+    WHERE t.completed AND t.completed_at IS NOT NULL
+    ORDER BY t.path_id, t.completed_at DESC
+)
+SELECT p.id, p.skill_id, p.started_at,
+       s.name AS skill_name, s.type AS skill_type,
+       COUNT(t.id)::bigint                            AS total_tasks,
+       COUNT(t.id) FILTER (WHERE t.completed)::bigint AS completed_tasks,
+       ld.completed_at                                AS last_completed_at,
+       nt.task_id                                     AS next_task_id
+FROM user_path p
+JOIN skills s ON s.id = p.skill_id
+LEFT JOIN user_path_tasks t ON t.path_id = p.id
+LEFT JOIN next_task nt ON nt.path_id = p.id
+LEFT JOIN last_done ld ON ld.path_id = p.id
+WHERE p.user_id = $1
+GROUP BY p.id, s.id, nt.task_id, ld.completed_at
+ORDER BY p.started_at DESC, p.id DESC;
+
+-- name: ListUserLearningDays :many
+-- Distinct calendar days, in the given IANA time zone, on which the user
+-- completed a task. Only completed_at counts, so creating or reopening a task
+-- is never learning activity. Newest day first.
+SELECT DISTINCT (t.completed_at AT TIME ZONE sqlc.arg(tz)::text)::date AS day
+FROM user_path_tasks t
+JOIN user_path p ON p.id = t.path_id
+WHERE p.user_id = sqlc.arg(user_id) AND t.completed AND t.completed_at IS NOT NULL
+ORDER BY day DESC;

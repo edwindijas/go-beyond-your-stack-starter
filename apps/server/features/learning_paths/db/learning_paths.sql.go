@@ -580,6 +580,117 @@ func (q *Queries) ListTutorableSkills(ctx context.Context) ([]ListTutorableSkill
 	return items, nil
 }
 
+const listUserLearningDays = `-- name: ListUserLearningDays :many
+SELECT DISTINCT (t.completed_at AT TIME ZONE $1::text)::date AS day
+FROM user_path_tasks t
+JOIN user_path p ON p.id = t.path_id
+WHERE p.user_id = $2 AND t.completed AND t.completed_at IS NOT NULL
+ORDER BY day DESC
+`
+
+type ListUserLearningDaysParams struct {
+	Tz     string      `json:"tz"`
+	UserID pgtype.UUID `json:"user_id"`
+}
+
+// Distinct calendar days, in the given IANA time zone, on which the user
+// completed a task. Only completed_at counts, so creating or reopening a task
+// is never learning activity. Newest day first.
+func (q *Queries) ListUserLearningDays(ctx context.Context, arg ListUserLearningDaysParams) ([]pgtype.Date, error) {
+	rows, err := q.db.Query(ctx, listUserLearningDays, arg.Tz, arg.UserID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []pgtype.Date
+	for rows.Next() {
+		var day pgtype.Date
+		if err := rows.Scan(&day); err != nil {
+			return nil, err
+		}
+		items = append(items, day)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listUserPathStats = `-- name: ListUserPathStats :many
+WITH mine AS (
+    SELECT id FROM user_path WHERE user_id = $1
+), next_task AS (
+    SELECT DISTINCT ON (t.path_id) t.path_id, t.id AS task_id
+    FROM user_path_tasks t JOIN mine m ON m.id = t.path_id
+    WHERE NOT t.completed
+    ORDER BY t.path_id, t.sequence, t.id
+), last_done AS (
+    SELECT DISTINCT ON (t.path_id) t.path_id, t.completed_at
+    FROM user_path_tasks t JOIN mine m ON m.id = t.path_id
+    WHERE t.completed AND t.completed_at IS NOT NULL
+    ORDER BY t.path_id, t.completed_at DESC
+)
+SELECT p.id, p.skill_id, p.started_at,
+       s.name AS skill_name, s.type AS skill_type,
+       COUNT(t.id)::bigint                            AS total_tasks,
+       COUNT(t.id) FILTER (WHERE t.completed)::bigint AS completed_tasks,
+       ld.completed_at                                AS last_completed_at,
+       nt.task_id                                     AS next_task_id
+FROM user_path p
+JOIN skills s ON s.id = p.skill_id
+LEFT JOIN user_path_tasks t ON t.path_id = p.id
+LEFT JOIN next_task nt ON nt.path_id = p.id
+LEFT JOIN last_done ld ON ld.path_id = p.id
+WHERE p.user_id = $1
+GROUP BY p.id, s.id, nt.task_id, ld.completed_at
+ORDER BY p.started_at DESC, p.id DESC
+`
+
+type ListUserPathStatsRow struct {
+	ID              int64              `json:"id"`
+	SkillID         int64              `json:"skill_id"`
+	StartedAt       time.Time          `json:"started_at"`
+	SkillName       string             `json:"skill_name"`
+	SkillType       SkillType          `json:"skill_type"`
+	TotalTasks      int64              `json:"total_tasks"`
+	CompletedTasks  int64              `json:"completed_tasks"`
+	LastCompletedAt pgtype.Timestamptz `json:"last_completed_at"`
+	NextTaskID      pgtype.Int8        `json:"next_task_id"`
+}
+
+// One row per path of the user, with task counts, the latest completion time and
+// the Next_Task (first incomplete task by sequence, then id). Paths without
+// tasks are included with zero counts and NULL times and ids.
+func (q *Queries) ListUserPathStats(ctx context.Context, userID pgtype.UUID) ([]ListUserPathStatsRow, error) {
+	rows, err := q.db.Query(ctx, listUserPathStats, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListUserPathStatsRow
+	for rows.Next() {
+		var i ListUserPathStatsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.SkillID,
+			&i.StartedAt,
+			&i.SkillName,
+			&i.SkillType,
+			&i.TotalTasks,
+			&i.CompletedTasks,
+			&i.LastCompletedAt,
+			&i.NextTaskID,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listUserPathTasksDetailed = `-- name: ListUserPathTasksDetailed :many
 SELECT t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at, t.task_id, t.sequence, t.completed_at, c.name AS concept_name, c.description AS concept_description,
        c.level AS concept_level, c.category AS concept_category,

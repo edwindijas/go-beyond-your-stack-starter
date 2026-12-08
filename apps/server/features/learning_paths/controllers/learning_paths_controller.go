@@ -20,6 +20,7 @@ import (
 type Servicer interface {
 	ListSkills(ctx context.Context) ([]repositories.SkillRef, error)
 	ListUserPaths(ctx context.Context) ([]repositories.UserPath, error)
+	GetDashboard(ctx context.Context, tz string) (services.Dashboard, error)
 	StartPath(ctx context.Context, targetSkillID int64) (services.StartResult, error)
 	PreviewPath(ctx context.Context, targetSkillID int64) (services.Overview, error)
 	GetOverview(ctx context.Context, pathID int64) (services.Overview, error)
@@ -99,6 +100,16 @@ func (c *Controller) ListUserPaths(w http.ResponseWriter, r *http.Request) {
 		})
 	}
 	response.Write(w, http.StatusOK, true, "Learning paths retrieved", out)
+}
+
+// GetDashboard handles GET /api/v1/users/me/dashboard?tz=<IANA zone>.
+func (c *Controller) GetDashboard(w http.ResponseWriter, r *http.Request) {
+	d, err := c.service.GetDashboard(r.Context(), r.URL.Query().Get("tz"))
+	if err != nil {
+		apperrors.WriteError(w, mapError(err))
+		return
+	}
+	response.Write(w, http.StatusOK, true, "Dashboard retrieved", d)
 }
 
 // GeneratePath handles POST /api/v1/users/me/paths.
@@ -307,6 +318,8 @@ func mapError(err error) error {
 		return apperrors.New(http.StatusNotFound, "Task not found", nil)
 	case errors.Is(err, services.ErrNothingToLearn):
 		return apperrors.New(http.StatusUnprocessableEntity, "Nothing to learn", nil)
+	case errors.Is(err, services.ErrInvalidTimezone):
+		return apperrors.New(http.StatusUnprocessableEntity, "tz must be an IANA time zone name", nil)
 	case errors.Is(err, services.ErrInvalidID):
 		return apperrors.New(http.StatusUnprocessableEntity, "id must be a positive number", nil)
 	case errors.Is(err, services.ErrTargetNoLanguage):

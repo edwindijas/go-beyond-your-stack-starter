@@ -4,6 +4,7 @@ package services
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/learning_paths/repositories"
@@ -29,6 +30,8 @@ var (
 	ErrNothingToLearn = errors.New("nothing to learn")
 	// ErrInvalidID means a path or task id is not a positive number.
 	ErrInvalidID = errors.New("invalid id")
+	// ErrInvalidTimezone means the time zone is not a known IANA name.
+	ErrInvalidTimezone = errors.New("invalid time zone")
 )
 
 // GapSource supplies the concepts a user still has to learn for a target
@@ -46,11 +49,12 @@ type GapSource interface {
 type Service struct {
 	repo repositories.Repository
 	gap  GapSource
+	now  func() time.Time
 }
 
 // New returns a Service backed by repo. gap supplies the skill gap.
 func New(repo repositories.Repository, gap GapSource) *Service {
-	return &Service{repo: repo, gap: gap}
+	return &Service{repo: repo, gap: gap, now: time.Now}
 }
 
 // ListSkills returns the skills available for learning.

@@ -262,3 +262,86 @@ func copyRow(t repositories.TaskRow) repositories.TaskRow {
 	}
 	return t
 }
+
+// ListPathStats aggregates each of the user's paths, newest first.
+func (r *Repo) ListPathStats(_ context.Context, userID string) ([]repositories.PathStats, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	out := []repositories.PathStats{}
+	for i := len(r.paths) - 1; i >= 0; i-- {
+		p := r.paths[i]
+		if p.userID != userID {
+			continue
+		}
+		st := repositories.PathStats{UserPath: p.UserPath, TotalTasks: int64(len(p.tasks))}
+		var next *repositories.TaskRow
+		for _, t := range p.tasks {
+			if t.Completed {
+				st.CompletedTasks++
+				if t.CompletedAt != nil && (st.LastCompletedAt == nil || t.CompletedAt.After(*st.LastCompletedAt)) {
+					v := *t.CompletedAt
+					st.LastCompletedAt = &v
+				}
+				continue
+			}
+			if next == nil || t.Sequence < next.Sequence || (t.Sequence == next.Sequence && t.ID < next.ID) {
+				next = t
+			}
+		}
+		if next != nil {
+			id := next.ID
+			st.NextTaskID = &id
+		}
+		out = append(out, st)
+	}
+	return out, nil
+}
+
+// ListLearningDays returns the distinct local dates of the user's task
+// completions in tz, newest first, as midnight UTC values.
+func (r *Repo) ListLearningDays(_ context.Context, userID, tz string) ([]time.Time, error) {
+	loc, err := time.LoadLocation(tz)
+	if err != nil {
+		return nil, err
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	seen := map[time.Time]bool{}
+	for _, p := range r.paths {
+		if p.userID != userID {
+			continue
+		}
+		for _, t := range p.tasks {
+			if !t.Completed || t.CompletedAt == nil {
+				continue
+			}
+			y, m, d := t.CompletedAt.In(loc).Date()
+			seen[time.Date(y, m, d, 0, 0, 0, 0, time.UTC)] = true
+		}
+	}
+	out := make([]time.Time, 0, len(seen))
+	for d := range seen {
+		out = append(out, d)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].After(out[j]) })
+	return out, nil
+}
+
+// SetCompletedAt overrides the completion time of a task, for tests that need
+// activity on specific days. It reports whether the task was found.
+func (r *Repo) SetCompletedAt(userID string, pathID, taskID int64, at time.Time) bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	p := r.owned(userID, pathID)
+	if p == nil {
+		return false
+	}
+	for _, t := range p.tasks {
+		if t.ID == taskID {
+			t.Completed = true
+			t.CompletedAt = &at
+			return true
+		}
+	}
+	return false
+}
