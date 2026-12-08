@@ -15,7 +15,7 @@ data/programming/<level>/<slug>/concept.json
 
 ## Schema
 
-Every file has exactly these fields. Unknown fields are errors.
+Every file has exactly these fields (the 12 original fields plus `supported` and `learning_order`). While the data is being backfilled, a missing `supported` defaults to `["*"]` and a missing `learning_order` is reported, both as warnings. Unknown fields are errors.
 
 | Field | Type | Rules |
 |---|---|---|
@@ -47,7 +47,9 @@ Example:
   "learning_objectives": ["Understand what an array is."],
   "sub_concepts": ["prog.arrays.indexing", "prog.arrays.iteration"],
   "related_concepts": ["prog.strings"],
-  "tags": ["collections", "indexing"]
+  "tags": ["collections", "indexing"],
+  "supported": ["*"],
+  "learning_order": 10
 }
 ```
 
@@ -64,16 +66,26 @@ Example:
 - **Prerequisites**: explicit and acyclic. A parent is a prerequisite only when it must be understood first. A concept's level is never lower than the level of any of its prerequisites.
 - **Related concepts**: symmetric. If A lists B, B lists A. Concepts that belong to several subject areas are linked this way and are not duplicated. Concurrency and parallelism are separate concepts that list each other.
 
-## Validating
-
-Run from `apps/server`:
-
-```sh
-make validate-catalogue                  # validates data/programming
-make validate-catalogue path=<dir>       # validates another catalogue root
+## Skill catalogues
+Concepts specific to one skill live beside the programming catalogue, with the same schema:
 ```
+data/lang/<language_slug>/<level>/<slug>/concept.json
+```
+- The directory name equals the `language_slug` of a skill in `data/lang/skills.json`. A folder that matches no skill, or holds no `concept.json`, is an error. A skill with no folder is skipped.
+- IDs start with the skill slug (for example `react.components`) instead of `prog.`. IDs are unique across all catalogues.
+- A skill concept may list `prog.` concepts in `prerequisites` and `related_concepts`. A programming concept never references a skill concept, and a skill concept never references another skill's concept.
+- Skill concepts carry their own slug (or a descendant skill's slug) in `supported`. Comparison and snippets files stay in the programming catalogue only.
 
-The validator exits 0 when there are no errors, 1 when there are errors or the root is missing or empty, and 2 on usage errors. Errors print one per line after the summary, ordered by file path. Output is identical across runs on an unchanged catalogue.
+## Validating
+Run from `apps/server`:
+```sh
+make validate-catalogue                       # all catalogues under data/
+make validate-catalogue path=<dir>            # one catalogue root
+make validate-catalogue path=data/lang/react  # one skill catalogue
+```
+- With no path the command validates `data/programming` and every skill catalogue. It prints the programming report first, unchanged, then a `Skill catalogue: <slug>` section for each skill with its own counts, then a `Cross-catalogue issues:` section for discovery and cross-catalogue problems, sorted by path. Output is identical across runs on unchanged data.
+- With a path it validates that root only. When the path's parent directory is named `lang`, it is treated as a skill catalogue and its `prog.` references resolve against the programming catalogue beside it.
+- Exit codes: 0 when there are no errors, 1 when there are errors or a root is missing or empty, 2 on usage errors. Errors print one per line after the counts, ordered by file path.
 
 The Go tests in `catalogue/` also check the delivered catalogue and the required-concept list in `catalogue/testdata/required_ids.txt`:
 

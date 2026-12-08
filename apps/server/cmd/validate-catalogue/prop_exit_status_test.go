@@ -15,8 +15,8 @@ const exitSkills = `[
 ]`
 
 const exitConstructs = `{
-  "python": [{"id": "python.lists", "name": "Lists", "description": "Ordered mutable sequences."}],
-  "go": [{"id": "go.slices", "name": "Slices", "description": "Views over arrays."}]
+  "python": [{"id": "python.lists", "name": "Lists", "order": 1, "description": "Ordered mutable sequences."}],
+  "go": [{"id": "go.slices", "name": "Slices", "order": 1, "description": "Views over arrays."}]
 }`
 
 func exitMapping(source, target string) string {
@@ -85,7 +85,7 @@ func TestPropAllErrorsReportedAndExitStatus(t *testing.T) {
 			write(filepath.Join(dir, "concept.json"), fmt.Sprintf(
 				`{"id":%q,"name":"Exit","slug":%q,"description":"d","level":"basic","category":"c",`+
 					`"parent_id":null,"prerequisites":[],"learning_objectives":["Understand x"],"sub_concepts":[],`+
-					`"related_concepts":[],"tags":["t"]}`, id, slug))
+					`"related_concepts":[],"tags":["t"],"supported":["*"],"learning_order":%d}`, id, slug, i+1))
 
 			ck := rapid.SampledFrom(cmpKinds).Draw(t, "cmp"+slug)
 			switch ck {

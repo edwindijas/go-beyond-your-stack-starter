@@ -300,20 +300,7 @@ func ValidateAllRoots(dataDir string) AllResult {
 		if root.Name == programmingCatalogue {
 			continue
 		}
-		entries, issues := Load(root.Dir)
-		for i := range entries {
-			entries[i].Catalogue = root.Name
-		}
-		issues = append(issues, ValidateEntriesWith(entries, progIDs)...)
-		issues = append(issues, checkSupported(entries, known, true)...)
-		SortIssues(issues)
-
-		sr := SkillResult{Name: root.Name, Issues: issues, Summary: Summarize(entries, nil)}
-		for _, is := range issues {
-			if is.IsError() {
-				sr.Summary.Errors++
-			}
-		}
+		entries, sr := validateSkillRoot(root, progIDs, known)
 		res.Skills = append(res.Skills, sr)
 		union = append(union, qualify(entries, root.Dir)...)
 	}
@@ -330,6 +317,37 @@ func ValidateAllRoots(dataDir string) AllResult {
 		}
 	}
 	return res
+}
+
+// ValidateSkillRoot validates one Skill_Catalogue directory on its own. The
+// directory name is the skill slug. References to prog. concepts resolve
+// against progDir, and supported slugs are checked against skillsPath.
+func ValidateSkillRoot(dir, progDir, skillsPath string) SkillResult {
+	progEntries, _ := Load(progDir)
+	progIDs := make(map[string]bool, len(progEntries))
+	for _, e := range progEntries {
+		progIDs[e.Concept.ID] = true
+	}
+	_, sr := validateSkillRoot(Root{Name: filepath.Base(filepath.Clean(dir)), Dir: dir}, progIDs, loadSkillSlugs(skillsPath))
+	return sr
+}
+
+func validateSkillRoot(root Root, progIDs, known map[string]bool) ([]Entry, SkillResult) {
+	entries, issues := Load(root.Dir)
+	for i := range entries {
+		entries[i].Catalogue = root.Name
+	}
+	issues = append(issues, ValidateEntriesWith(entries, progIDs)...)
+	issues = append(issues, checkSupported(entries, known, true)...)
+	SortIssues(issues)
+
+	sr := SkillResult{Name: root.Name, Issues: issues, Summary: Summarize(entries, nil)}
+	for _, is := range issues {
+		if is.IsError() {
+			sr.Summary.Errors++
+		}
+	}
+	return entries, sr
 }
 
 // qualify returns copies of entries whose Path is prefixed with dir.
