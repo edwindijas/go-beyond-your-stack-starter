@@ -17,6 +17,9 @@ import (
 // introRequest stands in for the learner's request for the introduction.
 const introRequest = "Please introduce this task to me."
 
+// pathIntroRequest stands in for the learner's request for the path summary.
+const pathIntroRequest = "Please summarise this learning path for me."
+
 // Limits on a chat request.
 const (
 	// MaxMessages is the most messages a request may carry.
@@ -37,6 +40,9 @@ var (
 	ErrInvalidID = errors.New("invalid id")
 	// ErrTaskNotFound means the task is missing, not in the path, or the path is not the caller's.
 	ErrTaskNotFound = errors.New("task not found")
+	// ErrPathNotFound means the skill is unknown, has no language or the path
+	// source is not set up.
+	ErrPathNotFound = errors.New("learning path not found")
 	// ErrInvalidInput means the messages or code break the limits. It is
 	// wrapped with a reason that is safe to show to the learner.
 	ErrInvalidInput = errors.New("invalid input")
@@ -56,6 +62,14 @@ func (e *TaskLockedError) Error() string {
 // features do not import each other.
 type TaskSource interface {
 	LearningContext(ctx context.Context, pathID, taskID int64) (LearningContext, error)
+}
+
+// PathSource supplies the authoritative context of the learning path for a
+// target skill, for the signed-in learner only. It returns ErrUnauthorized,
+// ErrInvalidID or ErrPathNotFound. The app wires it to the learning_paths
+// service.
+type PathSource interface {
+	PathContext(ctx context.Context, targetSkillID int64) (PathContext, error)
 }
 
 // Generator produces a reply. *llm.Service implements it.
@@ -83,6 +97,7 @@ type ChatInput struct {
 // Service answers learner questions about one task.
 type Service struct {
 	tasks   TaskSource
+	paths   PathSource
 	gen     Generator
 	prompts PromptRenderer
 }
@@ -90,6 +105,53 @@ type Service struct {
 // New returns a Service.
 func New(tasks TaskSource, gen Generator, p PromptRenderer) *Service {
 	return &Service{tasks: tasks, gen: gen, prompts: p}
+}
+
+// WithPathSource sets the source of the learning path chat and returns s.
+func (s *Service) WithPathSource(p PathSource) *Service {
+	s.paths = p
+	return s
+}
+
+// ChatPath answers a question about the learner's learning path for a target
+// skill. An empty conversation asks for the summary of the path. The path
+// data comes from the server, never from the request.
+func (s *Service) ChatPath(ctx context.Context, targetSkillID int64, in ChatInput) (llm.Message, error) {
+	if targetSkillID <= 0 {
+		return llm.Message{}, ErrInvalidID
+	}
+	if err := validate(in); err != nil {
+		return llm.Message{}, err
+	}
+	if s.paths == nil {
+		return llm.Message{}, ErrPathNotFound
+	}
+	pc, err := s.paths.PathContext(ctx, targetSkillID)
+	if err != nil {
+		return llm.Message{}, err
+	}
+	view := pc.view()
+	base, err := s.prompts.Render(prompts.LearningPathAssistant, view)
+	if err != nil {
+		return llm.Message{}, fmt.Errorf("build prompt: %w", err)
+	}
+	turn := prompts.LearningPathAnswer
+	msgs := append([]llm.Message(nil), in.Messages...)
+	if len(msgs) == 0 {
+		turn = prompts.LearningPathIntro
+		msgs = []llm.Message{{Role: llm.RoleUser, Content: pathIntroRequest}}
+	} else if msgs[0].Role == llm.RoleAssistant {
+		msgs = append([]llm.Message{{Role: llm.RoleUser, Content: pathIntroRequest}}, msgs...)
+	}
+	mode, err := s.prompts.Render(turn, view)
+	if err != nil {
+		return llm.Message{}, fmt.Errorf("build prompt: %w", err)
+	}
+	text, err := s.gen.Generate(ctx, llm.Request{System: base + "\n\n" + mode, Messages: msgs})
+	if err != nil {
+		return llm.Message{}, err
+	}
+	return llm.Message{Role: llm.RoleAssistant, Content: text}, nil
 }
 
 // Chat checks the input and the learner's access to the task, builds the

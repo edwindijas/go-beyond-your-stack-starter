@@ -129,6 +129,7 @@ func buildHandlerWith(repo skillsrepo.SkillsRepository, pool *pgxpool.Pool, auth
 		learningassistant.RegisterRoutes(learningassistant.Deps{
 			Verifier: authFeature.Verifier,
 			Tasks:    assistantTaskSource{tasks: lpservices.New(lprepositories.New(pool), gap)},
+			Paths:    assistantPathSource{paths: lpservices.New(lprepositories.New(pool), gap)},
 			LLM:      assistant.llm,
 			Prompts:  assistant.prompts,
 		}),

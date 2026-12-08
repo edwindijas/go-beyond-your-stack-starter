@@ -22,6 +22,11 @@ const (
 	LearningAssistant      = "learning/assistant.md"
 	LearningExplainProblem = "learning/explain-problem.md"
 	LearningAnswerQuestion = "learning/answer-question.md"
+	// LearningPathAssistant is the base prompt of the learning path chat. It
+	// is followed by LearningPathIntro or LearningPathAnswer.
+	LearningPathAssistant = "learning/path-assistant.md"
+	LearningPathIntro     = "learning/path-intro.md"
+	LearningPathAnswer    = "learning/path-answer.md"
 )
 
 // Library is a set of parsed prompt templates. It is safe for concurrent use.

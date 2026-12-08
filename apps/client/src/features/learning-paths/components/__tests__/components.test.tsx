@@ -62,8 +62,8 @@ describe('ProgressBar', () => {
     wrap(<ProgressBar percent={35} completed={7} remaining={13} />);
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '35');
     expect(screen.getByText('35%')).toBeInTheDocument();
-    expect(screen.getByText('Completed: 7 concepts')).toBeInTheDocument();
-    expect(screen.getByText('Remaining: 13 concepts')).toBeInTheDocument();
+    expect(screen.getByText('Completed: 7 tasks')).toBeInTheDocument();
+    expect(screen.getByText('Remaining: 13 tasks')).toBeInTheDocument();
   });
 
   it('clamps out-of-range values', () => {

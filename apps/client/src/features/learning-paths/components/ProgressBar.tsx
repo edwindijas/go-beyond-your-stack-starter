@@ -33,8 +33,8 @@ export const ProgressBar = ({ percent, completed, remaining }: ProgressBarProps)
         <StyledFill $percent={value} />
       </StyledTrack>
       <StyledCounts>
-        <span>Completed: {completed} concepts</span>
-        <span>Remaining: {remaining} concepts</span>
+        <span>Completed: {completed} tasks</span>
+        <span>Remaining: {remaining} tasks</span>
       </StyledCounts>
     </StyledProgress>
   );

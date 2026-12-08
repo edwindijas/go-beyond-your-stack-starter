@@ -48,14 +48,15 @@ type GapView struct {
 
 // Overview is the course, gap, progress and action of a path or preview.
 type Overview struct {
-	Path       *PathSummary `json:"path"`
-	Course     Course       `json:"course"`
-	Gap        GapView      `json:"gap"`
-	Progress   Progress     `json:"progress"`
-	Stage      string       `json:"stage"`
-	Action     string       `json:"action"`
-	NextTaskID *int64       `json:"next_task_id"`
-	HasPath    bool         `json:"has_path"`
+	Path       *PathSummary  `json:"path"`
+	Course     Course        `json:"course"`
+	Gap        GapView       `json:"gap"`
+	Analysis   SkillAnalysis `json:"analysis"`
+	Progress   Progress      `json:"progress"`
+	Stage      string        `json:"stage"`
+	Action     string        `json:"action"`
+	NextTaskID *int64        `json:"next_task_id"`
+	HasPath    bool          `json:"has_path"`
 }
 
 // ProgressView is Progress with the learning stage and the Next_Task.
@@ -264,6 +265,7 @@ func (s *Service) PreviewPath(ctx context.Context, targetSkillID int64) (Overvie
 			Scope:       scope,
 		},
 		Gap:      gapView(a, a.TargetLevel, groups, nil),
+		Analysis: buildAnalysis(a.Concepts, nil),
 		Progress: progress,
 		Stage:    StageNotStarted,
 		Action:   ActionStart,
@@ -305,6 +307,7 @@ func (s *Service) GetOverview(ctx context.Context, pathID int64) (Overview, erro
 	}
 	groups := groupGap(live, tasks)
 	scope := scopeOf(tasks)
+	scope.EstimatedMinutes = personalisedMinutes(tasks, classOfConcepts(a.Concepts))
 	difficulty := difficultyOf(tasks)
 	progress := computeProgress(tasks)
 	skill := a.TargetSkill
@@ -320,12 +323,34 @@ func (s *Service) GetOverview(ctx context.Context, pathID int64) (Overview, erro
 			Scope:       scope,
 		},
 		Gap:        gapView(a, difficulty, groups, &scope.Tasks),
+		Analysis:   buildAnalysis(a.Concepts, tasks),
 		Progress:   progress,
 		Stage:      learningStage(tasks),
 		Action:     primaryAction(progress),
 		NextTaskID: nextTaskID(tasks),
 		HasPath:    true,
 	}, nil
+}
+
+// GetOverviewBySkill returns the overview of the caller's started path for the
+// skill, or the preview when the caller has not started one. The analysis is
+// always the caller's own.
+func (s *Service) GetOverviewBySkill(ctx context.Context, targetSkillID int64) (Overview, error) {
+	uid, err := requireUser(ctx)
+	if err != nil {
+		return Overview{}, err
+	}
+	if targetSkillID <= 0 {
+		return Overview{}, ErrInvalidSkill
+	}
+	path, has, err := s.repo.FindPathBySkill(ctx, uid, targetSkillID)
+	if err != nil {
+		return Overview{}, err
+	}
+	if has {
+		return s.GetOverview(ctx, path.ID)
+	}
+	return s.PreviewPath(ctx, targetSkillID)
 }
 
 // ListTasks returns the path's tasks in Task_Order with their status.

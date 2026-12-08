@@ -18,8 +18,8 @@ describe('LearningProgress', () => {
   it('shows the server values and stage', () => {
     wrap(<LearningProgress progress={progress} stage="basic" />);
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25');
-    expect(screen.getByText('Completed: 1 concepts')).toBeInTheDocument();
-    expect(screen.getByText('Remaining: 3 concepts')).toBeInTheDocument();
+    expect(screen.getByText('Completed: 1 tasks')).toBeInTheDocument();
+    expect(screen.getByText('Remaining: 3 tasks')).toBeInTheDocument();
     expect(screen.getByText('Stage: Foundational')).toBeInTheDocument();
     expect(screen.queryByText(/Last activity/)).not.toBeInTheDocument();
   });

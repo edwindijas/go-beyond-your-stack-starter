@@ -17,6 +17,13 @@ export const status = {
   ignore: { text: '#15803d', background: '#f0fdf4' },
 } as const;
 
+/** Colours of the skill analysis classifications: covered (green), adapt (amber), new (blue). */
+export const analysis = {
+  covered: { text: '#15803d', background: '#f0fdf4', border: '#bbf7d0' },
+  adapt: { text: '#b45309', background: '#fffbeb', border: '#fde68a' },
+  new: { text: '#1d4ed8', background: '#eff6ff', border: '#bfdbfe' },
+} as const;
+
 /** Spacing scale in pixels, in steps of 4px. */
 export const spacing = {
   xs: '4px',

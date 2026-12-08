@@ -75,7 +75,7 @@ func (g gapSource) Analyze(ctx context.Context, targetSkillID int64) (lpservices
 	var target, current sgrepositories.Level
 	sourceIdx := map[int64]int{}
 	for _, c := range a.Concepts {
-		out.Concepts = append(out.Concepts, lpservices.GapConcept{
+		gc := lpservices.GapConcept{
 			ID:             c.ID,
 			Name:           c.Name,
 			Description:    c.Description,
@@ -84,7 +84,15 @@ func (g gapSource) Analyze(ctx context.Context, targetSkillID int64) (lpservices
 			LearningStatus: string(c.LearningStatus),
 			LearningAction: string(c.LearningStatus),
 			Explanation:    c.Explanation,
-		})
+		}
+		if c.Source != nil {
+			gc.Source = &lpservices.GapConceptSource{
+				SkillName:  c.Source.Skill.Name,
+				SkillLevel: string(c.Source.Skill.Level),
+				Similarity: c.Source.Similarity,
+			}
+		}
+		out.Concepts = append(out.Concepts, gc)
 		if c.LearningStatus != sgrepositories.StatusIgnore && c.Level.Rank() > target.Rank() {
 			target = c.Level
 		}

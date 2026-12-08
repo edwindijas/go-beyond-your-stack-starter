@@ -63,6 +63,9 @@ type GapConcept struct {
 	LearningAction string `json:"learning_action"`
 	Explanation    string `json:"explanation"`
 	Addressed      bool   `json:"addressed"`
+	// Source is the existing skill the status is based on. It is nil when no
+	// skill of the user applies.
+	Source *GapConceptSource `json:"source"`
 }
 
 // GapAnalysis is the feature-local view of the skill gap analysis.
@@ -179,10 +182,15 @@ type StructureGroup struct {
 }
 
 // Scope is the estimated learning scope of a path.
+//
+// EstimatedMinutes is the personalised duration: the original minutes of each
+// task, halved for a concept that needs adapting. OriginalMinutes is the sum
+// of the stored task durations, which are never changed.
 type Scope struct {
 	Tasks            int `json:"tasks"`
 	Concepts         int `json:"concepts"`
 	EstimatedMinutes int `json:"estimated_minutes"`
+	OriginalMinutes  int `json:"original_minutes"`
 }
 
 // levelRank orders concept levels. Unknown levels rank 0.
@@ -463,6 +471,7 @@ func scopeOf(tasks []TaskRow) Scope {
 		concepts[t.ConceptID] = struct{}{}
 		if t.TaskID != nil && t.EstimatedMinutes != nil {
 			s.EstimatedMinutes += int(*t.EstimatedMinutes)
+			s.OriginalMinutes += int(*t.EstimatedMinutes)
 		}
 	}
 	s.Concepts = len(concepts)

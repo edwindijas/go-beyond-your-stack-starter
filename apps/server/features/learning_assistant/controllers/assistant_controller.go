@@ -24,11 +24,25 @@ type Servicer interface {
 	Chat(ctx context.Context, pathID, taskID int64, in services.ChatInput) (llm.Message, error)
 }
 
-// Controller handles the assistant endpoint.
-type Controller struct{ service Servicer }
+// PathServicer is the learning path chat behaviour the controller depends on.
+type PathServicer interface {
+	ChatPath(ctx context.Context, targetSkillID int64, in services.ChatInput) (llm.Message, error)
+}
+
+// Controller handles the assistant endpoints.
+type Controller struct {
+	service Servicer
+	paths   PathServicer
+}
 
 // New returns a Controller.
 func New(service Servicer) *Controller { return &Controller{service: service} }
+
+// WithPaths sets the learning path chat service and returns c.
+func (c *Controller) WithPaths(p PathServicer) *Controller {
+	c.paths = p
+	return c
+}
 
 type messageResource struct {
 	Role    string `json:"role"`
@@ -63,6 +77,33 @@ func (c *Controller) Chat(w http.ResponseWriter, r *http.Request) {
 		in.Messages = append(in.Messages, llm.Message{Role: llm.Role(m.Role), Content: m.Content})
 	}
 	reply, err := c.service.Chat(r.Context(), pathID, taskID, in)
+	if err != nil {
+		apperrors.WriteError(w, mapError(err))
+		return
+	}
+	response.Write(w, http.StatusOK, true, "Assistant replied", chatResponse{
+		Message: messageResource{Role: string(reply.Role), Content: reply.Content},
+	})
+}
+
+// ChatPath handles POST /api/v1/learning-paths/{skillId}/assistant/chat. An
+// empty messages list asks for the summary of the learning path.
+func (c *Controller) ChatPath(w http.ResponseWriter, r *http.Request) {
+	skillID, err := pathValueID(r, "skillId")
+	if err != nil {
+		apperrors.WriteError(w, mapError(err))
+		return
+	}
+	var req chatRequest
+	if err := decodeBody(w, r, &req); err != nil {
+		apperrors.WriteError(w, err)
+		return
+	}
+	in := services.ChatInput{}
+	for _, m := range req.Messages {
+		in.Messages = append(in.Messages, llm.Message{Role: llm.Role(m.Role), Content: m.Content})
+	}
+	reply, err := c.paths.ChatPath(r.Context(), skillID, in)
 	if err != nil {
 		apperrors.WriteError(w, mapError(err))
 		return
@@ -131,6 +172,8 @@ func mapError(err error) error {
 		return apperrors.New(http.StatusUnprocessableEntity, "id must be a positive number", nil)
 	case errors.Is(err, services.ErrTaskNotFound):
 		return apperrors.New(http.StatusNotFound, "Task not found", nil)
+	case errors.Is(err, services.ErrPathNotFound):
+		return apperrors.New(http.StatusNotFound, "Learning path not found", nil)
 	case errors.Is(err, services.ErrInvalidInput):
 		return apperrors.New(http.StatusUnprocessableEntity, clientReason(err), nil)
 	case errors.Is(err, llm.ErrNotConfigured):

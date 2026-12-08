@@ -521,3 +521,23 @@ Optional: known limitations, shortcuts you took because of the five-day window, 
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---
+### D42. Skill analysis feeds the path page live, with three classifications and no new tables
+- **When:** day 5
+- **Area:** Architecture, Product
+- **Context:** The path page showed every gap concept as one list. It needed the three classes `no_need`, `adapt` and `new`, personalised task counts and durations, and an analysis that is never mixed up with other learners.
+- **Options considered:** Store the analysis in new tables | second classifier in `learning_paths` | fold the existing skill gap statuses (`ignore`, `adapt_and_fill_gaps`, other) and compute the view on each request
+- **Choice:** The overview carries an `analysis` section built from the existing skill gap result: `ignore` is `no_need`, `adapt_and_fill_gaps` is `adapt`, anything else is `new`. The skill gap already weighs similarity, the learner's level and the concept level, so a mapping alone never gives `no_need`. Task generation is unchanged and still skips `ignore`. Durations are derived per request: `adapt` tasks count half (rounded up per task), the stored `estimated_minutes` is never changed, and the client only formats numbers.
+- **Why:** The analysis is cheap, deterministic and scoped to the signed-in user, so storing it adds staleness (a changed profile) and no benefit. One classifier keeps the skill gap page and the path page consistent. Start stays idempotent, so revisits create no tasks and apply no discount twice.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+### D43. Path assistant is keyed by skill and builds its context on the server
+- **When:** day 5
+- **Area:** Agent feature, Security
+- **Context:** The path page exists before a path is started (preview by skill id) and after (by path id). The assistant must work on both and must not trust client-sent facts.
+- **Options considered:** Send the analysis from the browser | one endpoint per page type | one endpoint by target skill that reads the caller's own overview
+- **Choice:** `POST /api/v1/learning-paths/{skillId}/assistant/chat` takes only the messages. The server loads the caller's overview for the skill (started path or preview) through an adapter in `app`, lists at most 25 concepts per class in the prompt plus the full counts, and the prompt forbids inventing skills, numbers or durations. Chats stay in the browser. An LLM failure shows a retryable error and leaves the analysis visible.
+- **Why:** Reusing the learning_assistant feature, `internal/llm` and the prompt files avoids a second LLM client. Server-side context cannot be forged, and the preview case needs no path id.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---

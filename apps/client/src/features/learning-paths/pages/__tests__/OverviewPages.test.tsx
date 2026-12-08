@@ -179,7 +179,7 @@ describe('PreviewPage', () => {
       gap: { ...previewFixture.gap, empty: true },
     });
     renderPages('/learning-path/path/2');
-    expect(await screen.findByText(/nothing to learn/)).toBeInTheDocument();
+    expect(await screen.findByText(/no learning tasks are required/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Start Learning' })).not.toBeInTheDocument();
   });
 

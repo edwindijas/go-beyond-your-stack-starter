@@ -36,6 +36,7 @@ import {
 } from '../schemas/taskSchemas';
 import { questionSchema, verdictSchema, type Question, type Verdict } from '../schemas/quizSchemas';
 
+const LEARNING_PATHS_PATH = '/api/v1/learning-paths';
 const SKILLS_PATH = '/api/v1/learning-paths/skills';
 const USER_PATHS_PATH = '/api/v1/users/me/paths';
 const USER_SKILLS_PATH = '/api/v1/users/me/skills';
@@ -162,5 +163,14 @@ export const learningPathsApi = {
         `${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/assistant/chat`,
         body,
       ),
+    ).message,
+  /**
+   * One turn of the learning path assistant, which knows the learner's skill
+   * analysis for the target skill. Empty `messages` asks for the summary.
+   */
+  chatAboutPath: async (skillId: number, messages: AssistantMessage[]): Promise<AssistantMessage> =>
+    parseData(
+      assistantChatResponseSchema,
+      await jsonRequest('POST', `${LEARNING_PATHS_PATH}/${skillId}/assistant/chat`, { messages }),
     ).message,
 };

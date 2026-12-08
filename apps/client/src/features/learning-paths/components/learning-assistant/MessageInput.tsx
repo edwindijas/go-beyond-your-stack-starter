@@ -13,13 +13,22 @@ export interface MessageInputProps {
   disabled: boolean;
   /** Called with the text and whether to attach the current code. */
   onSend: (text: string, includeCode: boolean) => void;
+  /** Placeholder of the box. */
+  placeholder?: string;
+  /** Shows the "Include my current code" option. On by default. */
+  showCodeToggle?: boolean;
 }
 
 /**
  * The message box, pinned under the conversation. Enter sends and Shift+Enter
  * adds a line. The box empties only when the text is sent.
  */
-export const MessageInput = ({ disabled, onSend }: MessageInputProps) => {
+export const MessageInput = ({
+  disabled,
+  onSend,
+  placeholder = 'Ask about the task…',
+  showCodeToggle = true,
+}: MessageInputProps) => {
   const [text, setText] = useState('');
   const [includeCode, setIncludeCode] = useState(true);
   const canSend = !disabled && text.trim() !== '';
@@ -47,7 +56,7 @@ export const MessageInput = ({ disabled, onSend }: MessageInputProps) => {
       <StyledRow>
         <StyledTextarea
           aria-label="Message to the assistant"
-          placeholder="Ask about the task…"
+          placeholder={placeholder}
           rows={2}
           maxLength={ASSISTANT_LIMITS.maxMessageChars}
           value={text}
@@ -59,14 +68,16 @@ export const MessageInput = ({ disabled, onSend }: MessageInputProps) => {
           Send
         </StyledSendButton>
       </StyledRow>
-      <StyledCodeToggle>
-        <input
-          type="checkbox"
-          checked={includeCode}
-          onChange={(event) => setIncludeCode(event.target.checked)}
-        />
-        Include my current code
-      </StyledCodeToggle>
+      {showCodeToggle && (
+        <StyledCodeToggle>
+          <input
+            type="checkbox"
+            checked={includeCode}
+            onChange={(event) => setIncludeCode(event.target.checked)}
+          />
+          Include my current code
+        </StyledCodeToggle>
+      )}
     </StyledForm>
   );
 };

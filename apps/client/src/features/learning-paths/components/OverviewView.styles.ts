@@ -1,35 +1,35 @@
-import { Link } from 'react-router';
 import styled from 'styled-components';
 
+const DESKTOP = '@media (min-width: 1024px)';
+
+/** Fills the content area. */
 export const StyledPage = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${({ theme }) => theme.spacing.lg};
-  max-width: 960px;
+  width: 100%;
+  min-width: 0;
 `;
 
-export const StyledBackLink = styled(Link)`
-  align-self: flex-start;
-  color: ${({ theme }) => theme.colors.text};
-  font-weight: 600;
-`;
-
-/** Single column on narrow viewports, two columns from 768px. */
-export const StyledColumns = styled.div`
+/** Content and assistant: roughly 70% and 30% on desktop, one column below. */
+export const StyledLayout = styled.div<{ $assistantOpen: boolean }>`
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: ${({ theme }) => theme.spacing.lg};
-  @media (min-width: 768px) {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+  ${DESKTOP} {
+    grid-template-columns: ${({ $assistantOpen }) =>
+      $assistantOpen ? 'minmax(0, 7fr) minmax(320px, 3fr)' : 'minmax(0, 1fr)'};
   }
 `;
 
-export const StyledStack = styled.div`
+export const StyledMain = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.lg};
   min-width: 0;
+`;
+
+export const StyledPlan = styled.section`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.md};
 `;
 
 export const StyledNotice = styled.p`

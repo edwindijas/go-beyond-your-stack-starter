@@ -1,5 +1,5 @@
-import { colors, fonts, spacing, status } from './tokens';
+import { analysis, colors, fonts, spacing, status } from './tokens';
 
-export const theme = { colors, spacing, fonts, status } as const;
+export const theme = { colors, spacing, fonts, status, analysis } as const;
 
 export type AppTheme = typeof theme;

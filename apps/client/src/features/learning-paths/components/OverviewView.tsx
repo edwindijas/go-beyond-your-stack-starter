@@ -1,18 +1,20 @@
+import { useState } from 'react';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import type { Overview } from '../schemas/overviewSchemas';
-import { LISTING_ROUTE } from '../utils/paths';
-import { CourseOverview } from './CourseOverview';
-import { LearningPathHeader } from './LearningPathHeader';
+import { AssistantDock } from './AssistantDock';
 import { LearningProgress } from './LearningProgress';
+import { PathHero } from './PathHero';
+import { PathStats } from './PathStats';
 import { PrimaryAction } from './PrimaryAction';
-import { SkillGapOverview } from './SkillGapOverview';
+import { SkillAnalysis } from './SkillAnalysis';
 import {
-  StyledBackLink,
-  StyledColumns,
   StyledConfirmation,
   StyledInlineError,
+  StyledLayout,
+  StyledMain,
   StyledNotice,
   StyledPage,
-  StyledStack,
+  StyledPlan,
 } from './OverviewView.styles';
 
 export interface OverviewViewProps {
@@ -35,35 +37,48 @@ export const OverviewView = ({
   onAction,
   onReview,
 }: OverviewViewProps) => {
-  const targetSkill = overview.gap.target_skill.name;
-  const nothingToStart = overview.action === 'start' && overview.gap.empty;
+  const desktop = useMediaQuery('(min-width: 1024px)');
+  // Until the learner chooses, the assistant is open on wide screens and closed on narrow ones.
+  const [choice, setChoice] = useState<boolean | null>(null);
+  const assistantOpen = choice ?? desktop;
+  const started = overview.path !== null;
+  const nothingToLearn = !started && (overview.gap.empty || overview.analysis.complete);
   return (
     <StyledPage>
-      <StyledBackLink to={LISTING_ROUTE}>← Back to Learning Paths</StyledBackLink>
-      <LearningPathHeader course={overview.course} targetSkill={targetSkill} />
-      <StyledColumns>
-        <StyledStack>
-          <CourseOverview course={overview.course} targetSkill={targetSkill} />
-          <LearningProgress progress={overview.progress} stage={overview.stage} />
-          {nothingToStart ? (
-            <StyledNotice role="status">
-              There is nothing to learn for this skill, so no learning path can be started.
-            </StyledNotice>
-          ) : (
-            <PrimaryAction
-              action={overview.action}
-              pending={pending}
-              onAction={onAction}
-              onReview={onReview}
-            />
-          )}
-          {confirmation && <StyledConfirmation role="status">{confirmation}</StyledConfirmation>}
-          {errorMessage && <StyledInlineError role="alert">{errorMessage}</StyledInlineError>}
-        </StyledStack>
-        <StyledStack>
-          <SkillGapOverview gap={overview.gap} />
-        </StyledStack>
-      </StyledColumns>
+      <StyledLayout $assistantOpen={assistantOpen}>
+        <StyledMain>
+          <PathHero
+            course={overview.course}
+            onOpenAssistant={assistantOpen ? undefined : () => setChoice(true)}
+          />
+          <StyledPlan aria-label="Your learning plan">
+            <PathStats overview={overview} />
+            {started && overview.progress.total_tasks > 0 && (
+              <LearningProgress progress={overview.progress} stage={overview.stage} />
+            )}
+            {nothingToLearn ? (
+              <StyledNotice role="status">
+                Your existing skills already cover this path, so no learning tasks are required.
+              </StyledNotice>
+            ) : (
+              <PrimaryAction
+                action={overview.action}
+                pending={pending}
+                onAction={onAction}
+                onReview={onReview}
+              />
+            )}
+            {confirmation && <StyledConfirmation role="status">{confirmation}</StyledConfirmation>}
+            {errorMessage && <StyledInlineError role="alert">{errorMessage}</StyledInlineError>}
+          </StyledPlan>
+          <SkillAnalysis analysis={overview.analysis} started={started} />
+        </StyledMain>
+        <AssistantDock
+          skillId={overview.gap.target_skill.id}
+          open={assistantOpen}
+          onClose={() => setChoice(false)}
+        />
+      </StyledLayout>
     </StyledPage>
   );
 };

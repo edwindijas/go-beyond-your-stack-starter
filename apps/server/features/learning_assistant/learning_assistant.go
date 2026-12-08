@@ -16,14 +16,17 @@ import (
 type Deps struct {
 	Verifier middleware.TokenVerifier
 	Tasks    services.TaskSource
-	LLM      services.Generator
-	Prompts  services.PromptRenderer
+	// Paths feeds the learning path chat. Without it that endpoint answers 404.
+	Paths   services.PathSource
+	LLM     services.Generator
+	Prompts services.PromptRenderer
 }
 
 // RegisterRoutes returns a registrar for the assistant routes, guarded by
 // Authenticate and, for cookie sessions, RequireJSONContentType.
 func RegisterRoutes(d Deps) func(mux *http.ServeMux) {
-	controller := controllers.New(services.New(d.Tasks, d.LLM, d.Prompts))
+	svc := services.New(d.Tasks, d.LLM, d.Prompts).WithPathSource(d.Paths)
+	controller := controllers.New(svc).WithPaths(svc)
 	return func(mux *http.ServeMux) {
 		routes.Register(mux, controller, middleware.Authenticate(d.Verifier), middleware.RequireJSONContentType())
 	}
