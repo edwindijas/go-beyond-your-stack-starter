@@ -27,23 +27,49 @@ var (
 
 const (
 	defaultRoot = "data/programming"
+	// programmingCatalogue is the catalogue name of the programming root.
+	programmingCatalogue = "programming"
 	// maxReportedIssues caps the issues listed in a validation error.
 	maxReportedIssues = 20
 )
 
 // Options configures a Run. The zero value uses the defaults.
 type Options struct {
-	Root    string // catalogue root, default "data/programming"
-	LangDir string // directory with skills.json and constructs.json, default <Root>/../lang
+	// DataDir is the data directory holding programming/ and lang/. When set,
+	// or when Root is empty, the seeder loads the Programming_Catalogue and
+	// every discovered Skill_Catalogue. Default "data".
+	DataDir string
+	// Root is one catalogue root. A non-default Root without DataDir selects
+	// that root only (fixture tests). Default "<DataDir>/programming".
+	Root string
+	// LangDir holds skills.json and constructs.json. Default <Root>/../lang,
+	// or <DataDir>/lang when all roots are loaded.
+	LangDir string
+}
+
+const defaultDataDir = "data"
+
+// singleRoot reports whether only Root is loaded.
+func (o Options) singleRoot() bool {
+	return o.DataDir == "" && o.Root != "" && o.Root != defaultRoot
 }
 
 // withDefaults returns o with empty fields replaced by their defaults.
 func (o Options) withDefaults() Options {
+	if o.singleRoot() {
+		if o.LangDir == "" {
+			o.LangDir = filepath.Join(o.Root, "..", "lang")
+		}
+		return o
+	}
+	if o.DataDir == "" {
+		o.DataDir = defaultDataDir
+	}
 	if o.Root == "" {
-		o.Root = defaultRoot
+		o.Root = filepath.Join(o.DataDir, "programming")
 	}
 	if o.LangDir == "" {
-		o.LangDir = filepath.Join(o.Root, "..", "lang")
+		o.LangDir = filepath.Join(o.DataDir, "lang")
 	}
 	return o
 }
@@ -66,19 +92,35 @@ type source struct {
 // no database work. A missing or empty root returns ErrEmptyCatalogue. Any
 // error-severity validation issue returns one error listing the first 20.
 func loadCatalogue(opts Options) (*source, error) {
+	single := opts.singleRoot()
 	opts = opts.withDefaults()
 
 	entries, issues := catalogue.Load(opts.Root)
 	if len(entries) == 0 {
 		return nil, fmt.Errorf("load %s: %w: %s", opts.Root, ErrEmptyCatalogue, firstMessage(issues))
 	}
-	issues = append(issues, catalogue.ValidateEntries(entries)...)
+	for i := range entries {
+		entries[i].Catalogue = programmingCatalogue
+	}
+	if single {
+		issues = append(issues, catalogue.ValidateEntries(entries)...)
+	} else {
+		// Full validation, including the checks that span catalogues. It
+		// covers the programming root, so its issues replace the ones above.
+		all := catalogue.ValidateAllRoots(opts.DataDir)
+		issues = append(issues, all.Programming.Issues...)
+		for _, s := range all.Skills {
+			issues = append(issues, s.Issues...)
+		}
+		issues = append(issues, all.Shared...)
+	}
 
 	langs, langIssues := catalogue.LoadLanguages(filepath.Join(opts.LangDir, "skills.json"))
-	issues = append(issues, langIssues...)
-
 	reg, regIssues := catalogue.LoadRegistry(filepath.Join(opts.LangDir, "constructs.json"), langs)
-	issues = append(issues, regIssues...)
+	if single {
+		issues = append(issues, langIssues...)
+		issues = append(issues, regIssues...)
+	}
 
 	comparisons, cmpIssues := loadComparisons(opts.Root, entries)
 	issues = append(issues, cmpIssues...)
@@ -86,7 +128,35 @@ func loadCatalogue(opts Options) (*source, error) {
 	if err := issuesError(issues); err != nil {
 		return nil, err
 	}
+	if !single {
+		skillEntries, err := loadSkillEntries(opts)
+		if err != nil {
+			return nil, err
+		}
+		entries = append(entries, skillEntries...)
+	}
 	return &source{entries: entries, languages: langs, registry: reg, comparisons: comparisons}, nil
+}
+
+// loadSkillEntries loads every discovered Skill_Catalogue and sets
+// Entry.Catalogue to its slug. Validation has already passed.
+func loadSkillEntries(opts Options) ([]catalogue.Entry, error) {
+	roots, _ := catalogue.Discover(opts.Root, opts.LangDir)
+	var out []catalogue.Entry
+	for _, r := range roots {
+		if r.Name == programmingCatalogue {
+			continue
+		}
+		entries, issues := catalogue.Load(r.Dir)
+		if err := issuesError(issues); err != nil {
+			return nil, err
+		}
+		for i := range entries {
+			entries[i].Catalogue = r.Name
+		}
+		out = append(out, entries...)
+	}
+	return out, nil
 }
 
 // loadComparisons parses each concept's comparison.json. A missing file is not

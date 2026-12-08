@@ -90,7 +90,7 @@ func buildPlan(src *source) (*plan, error) {
 		row := conceptRow{
 			code: c.ID, name: c.Name, slug: c.Slug, description: c.Description,
 			level: c.Level, category: c.Category,
-			catalogue: "programming", supported: supportedOrUniversal(c.Supported),
+			catalogue: catalogueName(e), supported: supportedOrUniversal(c.Supported),
 			learningOrder: c.LearningOrder,
 		}
 		if c.ParentID != nil {
@@ -247,4 +247,12 @@ func supportedOrUniversal(supported []string) []string {
 		return []string{"*"}
 	}
 	return supported
+}
+
+// catalogueName returns the entry's catalogue, "programming" when unset.
+func catalogueName(e catalogue.Entry) string {
+	if e.Catalogue == "" {
+		return programmingCatalogue
+	}
+	return e.Catalogue
 }
