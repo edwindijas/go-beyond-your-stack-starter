@@ -26,7 +26,7 @@ export const taskWorkspaceOverviewFixture: TaskWorkspaceOverview = {
       has_choice_question: true,
     },
   },
-  path: { id: 3, name: 'C#' },
+  path: { id: 3, name: 'C#', language: 'csharp' },
   access: 'current',
   current_task_id: 12,
   previous: { id: 11, title: 'Practise: Stacks', access: 'completed' },

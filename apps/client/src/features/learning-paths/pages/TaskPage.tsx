@@ -128,6 +128,7 @@ export function TaskPage() {
             completed={task.completed}
             nextTaskId={next?.id ?? null}
             definition={definition}
+            pathLanguage={path.language}
             onLocked={onLocked}
             onDraftChange={onDraftChange}
           />

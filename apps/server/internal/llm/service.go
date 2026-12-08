@@ -52,7 +52,7 @@ type Request struct {
 }
 
 const (
-	defaultTimeout   = 45 * time.Second
+	defaultTimeout   = 360 * time.Second
 	defaultMaxTokens = 1024
 	defaultRetries   = 1
 )

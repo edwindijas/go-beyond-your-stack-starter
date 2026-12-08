@@ -9,6 +9,7 @@ import {
 import {
   overviewFixture,
   progressFixture,
+  startResponseFixture,
   startResultFixture,
   taskFixture,
   taskOverviewFixture,
@@ -85,10 +86,16 @@ describe('progressViewSchema and startResultSchema', () => {
     expect(progressViewSchema.safeParse(view).success).toBe(false);
   });
 
-  it('parses a start result and rejects a missing created flag', () => {
-    expect(startResultSchema.safeParse(startResultFixture).success).toBe(true);
-    const rest: Partial<typeof startResultFixture> = { ...startResultFixture };
-    delete rest.created;
-    expect(startResultSchema.safeParse(rest).success).toBe(false);
+  it('parses the flat start response into a start result', () => {
+    const parsed = startResultSchema.safeParse(startResponseFixture);
+    expect(parsed.success && parsed.data).toEqual(startResultFixture);
+  });
+  it('rejects a start response without a created flag or a path id', () => {
+    const noCreated: Partial<typeof startResponseFixture> = { ...startResponseFixture };
+    delete noCreated.created;
+    expect(startResultSchema.safeParse(noCreated).success).toBe(false);
+    const noId: Partial<typeof startResponseFixture> = { ...startResponseFixture };
+    delete noId.id;
+    expect(startResultSchema.safeParse(noId).success).toBe(false);
   });
 });

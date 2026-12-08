@@ -27,7 +27,10 @@ export function PreviewPage() {
   if (id === null) return <PathNotFound />;
 
   const existing = userPaths.data?.find((p) => p.skill.id === id);
-  if (existing) return <Navigate to={userPathRoute(existing.id)} replace />;
+  // A start refreshes the user paths. This page then navigates to the task itself, so skip the redirect.
+  if (existing && !start.isPending && !start.isSuccess) {
+    return <Navigate to={userPathRoute(existing.id)} replace />;
+  }
 
   if (preview.isPending) return <SkillGridSkeleton />;
   if (preview.isError) {

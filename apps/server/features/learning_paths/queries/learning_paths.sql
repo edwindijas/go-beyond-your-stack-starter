@@ -8,7 +8,7 @@ SELECT inserted.*, s.name AS skill_name, s.type AS skill_type
 FROM inserted JOIN skills s ON s.id = inserted.skill_id;
 
 -- name: GetUserPath :one
-SELECT p.*, s.name AS skill_name, s.type AS skill_type
+SELECT p.*, s.name AS skill_name, s.type AS skill_type, s.language_slug AS skill_language
 FROM user_path p JOIN skills s ON s.id = p.skill_id
 WHERE p.id = $1 AND p.user_id = $2;
 

@@ -65,10 +65,12 @@ type ProgressView struct {
 	NextTaskID *int64 `json:"next_task_id"`
 }
 
-// TaskPathRef names the path a task belongs to.
+// TaskPathRef names the path a task belongs to. Language is the language
+// slug of the path's skill, the language the learner solves tasks in.
 type TaskPathRef struct {
-	ID   int64  `json:"id"`
-	Name string `json:"name"`
+	ID       int64  `json:"id"`
+	Name     string `json:"name"`
+	Language string `json:"language"`
 }
 
 // TaskConceptView is the concept part of a TaskView.
@@ -389,7 +391,7 @@ func (s *Service) taskOverview(ctx context.Context, uid string, pathID, taskID i
 	accessOf := computeAccess(ordered)
 	out := TaskOverview{
 		Task:     taskView(task),
-		Path:     TaskPathRef{ID: path.ID, Name: path.SkillName},
+		Path:     TaskPathRef{ID: path.ID, Name: path.SkillName, Language: path.SkillLanguage},
 		Access:   access,
 		Position: TaskPosition{Total: len(ordered)},
 	}

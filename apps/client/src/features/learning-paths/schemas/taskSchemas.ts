@@ -40,7 +40,7 @@ export const taskOverviewSchema = z.object({
     concept: taskConceptSchema,
     definition: taskDefinitionSchema.nullable(),
   }),
-  path: z.object({ id: z.number(), name: z.string() }),
+  path: z.object({ id: z.number(), name: z.string(), language: z.string() }),
   access: taskAccessSchema,
   current_task_id: z.number().nullable(),
   previous: taskNeighbourSchema.nullable(),

@@ -46,6 +46,7 @@ const setup = (props: Partial<SolutionWorkspaceProps> = {}) => {
             completed={false}
             nextTaskId={6}
             definition={definition}
+            pathLanguage="python"
             {...props}
           />
         </MemoryRouter>
@@ -113,16 +114,38 @@ describe('SolutionWorkspace', () => {
     expect(editorView(container).state.doc.toString()).toBe('x = 1');
   });
 
-  it('keeps drafts per language', async () => {
+  it('locks the language to the path language', async () => {
     vi.spyOn(learningPathsApi, 'getLatestSubmission').mockResolvedValue(null);
-    const { container } = setup();
+    const submit = vi.spyOn(learningPathsApi, 'submitCode').mockResolvedValue(submissionResponse);
+    const { container } = setup({ pathLanguage: 'go' });
     await waitFor(() => expect(screen.getByLabelText('Your solution')).toBeInTheDocument());
-    type(container, 'py');
-    await userEvent.selectOptions(screen.getByLabelText('Language'), 'go');
+    const select = screen.getByLabelText('Language');
+    expect(select).toBeDisabled();
+    expect(select).toHaveValue('go');
+    expect(screen.getAllByRole('option').map((o) => o.textContent)).toEqual(['Go']);
+    type(container, 'package main');
+    await userEvent.click(screen.getByRole('button', { name: 'Submit for Review' }));
+    await waitFor(() =>
+      expect(submit).toHaveBeenCalledWith(3, 5, { language: 'go', code: 'package main' }),
+    );
+  });
+  it('locks to the reference language when the task does not offer the path language', async () => {
+    vi.spyOn(learningPathsApi, 'getLatestSubmission').mockResolvedValue(null);
+    setup({ pathLanguage: 'rust' });
+    await waitFor(() => expect(screen.getByLabelText('Your solution')).toBeInTheDocument());
+    expect(screen.getByLabelText('Language')).toBeDisabled();
+    expect(screen.getByLabelText('Language')).toHaveValue('python');
+  });
+  it('ignores a latest submission in another language', async () => {
+    vi.spyOn(learningPathsApi, 'getLatestSubmission').mockResolvedValue({
+      ...submissionResponse,
+      language: 'python',
+      code: 'print(1)',
+    });
+    const { container } = setup({ pathLanguage: 'go' });
+    await waitFor(() => expect(screen.getByLabelText('Your solution')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Not reviewed yet')).toBeInTheDocument());
     expect(editorView(container).state.doc.toString()).toBe('');
-    type(container, 'go');
-    await userEvent.selectOptions(screen.getByLabelText('Language'), 'python');
-    expect(editorView(container).state.doc.toString()).toBe('py');
   });
 
   it('loads the latest submission once and disables submit when completed', async () => {
@@ -131,7 +154,7 @@ describe('SolutionWorkspace', () => {
       language: 'go',
       code: 'package main',
     });
-    const { container } = setup({ completed: true });
+    const { container } = setup({ completed: true, pathLanguage: 'go' });
     await waitFor(() => expect(editorView(container).state.doc.toString()).toBe('package main'));
     expect(screen.getByLabelText('Language')).toHaveValue('go');
     expect(screen.getByText(/task is completed/i)).toBeInTheDocument();
@@ -152,18 +175,17 @@ describe('SolutionWorkspace', () => {
     await waitFor(() => expect(onLocked).toHaveBeenCalled());
   });
 
-  it('shows the choice panel below the editor with the selected language', async () => {
+  it('shows the choice panel below the editor in the path language', async () => {
     vi.spyOn(learningPathsApi, 'getLatestSubmission').mockResolvedValue(null);
     const getQuestion = vi.spyOn(learningPathsApi, 'getQuestion').mockResolvedValue({
       question: 'Which one?',
       options: [{ id: 'a', code: 'code-a' }],
     });
-    setup({ definition: { ...definition, has_choice_question: true } });
+    setup({ definition: { ...definition, has_choice_question: true }, pathLanguage: 'go' });
     expect(screen.getByRole('heading', { name: 'Check your understanding' })).toBeInTheDocument();
     expect(await screen.findByText('code-a')).toBeInTheDocument();
-    expect(getQuestion).toHaveBeenCalledWith(3, 5, 'python');
-    await userEvent.selectOptions(screen.getByLabelText('Language'), 'go');
-    await waitFor(() => expect(getQuestion).toHaveBeenCalledWith(3, 5, 'go'));
+    expect(getQuestion).toHaveBeenCalledWith(3, 5, 'go');
+    expect(getQuestion).not.toHaveBeenCalledWith(3, 5, 'python');
   });
 
   it('shows only the choice panel for a non code task', async () => {

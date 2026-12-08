@@ -377,6 +377,21 @@ func TestLpsvcFullyCompletedPath(t *testing.T) {
 	}
 }
 
+func TestLpsvcTaskOverviewHasPathLanguage(t *testing.T) {
+	ctx := lpsvcCtx(t, "u1")
+	repo, _, s := lpsvcFixture(lpsvcDefaultConcepts())
+	repo.SetSkillLanguage(lpsvcSkillID, "go")
+	start := lpsvcMustStart(t, s, ctx)
+	to, err := s.GetTaskOverview(ctx, start.Path.ID, *start.NextTaskID)
+	if err != nil {
+		t.Fatalf("GetTaskOverview: %v", err)
+	}
+	want := TaskPathRef{ID: start.Path.ID, Name: "Go", Language: "go"}
+	if to.Path != want {
+		t.Fatalf("path = %+v, want %+v", to.Path, want)
+	}
+}
+
 func TestLpsvcRemovedTaskDefinition(t *testing.T) {
 	ctx := lpsvcCtx(t, "u1")
 	_, _, s := lpsvcFixture([]lpsvcConcept{{id: 10, level: levelBasic, tasks: 2, bare: true}})

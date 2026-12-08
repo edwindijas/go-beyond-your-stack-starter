@@ -29,9 +29,12 @@ type UserPath struct {
 	SkillID   int64
 	SkillName string
 	SkillType string
-	Completed bool
-	StartedAt time.Time
-	UpdatedAt time.Time
+	// SkillLanguage is the skill's language slug (for example "go"). It is
+	// set by GetPath only and is empty for a skill without a language.
+	SkillLanguage string
+	Completed     bool
+	StartedAt     time.Time
+	UpdatedAt     time.Time
 }
 
 // GeneratedPath is a newly created path with the number of tasks assigned.
@@ -406,7 +409,7 @@ func (r *repository) GetPath(ctx context.Context, userID string, pathID int64) (
 	if err != nil {
 		return UserPath{}, fmt.Errorf("get path: %w", err)
 	}
-	return UserPath{ID: row.ID, SkillID: row.SkillID, SkillName: row.SkillName, SkillType: string(row.SkillType), Completed: row.Completed, StartedAt: row.StartedAt, UpdatedAt: row.UpdatedAt}, nil
+	return UserPath{ID: row.ID, SkillID: row.SkillID, SkillName: row.SkillName, SkillType: string(row.SkillType), SkillLanguage: row.SkillLanguage.String, Completed: row.Completed, StartedAt: row.StartedAt, UpdatedAt: row.UpdatedAt}, nil
 }
 
 func (r *repository) FindPathBySkill(ctx context.Context, userID string, skillID int64) (UserPath, bool, error) {

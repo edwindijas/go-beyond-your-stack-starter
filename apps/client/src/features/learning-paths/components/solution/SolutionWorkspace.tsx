@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useDrafts } from '../../hooks/useDrafts';
 import { useLatestSubmission } from '../../hooks/useLatestSubmission';
 import type { TaskDefinition } from '../../schemas/taskSchemas';
+import { lockedLanguage } from '../../utils/drafts';
 import { LanguageSelector } from '../LanguageSelector';
 import { VerificationPanel } from '../VerificationPanel';
 import { StyledEmpty, StyledWorkspace, StyledWorkspaceTitle } from './SolutionWorkspace.styles';
@@ -14,6 +15,8 @@ export interface SolutionWorkspaceProps {
   nextTaskId: number | null;
   /** The task definition. When null the workspace renders nothing. */
   definition: TaskDefinition | null;
+  /** Language of the path. The workspace is locked to it when the task offers it. */
+  pathLanguage: string;
   /** Called when a submission is refused because the task is locked. */
   onLocked?: () => void;
   /** Called with the selected language and code whenever either changes. */
@@ -35,10 +38,16 @@ const WorkspaceContent = ({
   completed,
   nextTaskId,
   definition,
+  pathLanguage,
   onLocked,
   onDraftChange,
 }: WorkspaceContentProps) => {
-  const drafts = useDrafts(definition.languages, definition.reference_language);
+  const language = lockedLanguage(
+    definition.languages,
+    pathLanguage,
+    definition.reference_language,
+  );
+  const drafts = useDrafts([language], language);
   const { language: draftLanguage, code: draftCode } = drafts;
   useEffect(() => {
     onDraftChange?.({ language: draftLanguage, code: draftCode });
@@ -53,10 +62,10 @@ const WorkspaceContent = ({
   const { load } = drafts;
 
   useEffect(() => {
-    if (submission && definition.languages.includes(submission.language)) {
+    if (submission && submission.language === language) {
       load(submission.language, submission.code);
     }
-  }, [submission, definition.languages, load]);
+  }, [submission, language, load]);
 
   const props = {
     pathId,
@@ -80,9 +89,10 @@ const WorkspaceContent = ({
       ) : (
         <>
           <LanguageSelector
-            languages={definition.languages}
-            value={drafts.language}
+            languages={[language]}
+            value={language}
             onChange={drafts.switchLanguage}
+            disabled
           />
           {entries.map((Entry, index) => (
             <Entry key={index} {...props} />

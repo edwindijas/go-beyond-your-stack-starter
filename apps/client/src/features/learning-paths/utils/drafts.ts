@@ -21,6 +21,19 @@ export const initialLanguage = (
   return languages[0] ?? '';
 };
 
+/**
+ * The one language a task is solved in: the language of the path when the task offers it,
+ * otherwise the task's initial language.
+ */
+export const lockedLanguage = (
+  languages: readonly string[],
+  pathLanguage: string,
+  reference: string | null | undefined,
+): string =>
+  pathLanguage && languages.includes(pathLanguage)
+    ? pathLanguage
+    : initialLanguage(languages, reference);
+
 export const initialDrafts = (language: string): DraftsState => ({
   language,
   drafts: {},

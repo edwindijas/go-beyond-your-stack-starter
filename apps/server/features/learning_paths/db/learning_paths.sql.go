@@ -416,7 +416,7 @@ func (q *Queries) GetTaskQuizSource(ctx context.Context, arg GetTaskQuizSourcePa
 }
 
 const getUserPath = `-- name: GetUserPath :one
-SELECT p.id, p.user_id, p.skill_id, p.completed, p.started_at, p.updated_at, s.name AS skill_name, s.type AS skill_type
+SELECT p.id, p.user_id, p.skill_id, p.completed, p.started_at, p.updated_at, s.name AS skill_name, s.type AS skill_type, s.language_slug AS skill_language
 FROM user_path p JOIN skills s ON s.id = p.skill_id
 WHERE p.id = $1 AND p.user_id = $2
 `
@@ -427,14 +427,15 @@ type GetUserPathParams struct {
 }
 
 type GetUserPathRow struct {
-	ID        int64       `json:"id"`
-	UserID    pgtype.UUID `json:"user_id"`
-	SkillID   int64       `json:"skill_id"`
-	Completed bool        `json:"completed"`
-	StartedAt time.Time   `json:"started_at"`
-	UpdatedAt time.Time   `json:"updated_at"`
-	SkillName string      `json:"skill_name"`
-	SkillType SkillType   `json:"skill_type"`
+	ID            int64       `json:"id"`
+	UserID        pgtype.UUID `json:"user_id"`
+	SkillID       int64       `json:"skill_id"`
+	Completed     bool        `json:"completed"`
+	StartedAt     time.Time   `json:"started_at"`
+	UpdatedAt     time.Time   `json:"updated_at"`
+	SkillName     string      `json:"skill_name"`
+	SkillType     SkillType   `json:"skill_type"`
+	SkillLanguage pgtype.Text `json:"skill_language"`
 }
 
 func (q *Queries) GetUserPath(ctx context.Context, arg GetUserPathParams) (GetUserPathRow, error) {
@@ -449,6 +450,7 @@ func (q *Queries) GetUserPath(ctx context.Context, arg GetUserPathParams) (GetUs
 		&i.UpdatedAt,
 		&i.SkillName,
 		&i.SkillType,
+		&i.SkillLanguage,
 	)
 	return i, err
 }

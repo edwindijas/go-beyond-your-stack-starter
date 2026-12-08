@@ -3,6 +3,7 @@ import { ApiError } from '@/features/auth';
 import { learningPathsApi } from '../learningPathsApi';
 import {
   overviewFixture,
+  startResponseFixture,
   startResultFixture,
   progressFixture,
   taskFixture,
@@ -56,7 +57,7 @@ describe('learningPathsApi overview calls', () => {
   });
 
   it('startPath posts the target skill id', async () => {
-    fetchMock.mockResolvedValueOnce(envelope(200, startResultFixture));
+    fetchMock.mockResolvedValueOnce(envelope(201, startResponseFixture));
     await expect(learningPathsApi.startPath(2)).resolves.toEqual(startResultFixture);
     expect(lastCall().init?.method).toBe('POST');
     expect(lastCall().init?.body).toBe('{"target_skill_id":2}');

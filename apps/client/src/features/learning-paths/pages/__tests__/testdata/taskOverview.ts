@@ -23,7 +23,7 @@ export const makeWorkspaceOverview = (
       has_choice_question: false,
     },
   },
-  path: { id: 7, name: 'Go path' },
+  path: { id: 7, name: 'Go path', language: 'go' },
   access: 'current',
   current_task_id: 2,
   previous: { id: 1, title: 'Variables', access: 'completed' },

@@ -1,6 +1,7 @@
 import type {
   Overview,
   Progress,
+  StartResponse,
   StartResult,
   TaskItem,
   TaskOverview,
@@ -107,3 +108,15 @@ export const startResultFixture: StartResult = {
   task_count: 4,
   next_task_id: 7,
 };
+
+// The server also sends `updated_at`, which the schema drops.
+const startResponseBody = {
+  ...overviewFixture.path!,
+  updated_at: '2026-01-01T09:00:00Z',
+  created: true,
+  task_count: 4,
+  next_task_id: 7,
+};
+
+/** `startResultFixture` as the server sends it: path fields at the top level. */
+export const startResponseFixture: StartResponse = startResponseBody;

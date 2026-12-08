@@ -152,7 +152,9 @@ func (r *Repo) GetPath(_ context.Context, userID string, pathID int64) (reposito
 	if p == nil {
 		return repositories.UserPath{}, repositories.ErrPathNotFound
 	}
-	return p.UserPath, nil
+	out := p.UserPath
+	out.SkillLanguage = r.langs[p.SkillID]
+	return out, nil
 }
 
 // FindPathBySkill returns the user's oldest path for the skill.

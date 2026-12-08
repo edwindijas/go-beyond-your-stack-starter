@@ -120,6 +120,26 @@ describe('PreviewPage', () => {
     );
   });
 
+  it('navigates to the next task even when the refreshed path list has the new path', async () => {
+    api.getPreview.mockResolvedValue(previewFixture);
+    api.getOverview.mockResolvedValue(overviewFixture);
+    api.listTasks.mockResolvedValue([]);
+    api.startPath.mockResolvedValue(startResultFixture);
+    const started = {
+      id: 4,
+      skill: { id: 2, name: 'Go', type: 'language' },
+      completed: false,
+      started_at: '2026-01-01T09:00:00Z',
+      updated_at: '2026-01-01T09:00:00Z',
+    };
+    api.listUserPaths.mockResolvedValueOnce([]).mockResolvedValue([started]);
+    const router = renderPages('/learning-path/path/2');
+    await userEvent.click(await screen.findByRole('button', { name: 'Start Learning' }));
+    await waitFor(() =>
+      expect(router.state.location.pathname).toBe('/learning-path/user/4/task/7'),
+    );
+    expect(api.listUserPaths).toHaveBeenCalledTimes(2);
+  });
   it('disables the button while pending', async () => {
     api.getPreview.mockResolvedValue(previewFixture);
     api.startPath.mockReturnValue(new Promise(() => undefined));

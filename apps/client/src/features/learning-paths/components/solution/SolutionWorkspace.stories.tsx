@@ -9,6 +9,7 @@ const meta = {
     taskId: 1,
     completed: false,
     nextTaskId: 2,
+    pathLanguage: 'go',
     definition: {
       title: 'Practise',
       type: 'code-writing',

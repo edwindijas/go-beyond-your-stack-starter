@@ -135,12 +135,22 @@ export const progressViewSchema = z.object({
   next_task_id: z.number().nullable(),
 });
 
-export const startResultSchema = z.object({
-  path: overviewPathSchema,
-  created: z.boolean(),
-  task_count: z.number(),
-  next_task_id: z.number().nullable(),
-});
+/**
+ * Response of `POST /users/me/paths`. The server sends the path fields at the top
+ * level beside `task_count`, `created` and `next_task_id`; they are grouped into `path`.
+ */
+export const startResultSchema = overviewPathSchema
+  .extend({
+    created: z.boolean(),
+    task_count: z.number(),
+    next_task_id: z.number().nullable(),
+  })
+  .transform(({ created, task_count, next_task_id, ...path }) => ({
+    path,
+    created,
+    task_count,
+    next_task_id,
+  }));
 
 export type Level = z.infer<typeof levelSchema>;
 export type Progress = z.infer<typeof progressSchema>;
@@ -150,4 +160,5 @@ export type TaskItem = z.infer<typeof taskItemSchema>;
 export type TaskDetail = z.infer<typeof taskDetailSchema>;
 export type TaskOverview = z.infer<typeof taskOverviewSchema>;
 export type ProgressView = z.infer<typeof progressViewSchema>;
-export type StartResult = z.infer<typeof startResultSchema>;
+export type StartResult = z.output<typeof startResultSchema>;
+export type StartResponse = z.input<typeof startResultSchema>;
