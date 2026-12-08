@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { ThemeProvider } from 'styled-components';
@@ -12,12 +12,13 @@ import type { TaskOverview } from '../../schemas/overviewSchemas';
 import { TaskOverviewPage } from '../TaskOverviewPage';
 
 vi.mock('../../api/learningPathsApi', () => ({
-  learningPathsApi: { getTaskOverview: vi.fn(), setTaskCompleted: vi.fn() },
+  learningPathsApi: { getTaskOverview: vi.fn(), getQuestion: vi.fn(), submitAnswer: vi.fn() },
 }));
 const api = vi.mocked(learningPathsApi);
 
 const base = (over: Partial<TaskOverview> = {}): TaskOverview => ({
   task: makeTask(2, { status: 'current' }),
+  detail: null,
   path: { id: 7, name: 'Go path' },
   progress: makeProgress(),
   current: makeTask(2, { status: 'current' }),
@@ -47,13 +48,33 @@ const renderPage = (url = '/learning-path/user/7/task/2') => {
 
 beforeEach(() => vi.resetAllMocks());
 
+const question = {
+  question: 'Which snippet loops?',
+  options: [
+    { id: 'a', code: 'for {}' },
+    { id: 'b', code: 'while {}' },
+  ],
+};
+
 describe('TaskOverviewPage', () => {
-  it('shows loading then content', async () => {
+  it('shows loading then the lesson and progress summary', async () => {
     api.getTaskOverview.mockResolvedValue(base());
     renderPage();
     expect(screen.getAllByTestId('skill-skeleton').length).toBeGreaterThan(0);
-    expect(await screen.findByRole('region', { name: 'Current task' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Lesson' })).toBeInTheDocument();
     expect(screen.getByText('Go path')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Back to Learning Paths/ })).toBeInTheDocument();
+  });
+
+  it('drops the lists, timeline, navigation and completion toggle', async () => {
+    api.getTaskOverview.mockResolvedValue(base());
+    renderPage();
+    await screen.findByRole('region', { name: 'Lesson' });
+    expect(screen.queryByRole('region', { name: 'Current task' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Previous' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Next' })).not.toBeInTheDocument();
+    expect(screen.queryByText('No completed tasks yet.')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Mark as/ })).not.toBeInTheDocument();
   });
 
   it('shows error with retry', async () => {
@@ -62,10 +83,10 @@ describe('TaskOverviewPage', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('boom');
     api.getTaskOverview.mockResolvedValue(base());
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
-    expect(await screen.findByRole('region', { name: 'Current task' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Lesson' })).toBeInTheDocument();
   });
 
-  it('shows not found with a listing link on 404 and on a bad id', async () => {
+  it('shows not found with a listing link on 404', async () => {
     api.getTaskOverview.mockRejectedValue(new ApiError('nope', 404));
     renderPage();
     expect(await screen.findByText(/couldn't find that task/)).toBeInTheDocument();
@@ -81,92 +102,49 @@ describe('TaskOverviewPage', () => {
     expect(api.getTaskOverview).not.toHaveBeenCalled();
   });
 
-  it('omits the current task card when every task is completed', async () => {
-    api.getTaskOverview.mockResolvedValue(
-      base({
-        current: null,
-        next_task_id: null,
-        upcoming: [],
-        progress: makeProgress({
-          total_tasks: 2,
-          completed_tasks: 2,
-          remaining_tasks: 0,
-          progress_percentage: 100,
-        }),
-      }),
-    );
-    renderPage();
-    expect(await screen.findByText(/completed every task/)).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'Current task' })).not.toBeInTheDocument();
-  });
-
-  it('omits the card even if a stale current task is present', async () => {
-    api.getTaskOverview.mockResolvedValue(
-      base({
-        progress: makeProgress({ total_tasks: 2, completed_tasks: 2, remaining_tasks: 0 }),
-      }),
-    );
-    renderPage();
-    await screen.findByText(/completed every task/);
-    expect(screen.queryByRole('region', { name: 'Current task' })).not.toBeInTheDocument();
-  });
-
-  it('shows an empty state when the path has no tasks', async () => {
-    api.getTaskOverview.mockResolvedValue(
-      base({
-        current: null,
-        upcoming: [],
-        completed: [],
-        progress: makeProgress({
-          total_tasks: 0,
-          completed_tasks: 0,
-          remaining_tasks: 0,
-          progress_percentage: 0,
-          last_activity_at: null,
-        }),
-      }),
-    );
-    renderPage();
-    expect(await screen.findAllByText('This path has no tasks yet.')).not.toHaveLength(0);
-    expect(screen.queryByRole('region', { name: 'Current task' })).not.toBeInTheDocument();
-  });
-
-  it('navigates when selecting an upcoming task, review and next', async () => {
+  it('opens the quiz from Submit Task and closes it without changes or navigation', async () => {
     api.getTaskOverview.mockResolvedValue(base());
+    api.getQuestion.mockResolvedValue(question);
     const router = renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: /Concept 3/ }));
-    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/3');
+    await userEvent.click(await screen.findByRole('button', { name: 'Submit Task' }));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(await screen.findByText('Which snippet loops?')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    expect(screen.getByRole('region', { name: 'Lesson' })).toBeInTheDocument();
+    expect(api.submitAnswer).not.toHaveBeenCalled();
+    expect(api.getTaskOverview).toHaveBeenCalledTimes(1);
+    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/2');
   });
 
-  it('navigates with Previous, Next and a completed task Review', async () => {
+  it('does not navigate after an incorrect verdict', async () => {
     api.getTaskOverview.mockResolvedValue(base());
+    api.getQuestion.mockResolvedValue(question);
+    api.submitAnswer.mockResolvedValue({ correct: false, explanation: 'No.', task: null });
     const router = renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Previous' }));
-    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/1');
-    await userEvent.click(screen.getByRole('button', { name: 'Next' }));
-    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/3');
-    await userEvent.click(screen.getByRole('button', { name: 'Review Concept 1' }));
-    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/1');
+    await userEvent.click(await screen.findByRole('button', { name: 'Submit Task' }));
+    await userEvent.click(await screen.findByRole('radio', { name: 'Option b' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Submit Answer' }));
+    expect(await screen.findByText('No.')).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/2');
+    expect(
+      within(screen.getByRole('region', { name: 'Lesson' })).queryByText('Completed'),
+    ).toBeNull();
   });
 
-  it('disables Previous and Next at the ends of the path', async () => {
-    api.getTaskOverview.mockResolvedValue(base({ previous_task_id: null, next_task_id: null }));
-    renderPage();
-    expect(await screen.findByRole('button', { name: 'Previous' })).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
-  });
-
-  it('shows empty upcoming and completed lists', async () => {
-    api.getTaskOverview.mockResolvedValue(base({ upcoming: [], completed: [] }));
-    renderPage();
-    expect(await screen.findByText('No completed tasks yet.')).toBeInTheDocument();
-  });
-
-  it('marks the viewed task completed', async () => {
-    api.getTaskOverview.mockResolvedValue(base());
-    api.setTaskCompleted.mockResolvedValue(base());
-    renderPage();
-    await userEvent.click(await screen.findByRole('button', { name: 'Mark as completed' }));
-    expect(api.setTaskCompleted).toHaveBeenCalledWith(7, 2, true);
+  it('shows the completed state from refreshed data after a correct verdict', async () => {
+    const done = base({ task: makeTask(2, { completed: true, status: 'completed' }) });
+    api.getTaskOverview.mockResolvedValueOnce(base()).mockResolvedValue(done);
+    api.getQuestion.mockResolvedValue(question);
+    api.submitAnswer.mockResolvedValue({ correct: true, explanation: 'Yes.', task: done });
+    const router = renderPage();
+    await userEvent.click(await screen.findByRole('button', { name: 'Submit Task' }));
+    await userEvent.click(await screen.findByRole('radio', { name: 'Option a' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Submit Answer' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Close' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    const lesson = screen.getByRole('region', { name: 'Lesson' });
+    await waitFor(() => expect(within(lesson).getByText('Completed')).toBeInTheDocument());
+    expect(router.state.location.pathname).toBe('/learning-path/user/7/task/2');
   });
 });

@@ -1,0 +1,6 @@
+[
+  {"code": "func greet(name string) string {\n\treturn \"hi \" + name\n}", "description": "A function names a reusable block."},
+  {"code": "def greet(name):\n    return \"hi \" + name", "description": "A def statement names a reusable block."},
+  {"code": "String greet(String name) {\n    return \"hi | \" + name;\n}", "description": "Pipes | and quotes \" must survive the round trip."},
+  {"code": "x := \"héllo, 世界\"", "description": "Non-ASCII text, tabs\tand newlines\nare kept as they are."}
+]

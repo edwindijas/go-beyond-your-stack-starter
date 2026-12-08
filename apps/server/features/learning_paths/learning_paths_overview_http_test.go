@@ -34,6 +34,13 @@ type ovEnvelope struct {
 
 // ovServer returns a mux over the real service and an in-memory repository.
 func ovServer() *http.ServeMux {
+	mux, _ := ovServerRepo()
+	return mux
+}
+
+// ovServerRepo is ovServer that also returns the repository, so a test can
+// complete tasks until the answer endpoint exists.
+func ovServerRepo() (*http.ServeMux, *fakerepo.Repo) {
 	repo := fakerepo.New()
 	repo.AddSkill(repositories.SkillRef{ID: 1, Name: "Go", Type: "language"})
 	for _, id := range []int64{10, 11} {
@@ -47,7 +54,7 @@ func ovServer() *http.ServeMux {
 	}
 	mux := http.NewServeMux()
 	learningpaths.RegisterRepository(repo, ovVerifier{}, ovGapSource{})(mux)
-	return mux
+	return mux, repo
 }
 
 type ovGapSource struct{}
@@ -136,9 +143,9 @@ func TestOverviewEndpointsSucceedWithEnvelope(t *testing.T) {
 			t.Fatalf("%s: bad envelope: %s", path, rec.Body)
 		}
 	}
-	rec := ovDo(mux, http.MethodPut, task, ovOwner, `{"completed":true}`)
-	if rec.Code != http.StatusOK || !*ovEnv(t, rec).Success {
-		t.Fatalf("PUT completion: %d %s", rec.Code, rec.Body)
+	// Blind completion is retired.
+	if rec := ovDo(mux, http.MethodPut, task, ovOwner, `{"completed":true}`); rec.Code != http.StatusMethodNotAllowed {
+		t.Fatalf("PUT: want 405, got %d %s", rec.Code, rec.Body)
 	}
 }
 
@@ -178,15 +185,9 @@ func TestNotFoundBodiesIdentical(t *testing.T) {
 	}
 
 	// Task-level endpoints: missing task, task of another path, foreign path, missing path.
-	for _, method := range []string{http.MethodGet, http.MethodPut} {
+	for _, method := range []string{http.MethodGet} {
 		build := func(path string, task int64, user string) *httptest.ResponseRecorder {
-			url, body := fmt.Sprintf("%s/tasks/%d", path, task), ""
-			if method == http.MethodGet {
-				url += "/overview"
-			} else {
-				body = `{"completed":true}`
-			}
-			return ovDo(mux, method, url, user, body)
+			return ovDo(mux, method, fmt.Sprintf("%s/tasks/%d/overview", path, task), user, "")
 		}
 		otherPath := fmt.Sprintf("%s/%d", ovBase, otherStarted.Data.ID)
 		responses := map[string]*httptest.ResponseRecorder{
@@ -213,8 +214,9 @@ func TestMethodNotAllowedSetsAllow(t *testing.T) {
 		{http.MethodPost, ovBase + "/1/tasks", "GET"},
 		{http.MethodPut, ovBase + "/1/progress", "GET"},
 		{http.MethodPost, ovBase + "/1/tasks/1/overview", "GET"},
-		{http.MethodGet, ovBase + "/1/tasks/1", "PUT"},
-		{http.MethodDelete, ovBase + "/1/tasks/1", "PUT"},
+		{http.MethodGet, ovBase + "/1/tasks/1", ""},
+		{http.MethodPut, ovBase + "/1/tasks/1", ""},
+		{http.MethodDelete, ovBase + "/1/tasks/1", ""},
 	} {
 		rec := ovDo(mux, tc.method, tc.path, ovOwner, "")
 		if rec.Code != http.StatusMethodNotAllowed || rec.Header().Get("Allow") != tc.allow || *ovEnv(t, rec).Success {
@@ -232,8 +234,6 @@ func TestInvalidIDsAre422(t *testing.T) {
 			{http.MethodGet, ovBase + "/" + id + "/progress", ""},
 			{http.MethodGet, ovBase + "/" + id + "/tasks/1/overview", ""},
 			{http.MethodGet, ovBase + "/1/tasks/" + id + "/overview", ""},
-			{http.MethodPut, ovBase + "/" + id + "/tasks/1", `{"completed":true}`},
-			{http.MethodPut, ovBase + "/1/tasks/" + id, `{"completed":true}`},
 		} {
 			rec := ovDo(mux, tc.method, tc.path, ovOwner, tc.body)
 			if rec.Code != http.StatusUnprocessableEntity || *ovEnv(t, rec).Success {
@@ -244,27 +244,6 @@ func TestInvalidIDsAre422(t *testing.T) {
 	for _, q := range []string{"", "?skill_id=abc", "?skill_id=0", "?skill_id=-3"} {
 		if rec := ovDo(mux, http.MethodGet, ovBase+"/preview"+q, ovOwner, ""); rec.Code != http.StatusUnprocessableEntity {
 			t.Errorf("preview%s: want 422, got %d: %s", q, rec.Code, rec.Body)
-		}
-	}
-}
-
-func TestInvalidCompletionBody(t *testing.T) {
-	mux := ovServer()
-	started, _ := ovStartPath(t, mux, ovOwner)
-	url := fmt.Sprintf("%s/%d/tasks/%d", ovBase, started.Data.ID, *started.Data.NextTaskID)
-	for name, tc := range map[string]struct {
-		body string
-		want int
-	}{
-		"missing completed": {`{}`, http.StatusUnprocessableEntity},
-		"null completed":    {`{"completed":null}`, http.StatusUnprocessableEntity},
-		"unknown field":     {`{"completed":true,"x":1}`, http.StatusUnprocessableEntity},
-		"wrong type":        {`{"completed":"yes"}`, http.StatusUnprocessableEntity},
-		"malformed":         {`{`, http.StatusBadRequest},
-	} {
-		rec := ovDo(mux, http.MethodPut, url, ovOwner, tc.body)
-		if rec.Code != tc.want || *ovEnv(t, rec).Success {
-			t.Errorf("%s: want %d, got %d: %s", name, tc.want, rec.Code, rec.Body)
 		}
 	}
 }

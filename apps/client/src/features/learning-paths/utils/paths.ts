@@ -8,3 +8,7 @@ export const LISTING_ROUTE = '/learning-paths';
 /** Route to one task of a started path. */
 export const taskRoute = (userPathId: number, taskId: number): string =>
   `/learning-path/user/${userPathId}/task/${taskId}`;
+
+/** Route to the full-page quiz of one task. */
+export const solveRoute = (userPathId: number, taskId: number): string =>
+  `${taskRoute(userPathId, taskId)}/solve`;

@@ -35,6 +35,33 @@ func (q *Queries) DeleteRemovedConstructs(ctx context.Context, codes []string) (
 	return result.RowsAffected(), nil
 }
 
+const deleteStaleConceptSnippets = `-- name: DeleteStaleConceptSnippets :execrows
+DELETE FROM concept_snippets s
+WHERE s.concept_id = ANY($1::bigint[])
+  AND NOT EXISTS (
+      SELECT 1
+      FROM generate_series(1, cardinality($2::bigint[])) AS g(i)
+      WHERE ($2::bigint[])[g.i] = s.concept_id
+        AND ($3::text[])[g.i] = s.language
+  )
+`
+
+type DeleteStaleConceptSnippetsParams struct {
+	ScopeConceptIds []int64  `json:"scope_concept_ids"`
+	KeepConceptIds  []int64  `json:"keep_concept_ids"`
+	KeepLanguages   []string `json:"keep_languages"`
+}
+
+// Deletes the snippets of the scoped concepts that are not in the kept
+// (concept, language) pairs, for example a language removed from snippets.json.
+func (q *Queries) DeleteStaleConceptSnippets(ctx context.Context, arg DeleteStaleConceptSnippetsParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteStaleConceptSnippets, arg.ScopeConceptIds, arg.KeepConceptIds, arg.KeepLanguages)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const deleteStaleConceptTags = `-- name: DeleteStaleConceptTags :execrows
 DELETE FROM concept_tags ct
 WHERE ct.concept_id = ANY($1::bigint[])
@@ -306,6 +333,60 @@ func (q *Queries) UpdateObjectives(ctx context.Context, arg UpdateObjectivesPara
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const upsertConceptSnippets = `-- name: UpsertConceptSnippets :many
+WITH input AS (
+    SELECT ($1::bigint[])[g.i] AS concept_id, ($2::text[])[g.i] AS language,
+           ($3::text[])[g.i] AS code, ($4::text[])[g.i] AS description
+    FROM generate_series(1, cardinality($1::bigint[])) AS g(i)
+)
+INSERT INTO concept_snippets (concept_id, language, code, description)
+SELECT concept_id, language, code, description FROM input
+ON CONFLICT (concept_id, language) DO UPDATE
+SET code = EXCLUDED.code, description = EXCLUDED.description
+WHERE (concept_snippets.code, concept_snippets.description) IS DISTINCT FROM (EXCLUDED.code, EXCLUDED.description)
+RETURNING concept_id, language, (xmax = 0) AS inserted
+`
+
+type UpsertConceptSnippetsParams struct {
+	ConceptIds   []int64  `json:"concept_ids"`
+	Languages    []string `json:"languages"`
+	Codes        []string `json:"codes"`
+	Descriptions []string `json:"descriptions"`
+}
+
+type UpsertConceptSnippetsRow struct {
+	ConceptID int64  `json:"concept_id"`
+	Language  string `json:"language"`
+	Inserted  bool   `json:"inserted"`
+}
+
+// One row per (concept, language). Only inserted or changed rows are returned
+// (inserted = false means updated), so an unchanged re-run writes nothing.
+func (q *Queries) UpsertConceptSnippets(ctx context.Context, arg UpsertConceptSnippetsParams) ([]UpsertConceptSnippetsRow, error) {
+	rows, err := q.db.Query(ctx, upsertConceptSnippets,
+		arg.ConceptIds,
+		arg.Languages,
+		arg.Codes,
+		arg.Descriptions,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []UpsertConceptSnippetsRow
+	for rows.Next() {
+		var i UpsertConceptSnippetsRow
+		if err := rows.Scan(&i.ConceptID, &i.Language, &i.Inserted); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const upsertConceptsBase = `-- name: UpsertConceptsBase :many

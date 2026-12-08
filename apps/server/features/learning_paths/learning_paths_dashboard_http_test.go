@@ -1,8 +1,8 @@
 package learningpaths_test
 
 import (
+	"context"
 	"encoding/json"
-	"fmt"
 	"net/http"
 	"testing"
 )
@@ -46,7 +46,7 @@ func dashGet(t *testing.T, mux *http.ServeMux, path, user string) (dashResponse,
 }
 
 func TestDashboardEndpoint(t *testing.T) {
-	mux := ovServer()
+	mux, repo := ovServerRepo()
 
 	t.Run("requires authentication", func(t *testing.T) {
 		if rec := ovDo(mux, http.MethodGet, dashPath, "", ""); rec.Code != http.StatusUnauthorized {
@@ -72,9 +72,9 @@ func TestDashboardEndpoint(t *testing.T) {
 	})
 
 	started, _ := ovStartPath(t, mux, ovOwner)
-	task := fmt.Sprintf("%s/%d/tasks/%d", ovBase, started.Data.ID, *started.Data.NextTaskID)
-	if rec := ovDo(mux, http.MethodPut, task, ovOwner, `{"completed":true}`); rec.Code != http.StatusOK {
-		t.Fatalf("complete task: %d %s", rec.Code, rec.Body)
+	// The answer endpoint arrives with task 5.1; complete through the repository.
+	if err := repo.CompleteTask(context.Background(), ovOwner, started.Data.ID, *started.Data.NextTaskID); err != nil {
+		t.Fatalf("complete task: %v", err)
 	}
 
 	t.Run("reflects progress", func(t *testing.T) {

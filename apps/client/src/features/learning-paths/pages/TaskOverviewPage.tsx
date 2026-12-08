@@ -1,24 +1,19 @@
-import { useNavigate, useParams } from 'react-router';
+import { useState } from 'react';
+import { useParams } from 'react-router';
 import { ApiError } from '@/features/auth';
-import { CompletedTasks } from '../components/CompletedTasks';
-import { CurrentTaskCard } from '../components/CurrentTaskCard';
-import { LearningPathTimeline } from '../components/LearningPathTimeline';
 import { QueryError } from '../components/QueryError';
+import { QuizModal } from '../components/QuizModal';
 import { SkillGridSkeleton } from '../components/SkillGridSkeleton';
-import { TaskNavigation } from '../components/TaskNavigation';
+import { TaskLesson } from '../components/TaskLesson';
 import { TaskProgressSummary } from '../components/TaskProgressSummary';
-import { UpcomingTasks } from '../components/UpcomingTasks';
-import { useSetTaskCompleted } from '../hooks/useSetTaskCompleted';
 import { useTaskOverview } from '../hooks/useTaskOverview';
 import { parseId } from '../utils/parseId';
-import { LISTING_ROUTE, taskRoute } from '../utils/paths';
+import { LISTING_ROUTE } from '../utils/paths';
 import {
   StyledBackLink,
   StyledStateBlock,
   StyledStateText,
   StyledTaskPage,
-  StyledToggleButton,
-  StyledToggleRow,
 } from './TaskOverviewPage.styles';
 
 const NotFound = () => (
@@ -28,14 +23,13 @@ const NotFound = () => (
   </StyledStateBlock>
 );
 
-/** `/learning-path/user/:userPathId/task/:taskId`. */
+/** `/learning-path/user/:userPathId/task/:taskId`. Lesson page; completion happens through the quiz. */
 export function TaskOverviewPage() {
   const params = useParams();
-  const navigate = useNavigate();
   const pathId = parseId(params.userPathId);
   const taskId = parseId(params.taskId);
   const query = useTaskOverview(pathId, taskId);
-  const setCompleted = useSetTaskCompleted();
+  const [quizOpen, setQuizOpen] = useState(false);
 
   if (pathId === null || taskId === null) {
     return <NotFound />;
@@ -51,58 +45,25 @@ export function TaskOverviewPage() {
   }
 
   const data = query.data;
-  const { progress } = data;
-  const isEmpty = progress.total_tasks === 0;
-  const allDone = !isEmpty && progress.remaining_tasks === 0;
-  const select = (id: number) => void navigate(taskRoute(pathId, id));
 
   return (
     <StyledTaskPage>
       <StyledBackLink to={LISTING_ROUTE}>← Back to Learning Paths</StyledBackLink>
-      <TaskProgressSummary pathName={data.path.name} progress={progress} />
-      {isEmpty ? (
-        <StyledStateBlock>
-          <StyledStateText>This path has no tasks yet.</StyledStateText>
-        </StyledStateBlock>
-      ) : (
-        <>
-          {allDone && (
-            <StyledStateBlock role="status">
-              <StyledStateText>You have completed every task in this path.</StyledStateText>
-            </StyledStateBlock>
-          )}
-          {!allDone && data.current && (
-            <CurrentTaskCard
-              task={data.current}
-              hasCompletedTasks={progress.completed_tasks > 0}
-              onAction={select}
-            />
-          )}
-          <TaskNavigation
-            previousTaskId={data.previous_task_id}
-            nextTaskId={data.next_task_id}
-            currentLabel={data.task.concept.name}
-            onNavigate={select}
-          />
-          <StyledToggleRow>
-            <StyledToggleButton
-              type="button"
-              disabled={setCompleted.isPending}
-              onClick={() =>
-                setCompleted.mutate({ pathId, taskId, completed: !data.task.completed })
-              }
-            >
-              {data.task.completed ? 'Mark as not completed' : 'Mark as completed'}
-            </StyledToggleButton>
-            {setCompleted.isError && (
-              <StyledStateText role="alert">{setCompleted.error.message}</StyledStateText>
-            )}
-          </StyledToggleRow>
-          <UpcomingTasks tasks={data.upcoming} onSelect={select} />
-          <CompletedTasks tasks={data.completed} onSelect={select} />
-          <LearningPathTimeline structure={data.structure} />
-        </>
-      )}
+      <TaskProgressSummary pathName={data.path.name} progress={data.progress} />
+      <TaskLesson
+        task={data.task}
+        userPathId={pathId}
+        nextTaskId={data.next_task_id}
+        onSubmitTask={() => setQuizOpen(true)}
+      />
+      <QuizModal
+        open={quizOpen}
+        onClose={() => setQuizOpen(false)}
+        pathId={pathId}
+        taskId={taskId}
+        nextTaskId={data.next_task_id}
+        completed={data.task.completed}
+      />
     </StyledTaskPage>
   );
 }

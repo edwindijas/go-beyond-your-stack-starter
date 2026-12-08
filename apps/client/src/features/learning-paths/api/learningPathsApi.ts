@@ -22,6 +22,8 @@ import {
   type TaskItem,
   type TaskOverview,
 } from '../schemas/overviewSchemas';
+import { questionSchema, verdictSchema, type Question, type Verdict } from '../schemas/quizSchemas';
+
 const SKILLS_PATH = '/api/v1/learning-paths/skills';
 const USER_PATHS_PATH = '/api/v1/users/me/paths';
 const USER_SKILLS_PATH = '/api/v1/users/me/skills';
@@ -82,13 +84,18 @@ export const learningPathsApi = {
         method: 'GET',
       }),
     ),
-  setTaskCompleted: async (
-    pathId: number,
-    taskId: number,
-    completed: boolean,
-  ): Promise<TaskOverview> =>
+  getQuestion: async (pathId: number, taskId: number): Promise<Question> =>
     parseData(
-      taskOverviewSchema,
-      await jsonRequest('PUT', `${USER_PATHS_PATH}/${pathId}/tasks/${taskId}`, { completed }),
+      questionSchema,
+      await apiRequest(`${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/question`, {
+        method: 'GET',
+      }),
+    ),
+  submitAnswer: async (pathId: number, taskId: number, optionId: string): Promise<Verdict> =>
+    parseData(
+      verdictSchema,
+      await jsonRequest('POST', `${USER_PATHS_PATH}/${pathId}/tasks/${taskId}/answer`, {
+        option_id: optionId,
+      }),
     ),
 };

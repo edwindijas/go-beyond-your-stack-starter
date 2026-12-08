@@ -140,6 +140,18 @@ Classification rules:
 
 Explanations are fixed Go templates, so there is no LLM call and no failure mode. Skills need `skills.language_slug` (migration 000015, set by `make seed` from `data/lang/skills.json`).
 
+## Task verification API
+
+A task is completed by answering its quiz. Both routes need authentication and use the standard envelope. A path or task the user does not own returns `404`.
+
+| Route | Behaviour |
+|-------|-----------|
+| `GET /api/v1/users/me/paths/{pathId}/tasks/{taskId}/question` | Returns the question and its options (`id` and `code` only). The question is in the skill's language, else the task's reference language, else `404`. The correct option is never sent. |
+| `POST /api/v1/users/me/paths/{pathId}/tasks/{taskId}/answer` | Body `{"option_id": "<id>"}`. Returns the verdict and an explanation from the chosen option's snippet. A correct answer completes the task and updates path progress. A wrong answer changes nothing. An unknown option id returns `422`, an oversized body `413`. |
+| `GET .../tasks/{taskId}/overview` | Now includes `detail` (`description`, `question`, `hints`) for the requested task. |
+
+`PUT .../tasks/{taskId}` was retired and answers `405`. Run `make seed` first so `concept_snippets` is filled (migration 000019).
+
 ## Concepts seeder
 
 `make seed` also loads the programming concepts catalogue into PostgreSQL, after the skills seed. Run `make migrate-up` first.
@@ -148,7 +160,7 @@ Explanations are fixed Go templates, so there is no LLM call and no failure mode
 - **Transactional:** the whole run is one transaction. Any error or cancelled context rolls back and leaves the database unchanged.
 - **Change-aware:** rows are matched by natural key (for example the concept `code`). Only rows whose values differ are updated, and rows no longer in the catalogue are deleted. IDs of unchanged rows stay the same.
 - **Idempotent:** running it twice on the same catalogue changes nothing on the second run. The log shows per-table counts.
-- **Snippets are out of scope:** `snippets.json` files are not loaded.
+- **Snippets:** each `snippets.json` entry is upserted into `concept_snippets` (unique per concept and language), and rows no longer in the catalogue are deleted. A blank `code` or `description` fails the run and names the concept.
 
 ## Calling the status endpoint
 

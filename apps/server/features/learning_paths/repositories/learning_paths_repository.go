@@ -3,6 +3,7 @@ package repositories
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strconv"
@@ -85,9 +86,53 @@ type TaskRow struct {
 	TaskType         *string
 	TaskDifficulty   *string
 	TaskDescription  *string
+	TaskQuestion     *string
+	TaskHints        []string
 	ExpectedOutcome  *string
 	EstimatedMinutes *int32
 }
+
+// SnippetRef points at the snippet of a concept in one language.
+type SnippetRef struct {
+	ConceptCode string
+	Language    string
+}
+
+// Snippet is a stored code example with its explanation.
+type Snippet struct {
+	ConceptName string
+	Language    string
+	Code        string
+	Description string
+}
+
+// QuizOption is one answer option. Source names the snippet the option shows.
+type QuizOption struct {
+	ID     string
+	Source SnippetRef
+}
+
+// QuizQuestion is one stored multiple-choice question for a language.
+type QuizQuestion struct {
+	Language        string
+	Question        string
+	CorrectOptionID string
+	Options         []QuizOption
+}
+
+// QuizSource is the stored question data of one task. SkillLanguage is empty
+// when the path skill has no language, and ReferenceLanguage is empty when the
+// task names none.
+type QuizSource struct {
+	Completed         bool
+	SkillLanguage     string
+	ReferenceLanguage string
+	Questions         []QuizQuestion
+}
+
+// ErrCorruptQuestion means stored question data cannot be decoded or is
+// incomplete: a question with no options, or an option without an id or source.
+var ErrCorruptQuestion = errors.New("corrupt question data")
 
 // PathStats is the task aggregate of one path. NextTaskID is the first
 // incomplete task in Task_Order and LastCompletedAt the latest completion time;
@@ -134,11 +179,19 @@ type Repository interface {
 	// service orders them). It returns ErrPathNotFound when the path does not
 	// exist or is not the user's; a path without tasks returns an empty slice.
 	ListPathTasks(ctx context.Context, userID string, pathID int64) ([]TaskRow, error)
-	// SetTaskCompleted sets the task's completed flag and updates the path's
-	// completed flag in one transaction. Completing an already completed task
-	// keeps its completion time. Returns ErrTaskNotFound when the task is not
-	// in that path or the path is not the user's.
-	SetTaskCompleted(ctx context.Context, userID string, pathID, taskID int64, completed bool) error
+	// GetQuizSource returns the stored question data of one task of the user's
+	// path. It returns ErrTaskNotFound when the task is not in that path or the
+	// path is not the user's. A task without a definition has no Questions.
+	// Question data that is incomplete returns ErrCorruptQuestion.
+	GetQuizSource(ctx context.Context, userID string, pathID, taskID int64) (QuizSource, error)
+	// ListSnippets resolves snippet pointers. Pointers without a stored snippet
+	// are absent from the result.
+	ListSnippets(ctx context.Context, refs []SnippetRef) (map[SnippetRef]Snippet, error)
+	// CompleteTask marks the task completed and syncs the path's completed flag
+	// in one transaction. It never reopens a task, and completing a completed
+	// task keeps its completion time. Returns ErrTaskNotFound when the task is
+	// not in that path or the path is not the user's.
+	CompleteTask(ctx context.Context, userID string, pathID, taskID int64) error
 }
 
 // txBeginner starts a transaction. A *pgxpool.Pool satisfies it.
@@ -151,7 +204,7 @@ type repository struct {
 	tx txBeginner
 }
 
-// New returns a Repository backed by conn. StartPath and SetTaskCompleted need
+// New returns a Repository backed by conn. StartPath and CompleteTask need
 // transactions, so conn should also provide Begin (a *pgxpool.Pool does);
 // otherwise those methods return an error.
 func New(conn db.DBTX) Repository {
@@ -371,6 +424,8 @@ func (r *repository) ListPathTasks(ctx context.Context, userID string, pathID in
 			TaskType:           textPtr(row.TaskType),
 			TaskDifficulty:     textPtr(row.TaskDifficulty),
 			TaskDescription:    textPtr(row.TaskDescription),
+			TaskQuestion:       textPtr(row.TaskQuestion),
+			TaskHints:          decodeHints(row.TaskHints),
 			ExpectedOutcome:    textPtr(row.TaskExpectedOutcome),
 			EstimatedMinutes:   int4Ptr(row.TaskEstimatedMinutes),
 		})
@@ -378,17 +433,128 @@ func (r *repository) ListPathTasks(ctx context.Context, userID string, pathID in
 	return out, nil
 }
 
-func (r *repository) SetTaskCompleted(ctx context.Context, userID string, pathID, taskID int64, completed bool) error {
+func (r *repository) GetQuizSource(ctx context.Context, userID string, pathID, taskID int64) (QuizSource, error) {
+	uid, err := parseUserID(userID)
+	if err != nil {
+		return QuizSource{}, err
+	}
+	row, err := r.q.GetTaskQuizSource(ctx, db.GetTaskQuizSourceParams{TaskID: taskID, PathID: pathID, UserID: uid})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return QuizSource{}, ErrTaskNotFound
+	}
+	if err != nil {
+		return QuizSource{}, fmt.Errorf("get quiz source: %w", err)
+	}
+	src := QuizSource{Completed: row.Completed}
+	if row.LanguageSlug.Valid {
+		src.SkillLanguage = row.LanguageSlug.String
+	}
+	if len(row.Answer) > 0 {
+		var a struct {
+			ReferenceLanguage string `json:"reference_language"`
+		}
+		if err := json.Unmarshal(row.Answer, &a); err != nil {
+			return QuizSource{}, fmt.Errorf("%w: answer: %v", ErrCorruptQuestion, err)
+		}
+		src.ReferenceLanguage = a.ReferenceLanguage
+	}
+	questions, err := decodeQuestions(row.MultipleChoice)
+	if err != nil {
+		return QuizSource{}, err
+	}
+	src.Questions = questions
+	return src, nil
+}
+
+// decodeQuestions decodes the multiple_choice column. NULL, empty and [] mean
+// no questions. A question without options, or an option without an id or a
+// source, is corrupt data.
+func decodeQuestions(raw []byte) ([]QuizQuestion, error) {
+	if len(raw) == 0 {
+		return nil, nil
+	}
+	var stored []struct {
+		Language        string `json:"language"`
+		Question        string `json:"question"`
+		CorrectOptionID string `json:"correct_option_id"`
+		Options         []struct {
+			ID     string `json:"id"`
+			Source *struct {
+				ConceptID string `json:"concept_id"`
+				Language  string `json:"language"`
+			} `json:"source"`
+		} `json:"options"`
+	}
+	if err := json.Unmarshal(raw, &stored); err != nil {
+		return nil, fmt.Errorf("%w: multiple_choice: %v", ErrCorruptQuestion, err)
+	}
+	out := make([]QuizQuestion, 0, len(stored))
+	for i, sq := range stored {
+		if len(sq.Options) == 0 {
+			return nil, fmt.Errorf("%w: question %d has no options", ErrCorruptQuestion, i)
+		}
+		q := QuizQuestion{
+			Language: sq.Language, Question: sq.Question, CorrectOptionID: sq.CorrectOptionID,
+			Options: make([]QuizOption, 0, len(sq.Options)),
+		}
+		for j, so := range sq.Options {
+			if so.ID == "" || so.Source == nil || so.Source.ConceptID == "" || so.Source.Language == "" {
+				return nil, fmt.Errorf("%w: question %d option %d lacks an id or source", ErrCorruptQuestion, i, j)
+			}
+			q.Options = append(q.Options, QuizOption{
+				ID:     so.ID,
+				Source: SnippetRef{ConceptCode: so.Source.ConceptID, Language: so.Source.Language},
+			})
+		}
+		out = append(out, q)
+	}
+	return out, nil
+}
+
+func (r *repository) ListSnippets(ctx context.Context, refs []SnippetRef) (map[SnippetRef]Snippet, error) {
+	out := make(map[SnippetRef]Snippet, len(refs))
+	if len(refs) == 0 {
+		return out, nil
+	}
+	codes := make([]string, len(refs))
+	langs := make([]string, len(refs))
+	for i, ref := range refs {
+		codes[i], langs[i] = ref.ConceptCode, ref.Language
+	}
+	rows, err := r.q.ListSnippetsByPointers(ctx, db.ListSnippetsByPointersParams{ConceptCodes: codes, Languages: langs})
+	if err != nil {
+		return nil, fmt.Errorf("list snippets: %w", err)
+	}
+	for _, row := range rows {
+		out[SnippetRef{ConceptCode: row.ConceptCode, Language: row.Language}] = Snippet{
+			ConceptName: row.ConceptName, Language: row.Language, Code: row.Code, Description: row.Description,
+		}
+	}
+	return out, nil
+}
+
+func decodeHints(raw []byte) []string {
+	if len(raw) == 0 {
+		return nil
+	}
+	var hints []string
+	if err := json.Unmarshal(raw, &hints); err != nil {
+		return nil
+	}
+	return hints
+}
+
+func (r *repository) CompleteTask(ctx context.Context, userID string, pathID, taskID int64) error {
 	uid, err := parseUserID(userID)
 	if err != nil {
 		return err
 	}
 	return r.inTx(ctx, func(q *db.Queries) error {
-		n, err := q.SetUserPathTaskCompleted(ctx, db.SetUserPathTaskCompletedParams{
-			Completed: completed, TaskID: taskID, PathID: pathID, UserID: uid,
+		n, err := q.CompleteUserPathTaskInPath(ctx, db.CompleteUserPathTaskInPathParams{
+			TaskID: taskID, PathID: pathID, UserID: uid,
 		})
 		if err != nil {
-			return fmt.Errorf("set task completed: %w", err)
+			return fmt.Errorf("complete task: %w", err)
 		}
 		if n == 0 {
 			return ErrTaskNotFound

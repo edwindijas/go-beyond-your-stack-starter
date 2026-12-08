@@ -71,9 +71,19 @@ type TaskPathRef struct {
 	Name string `json:"name"`
 }
 
-// TaskOverview is one task in the context of its path.
+// TaskDetail is the lesson text of a task. It never carries the answer or
+// the multiple choice options.
+type TaskDetail struct {
+	Description string   `json:"description"`
+	Question    string   `json:"question"`
+	Hints       []string `json:"hints"`
+}
+
+// TaskOverview is one task in the context of its path. Detail is nil when the
+// task has no definition.
 type TaskOverview struct {
 	Task           TaskItem         `json:"task"`
+	Detail         *TaskDetail      `json:"detail"`
 	Path           TaskPathRef      `json:"path"`
 	Progress       Progress         `json:"progress"`
 	Current        *TaskItem        `json:"current"`
@@ -103,6 +113,7 @@ func toTaskRows(rows []repositories.TaskRow) []TaskRow {
 			ConceptCategory: r.ConceptCategory, ConceptLevel: r.ConceptLevel,
 			ConceptParentID: r.ConceptParentID,
 			TaskTitle:       r.TaskTitle, TaskType: r.TaskType, TaskDifficulty: r.TaskDifficulty,
+			TaskDescription: r.TaskDescription, TaskQuestion: r.TaskQuestion, TaskHints: r.TaskHints,
 			ExpectedOutcome: r.ExpectedOutcome, EstimatedMinutes: r.EstimatedMinutes,
 		}
 	}
@@ -323,21 +334,6 @@ func (s *Service) GetTaskOverview(ctx context.Context, pathID, taskID int64) (Ta
 	return s.taskOverview(ctx, uid, pathID, taskID)
 }
 
-// SetTaskCompleted sets a task's completion and returns its new overview.
-func (s *Service) SetTaskCompleted(ctx context.Context, pathID, taskID int64, completed bool) (TaskOverview, error) {
-	uid, err := requireUser(ctx)
-	if err != nil {
-		return TaskOverview{}, err
-	}
-	if pathID <= 0 || taskID <= 0 {
-		return TaskOverview{}, ErrInvalidID
-	}
-	if err := s.repo.SetTaskCompleted(ctx, uid, pathID, taskID, completed); err != nil {
-		return TaskOverview{}, err
-	}
-	return s.taskOverview(ctx, uid, pathID, taskID)
-}
-
 func (s *Service) taskOverview(ctx context.Context, uid string, pathID, taskID int64) (TaskOverview, error) {
 	path, err := s.repo.GetPath(ctx, uid, pathID)
 	if err != nil {
@@ -365,6 +361,7 @@ func (s *Service) taskOverview(ctx context.Context, uid string, pathID, taskID i
 		it := items[i]
 		if it.ID == taskID {
 			out.Task = it
+			out.Detail = taskDetail(tasks, taskID)
 		}
 		switch it.Status {
 		case TaskStatusCurrent:
@@ -376,6 +373,22 @@ func (s *Service) taskOverview(ctx context.Context, uid string, pathID, taskID i
 		}
 	}
 	return out, nil
+}
+
+// taskDetail returns the lesson text of the task, or nil when the task has no
+// definition.
+func taskDetail(tasks []TaskRow, taskID int64) *TaskDetail {
+	for _, t := range tasks {
+		if t.ID != taskID {
+			continue
+		}
+		if t.TaskID == nil {
+			return nil
+		}
+		hints := append([]string{}, t.TaskHints...)
+		return &TaskDetail{Description: deref(t.TaskDescription), Question: deref(t.TaskQuestion), Hints: hints}
+	}
+	return nil
 }
 
 // gapView builds the gap section from the analysis and the grouped concepts.

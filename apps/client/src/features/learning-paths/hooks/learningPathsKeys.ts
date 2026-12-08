@@ -10,4 +10,13 @@ export const learningPathsKeys = {
     ['learning-paths', 'task-overview', pathId, taskId] as const,
   /** Prefix matching every task overview of one path. */
   taskOverviews: (pathId: number) => ['learning-paths', 'task-overview', pathId] as const,
+  /** Key of one task's question. */
+  question: (pathId: number, taskId: number) =>
+    ['learning-paths', 'question', pathId, taskId] as const,
+  /**
+   * Prefix of every dashboard query. The dashboard feature owns these keys
+   * (`dashboardKeys.all` in features/dashboard/hooks/dashboardKeys.ts). It is
+   * repeated here so this feature does not import across features.
+   */
+  dashboard: ['dashboard'] as const,
 };

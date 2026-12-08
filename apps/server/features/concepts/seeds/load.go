@@ -89,6 +89,9 @@ type source struct {
 	// tasks maps a concept ID to its validated task.json. A concept without a
 	// task file has no key here.
 	tasks map[string]catalogue.Task
+	// snippets maps a concept ID to its parsed snippets.json. A concept
+	// without a snippets file has no key here.
+	snippets map[string]catalogue.Snippets
 }
 
 // loadCatalogue reads and validates the catalogue described by opts. It does
@@ -129,12 +132,14 @@ func loadCatalogue(opts Options) (*source, error) {
 	issues = append(issues, cmpIssues...)
 	tasks, taskIssues := loadTasks(opts.Root, entries, langs)
 	issues = append(issues, taskIssues...)
+	snippets, snippetIssues := loadSnippets(opts.Root, entries)
+	issues = append(issues, snippetIssues...)
 
 	if err := issuesError(issues); err != nil {
 		return nil, err
 	}
 	if !single {
-		skillEntries, skillTasks, err := loadSkillEntries(opts, langs)
+		skillEntries, skillTasks, skillSnippets, err := loadSkillEntries(opts, langs)
 		if err != nil {
 			return nil, err
 		}
@@ -142,38 +147,52 @@ func loadCatalogue(opts Options) (*source, error) {
 		for id, t := range skillTasks {
 			tasks[id] = t
 		}
+		for id, sn := range skillSnippets {
+			snippets[id] = sn
+		}
 	}
-	return &source{entries: entries, languages: langs, registry: reg, comparisons: comparisons, tasks: tasks}, nil
+	return &source{
+		entries: entries, languages: langs, registry: reg, comparisons: comparisons,
+		tasks: tasks, snippets: snippets,
+	}, nil
 }
 
 // loadSkillEntries loads every discovered Skill_Catalogue and sets
 // Entry.Catalogue to its slug. It also loads each concept's task.json.
 // Validation of the concept files has already passed.
-func loadSkillEntries(opts Options, langs []catalogue.Language) ([]catalogue.Entry, map[string]catalogue.Task, error) {
+func loadSkillEntries(opts Options, langs []catalogue.Language) ([]catalogue.Entry, map[string]catalogue.Task, map[string]catalogue.Snippets, error) {
 	roots, _ := catalogue.Discover(opts.Root, opts.LangDir)
 	var out []catalogue.Entry
 	tasks := make(map[string]catalogue.Task)
+	snippets := make(map[string]catalogue.Snippets)
 	for _, r := range roots {
 		if r.Name == programmingCatalogue {
 			continue
 		}
 		entries, issues := catalogue.Load(r.Dir)
 		if err := issuesError(issues); err != nil {
-			return nil, nil, err
+			return nil, nil, nil, err
 		}
 		for i := range entries {
 			entries[i].Catalogue = r.Name
 		}
 		rootTasks, taskIssues := loadTasks(r.Dir, entries, langs)
 		if err := issuesError(taskIssues); err != nil {
-			return nil, nil, err
+			return nil, nil, nil, err
 		}
 		for id, t := range rootTasks {
 			tasks[id] = t
 		}
+		rootSnippets, snippetIssues := loadSnippets(r.Dir, entries)
+		if err := issuesError(snippetIssues); err != nil {
+			return nil, nil, nil, err
+		}
+		for id, sn := range rootSnippets {
+			snippets[id] = sn
+		}
 		out = append(out, entries...)
 	}
-	return out, tasks, nil
+	return out, tasks, snippets, nil
 }
 
 // loadTasks finds the task.json in each concept folder and validates it. A
@@ -187,6 +206,38 @@ func loadTasks(root string, entries []catalogue.Entry, langs []catalogue.Languag
 		if found && len(is) == 0 {
 			out[e.Concept.ID] = t
 		}
+	}
+	return out, issues
+}
+
+// loadSnippets parses each concept's snippets.json. A missing file is not an
+// error: the concept simply has no snippets. Language keys and blank fields
+// are validated elsewhere (catalogue validation, buildPlan).
+func loadSnippets(root string, entries []catalogue.Entry) (map[string]catalogue.Snippets, []catalogue.Issue) {
+	out := make(map[string]catalogue.Snippets)
+	var issues []catalogue.Issue
+	for _, e := range entries {
+		rel := path.Join(path.Dir(e.Path), catalogue.SnippetsFileName)
+		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))
+		if errors.Is(err, os.ErrNotExist) {
+			continue
+		}
+		if err != nil {
+			issues = append(issues, catalogue.Issue{Path: rel, Message: fmt.Sprintf("cannot read file: %v", err)})
+			continue
+		}
+		var sn catalogue.Snippets
+		dec := json.NewDecoder(bytes.NewReader(data))
+		dec.DisallowUnknownFields()
+		if err := dec.Decode(&sn); err != nil {
+			issues = append(issues, catalogue.Issue{Path: rel, Message: fmt.Sprintf("invalid JSON: %v", err)})
+			continue
+		}
+		if _, err := dec.Token(); err != io.EOF {
+			issues = append(issues, catalogue.Issue{Path: rel, Message: "invalid JSON: unexpected data after top-level value"})
+			continue
+		}
+		out[e.Concept.ID] = sn
 	}
 	return out, issues
 }

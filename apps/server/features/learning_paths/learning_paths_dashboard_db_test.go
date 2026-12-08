@@ -79,7 +79,7 @@ func TestDashboardQueries(t *testing.T) {
 
 	// Complete t1 through the repository, then move its completion time so the
 	// local day depends on the time zone: 2024-05-14 23:30 UTC.
-	if err := repo.SetTaskCompleted(ctx, owner, p.ID, t1, true); err != nil {
+	if err := repo.CompleteTask(ctx, owner, p.ID, t1); err != nil {
 		t.Fatal(err)
 	}
 	at := time.Date(2024, 5, 14, 23, 30, 0, 0, time.UTC)
@@ -91,7 +91,7 @@ func TestDashboardQueries(t *testing.T) {
 	}
 	set(t1, at)
 	// The other user's completion is on yet another day.
-	if err := repo.SetTaskCompleted(ctx, other, op.ID, o1, true); err != nil {
+	if err := repo.CompleteTask(ctx, other, op.ID, o1); err != nil {
 		t.Fatal(err)
 	}
 	set(o1, time.Date(2024, 1, 1, 12, 0, 0, 0, time.UTC))
@@ -128,22 +128,20 @@ func TestDashboardQueries(t *testing.T) {
 		t.Fatalf("LA days = %v", got)
 	}
 
-	// Two tasks on the same local day count once; reopening removes the day.
-	if err := repo.SetTaskCompleted(ctx, owner, p.ID, t2, true); err != nil {
+	// Two tasks on the same local day count once.
+	if err := repo.CompleteTask(ctx, owner, p.ID, t2); err != nil {
 		t.Fatal(err)
 	}
 	set(t2, at.Add(-time.Hour))
 	if got := days(owner, "UTC"); len(got) != 1 {
 		t.Fatalf("same-day tasks must count once: %v", got)
 	}
-	if err := repo.SetTaskCompleted(ctx, owner, p.ID, t1, false); err != nil {
+	// Completing again keeps the completion time, so the day does not move.
+	if err := repo.CompleteTask(ctx, owner, p.ID, t1); err != nil {
 		t.Fatal(err)
 	}
-	if err := repo.SetTaskCompleted(ctx, owner, p.ID, t2, false); err != nil {
-		t.Fatal(err)
-	}
-	if got := days(owner, "UTC"); len(got) != 0 {
-		t.Fatalf("reopened tasks must not count: %v", got)
+	if got := days(owner, "UTC"); len(got) != 1 || got[0] != "2024-05-14" {
+		t.Fatalf("re-completing must keep the day: %v", got)
 	}
 	// Isolation: the other user's day is still theirs alone.
 	if got := days(other, "UTC"); len(got) != 1 || got[0] != "2024-01-01" {

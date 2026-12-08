@@ -422,4 +422,39 @@ Options considered:
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---
+### D33. Snippets table seeded from `snippets.json`
+
+- **When:** day 5
+- **Area:** Data
+- **Context:** Quiz options point at code examples in `snippets.json`. The seeder skipped these files, so the server could not show code or build explanations.
+- **Options considered:** Read the files at request time | embed the code in each task's `multiple_choice` | a `concept_snippets` table filled by the seeder
+- **Choice:** Migration 000019 adds `concept_snippets`, unique per concept and language, with not-blank checks, a foreign key to the concept and the `updated_at` trigger. The seeder upserts rows in batches and deletes stale ones, and a blank `code` or `description` fails the plan with the concept code. Options reference snippets by concept and language.
+- **Why:** The service keeps reading only database rows (D27), re-seeding is idempotent, and one stored snippet serves every option that points at it.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D34. Verification endpoints replace the PUT completion endpoint
+
+- **When:** day 5
+- **Area:** API, Architecture
+- **Context:** `PUT .../tasks/{taskId}` let a client mark a task done without showing any understanding, and a progress check should prove it.
+- **Options considered:** Keep `PUT` beside a quiz | verify on the client and keep `PUT` | add `GET .../question` and `POST .../answer` and retire `PUT`
+- **Choice:** `GET /api/v1/users/me/paths/{pathId}/tasks/{taskId}/question` returns the question and options. `POST .../answer` takes `{option_id}`, returns the verdict and explanation, and only a correct answer completes the task, in one transaction with the path sync. Completion keeps the first `completed_at`, and a wrong answer changes nothing. `PUT` on the task route now answers 405. A path or task the user does not own returns the same 404. An unknown option id returns 422. The task overview gains a `detail` object.
+- **Why:** The server holds the verdict, so progress cannot be set by a request that skipped the check. Retiring `PUT` closes the bypass, and the shared 404 does not reveal other users' ids.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D35. Question selection by language, and the answer never leaves the server
+
+- **When:** day 5
+- **Area:** API, Security
+- **Context:** A task can carry questions in several languages, and the response must not reveal which option is right.
+- **Options considered:** Return every question | choose on the client | choose on the server by language with a fallback | send the correct option and trust the client
+- **Choice:** `selectQuestion` picks the question in the skill's language, then in the task's reference language, otherwise `ErrQuestionNotFound` (404). Options go out as `id` and `code` only. `answer` and `multiple_choice` are never selected into response types. The explanation comes from the snippet of the option the user chose, and the correct option is compared in the service.
+- **Why:** The target skill's language is the one the user is learning, and the reference language is a defined second choice. Keeping the answer in the database row and out of response types means no response can leak it, which property tests check.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

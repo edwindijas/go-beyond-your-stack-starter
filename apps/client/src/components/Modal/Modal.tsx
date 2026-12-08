@@ -17,6 +17,8 @@ export interface ModalProps {
   footer?: ReactNode;
   /** Close when the backdrop is clicked. Defaults to true. */
   dismissOnBackdrop?: boolean;
+  /** Close when Escape is pressed. Defaults to true. */
+  dismissOnEscape?: boolean;
 }
 
 const FOCUSABLE =
@@ -29,6 +31,7 @@ export const Modal = ({
   children,
   footer,
   dismissOnBackdrop = true,
+  dismissOnEscape = true,
 }: ModalProps) => {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -50,7 +53,7 @@ export const Modal = ({
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
       event.stopPropagation();
-      onClose();
+      if (dismissOnEscape) onClose();
       return;
     }
     if (event.key !== 'Tab') return;

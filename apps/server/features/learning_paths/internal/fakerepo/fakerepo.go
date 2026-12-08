@@ -1,8 +1,8 @@
 // Package fakerepo is an in-memory learning_paths repository for service and
 // property tests. It enforces the same rules as the PostgreSQL repository:
 // every read and write is scoped to the owning user, tasks keep the order in
-// which they were assigned, completed_at is set and cleared with the completed
-// flag, and user_path.completed follows its tasks.
+// which they were assigned, completed_at is set with the completed flag and
+// kept once set, tasks are never reopened, and user_path.completed follows its tasks.
 package fakerepo
 
 import (
@@ -22,6 +22,10 @@ type Repo struct {
 	skills      map[int64]repositories.SkillRef
 	conceptRows map[int64][]repositories.TaskRow // seeded task templates by concept id
 
+	quizzes  map[int64]repositories.QuizSource // by task definition id
+	langs    map[int64]string                  // skill language by skill id
+	snippets map[repositories.SnippetRef]repositories.Snippet
+
 	paths  []*path
 	nextID int64
 	now    func() time.Time
@@ -40,6 +44,9 @@ func New() *Repo {
 	return &Repo{
 		skills:      map[int64]repositories.SkillRef{},
 		conceptRows: map[int64][]repositories.TaskRow{},
+		quizzes:     map[int64]repositories.QuizSource{},
+		langs:       map[int64]string{},
+		snippets:    map[repositories.SnippetRef]repositories.Snippet{},
 		nextID:      1,
 		now:         time.Now,
 	}
@@ -169,9 +176,76 @@ func (r *Repo) ListPathTasks(_ context.Context, userID string, pathID int64) ([]
 	return out, nil
 }
 
-// SetTaskCompleted sets or clears a task's completion and syncs the path.
-// Completing an already completed task keeps its original completed_at.
-func (r *Repo) SetTaskCompleted(_ context.Context, userID string, pathID, taskID int64, completed bool) error {
+// SetQuiz registers the quiz data returned for tasks whose definition id
+// (TaskRow.TaskID) is taskDefID.
+func (r *Repo) SetQuiz(taskDefID int64, q repositories.QuizSource) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.quizzes[taskDefID] = q
+}
+
+// SetSkillLanguage sets the language of a skill, used as QuizSource.SkillLanguage.
+func (r *Repo) SetSkillLanguage(skillID int64, language string) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.langs[skillID] = language
+}
+
+// AddSnippet stores a snippet that ListSnippets can resolve.
+func (r *Repo) AddSnippet(ref repositories.SnippetRef, s repositories.Snippet) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	r.snippets[ref] = s
+}
+
+// GetQuizSource returns the registered quiz of the task with its completion
+// flag and the path skill's language. A task without a registered quiz has no
+// questions.
+func (r *Repo) GetQuizSource(_ context.Context, userID string, pathID, taskID int64) (repositories.QuizSource, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	p := r.owned(userID, pathID)
+	if p == nil {
+		return repositories.QuizSource{}, repositories.ErrTaskNotFound
+	}
+	for _, t := range p.tasks {
+		if t.ID != taskID {
+			continue
+		}
+		var src repositories.QuizSource
+		if t.TaskID != nil {
+			src = r.quizzes[*t.TaskID]
+		}
+		src.Completed = t.Completed
+		src.SkillLanguage = r.langs[p.SkillID]
+		qs := make([]repositories.QuizQuestion, len(src.Questions))
+		for i, q := range src.Questions {
+			q.Options = append([]repositories.QuizOption(nil), q.Options...)
+			qs[i] = q
+		}
+		src.Questions = qs
+		return src, nil
+	}
+	return repositories.QuizSource{}, repositories.ErrTaskNotFound
+}
+
+// ListSnippets resolves the pointers that have a stored snippet.
+func (r *Repo) ListSnippets(_ context.Context, refs []repositories.SnippetRef) (map[repositories.SnippetRef]repositories.Snippet, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	out := make(map[repositories.SnippetRef]repositories.Snippet, len(refs))
+	for _, ref := range refs {
+		if s, ok := r.snippets[ref]; ok {
+			out[ref] = s
+		}
+	}
+	return out, nil
+}
+
+// CompleteTask marks a task completed and syncs the path. Completing an
+// already completed task keeps its original completed_at. Tasks are never
+// reopened.
+func (r *Repo) CompleteTask(_ context.Context, userID string, pathID, taskID int64) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	p := r.owned(userID, pathID)
@@ -189,11 +263,8 @@ func (r *Repo) SetTaskCompleted(_ context.Context, userID string, pathID, taskID
 		return repositories.ErrTaskNotFound
 	}
 	now := r.now()
-	task.Completed = completed
-	switch {
-	case !completed:
-		task.CompletedAt = nil
-	case task.CompletedAt == nil:
+	task.Completed = true
+	if task.CompletedAt == nil {
 		task.CompletedAt = &now
 	}
 	all := true

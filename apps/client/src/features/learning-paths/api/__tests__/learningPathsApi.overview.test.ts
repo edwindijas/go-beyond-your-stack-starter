@@ -69,14 +69,6 @@ describe('learningPathsApi overview calls', () => {
     expect(lastCall().init?.body).toBe('{"target_skill_id":2}');
   });
 
-  it('setTaskCompleted sends a PUT with the completed flag', async () => {
-    fetchMock.mockResolvedValueOnce(envelope(200, taskOverviewFixture));
-    await learningPathsApi.setTaskCompleted(4, 7, true);
-    expect(lastCall().url).toBe('/api/v1/users/me/paths/4/tasks/7');
-    expect(lastCall().init?.method).toBe('PUT');
-    expect(lastCall().init?.body).toBe('{"completed":true}');
-  });
-
   it('throws an ApiError for a malformed 200 response', async () => {
     fetchMock.mockResolvedValueOnce(envelope(200, { nope: true }));
     const err = await learningPathsApi.getOverview(4).catch((e: unknown) => e);

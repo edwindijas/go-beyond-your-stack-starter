@@ -18,7 +18,7 @@ import (
 // seededTables lists every table the seeder writes, children before parents.
 var seededTables = []string{
 	tableMappings, tableConceptTags, tableRelated, tablePrereqs,
-	tableObjectives, tableTags, tableTasks, tableConcepts, tableConstructs,
+	tableObjectives, tableTags, tableSnippets, tableTasks, tableConcepts, tableConstructs,
 }
 
 // fixtureOptions returns Options for the fixture catalogue testdata/<name>.

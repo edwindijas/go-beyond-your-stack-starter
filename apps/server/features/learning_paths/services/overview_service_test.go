@@ -2,9 +2,12 @@ package services
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/app/middleware"
@@ -111,6 +114,44 @@ func lpsvcMustStart(t *testing.T, s *Service, ctx context.Context) StartResult {
 		t.Fatalf("StartPath: %v", err)
 	}
 	return res
+}
+
+// lpsvcSolve registers a two-option question for the task and submits the
+// correct option through SubmitAnswer, the only way to complete a task.
+func lpsvcSolve(t lpsvcTB, repo *fakerepo.Repo, s *Service, ctx context.Context, userID string, pathID, taskID int64) (Verdict, error) {
+	t.Helper()
+	rows, err := repo.ListPathTasks(ctx, userID, pathID)
+	if err != nil {
+		t.Fatalf("ListPathTasks: %v", err)
+	}
+	var defID *int64
+	for _, r := range rows {
+		if r.ID == taskID {
+			defID = r.TaskID
+		}
+	}
+	if defID == nil {
+		return s.SubmitAnswer(ctx, pathID, taskID, "a")
+	}
+	right := repositories.SnippetRef{ConceptCode: "prog.right", Language: "go"}
+	wrong := repositories.SnippetRef{ConceptCode: "prog.wrong", Language: "go"}
+	repo.SetSkillLanguage(lpsvcSkillID, "go")
+	repo.AddSnippet(right, repositories.Snippet{ConceptName: "Right", Language: "go", Code: "r", Description: "d"})
+	repo.AddSnippet(wrong, repositories.Snippet{ConceptName: "Wrong", Language: "go", Code: "w", Description: "d"})
+	repo.SetQuiz(*defID, repositories.QuizSource{Questions: []repositories.QuizQuestion{{
+		Language: "go", Question: "Which?", CorrectOptionID: "a",
+		Options: []repositories.QuizOption{{ID: "a", Source: right}, {ID: "b", Source: wrong}},
+	}}})
+	return s.SubmitAnswer(ctx, pathID, taskID, "a")
+}
+
+func lpsvcMustSolve(t lpsvcTB, repo *fakerepo.Repo, s *Service, ctx context.Context, userID string, pathID, taskID int64) TaskOverview {
+	t.Helper()
+	v, err := lpsvcSolve(t, repo, s, ctx, userID, pathID, taskID)
+	if err != nil || !v.Correct || v.Task == nil {
+		t.Fatalf("SubmitAnswer = %+v, %v", v, err)
+	}
+	return *v.Task
 }
 
 func TestLpsvcStartNothingToLearn(t *testing.T) {
@@ -267,7 +308,7 @@ func TestLpsvcEmptyGap(t *testing.T) {
 
 func TestLpsvcContinueAndNextTask(t *testing.T) {
 	ctx := lpsvcCtx(t, "u1")
-	_, _, s := lpsvcFixture(lpsvcDefaultConcepts())
+	repo, _, s := lpsvcFixture(lpsvcDefaultConcepts())
 	start := lpsvcMustStart(t, s, ctx)
 	pathID := start.Path.ID
 
@@ -279,10 +320,7 @@ func TestLpsvcContinueAndNextTask(t *testing.T) {
 		t.Fatalf("statuses = %q, %q", tasks[0].Status, tasks[1].Status)
 	}
 
-	done, err := s.SetTaskCompleted(ctx, pathID, tasks[0].ID, true)
-	if err != nil {
-		t.Fatalf("SetTaskCompleted: %v", err)
-	}
+	done := lpsvcMustSolve(t, repo, s, ctx, "u1", pathID, tasks[0].ID)
 	if !done.Task.Completed || done.Task.CompletedAt == nil || done.Task.Status != TaskStatusCompleted {
 		t.Fatalf("task = %+v", done.Task)
 	}
@@ -305,25 +343,15 @@ func TestLpsvcContinueAndNextTask(t *testing.T) {
 		t.Fatalf("overview action=%q next=%v", ov.Action, ov.NextTaskID)
 	}
 
-	// Uncompleting restores the first task as the next one.
-	if _, err := s.SetTaskCompleted(ctx, pathID, tasks[0].ID, false); err != nil {
-		t.Fatalf("uncomplete: %v", err)
-	}
-	pr, _ = s.GetProgress(ctx, pathID)
-	if *pr.NextTaskID != tasks[0].ID || pr.CompletedTasks != 0 {
-		t.Fatalf("progress after uncomplete = %+v", pr)
-	}
 }
 
 func TestLpsvcFullyCompletedPath(t *testing.T) {
 	ctx := lpsvcCtx(t, "u1")
-	_, _, s := lpsvcFixture(lpsvcDefaultConcepts())
+	repo, _, s := lpsvcFixture(lpsvcDefaultConcepts())
 	start := lpsvcMustStart(t, s, ctx)
 	tasks, _ := s.ListTasks(ctx, start.Path.ID)
 	for _, it := range tasks {
-		if _, err := s.SetTaskCompleted(ctx, start.Path.ID, it.ID, true); err != nil {
-			t.Fatalf("complete %d: %v", it.ID, err)
-		}
+		lpsvcMustSolve(t, repo, s, ctx, "u1", start.Path.ID, it.ID)
 	}
 	ov, err := s.GetOverview(ctx, start.Path.ID)
 	if err != nil {
@@ -362,9 +390,12 @@ func TestLpsvcRemovedTaskDefinition(t *testing.T) {
 	if ov.Course.Scope.Tasks != 2 || ov.Course.Scope.EstimatedMinutes != 0 {
 		t.Fatalf("scope = %+v", ov.Course.Scope)
 	}
-	to, err := s.SetTaskCompleted(ctx, start.Path.ID, tasks[0].ID, true)
-	if err != nil || to.Task.Task != nil || !to.Task.Completed {
-		t.Fatalf("SetTaskCompleted = %+v, %v", to, err)
+	// A task without a definition has no question, so it cannot be completed.
+	if _, err := s.SubmitAnswer(ctx, start.Path.ID, tasks[0].ID, "a"); !errors.Is(err, ErrQuestionNotFound) {
+		t.Fatalf("SubmitAnswer err = %v, want ErrQuestionNotFound", err)
+	}
+	if to, err := s.GetTaskOverview(ctx, start.Path.ID, tasks[0].ID); err != nil || to.Task.Task != nil || to.Task.Completed {
+		t.Fatalf("GetTaskOverview = %+v, %v", to.Task, err)
 	}
 }
 
@@ -387,8 +418,8 @@ func TestLpsvcAnotherUsersPath(t *testing.T) {
 	if _, err := s.GetTaskOverview(other, pathID, tasks[0].ID); !errors.Is(err, ErrPathNotFound) {
 		t.Fatalf("GetTaskOverview err = %v", err)
 	}
-	if _, err := s.SetTaskCompleted(other, pathID, tasks[0].ID, true); !errors.Is(err, ErrTaskNotFound) {
-		t.Fatalf("SetTaskCompleted err = %v", err)
+	if _, err := s.SubmitAnswer(other, pathID, tasks[0].ID, "a"); !errors.Is(err, ErrTaskNotFound) {
+		t.Fatalf("SubmitAnswer err = %v", err)
 	}
 	// A task of the owner's path is not found through the other user's own path.
 	otherStart := lpsvcMustStart(t, s, other)
@@ -403,5 +434,44 @@ func TestLpsvcAnotherUsersPath(t *testing.T) {
 	}
 	if _, err := s.GetOverview(owner, 0); !errors.Is(err, ErrInvalidID) {
 		t.Fatalf("id 0 err = %v", err)
+	}
+}
+
+func TestLpsvcTaskOverviewDetail(t *testing.T) {
+	ctx := lpsvcCtx(t, "owner")
+	repo, _, s := lpsvcFixture([]lpsvcConcept{{id: 10, level: levelBasic, tasks: 2}, {id: 11, level: levelIntermediate, tasks: 1, bare: true}})
+	desc, q := "Read the code", "What prints?"
+	repo.SetConceptTasks(10, repositories.TaskRow{
+		ConceptName: "concept", ConceptLevel: levelBasic, ConceptCategory: "core",
+		TaskID: new(int64), TaskDescription: &desc, TaskQuestion: &q, TaskHints: []string{"h1", "h2"},
+	}, repositories.TaskRow{
+		ConceptName: "concept", ConceptLevel: levelBasic, ConceptCategory: "core", TaskID: new(int64),
+	})
+	start := lpsvcMustStart(t, s, ctx)
+	tasks, err := s.ListTasks(ctx, start.Path.ID)
+	if err != nil || len(tasks) != 3 {
+		t.Fatalf("ListTasks = %v, %v", tasks, err)
+	}
+	ov, err := s.GetTaskOverview(ctx, start.Path.ID, tasks[0].ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := &TaskDetail{Description: desc, Question: q, Hints: []string{"h1", "h2"}}
+	if ov.Detail == nil || !reflect.DeepEqual(ov.Detail, want) {
+		t.Fatalf("detail = %+v, want %+v", ov.Detail, want)
+	}
+	// A definition without hints encodes hints as [], not null.
+	ov, _ = s.GetTaskOverview(ctx, start.Path.ID, tasks[1].ID)
+	if ov.Detail == nil || ov.Detail.Hints == nil || len(ov.Detail.Hints) != 0 {
+		t.Fatalf("detail = %+v, want empty hints", ov.Detail)
+	}
+	// No definition: detail is null.
+	ov, _ = s.GetTaskOverview(ctx, start.Path.ID, tasks[2].ID)
+	if ov.Detail != nil {
+		t.Fatalf("detail = %+v, want nil", ov.Detail)
+	}
+	raw, _ := json.Marshal(ov.Upcoming)
+	if strings.Contains(string(raw), "detail") {
+		t.Fatalf("list items must not carry detail: %s", raw)
 	}
 }

@@ -161,7 +161,8 @@ SELECT t.*, c.name AS concept_name, c.description AS concept_description,
        c.parent_id AS concept_parent_id,
        ct.title AS task_title, ct.task_type AS task_type,
        ct.difficulty AS task_difficulty, ct.estimated_minutes AS task_estimated_minutes,
-       ct.expected_outcome AS task_expected_outcome, ct.description AS task_description
+       ct.expected_outcome AS task_expected_outcome, ct.description AS task_description,
+       ct.question AS task_question, ct.hints AS task_hints
 FROM user_path_tasks t
 JOIN user_path p ON p.id = t.path_id
 JOIN programming_concepts c ON c.id = t.concept_id
@@ -169,14 +170,40 @@ LEFT JOIN concept_tasks ct ON ct.id = t.task_id
 WHERE t.path_id = $1 AND p.user_id = $2
 ORDER BY t.sequence, t.id;
 
--- name: SetUserPathTaskCompleted :execrows
--- Affects no row when the task is not in that path or the path is not the user's.
+-- name: CompleteUserPathTaskInPath :execrows
+-- Marks the task completed and keeps an existing completed_at. Never writes
+-- FALSE. Affects no row when the task is not in that path or the path is not
+-- the user's.
 UPDATE user_path_tasks AS t
-SET completed = sqlc.arg(completed)::boolean,
-    completed_at = CASE WHEN sqlc.arg(completed)::boolean THEN COALESCE(t.completed_at, now()) ELSE NULL END
+SET completed = TRUE,
+    completed_at = COALESCE(t.completed_at, now())
 FROM user_path p
 WHERE t.id = sqlc.arg(task_id) AND t.path_id = sqlc.arg(path_id)
   AND p.id = t.path_id AND p.user_id = sqlc.arg(user_id);
+
+-- name: GetTaskQuizSource :one
+-- The stored question data of one task of the user's path, with the path
+-- skill's language. No row when the task, path or owner does not match.
+-- multiple_choice and answer are NULL when the task has no definition.
+SELECT ct.multiple_choice, ct.answer, t.completed, s.language_slug
+FROM user_path_tasks t
+JOIN user_path p ON p.id = t.path_id
+JOIN skills s ON s.id = p.skill_id
+LEFT JOIN concept_tasks ct ON ct.id = t.task_id
+WHERE t.id = sqlc.arg(task_id) AND t.path_id = sqlc.arg(path_id)
+  AND p.user_id = sqlc.arg(user_id);
+
+-- name: ListSnippetsByPointers :many
+-- Snippets for parallel arrays of (concept code, language) pointers.
+SELECT c.code AS concept_code, c.name AS concept_name,
+       sn.language, sn.code, sn.description
+FROM (
+    SELECT (sqlc.arg(concept_codes)::text[])[g.i] AS concept_code,
+           (sqlc.arg(languages)::text[])[g.i]     AS language
+    FROM generate_series(1, cardinality(sqlc.arg(concept_codes)::text[])) AS g(i)
+) AS ptr
+JOIN programming_concepts c ON c.code = ptr.concept_code
+JOIN concept_snippets sn ON sn.concept_id = c.id AND sn.language = ptr.language;
 
 -- name: SyncUserPathCompleted :exec
 -- A path is completed when none of its tasks is incomplete.

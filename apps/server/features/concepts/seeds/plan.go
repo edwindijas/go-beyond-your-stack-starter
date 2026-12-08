@@ -1,8 +1,10 @@
 package seeds
 
 import (
+	"errors"
 	"fmt"
 	"sort"
+	"strings"
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/catalogue"
 )
@@ -20,6 +22,7 @@ type plan struct {
 	conceptTag []pairRow
 	mappings   []mappingRow
 	tasks      []taskRow
+	snippets   []snippetRow
 }
 
 // taskRow is one task.json. The JSON columns are already encoded.
@@ -29,6 +32,11 @@ type taskRow struct {
 	optional                                       bool
 	position, estimatedMinutes                     int
 	hints, tags, answer, multipleChoice            string
+}
+
+// snippetRow is one language entry of a snippets.json.
+type snippetRow struct {
+	conceptCode, language, code, description string
 }
 
 type constructRow struct {
@@ -134,6 +142,11 @@ func buildPlan(src *source) (*plan, error) {
 			return nil, err
 		}
 		p.mappings = append(p.mappings, rows...)
+		rows2, err := buildSnippets(c.ID, src.snippets[c.ID])
+		if err != nil {
+			return nil, err
+		}
+		p.snippets = append(p.snippets, rows2...)
 		if t, ok := src.tasks[c.ID]; ok {
 			row, err := buildTask(c.ID, t)
 			if err != nil {
@@ -150,6 +163,31 @@ func buildPlan(src *source) (*plan, error) {
 	sort.Strings(p.tags)
 
 	return p, nil
+}
+
+// ErrBlankSnippet means a snippets.json entry has an empty code or description.
+var ErrBlankSnippet = errors.New("blank snippet field")
+
+// buildSnippets flattens one concept's snippets.json into rows sorted by
+// language. A blank code or description is an error that names the concept.
+func buildSnippets(conceptCode string, sn catalogue.Snippets) ([]snippetRow, error) {
+	langs := make([]string, 0, len(sn))
+	for lang := range sn {
+		langs = append(langs, lang)
+	}
+	sort.Strings(langs)
+	rows := make([]snippetRow, 0, len(langs))
+	for _, lang := range langs {
+		s := sn[lang]
+		if strings.TrimSpace(s.Code) == "" {
+			return nil, fmt.Errorf("concept %s: snippet %q: code is empty: %w", conceptCode, lang, ErrBlankSnippet)
+		}
+		if strings.TrimSpace(s.Description) == "" {
+			return nil, fmt.Errorf("concept %s: snippet %q: description is empty: %w", conceptCode, lang, ErrBlankSnippet)
+		}
+		rows = append(rows, snippetRow{conceptCode: conceptCode, language: lang, code: s.Code, description: s.Description})
+	}
+	return rows, nil
 }
 
 // appendRelations resolves codes against known and appends one pair per

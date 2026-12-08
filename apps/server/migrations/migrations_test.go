@@ -1067,3 +1067,144 @@ func TestMigration18TaskCompletedAt(t *testing.T) {
 		t.Fatalf("re-apply up 18: %v", err)
 	}
 }
+
+// Validates: Requirements 1.5, 1.6, 1.7
+func TestMigration19ConceptSnippets(t *testing.T) {
+	ctx, c := scratchConn(t)
+	all := loadMigrations(t)
+
+	var upTo18 []migration
+	var m19 migration
+	for _, m := range all {
+		switch {
+		case m.version <= 18:
+			upTo18 = append(upTo18, m)
+		case m.version == 19:
+			m19 = m
+		}
+	}
+	if m19.name == "" {
+		t.Fatal("migration 19 not found")
+	}
+	apply(t, ctx, c, upTo18)
+	if tableExists(t, ctx, c, "concept_snippets") {
+		t.Fatal("concept_snippets present before migration 19")
+	}
+
+	if _, err := c.Exec(ctx, m19.up); err != nil {
+		t.Fatalf("up 19: %v", err)
+	}
+
+	want := map[string]col{
+		"id": {"bigint", "NO"}, "concept_id": {"bigint", "NO"}, "language": {"text", "NO"},
+		"code": {"text", "NO"}, "description": {"text", "NO"},
+		"created_at": {"timestamp with time zone", "NO"}, "updated_at": {"timestamp with time zone", "NO"},
+	}
+	got := columns(t, ctx, c, "concept_snippets")
+	if len(got) != len(want) {
+		t.Errorf("got %d columns, want %d", len(got), len(want))
+	}
+	for name, w := range want {
+		if g, ok := got[name]; !ok {
+			t.Errorf("concept_snippets.%s missing", name)
+		} else if g != w {
+			t.Errorf("concept_snippets.%s = %+v, want %+v", name, g, w)
+		}
+	}
+
+	// Foreign key to programming_concepts with ON DELETE CASCADE.
+	var action string
+	if err := c.QueryRow(ctx,
+		`SELECT con.confdeltype::text FROM pg_constraint con
+		 JOIN pg_class r ON r.oid = con.conrelid
+		 JOIN pg_class f ON f.oid = con.confrelid
+		 JOIN pg_namespace n ON n.oid = r.relnamespace
+		 JOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = ANY (con.conkey)
+		 WHERE con.contype = 'f' AND n.nspname = current_schema()
+		   AND r.relname = 'concept_snippets' AND a.attname = 'concept_id'
+		   AND f.relname = 'programming_concepts'`).Scan(&action); err != nil {
+		t.Fatalf("foreign key: %v", err)
+	}
+	if action != "c" {
+		t.Errorf("fk delete action = %s, want c", action)
+	}
+
+	var cid int64
+	if err := c.QueryRow(ctx,
+		`INSERT INTO programming_concepts (code, name, slug, description, level, category)
+		 VALUES ('prog.basic.loops', 'N', 'loops', 'D', 'basic', 'cat') RETURNING id`).Scan(&cid); err != nil {
+		t.Fatal(err)
+	}
+
+	insert := `INSERT INTO concept_snippets (concept_id, language, code, description) VALUES ($1, $2, $3, $4)`
+	for _, lang := range []string{"go", "c++", "c#", "a_b-c9"} {
+		if _, err := c.Exec(ctx, insert, cid, lang, "x := 1", "d"); err != nil {
+			t.Errorf("valid language %q rejected: %v", lang, err)
+		}
+	}
+
+	failing := []struct {
+		name string
+		args []any
+		code string
+	}{
+		{"duplicate (concept, language)", []any{cid, "go", "y", "d"}, "23505"},
+		{"unknown concept", []any{cid + 1000, "rust", "y", "d"}, "23503"},
+		{"blank code", []any{cid, "rust", "  \n", "d"}, "23514"},
+		{"blank description", []any{cid, "rust", "y", " "}, "23514"},
+		{"uppercase language", []any{cid, "Go2", "y", "d"}, "23514"},
+		{"language with space", []any{cid, "has space", "y", "d"}, "23514"},
+		{"empty language", []any{cid, "", "y", "d"}, "23514"},
+	}
+	for _, f := range failing {
+		_, err := c.Exec(ctx, insert, f.args...)
+		if got := sqlState(err); got != f.code {
+			t.Errorf("%s: SQLSTATE %q (err=%v), want %s", f.name, got, err, f.code)
+		}
+	}
+
+	// updated_at trigger.
+	var before, after time.Time
+	if err := c.QueryRow(ctx, `SELECT updated_at FROM concept_snippets WHERE language = 'go'`).Scan(&before); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Exec(ctx, `SELECT pg_sleep(0.01)`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Exec(ctx, `UPDATE concept_snippets SET code = 'z := 2' WHERE language = 'go'`); err != nil {
+		t.Fatal(err)
+	}
+	if err := c.QueryRow(ctx, `SELECT updated_at FROM concept_snippets WHERE language = 'go'`).Scan(&after); err != nil {
+		t.Fatal(err)
+	}
+	if !after.After(before) {
+		t.Error("concept_snippets.updated_at not bumped by trigger")
+	}
+
+	// Deleting the concept cascades to its snippets.
+	if _, err := c.Exec(ctx, `DELETE FROM programming_concepts WHERE id = $1`, cid); err != nil {
+		t.Fatal(err)
+	}
+	var n int
+	if err := c.QueryRow(ctx, `SELECT count(*) FROM concept_snippets`).Scan(&n); err != nil || n != 0 {
+		t.Errorf("snippets after concept delete = %d (err=%v), want 0", n, err)
+	}
+
+	// Down drops only the table; other tables stay.
+	if _, err := c.Exec(ctx, m19.down); err != nil {
+		t.Fatalf("down 19: %v", err)
+	}
+	if tableExists(t, ctx, c, "concept_snippets") {
+		t.Error("concept_snippets still present after down")
+	}
+	for _, tbl := range []string{"programming_concepts", "concept_tasks", "user_path_tasks"} {
+		if !tableExists(t, ctx, c, tbl) {
+			t.Errorf("table %s missing after down 19", tbl)
+		}
+	}
+
+	// Re-apply works after the rollback.
+	if _, err := c.Exec(ctx, m19.up); err != nil {
+		t.Fatalf("re-apply up 19: %v", err)
+	}
+}

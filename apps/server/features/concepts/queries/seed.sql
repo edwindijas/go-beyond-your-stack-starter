@@ -272,3 +272,28 @@ WHERE NOT EXISTS (SELECT 1 FROM concept_tags ct WHERE ct.tag_id = t.id);
 -- name: DeleteRemovedConstructs :execrows
 DELETE FROM constructs
 WHERE code <> ALL(@codes::text[]);
+-- name: UpsertConceptSnippets :many
+-- One row per (concept, language). Only inserted or changed rows are returned
+-- (inserted = false means updated), so an unchanged re-run writes nothing.
+WITH input AS (
+    SELECT (@concept_ids::bigint[])[g.i] AS concept_id, (@languages::text[])[g.i] AS language,
+           (@codes::text[])[g.i] AS code, (@descriptions::text[])[g.i] AS description
+    FROM generate_series(1, cardinality(@concept_ids::bigint[])) AS g(i)
+)
+INSERT INTO concept_snippets (concept_id, language, code, description)
+SELECT concept_id, language, code, description FROM input
+ON CONFLICT (concept_id, language) DO UPDATE
+SET code = EXCLUDED.code, description = EXCLUDED.description
+WHERE (concept_snippets.code, concept_snippets.description) IS DISTINCT FROM (EXCLUDED.code, EXCLUDED.description)
+RETURNING concept_id, language, (xmax = 0) AS inserted;
+-- name: DeleteStaleConceptSnippets :execrows
+-- Deletes the snippets of the scoped concepts that are not in the kept
+-- (concept, language) pairs, for example a language removed from snippets.json.
+DELETE FROM concept_snippets s
+WHERE s.concept_id = ANY(@scope_concept_ids::bigint[])
+  AND NOT EXISTS (
+      SELECT 1
+      FROM generate_series(1, cardinality(@keep_concept_ids::bigint[])) AS g(i)
+      WHERE (@keep_concept_ids::bigint[])[g.i] = s.concept_id
+        AND (@keep_languages::text[])[g.i] = s.language
+  );

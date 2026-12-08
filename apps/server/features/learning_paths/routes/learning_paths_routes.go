@@ -31,9 +31,12 @@ func Register(mux *http.ServeMux, controller *controllers.Controller, mws ...mid
 	mux.Handle(pathsPattern+"/{pathId}/tasks", middleware.Chain(getOnly(controller.ListTasks), mws...))
 	mux.Handle(pathsPattern+"/{pathId}/progress", middleware.Chain(getOnly(controller.GetProgress), mws...))
 	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}/overview", middleware.Chain(getOnly(controller.GetTaskOverview), mws...))
-	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}", middleware.Chain(methods(map[string]http.HandlerFunc{
-		http.MethodPut: controller.SetTaskCompleted,
+	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}/question", middleware.Chain(getOnly(controller.GetQuestion), mws...))
+	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}/answer", middleware.Chain(methods(map[string]http.HandlerFunc{
+		http.MethodPost: controller.SubmitAnswer,
 	}), mws...))
+	// No method is allowed here since PUT was retired.
+	mux.Handle(pathsPattern+"/{pathId}/tasks/{taskId}", middleware.Chain(methods(map[string]http.HandlerFunc{}), mws...))
 }
 
 // methods dispatches by HTTP method and answers 405 with an Allow header for

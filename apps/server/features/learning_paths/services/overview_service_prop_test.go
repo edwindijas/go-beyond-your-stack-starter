@@ -27,6 +27,15 @@ func lpsvcDrawConcepts(t *rapid.T) []lpsvcConcept {
 	return out
 }
 
+// lpsvcSolvable gives every concept a task definition, so its tasks have a
+// question and can be completed through SubmitAnswer.
+func lpsvcSolvable(cs []lpsvcConcept) []lpsvcConcept {
+	for i := range cs {
+		cs[i].bare = false
+	}
+	return cs
+}
+
 // lpsvcSnapshot is the stored state of one user's paths.
 type lpsvcSnapshot struct {
 	Paths []repositories.UserPath
@@ -100,7 +109,7 @@ func TestProperty9_StartIdempotence(t *testing.T) {
 // **Validates: Requirements 7.2, 7.3, 7.4, 7.5**
 func TestProperty10_CompletionInvariants(t *testing.T) {
 	rapid.Check(t, func(t *rapid.T) {
-		repo, _, s := lpsvcFixture(lpsvcDrawConcepts(t))
+		repo, _, s := lpsvcFixture(lpsvcSolvable(lpsvcDrawConcepts(t)))
 		now := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 		repo.SetClock(func() time.Time { now = now.Add(time.Minute); return now })
 		ctx := lpsvcCtx(t, "user-a")
@@ -117,11 +126,8 @@ func TestProperty10_CompletionInvariants(t *testing.T) {
 		ops := rapid.IntRange(1, 25).Draw(t, "ops")
 		for i := 0; i < ops; i++ {
 			it := items[rapid.IntRange(0, len(items)-1).Draw(t, "task")]
-			completed := rapid.Bool().Draw(t, "completed")
-			res, err := s.SetTaskCompleted(ctx, start.Path.ID, it.ID, completed)
-			if err != nil {
-				t.Fatalf("SetTaskCompleted: %v", err)
-			}
+			const completed = true // tasks are never reopened
+			res := lpsvcMustSolve(t, repo, s, ctx, "user-a", start.Path.ID, it.ID)
 			if res.Task.Completed != completed || (res.Task.CompletedAt != nil) != completed {
 				t.Fatalf("task = %+v, want completed=%v with matching completed_at", res.Task, completed)
 			}
@@ -155,7 +161,7 @@ func TestProperty10_CompletionInvariants(t *testing.T) {
 // **Validates: Requirements 7.1**
 func TestProperty11_ReadsDoNotMutate(t *testing.T) {
 	rapid.Check(t, func(t *rapid.T) {
-		repo, _, s := lpsvcFixture(lpsvcDrawConcepts(t))
+		repo, _, s := lpsvcFixture(lpsvcSolvable(lpsvcDrawConcepts(t)))
 		ctx := lpsvcCtx(t, "user-a")
 		start, err := s.StartPath(ctx, lpsvcSkillID)
 		if err != nil {
@@ -164,9 +170,7 @@ func TestProperty11_ReadsDoNotMutate(t *testing.T) {
 		items, _ := s.ListTasks(ctx, start.Path.ID)
 		for _, it := range items {
 			if rapid.Bool().Draw(t, "preComplete") {
-				if _, err := s.SetTaskCompleted(ctx, start.Path.ID, it.ID, true); err != nil {
-					t.Fatalf("complete: %v", err)
-				}
+				lpsvcMustSolve(t, repo, s, ctx, "user-a", start.Path.ID, it.ID)
 			}
 		}
 		before := lpsvcTake(t, repo, "user-a")
@@ -211,7 +215,6 @@ func TestProperty12_CrossUserIsolation(t *testing.T) {
 		taskID := items[rapid.IntRange(0, len(items)-1).Draw(t, "task")].ID
 		missingPath := pathID + int64(rapid.IntRange(1000, 5000).Draw(t, "offset"))
 		missingTask := taskID + int64(rapid.IntRange(1000, 5000).Draw(t, "offset"))
-		completed := rapid.Bool().Draw(t, "completed")
 
 		type call func(pid, tid int64) error
 		calls := map[string]call{
@@ -219,7 +222,7 @@ func TestProperty12_CrossUserIsolation(t *testing.T) {
 			"tasks":    func(pid, _ int64) error { _, err := s.ListTasks(other, pid); return err },
 			"progress": func(pid, _ int64) error { _, err := s.GetProgress(other, pid); return err },
 			"task":     func(pid, tid int64) error { _, err := s.GetTaskOverview(other, pid, tid); return err },
-			"complete": func(pid, tid int64) error { _, err := s.SetTaskCompleted(other, pid, tid, completed); return err },
+			"complete": func(pid, tid int64) error { _, err := s.SubmitAnswer(other, pid, tid, "a"); return err },
 		}
 		for name, c := range calls {
 			foreign, missing := c(pathID, taskID), c(missingPath, missingTask)

@@ -111,8 +111,14 @@ export const structureGroupSchema = z.object({
   concepts: z.array(z.object({ id: z.number(), name: z.string(), completed: z.boolean() })),
 });
 
+export const taskDetailSchema = z.object({
+  description: z.string(),
+  question: z.string(),
+  hints: z.array(z.string()),
+});
 export const taskOverviewSchema = z.object({
   task: taskItemSchema,
+  detail: taskDetailSchema.nullable(),
   path: z.object({ id: z.number(), name: z.string() }),
   progress: progressSchema,
   current: taskItemSchema.nullable(),
@@ -141,6 +147,7 @@ export type Progress = z.infer<typeof progressSchema>;
 export type GapConcept = z.infer<typeof gapConceptSchema>;
 export type Overview = z.infer<typeof overviewSchema>;
 export type TaskItem = z.infer<typeof taskItemSchema>;
+export type TaskDetail = z.infer<typeof taskDetailSchema>;
 export type TaskOverview = z.infer<typeof taskOverviewSchema>;
 export type ProgressView = z.infer<typeof progressViewSchema>;
 export type StartResult = z.infer<typeof startResultSchema>;

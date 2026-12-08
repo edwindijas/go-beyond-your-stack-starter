@@ -232,7 +232,7 @@ func TestStartPathRollsBackOnFailure(t *testing.T) {
 	}
 }
 
-func TestSetTaskCompletedRollsBackOnFailure(t *testing.T) {
+func TestCompleteTaskRollsBackOnFailure(t *testing.T) {
 	f := setup(t)
 	user := f.newUser(t)
 	p := f.startAll(t, user)
@@ -241,11 +241,11 @@ func TestSetTaskCompletedRollsBackOnFailure(t *testing.T) {
 	// A cancelled context fails the transaction and changes nothing.
 	ctx, cancel := context.WithCancel(context.Background())
 	cancel()
-	if err := f.repo.SetTaskCompleted(ctx, user, p.ID, tasks[0].ID, true); err == nil {
+	if err := f.repo.CompleteTask(ctx, user, p.ID, tasks[0].ID); err == nil {
 		t.Fatal("cancelled context: want an error")
 	}
 	// An unknown task rolls back too.
-	if err := f.repo.SetTaskCompleted(context.Background(), user, p.ID, tasks[0].ID+100000, true); !errors.Is(err, repositories.ErrTaskNotFound) {
+	if err := f.repo.CompleteTask(context.Background(), user, p.ID, tasks[0].ID+100000); !errors.Is(err, repositories.ErrTaskNotFound) {
 		t.Fatalf("unknown task: want ErrTaskNotFound, got %v", err)
 	}
 	for _, r := range mustTasks(t, f, user, p.ID) {
@@ -353,7 +353,7 @@ func TestCompletedAtBehaviour(t *testing.T) {
 	first := func() repositories.TaskRow { return mustTasks(t, f, user, p.ID)[0] }
 
 	before := time.Now().Add(-time.Minute)
-	if err := f.repo.SetTaskCompleted(ctx, user, p.ID, id, true); err != nil {
+	if err := f.repo.CompleteTask(ctx, user, p.ID, id); err != nil {
 		t.Fatal(err)
 	}
 	r := first()
@@ -362,29 +362,16 @@ func TestCompletedAtBehaviour(t *testing.T) {
 	}
 	stamp := *r.CompletedAt
 
-	if err := f.repo.SetTaskCompleted(ctx, user, p.ID, id, true); err != nil {
+	if err := f.repo.CompleteTask(ctx, user, p.ID, id); err != nil {
 		t.Fatal(err)
 	}
 	if r := first(); r.CompletedAt == nil || !r.CompletedAt.Equal(stamp) {
 		t.Fatalf("re-completing changed completed_at from %v to %v", stamp, r.CompletedAt)
 	}
 
-	if err := f.repo.SetTaskCompleted(ctx, user, p.ID, id, false); err != nil {
-		t.Fatal(err)
-	}
-	if r := first(); r.Completed || r.CompletedAt != nil {
-		t.Fatalf("after uncompleting: %+v", r)
-	}
-	// Uncompleting an open task is a no-op, not an error.
-	if err := f.repo.SetTaskCompleted(ctx, user, p.ID, id, false); err != nil {
-		t.Fatal(err)
-	}
-
-	if err := f.repo.SetTaskCompleted(ctx, user, p.ID, id, true); err != nil {
-		t.Fatal(err)
-	}
-	if r := first(); r.CompletedAt == nil || r.CompletedAt.Before(stamp) {
-		t.Fatalf("completing again after reopen: %+v (previous %v)", r, stamp)
+	// Tasks are never reopened: the task stays completed.
+	if r := first(); !r.Completed || r.CompletedAt == nil {
+		t.Fatalf("after re-completing: %+v", r)
 	}
 }
 
@@ -395,7 +382,7 @@ func TestPathCompletedFollowsTasks(t *testing.T) {
 	p := f.startAll(t, user)
 	tasks := mustTasks(t, f, user, p.ID)
 	for i, r := range tasks {
-		if err := f.repo.SetTaskCompleted(ctx, user, p.ID, r.ID, true); err != nil {
+		if err := f.repo.CompleteTask(ctx, user, p.ID, r.ID); err != nil {
 			t.Fatal(err)
 		}
 		got, err := f.repo.GetPath(ctx, user, p.ID)
@@ -403,11 +390,12 @@ func TestPathCompletedFollowsTasks(t *testing.T) {
 			t.Fatalf("after %d tasks: path completed = %v, %v", i+1, got.Completed, err)
 		}
 	}
-	if err := f.repo.SetTaskCompleted(ctx, user, p.ID, tasks[1].ID, false); err != nil {
+	// Completing a task again keeps the path completed.
+	if err := f.repo.CompleteTask(ctx, user, p.ID, tasks[1].ID); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := f.repo.GetPath(ctx, user, p.ID); got.Completed {
-		t.Fatal("reopening a task must reopen the path")
+	if got, _ := f.repo.GetPath(ctx, user, p.ID); !got.Completed {
+		t.Fatal("completing a completed task must not reopen the path")
 	}
 }
 
@@ -416,27 +404,20 @@ func TestPathCompletedFollowsTasks(t *testing.T) {
 func TestProperty10CompletionInvariants(t *testing.T) {
 	f := setup(t)
 	ctx := context.Background()
-	type op struct {
-		Index    int
-		Complete bool
-	}
-	opGen := rapid.Custom(func(rt *rapid.T) op {
-		return op{Index: rapid.IntRange(0, len(learningOrder)-1).Draw(rt, "task"), Complete: rapid.Bool().Draw(rt, "complete")}
-	})
 	rapid.Check(t, func(rt *rapid.T) {
-		ops := rapid.SliceOfN(opGen, 1, 25).Draw(rt, "ops")
+		ops := rapid.SliceOfN(rapid.IntRange(0, len(learningOrder)-1), 1, 25).Draw(rt, "ops")
 		user := f.newUser(rt)
 		p := f.startAll(rt, user)
 		tasks := mustTasks(rt, f, user, p.ID)
 		model := make([]bool, len(tasks))
 		stamps := make([]*time.Time, len(tasks))
 
-		for _, o := range ops {
-			if err := f.repo.SetTaskCompleted(ctx, user, p.ID, tasks[o.Index].ID, o.Complete); err != nil {
-				rt.Fatalf("SetTaskCompleted: %v", err)
+		for _, idx := range ops {
+			if err := f.repo.CompleteTask(ctx, user, p.ID, tasks[idx].ID); err != nil {
+				rt.Fatalf("CompleteTask: %v", err)
 			}
-			wasDone := model[o.Index]
-			model[o.Index] = o.Complete
+			wasDone := model[idx]
+			model[idx] = true
 
 			rows := mustTasks(rt, f, user, p.ID)
 			all := true
@@ -447,7 +428,7 @@ func TestProperty10CompletionInvariants(t *testing.T) {
 				if (r.CompletedAt != nil) != r.Completed {
 					rt.Fatalf("task %d: completed %v but completed_at %v", i, r.Completed, r.CompletedAt)
 				}
-				if i == o.Index && wasDone && o.Complete && !r.CompletedAt.Equal(*stamps[i]) {
+				if i == idx && wasDone && !r.CompletedAt.Equal(*stamps[i]) {
 					rt.Fatalf("task %d: re-completing changed completed_at %v -> %v", i, stamps[i], r.CompletedAt)
 				}
 				stamps[i] = r.CompletedAt
@@ -499,7 +480,7 @@ func TestOwnershipScoping(t *testing.T) {
 		"other user, own task": {bob, pa.ID, bobs[0].ID},
 		"missing task":         {alice, pa.ID, alices[0].ID + 100000},
 	} {
-		if err := f.repo.SetTaskCompleted(ctx, c.user, c.path, c.taskID, true); !errors.Is(err, repositories.ErrTaskNotFound) {
+		if err := f.repo.CompleteTask(ctx, c.user, c.path, c.taskID); !errors.Is(err, repositories.ErrTaskNotFound) {
 			t.Errorf("%s: want ErrTaskNotFound, got %v", name, err)
 		}
 	}

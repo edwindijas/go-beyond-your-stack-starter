@@ -214,6 +214,16 @@ type ConceptRelatedConcept struct {
 	RelatedConceptID int64 `json:"related_concept_id"`
 }
 
+type ConceptSnippet struct {
+	ID          int64     `json:"id"`
+	ConceptID   int64     `json:"concept_id"`
+	Language    string    `json:"language"`
+	Code        string    `json:"code"`
+	Description string    `json:"description"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
+}
+
 type ConceptTag struct {
 	ConceptID int64 `json:"concept_id"`
 	TagID     int64 `json:"tag_id"`

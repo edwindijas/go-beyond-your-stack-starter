@@ -22,6 +22,7 @@ const (
 	tableConceptTags = "concept_tags"
 	tableMappings    = "skill_similarity_mappings"
 	tableTasks       = "concept_tasks"
+	tableSnippets    = "concept_snippets"
 )
 
 // Result counts changes per table for logging.
@@ -95,6 +96,10 @@ func apply(ctx context.Context, q *db.Queries, p *plan) (Result, error) {
 
 	// 7b. tasks, and removal of the ones that left the catalogue.
 	if err := applyTasks(ctx, q, p, conceptIDs, &res); err != nil {
+		return res, err
+	}
+	// 7c. snippets, and removal of the languages that left snippets.json.
+	if err := applySnippets(ctx, q, p, conceptIDs, scope, &res); err != nil {
 		return res, err
 	}
 	// 8. remove concepts that left the catalogue (cascades to their rows).
@@ -464,4 +469,45 @@ func constructID(ids map[string]int64, code *string) int64 {
 		return 0
 	}
 	return ids[*code]
+}
+
+func applySnippets(ctx context.Context, q *db.Queries, p *plan, conceptIDs map[string]int64, scope []int64, res *Result) error {
+	keepIDs := make([]int64, 0, len(p.snippets))
+	keepLangs := make([]string, 0, len(p.snippets))
+	for _, r := range p.snippets {
+		keepIDs = append(keepIDs, conceptIDs[r.conceptCode])
+		keepLangs = append(keepLangs, r.language)
+	}
+	err := batches(len(p.snippets), func(lo, hi int) error {
+		rows := p.snippets[lo:hi]
+		arg := db.UpsertConceptSnippetsParams{
+			ConceptIds:   keepIDs[lo:hi],
+			Languages:    keepLangs[lo:hi],
+			Codes:        make([]string, 0, len(rows)),
+			Descriptions: make([]string, 0, len(rows)),
+		}
+		for _, r := range rows {
+			arg.Codes = append(arg.Codes, r.code)
+			arg.Descriptions = append(arg.Descriptions, r.description)
+		}
+		changed, err := q.UpsertConceptSnippets(ctx, arg)
+		if err != nil {
+			return err
+		}
+		for _, c := range changed {
+			countChange(res, tableSnippets, c.Inserted, true)
+		}
+		return nil
+	})
+	if err != nil {
+		return fmt.Errorf("upsert snippets: %w", err)
+	}
+	n, err := q.DeleteStaleConceptSnippets(ctx, db.DeleteStaleConceptSnippetsParams{
+		ScopeConceptIds: scope, KeepConceptIds: keepIDs, KeepLanguages: keepLangs,
+	})
+	if err != nil {
+		return fmt.Errorf("delete stale snippets: %w", err)
+	}
+	res.add(tableSnippets, 0, 0, int(n))
+	return nil
 }

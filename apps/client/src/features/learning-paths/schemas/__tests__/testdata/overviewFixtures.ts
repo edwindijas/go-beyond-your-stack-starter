@@ -82,6 +82,7 @@ export const overviewFixture: Overview = {
 
 export const taskOverviewFixture: TaskOverview = {
   task: taskFixture,
+  detail: { description: 'Learn it', question: 'Which one?', hints: ['Think'] },
   path: { id: 4, name: 'Go' },
   progress: progressFixture,
   current: taskFixture,

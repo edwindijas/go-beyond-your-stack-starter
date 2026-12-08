@@ -27,7 +27,13 @@ type Servicer interface {
 	ListTasks(ctx context.Context, pathID int64) ([]services.TaskItem, error)
 	GetProgress(ctx context.Context, pathID int64) (services.ProgressView, error)
 	GetTaskOverview(ctx context.Context, pathID, taskID int64) (services.TaskOverview, error)
-	SetTaskCompleted(ctx context.Context, pathID, taskID int64, completed bool) (services.TaskOverview, error)
+	GetQuestion(ctx context.Context, pathID, taskID int64) (services.Question, error)
+	SubmitAnswer(ctx context.Context, pathID, taskID int64, optionID string) (services.Verdict, error)
+}
+
+// submitAnswerRequest is the body of POST .../tasks/{taskId}/answer.
+type submitAnswerRequest struct {
+	OptionID string `json:"option_id"`
 }
 
 // maxBodyBytes caps a request body.
@@ -142,10 +148,6 @@ func (c *Controller) GeneratePath(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-type setCompletedRequest struct {
-	Completed *bool `json:"completed"`
-}
-
 // PreviewPath handles GET /api/v1/users/me/paths/preview?skill_id=.
 func (c *Controller) PreviewPath(w http.ResponseWriter, r *http.Request) {
 	skillID, err := strconv.ParseInt(r.URL.Query().Get("skill_id"), 10, 64)
@@ -223,28 +225,39 @@ func (c *Controller) GetTaskOverview(w http.ResponseWriter, r *http.Request) {
 	response.Write(w, http.StatusOK, true, "Task overview retrieved", t)
 }
 
-// SetTaskCompleted handles PUT /api/v1/users/me/paths/{pathId}/tasks/{taskId}.
-func (c *Controller) SetTaskCompleted(w http.ResponseWriter, r *http.Request) {
+// GetQuestion handles GET /api/v1/users/me/paths/{pathId}/tasks/{taskId}/question.
+func (c *Controller) GetQuestion(w http.ResponseWriter, r *http.Request) {
 	pathID, taskID, err := pathAndTaskIDs(r)
 	if err != nil {
 		apperrors.WriteError(w, mapError(err))
 		return
 	}
-	var req setCompletedRequest
-	if err := decodeBody(w, r, &req); err != nil {
-		apperrors.WriteError(w, err)
-		return
-	}
-	if req.Completed == nil {
-		apperrors.WriteError(w, apperrors.New(http.StatusUnprocessableEntity, "Field 'completed' is required", nil))
-		return
-	}
-	t, err := c.service.SetTaskCompleted(r.Context(), pathID, taskID, *req.Completed)
+	q, err := c.service.GetQuestion(r.Context(), pathID, taskID)
 	if err != nil {
 		apperrors.WriteError(w, mapTaskError(err))
 		return
 	}
-	response.Write(w, http.StatusOK, true, "Task updated", t)
+	response.Write(w, http.StatusOK, true, "Question retrieved", q)
+}
+
+// SubmitAnswer handles POST /api/v1/users/me/paths/{pathId}/tasks/{taskId}/answer.
+func (c *Controller) SubmitAnswer(w http.ResponseWriter, r *http.Request) {
+	pathID, taskID, err := pathAndTaskIDs(r)
+	if err != nil {
+		apperrors.WriteError(w, mapError(err))
+		return
+	}
+	var req submitAnswerRequest
+	if err := decodeBody(w, r, &req); err != nil {
+		apperrors.WriteError(w, err)
+		return
+	}
+	v, err := c.service.SubmitAnswer(r.Context(), pathID, taskID, req.OptionID)
+	if err != nil {
+		apperrors.WriteError(w, mapTaskError(err))
+		return
+	}
+	response.Write(w, http.StatusOK, true, "Answer checked", v)
 }
 
 // pathValueID parses a positive int64 path parameter.
@@ -316,6 +329,10 @@ func mapError(err error) error {
 		return apperrors.New(http.StatusNotFound, "Learning path not found", nil)
 	case errors.Is(err, services.ErrTaskNotFound):
 		return apperrors.New(http.StatusNotFound, "Task not found", nil)
+	case errors.Is(err, services.ErrQuestionNotFound):
+		return apperrors.New(http.StatusNotFound, "Question not found", nil)
+	case errors.Is(err, services.ErrInvalidOption):
+		return apperrors.New(http.StatusUnprocessableEntity, "option_id is not an option of this question", nil)
 	case errors.Is(err, services.ErrNothingToLearn):
 		return apperrors.New(http.StatusUnprocessableEntity, "Nothing to learn", nil)
 	case errors.Is(err, services.ErrInvalidTimezone):

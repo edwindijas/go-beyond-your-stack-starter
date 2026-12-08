@@ -55,6 +55,14 @@ describe('Modal', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it('stays open on Escape when dismissOnEscape is false', async () => {
+    const user = userEvent.setup();
+    const onClose = renderModal({ dismissOnEscape: false });
+    await user.keyboard('{Escape}');
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+  });
+
   it('closes on backdrop click by default but not when dismissal is off', async () => {
     const user = userEvent.setup();
     const onClose = renderModal();

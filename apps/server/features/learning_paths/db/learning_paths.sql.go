@@ -68,6 +68,32 @@ func (q *Queries) CompleteUserPathTask(ctx context.Context, arg CompleteUserPath
 	return i, err
 }
 
+const completeUserPathTaskInPath = `-- name: CompleteUserPathTaskInPath :execrows
+UPDATE user_path_tasks AS t
+SET completed = TRUE,
+    completed_at = COALESCE(t.completed_at, now())
+FROM user_path p
+WHERE t.id = $1 AND t.path_id = $2
+  AND p.id = t.path_id AND p.user_id = $3
+`
+
+type CompleteUserPathTaskInPathParams struct {
+	TaskID int64       `json:"task_id"`
+	PathID int64       `json:"path_id"`
+	UserID pgtype.UUID `json:"user_id"`
+}
+
+// Marks the task completed and keeps an existing completed_at. Never writes
+// FALSE. Affects no row when the task is not in that path or the path is not
+// the user's.
+func (q *Queries) CompleteUserPathTaskInPath(ctx context.Context, arg CompleteUserPathTaskInPathParams) (int64, error) {
+	result, err := q.db.Exec(ctx, completeUserPathTaskInPath, arg.TaskID, arg.PathID, arg.UserID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const createUserPath = `-- name: CreateUserPath :one
 WITH inserted AS (
     INSERT INTO user_path (user_id, skill_id)
@@ -263,6 +289,44 @@ func (q *Queries) DeleteUserPathTask(ctx context.Context, arg DeleteUserPathTask
 		return 0, err
 	}
 	return result.RowsAffected(), nil
+}
+
+const getTaskQuizSource = `-- name: GetTaskQuizSource :one
+SELECT ct.multiple_choice, ct.answer, t.completed, s.language_slug
+FROM user_path_tasks t
+JOIN user_path p ON p.id = t.path_id
+JOIN skills s ON s.id = p.skill_id
+LEFT JOIN concept_tasks ct ON ct.id = t.task_id
+WHERE t.id = $1 AND t.path_id = $2
+  AND p.user_id = $3
+`
+
+type GetTaskQuizSourceParams struct {
+	TaskID int64       `json:"task_id"`
+	PathID int64       `json:"path_id"`
+	UserID pgtype.UUID `json:"user_id"`
+}
+
+type GetTaskQuizSourceRow struct {
+	MultipleChoice []byte      `json:"multiple_choice"`
+	Answer         []byte      `json:"answer"`
+	Completed      bool        `json:"completed"`
+	LanguageSlug   pgtype.Text `json:"language_slug"`
+}
+
+// The stored question data of one task of the user's path, with the path
+// skill's language. No row when the task, path or owner does not match.
+// multiple_choice and answer are NULL when the task has no definition.
+func (q *Queries) GetTaskQuizSource(ctx context.Context, arg GetTaskQuizSourceParams) (GetTaskQuizSourceRow, error) {
+	row := q.db.QueryRow(ctx, getTaskQuizSource, arg.TaskID, arg.PathID, arg.UserID)
+	var i GetTaskQuizSourceRow
+	err := row.Scan(
+		&i.MultipleChoice,
+		&i.Answer,
+		&i.Completed,
+		&i.LanguageSlug,
+	)
+	return i, err
 }
 
 const getUserPath = `-- name: GetUserPath :one
@@ -550,6 +614,58 @@ func (q *Queries) GetUserPathsByUser(ctx context.Context, userID pgtype.UUID) ([
 	return items, nil
 }
 
+const listSnippetsByPointers = `-- name: ListSnippetsByPointers :many
+SELECT c.code AS concept_code, c.name AS concept_name,
+       sn.language, sn.code, sn.description
+FROM (
+    SELECT ($1::text[])[g.i] AS concept_code,
+           ($2::text[])[g.i]     AS language
+    FROM generate_series(1, cardinality($1::text[])) AS g(i)
+) AS ptr
+JOIN programming_concepts c ON c.code = ptr.concept_code
+JOIN concept_snippets sn ON sn.concept_id = c.id AND sn.language = ptr.language
+`
+
+type ListSnippetsByPointersParams struct {
+	ConceptCodes []string `json:"concept_codes"`
+	Languages    []string `json:"languages"`
+}
+
+type ListSnippetsByPointersRow struct {
+	ConceptCode string `json:"concept_code"`
+	ConceptName string `json:"concept_name"`
+	Language    string `json:"language"`
+	Code        string `json:"code"`
+	Description string `json:"description"`
+}
+
+// Snippets for parallel arrays of (concept code, language) pointers.
+func (q *Queries) ListSnippetsByPointers(ctx context.Context, arg ListSnippetsByPointersParams) ([]ListSnippetsByPointersRow, error) {
+	rows, err := q.db.Query(ctx, listSnippetsByPointers, arg.ConceptCodes, arg.Languages)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListSnippetsByPointersRow
+	for rows.Next() {
+		var i ListSnippetsByPointersRow
+		if err := rows.Scan(
+			&i.ConceptCode,
+			&i.ConceptName,
+			&i.Language,
+			&i.Code,
+			&i.Description,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listTutorableSkills = `-- name: ListTutorableSkills :many
 SELECT id, name, type FROM skills WHERE can_tutor = TRUE ORDER BY name, id
 `
@@ -697,7 +813,8 @@ SELECT t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at, t
        c.parent_id AS concept_parent_id,
        ct.title AS task_title, ct.task_type AS task_type,
        ct.difficulty AS task_difficulty, ct.estimated_minutes AS task_estimated_minutes,
-       ct.expected_outcome AS task_expected_outcome, ct.description AS task_description
+       ct.expected_outcome AS task_expected_outcome, ct.description AS task_description,
+       ct.question AS task_question, ct.hints AS task_hints
 FROM user_path_tasks t
 JOIN user_path p ON p.id = t.path_id
 JOIN programming_concepts c ON c.id = t.concept_id
@@ -732,6 +849,8 @@ type ListUserPathTasksDetailedRow struct {
 	TaskEstimatedMinutes pgtype.Int4        `json:"task_estimated_minutes"`
 	TaskExpectedOutcome  pgtype.Text        `json:"task_expected_outcome"`
 	TaskDescription      pgtype.Text        `json:"task_description"`
+	TaskQuestion         pgtype.Text        `json:"task_question"`
+	TaskHints            []byte             `json:"task_hints"`
 }
 
 // Same as GetUserPathTasks plus completion time, task outcome and description,
@@ -766,6 +885,8 @@ func (q *Queries) ListUserPathTasksDetailed(ctx context.Context, arg ListUserPat
 			&i.TaskEstimatedMinutes,
 			&i.TaskExpectedOutcome,
 			&i.TaskDescription,
+			&i.TaskQuestion,
+			&i.TaskHints,
 		); err != nil {
 			return nil, err
 		}
@@ -790,36 +911,6 @@ type LockUserSkillPathParams struct {
 func (q *Queries) LockUserSkillPath(ctx context.Context, arg LockUserSkillPathParams) error {
 	_, err := q.db.Exec(ctx, lockUserSkillPath, arg.UserID, arg.SkillID)
 	return err
-}
-
-const setUserPathTaskCompleted = `-- name: SetUserPathTaskCompleted :execrows
-UPDATE user_path_tasks AS t
-SET completed = $1::boolean,
-    completed_at = CASE WHEN $1::boolean THEN COALESCE(t.completed_at, now()) ELSE NULL END
-FROM user_path p
-WHERE t.id = $2 AND t.path_id = $3
-  AND p.id = t.path_id AND p.user_id = $4
-`
-
-type SetUserPathTaskCompletedParams struct {
-	Completed bool        `json:"completed"`
-	TaskID    int64       `json:"task_id"`
-	PathID    int64       `json:"path_id"`
-	UserID    pgtype.UUID `json:"user_id"`
-}
-
-// Affects no row when the task is not in that path or the path is not the user's.
-func (q *Queries) SetUserPathTaskCompleted(ctx context.Context, arg SetUserPathTaskCompletedParams) (int64, error) {
-	result, err := q.db.Exec(ctx, setUserPathTaskCompleted,
-		arg.Completed,
-		arg.TaskID,
-		arg.PathID,
-		arg.UserID,
-	)
-	if err != nil {
-		return 0, err
-	}
-	return result.RowsAffected(), nil
 }
 
 const syncUserPathCompleted = `-- name: SyncUserPathCompleted :exec

@@ -44,3 +44,15 @@ export const Default: Story = {
   args: { open: true, title: 'Modal title', onClose: () => {}, children: null },
   render: (args) => <ModalDemo {...args} />,
 };
+
+export const EscapeAndBackdropBlocked: Story = {
+  args: {
+    open: true,
+    title: 'Modal title',
+    onClose: () => {},
+    children: null,
+    dismissOnBackdrop: false,
+    dismissOnEscape: false,
+  },
+  render: (args) => <ModalDemo {...args} />,
+};

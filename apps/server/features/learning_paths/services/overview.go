@@ -109,6 +109,9 @@ type TaskRow struct {
 	TaskTitle        *string
 	TaskType         *string
 	TaskDifficulty   *string
+	TaskDescription  *string
+	TaskQuestion     *string
+	TaskHints        []string
 	ExpectedOutcome  *string
 	EstimatedMinutes *int32
 }
