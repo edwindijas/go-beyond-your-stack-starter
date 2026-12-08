@@ -50,13 +50,18 @@ SELECT inserted.*, c.name AS concept_name, c.description AS concept_description,
 FROM inserted JOIN programming_concepts c ON c.id = inserted.concept_id;
 
 -- name: GetUserPathTasks :many
+-- Task fields are read from concept_tasks, never copied. They are NULL for a
+-- row with no task.
 SELECT t.*, c.name AS concept_name, c.description AS concept_description,
-       c.level AS concept_level, c.category AS concept_category
+       c.level AS concept_level, c.category AS concept_category,
+       ct.title AS task_title, ct.task_type AS task_type,
+       ct.difficulty AS task_difficulty, ct.estimated_minutes AS task_estimated_minutes
 FROM user_path_tasks t
 JOIN user_path p ON p.id = t.path_id
 JOIN programming_concepts c ON c.id = t.concept_id
+LEFT JOIN concept_tasks ct ON ct.id = t.task_id
 WHERE t.path_id = $1 AND p.user_id = $2
-ORDER BY t.id;
+ORDER BY t.sequence, t.id;
 
 -- name: GetUserPathTask :one
 SELECT t.*, c.name AS concept_name, c.description AS concept_description,
@@ -108,3 +113,28 @@ GROUP BY p.id;
 
 -- name: ListTutorableSkills :many
 SELECT id, name, type FROM skills WHERE can_tutor = TRUE ORDER BY name, id;
+-- name: CreateUserPathWithTasks :one
+-- Creates a path and assigns every seeded task of the given concepts in one
+-- statement, so a failure leaves no half-built path. sequence follows the
+-- concepts' learning order (level, learning_order, id), then the task position.
+-- A concept without a seeded task adds no row. Only task_id, concept_id and the
+-- order are stored on the user row.
+WITH new_path AS (
+    INSERT INTO user_path (user_id, skill_id)
+    VALUES (sqlc.arg(user_id), sqlc.arg(skill_id))
+    RETURNING *
+), picked AS (
+    SELECT ct.id AS task_id, ct.concept_id,
+           (row_number() OVER (ORDER BY c.level, c.learning_order, c.id, ct.position))::int AS seq
+    FROM concept_tasks ct
+    JOIN programming_concepts c ON c.id = ct.concept_id
+    WHERE ct.concept_id = ANY(sqlc.arg(concept_ids)::bigint[])
+), assigned AS (
+    INSERT INTO user_path_tasks (path_id, concept_id, task_id, sequence)
+    SELECT np.id, p.concept_id, p.task_id, p.seq
+    FROM new_path np CROSS JOIN picked p
+    RETURNING id
+)
+SELECT np.*, s.name AS skill_name, s.type AS skill_type,
+       (SELECT COUNT(*) FROM assigned)::bigint AS task_count
+FROM new_path np JOIN skills s ON s.id = np.skill_id;

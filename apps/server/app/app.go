@@ -15,6 +15,8 @@ import (
 	learningpaths "github.com/edwindijas/go-beyond-your-stack/apps/server/features/learning_paths"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/profile"
 	skillgap "github.com/edwindijas/go-beyond-your-stack/apps/server/features/skill_gap"
+	sgrepositories "github.com/edwindijas/go-beyond-your-stack/apps/server/features/skill_gap/repositories"
+	sgservices "github.com/edwindijas/go-beyond-your-stack/apps/server/features/skill_gap/services"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills"
 	skillsrepo "github.com/edwindijas/go-beyond-your-stack/apps/server/features/skills/repositories"
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/status"
@@ -73,7 +75,7 @@ func buildHandler(repo skillsrepo.SkillsRepository, pool *pgxpool.Pool, authCfg 
 		authFeature.Register,
 		userskills.RegisterRoutes(pool, authFeature.Verifier),
 		profile.RegisterRoutes(pool, authFeature.Verifier),
-		learningpaths.RegisterRoutes(pool, authFeature.Verifier),
+		learningpaths.RegisterRoutes(pool, authFeature.Verifier, gapSource{analyzer: sgservices.New(sgrepositories.New(pool))}),
 		skillgap.RegisterRoutes(pool, authFeature.Verifier),
 	)
 	return middleware.Chain(router, middleware.Recovery, middleware.Logging)

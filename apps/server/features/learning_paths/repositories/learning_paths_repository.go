@@ -3,9 +3,11 @@ package repositories
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/edwindijas/go-beyond-your-stack/apps/server/features/learning_paths/db"
@@ -29,12 +31,26 @@ type UserPath struct {
 	UpdatedAt time.Time
 }
 
-// Repository reads learning path data.
+// GeneratedPath is a newly created path with the number of tasks assigned.
+type GeneratedPath struct {
+	UserPath
+	TaskCount int64
+}
+
+// ErrSkillNotFound means the target skill does not exist.
+var ErrSkillNotFound = errors.New("skill not found")
+
+// Repository reads and writes learning path data.
 type Repository interface {
 	// ListTutorableSkills returns every skill with can_tutor set.
 	ListTutorableSkills(ctx context.Context) ([]SkillRef, error)
 	// ListUserPaths returns the user's paths, newest first.
 	ListUserPaths(ctx context.Context, userID string) ([]UserPath, error)
+	// CreatePathWithTasks creates a path for the user and assigns the seeded
+	// tasks of the given concepts, ordered by the concepts' learning order and
+	// the task position. It is atomic. Concepts without a seeded task add
+	// nothing. The assignments reference tasks by id and copy no task content.
+	CreatePathWithTasks(ctx context.Context, userID string, skillID int64, conceptIDs []int64) (GeneratedPath, error)
 }
 
 type repository struct {
@@ -80,4 +96,34 @@ func (r *repository) ListUserPaths(ctx context.Context, userID string) ([]UserPa
 		})
 	}
 	return out, nil
+}
+
+// pgForeignKeyViolation is the SQLSTATE of a foreign key violation.
+const pgForeignKeyViolation = "23503"
+
+func (r *repository) CreatePathWithTasks(ctx context.Context, userID string, skillID int64, conceptIDs []int64) (GeneratedPath, error) {
+	var uid pgtype.UUID
+	if err := uid.Scan(userID); err != nil {
+		return GeneratedPath{}, fmt.Errorf("parse user id: %w", err)
+	}
+	if conceptIDs == nil {
+		conceptIDs = []int64{}
+	}
+	row, err := r.q.CreateUserPathWithTasks(ctx, db.CreateUserPathWithTasksParams{
+		UserID: uid, SkillID: skillID, ConceptIds: conceptIDs,
+	})
+	if err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) && pgErr.Code == pgForeignKeyViolation {
+			return GeneratedPath{}, ErrSkillNotFound
+		}
+		return GeneratedPath{}, fmt.Errorf("create path with tasks: %w", err)
+	}
+	return GeneratedPath{
+		UserPath: UserPath{
+			ID: row.ID, SkillID: row.SkillID, SkillName: row.SkillName, SkillType: string(row.SkillType),
+			Completed: row.Completed, StartedAt: row.StartedAt, UpdatedAt: row.UpdatedAt,
+		},
+		TaskCount: row.TaskCount,
+	}, nil
 }

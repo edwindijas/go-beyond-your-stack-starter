@@ -219,6 +219,27 @@ type ConceptTag struct {
 	TagID     int64 `json:"tag_id"`
 }
 
+type ConceptTask struct {
+	ID               int64     `json:"id"`
+	Code             string    `json:"code"`
+	ConceptID        int64     `json:"concept_id"`
+	Position         int32     `json:"position"`
+	Title            string    `json:"title"`
+	TaskType         string    `json:"task_type"`
+	Optional         bool      `json:"optional"`
+	Difficulty       string    `json:"difficulty"`
+	EstimatedMinutes int32     `json:"estimated_minutes"`
+	Description      string    `json:"description"`
+	Question         string    `json:"question"`
+	ExpectedOutcome  string    `json:"expected_outcome"`
+	Hints            []byte    `json:"hints"`
+	Tags             []byte    `json:"tags"`
+	Answer           []byte    `json:"answer"`
+	MultipleChoice   []byte    `json:"multiple_choice"`
+	CreatedAt        time.Time `json:"created_at"`
+	UpdatedAt        time.Time `json:"updated_at"`
+}
+
 type Construct struct {
 	ID          int64     `json:"id"`
 	Code        string    `json:"code"`
@@ -326,12 +347,14 @@ type UserPath struct {
 }
 
 type UserPathTask struct {
-	ID        int64     `json:"id"`
-	PathID    int64     `json:"path_id"`
-	ConceptID int64     `json:"concept_id"`
-	Completed bool      `json:"completed"`
-	CreatedAt time.Time `json:"created_at"`
-	UpdatedAt time.Time `json:"updated_at"`
+	ID        int64       `json:"id"`
+	PathID    int64       `json:"path_id"`
+	ConceptID int64       `json:"concept_id"`
+	Completed bool        `json:"completed"`
+	CreatedAt time.Time   `json:"created_at"`
+	UpdatedAt time.Time   `json:"updated_at"`
+	TaskID    pgtype.Int8 `json:"task_id"`
+	Sequence  int32       `json:"sequence"`
 }
 
 type UserSkill struct {

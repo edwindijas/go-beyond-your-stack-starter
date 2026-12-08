@@ -86,6 +86,9 @@ type source struct {
 	// comparisons maps a concept ID to its parsed comparison.json. A concept
 	// without a comparison.json has no key here.
 	comparisons map[string]catalogue.Comparison
+	// tasks maps a concept ID to its validated task.json. A concept without a
+	// task file has no key here.
+	tasks map[string]catalogue.Task
 }
 
 // loadCatalogue reads and validates the catalogue described by opts. It does
@@ -124,39 +127,68 @@ func loadCatalogue(opts Options) (*source, error) {
 
 	comparisons, cmpIssues := loadComparisons(opts.Root, entries)
 	issues = append(issues, cmpIssues...)
+	tasks, taskIssues := loadTasks(opts.Root, entries, langs)
+	issues = append(issues, taskIssues...)
 
 	if err := issuesError(issues); err != nil {
 		return nil, err
 	}
 	if !single {
-		skillEntries, err := loadSkillEntries(opts)
+		skillEntries, skillTasks, err := loadSkillEntries(opts, langs)
 		if err != nil {
 			return nil, err
 		}
 		entries = append(entries, skillEntries...)
+		for id, t := range skillTasks {
+			tasks[id] = t
+		}
 	}
-	return &source{entries: entries, languages: langs, registry: reg, comparisons: comparisons}, nil
+	return &source{entries: entries, languages: langs, registry: reg, comparisons: comparisons, tasks: tasks}, nil
 }
 
 // loadSkillEntries loads every discovered Skill_Catalogue and sets
-// Entry.Catalogue to its slug. Validation has already passed.
-func loadSkillEntries(opts Options) ([]catalogue.Entry, error) {
+// Entry.Catalogue to its slug. It also loads each concept's task.json.
+// Validation of the concept files has already passed.
+func loadSkillEntries(opts Options, langs []catalogue.Language) ([]catalogue.Entry, map[string]catalogue.Task, error) {
 	roots, _ := catalogue.Discover(opts.Root, opts.LangDir)
 	var out []catalogue.Entry
+	tasks := make(map[string]catalogue.Task)
 	for _, r := range roots {
 		if r.Name == programmingCatalogue {
 			continue
 		}
 		entries, issues := catalogue.Load(r.Dir)
 		if err := issuesError(issues); err != nil {
-			return nil, err
+			return nil, nil, err
 		}
 		for i := range entries {
 			entries[i].Catalogue = r.Name
 		}
+		rootTasks, taskIssues := loadTasks(r.Dir, entries, langs)
+		if err := issuesError(taskIssues); err != nil {
+			return nil, nil, err
+		}
+		for id, t := range rootTasks {
+			tasks[id] = t
+		}
 		out = append(out, entries...)
 	}
-	return out, nil
+	return out, tasks, nil
+}
+
+// loadTasks finds the task.json in each concept folder and validates it. A
+// concept without a task file is skipped: it simply has no task.
+func loadTasks(root string, entries []catalogue.Entry, langs []catalogue.Language) (map[string]catalogue.Task, []catalogue.Issue) {
+	out := make(map[string]catalogue.Task)
+	var issues []catalogue.Issue
+	for _, e := range entries {
+		t, found, is := catalogue.LoadCheckedTask(root, e, langs)
+		issues = append(issues, is...)
+		if found && len(is) == 0 {
+			out[e.Concept.ID] = t
+		}
+	}
+	return out, issues
 }
 
 // loadComparisons parses each concept's comparison.json. A missing file is not

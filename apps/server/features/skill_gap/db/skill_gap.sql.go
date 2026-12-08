@@ -98,6 +98,7 @@ type ListConceptCandidatesRow struct {
 	TargetConstructCode pgtype.Text        `json:"target_construct_code"`
 }
 
+// The rows are unordered; the service orders them.
 // One row per concept. The best candidate columns are null when none exists.
 // The best row is picked with DISTINCT ON and joined with a plain LEFT JOIN so
 // sqlc types the candidate columns as nullable.
@@ -145,7 +146,6 @@ func (q *Queries) ListConceptCandidates(ctx context.Context, arg ListConceptCand
 }
 
 const listConceptPrerequisites = `-- name: ListConceptPrerequisites :many
-
 SELECT concept_id, prerequisite_concept_id AS prerequisite_id
 FROM concept_prerequisites
 `
@@ -155,7 +155,6 @@ type ListConceptPrerequisitesRow struct {
 	PrerequisiteID int64 `json:"prerequisite_id"`
 }
 
-// The service orders the rows.
 // Every prerequisite edge. The service keeps the edges inside its result.
 func (q *Queries) ListConceptPrerequisites(ctx context.Context) ([]ListConceptPrerequisitesRow, error) {
 	rows, err := q.db.Query(ctx, listConceptPrerequisites)

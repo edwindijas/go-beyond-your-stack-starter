@@ -389,4 +389,15 @@ Options considered:
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---
+
+### D30. Tasks are seeded into `concept_tasks`, and path rows reference them by `task_id`
+- **When:** day 5
+- **Area:** Data, Architecture
+- **Context:** Each concept has a `task.json`. A user's path must point at the seeded task and track completion per task, without copying task content into user rows.
+- **Options considered:** Copy task fields into `user_path_tasks` | replace `concept_id` with `task_id` | add a nullable `task_id` beside `concept_id`, with a composite foreign key `(task_id, concept_id)`
+- **Choice:** New `concept_tasks` table keyed by a stable `code` (`<concept id>.task`), upserted by the seeder. `user_path_tasks` keeps `concept_id` and gains a nullable `task_id` and a `sequence`. A removed task sets `task_id` to NULL and keeps the row and its completed flag. One `task.json` holds one task, and the schema allows several per concept.
+- **Why:** Upserting by code keeps task ids stable across repeated seeding. The composite key stops a row from pointing at another concept's task. Nullable `task_id` keeps rows created before the table existed.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

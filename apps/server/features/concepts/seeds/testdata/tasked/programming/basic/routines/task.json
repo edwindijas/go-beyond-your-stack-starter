@@ -1,0 +1,25 @@
+{
+  "concept_id": "prog.fundamentals.routines",
+  "title": "Practise: Routines",
+  "type": "code-writing",
+  "optional": true,
+  "difficulty": "beginner",
+  "estimated_minutes": 10,
+  "description": "Check that you can apply routines in code.",
+  "question": "Write a short program that uses a routine.",
+  "expected_outcome": "A named routine is defined and called.",
+  "hints": ["Name the routine after what it does."],
+  "tags": ["routines"],
+  "answer": {"source": "snippets.json", "reference_language": "go", "languages": ["go", "python"]},
+  "multiple_choice": [
+    {
+      "language": "go",
+      "question": "Which snippet is the Go example?",
+      "options": [
+        {"id": "a", "source": {"concept_id": "prog.fundamentals.routines", "language": "go"}},
+        {"id": "b", "source": {"concept_id": "prog.fundamentals.routines", "language": "python"}}
+      ],
+      "correct_option_id": "a"
+    }
+  ]
+}

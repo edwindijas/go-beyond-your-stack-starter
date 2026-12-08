@@ -21,6 +21,7 @@ const (
 	tableRelated     = "concept_related_concepts"
 	tableConceptTags = "concept_tags"
 	tableMappings    = "skill_similarity_mappings"
+	tableTasks       = "concept_tasks"
 )
 
 // Result counts changes per table for logging.
@@ -92,6 +93,10 @@ func apply(ctx context.Context, q *db.Queries, p *plan) (Result, error) {
 		return res, err
 	}
 
+	// 7b. tasks, and removal of the ones that left the catalogue.
+	if err := applyTasks(ctx, q, p, conceptIDs, &res); err != nil {
+		return res, err
+	}
 	// 8. remove concepts that left the catalogue (cascades to their rows).
 	codes := make([]string, 0, len(p.concepts))
 	for _, c := range p.concepts {

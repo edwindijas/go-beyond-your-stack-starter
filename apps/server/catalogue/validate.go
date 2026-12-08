@@ -94,6 +94,9 @@ func Validate(root, langDir string, strict bool) Result {
 		if data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(snRel))); err == nil && json.Valid(data) {
 			issues = append(issues, CheckSnippetsBytes(snRel, data, langs)...)
 		}
+		// task.json is optional; a present file must be valid.
+		_, _, taskIssues := LoadCheckedTask(root, e, langs)
+		issues = append(issues, taskIssues...)
 	}
 
 	covIssues, cov := CheckCoverage(root, entries, langs, reg)

@@ -54,7 +54,8 @@ func TestMigrationUpDownUp(t *testing.T) {
 	up := readMigration(t, "000001_create_skills_table.up.sql") + readMigration(t, "000002_skills_unique_name.up.sql")
 	// testdb applies every migration, so objects from migrations 4-14 (some
 	// reference skills) must be dropped, newest first, before 2 and 1.
-	down := readMigration(t, "000014_create_user_path_tasks.down.sql") +
+	down := readMigration(t, "000017_create_concept_tasks.down.sql") +
+		readMigration(t, "000014_create_user_path_tasks.down.sql") +
 		readMigration(t, "000013_create_user_path.down.sql") +
 		readMigration(t, "000011_create_user_skills.down.sql") +
 		readMigration(t, "000010_create_auth_tokens.down.sql") +

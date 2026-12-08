@@ -18,9 +18,9 @@ WITH updated AS (
     SET completed = TRUE
     FROM user_path p
     WHERE t.id = $1 AND p.id = t.path_id AND p.user_id = $2
-    RETURNING t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at
+    RETURNING t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at, t.task_id, t.sequence
 )
-SELECT updated.id, updated.path_id, updated.concept_id, updated.completed, updated.created_at, updated.updated_at, c.name AS concept_name, c.description AS concept_description,
+SELECT updated.id, updated.path_id, updated.concept_id, updated.completed, updated.created_at, updated.updated_at, updated.task_id, updated.sequence, c.name AS concept_name, c.description AS concept_description,
        c.level AS concept_level, c.category AS concept_category
 FROM updated JOIN programming_concepts c ON c.id = updated.concept_id
 `
@@ -37,6 +37,8 @@ type CompleteUserPathTaskRow struct {
 	Completed          bool         `json:"completed"`
 	CreatedAt          time.Time    `json:"created_at"`
 	UpdatedAt          time.Time    `json:"updated_at"`
+	TaskID             pgtype.Int8  `json:"task_id"`
+	Sequence           int32        `json:"sequence"`
 	ConceptName        string       `json:"concept_name"`
 	ConceptDescription string       `json:"concept_description"`
 	ConceptLevel       ConceptLevel `json:"concept_level"`
@@ -53,6 +55,8 @@ func (q *Queries) CompleteUserPathTask(ctx context.Context, arg CompleteUserPath
 		&i.Completed,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.TaskID,
+		&i.Sequence,
 		&i.ConceptName,
 		&i.ConceptDescription,
 		&i.ConceptLevel,
@@ -109,9 +113,9 @@ WITH inserted AS (
     SELECT p.id, $1
     FROM user_path p
     WHERE p.id = $2 AND p.user_id = $3
-    RETURNING id, path_id, concept_id, completed, created_at, updated_at
+    RETURNING id, path_id, concept_id, completed, created_at, updated_at, task_id, sequence
 )
-SELECT inserted.id, inserted.path_id, inserted.concept_id, inserted.completed, inserted.created_at, inserted.updated_at, c.name AS concept_name, c.description AS concept_description,
+SELECT inserted.id, inserted.path_id, inserted.concept_id, inserted.completed, inserted.created_at, inserted.updated_at, inserted.task_id, inserted.sequence, c.name AS concept_name, c.description AS concept_description,
        c.level AS concept_level, c.category AS concept_category
 FROM inserted JOIN programming_concepts c ON c.id = inserted.concept_id
 `
@@ -129,6 +133,8 @@ type CreateUserPathTaskRow struct {
 	Completed          bool         `json:"completed"`
 	CreatedAt          time.Time    `json:"created_at"`
 	UpdatedAt          time.Time    `json:"updated_at"`
+	TaskID             pgtype.Int8  `json:"task_id"`
+	Sequence           int32        `json:"sequence"`
 	ConceptName        string       `json:"concept_name"`
 	ConceptDescription string       `json:"concept_description"`
 	ConceptLevel       ConceptLevel `json:"concept_level"`
@@ -146,10 +152,74 @@ func (q *Queries) CreateUserPathTask(ctx context.Context, arg CreateUserPathTask
 		&i.Completed,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.TaskID,
+		&i.Sequence,
 		&i.ConceptName,
 		&i.ConceptDescription,
 		&i.ConceptLevel,
 		&i.ConceptCategory,
+	)
+	return i, err
+}
+
+const createUserPathWithTasks = `-- name: CreateUserPathWithTasks :one
+WITH new_path AS (
+    INSERT INTO user_path (user_id, skill_id)
+    VALUES ($1, $2)
+    RETURNING id, user_id, skill_id, completed, started_at, updated_at
+), picked AS (
+    SELECT ct.id AS task_id, ct.concept_id,
+           (row_number() OVER (ORDER BY c.level, c.learning_order, c.id, ct.position))::int AS seq
+    FROM concept_tasks ct
+    JOIN programming_concepts c ON c.id = ct.concept_id
+    WHERE ct.concept_id = ANY($3::bigint[])
+), assigned AS (
+    INSERT INTO user_path_tasks (path_id, concept_id, task_id, sequence)
+    SELECT np.id, p.concept_id, p.task_id, p.seq
+    FROM new_path np CROSS JOIN picked p
+    RETURNING id
+)
+SELECT np.id, np.user_id, np.skill_id, np.completed, np.started_at, np.updated_at, s.name AS skill_name, s.type AS skill_type,
+       (SELECT COUNT(*) FROM assigned)::bigint AS task_count
+FROM new_path np JOIN skills s ON s.id = np.skill_id
+`
+
+type CreateUserPathWithTasksParams struct {
+	UserID     pgtype.UUID `json:"user_id"`
+	SkillID    int64       `json:"skill_id"`
+	ConceptIds []int64     `json:"concept_ids"`
+}
+
+type CreateUserPathWithTasksRow struct {
+	ID        int64       `json:"id"`
+	UserID    pgtype.UUID `json:"user_id"`
+	SkillID   int64       `json:"skill_id"`
+	Completed bool        `json:"completed"`
+	StartedAt time.Time   `json:"started_at"`
+	UpdatedAt time.Time   `json:"updated_at"`
+	SkillName string      `json:"skill_name"`
+	SkillType SkillType   `json:"skill_type"`
+	TaskCount int64       `json:"task_count"`
+}
+
+// Creates a path and assigns every seeded task of the given concepts in one
+// statement, so a failure leaves no half-built path. sequence follows the
+// concepts' learning order (level, learning_order, id), then the task position.
+// A concept without a seeded task adds no row. Only task_id, concept_id and the
+// order are stored on the user row.
+func (q *Queries) CreateUserPathWithTasks(ctx context.Context, arg CreateUserPathWithTasksParams) (CreateUserPathWithTasksRow, error) {
+	row := q.db.QueryRow(ctx, createUserPathWithTasks, arg.UserID, arg.SkillID, arg.ConceptIds)
+	var i CreateUserPathWithTasksRow
+	err := row.Scan(
+		&i.ID,
+		&i.UserID,
+		&i.SkillID,
+		&i.Completed,
+		&i.StartedAt,
+		&i.UpdatedAt,
+		&i.SkillName,
+		&i.SkillType,
+		&i.TaskCount,
 	)
 	return i, err
 }
@@ -259,7 +329,7 @@ func (q *Queries) GetUserPathProgress(ctx context.Context, arg GetUserPathProgre
 }
 
 const getUserPathTask = `-- name: GetUserPathTask :one
-SELECT t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at, c.name AS concept_name, c.description AS concept_description,
+SELECT t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at, t.task_id, t.sequence, c.name AS concept_name, c.description AS concept_description,
        c.level AS concept_level, c.category AS concept_category
 FROM user_path_tasks t
 JOIN user_path p ON p.id = t.path_id
@@ -279,6 +349,8 @@ type GetUserPathTaskRow struct {
 	Completed          bool         `json:"completed"`
 	CreatedAt          time.Time    `json:"created_at"`
 	UpdatedAt          time.Time    `json:"updated_at"`
+	TaskID             pgtype.Int8  `json:"task_id"`
+	Sequence           int32        `json:"sequence"`
 	ConceptName        string       `json:"concept_name"`
 	ConceptDescription string       `json:"concept_description"`
 	ConceptLevel       ConceptLevel `json:"concept_level"`
@@ -295,6 +367,8 @@ func (q *Queries) GetUserPathTask(ctx context.Context, arg GetUserPathTaskParams
 		&i.Completed,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.TaskID,
+		&i.Sequence,
 		&i.ConceptName,
 		&i.ConceptDescription,
 		&i.ConceptLevel,
@@ -304,13 +378,16 @@ func (q *Queries) GetUserPathTask(ctx context.Context, arg GetUserPathTaskParams
 }
 
 const getUserPathTasks = `-- name: GetUserPathTasks :many
-SELECT t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at, c.name AS concept_name, c.description AS concept_description,
-       c.level AS concept_level, c.category AS concept_category
+SELECT t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at, t.task_id, t.sequence, c.name AS concept_name, c.description AS concept_description,
+       c.level AS concept_level, c.category AS concept_category,
+       ct.title AS task_title, ct.task_type AS task_type,
+       ct.difficulty AS task_difficulty, ct.estimated_minutes AS task_estimated_minutes
 FROM user_path_tasks t
 JOIN user_path p ON p.id = t.path_id
 JOIN programming_concepts c ON c.id = t.concept_id
+LEFT JOIN concept_tasks ct ON ct.id = t.task_id
 WHERE t.path_id = $1 AND p.user_id = $2
-ORDER BY t.id
+ORDER BY t.sequence, t.id
 `
 
 type GetUserPathTasksParams struct {
@@ -319,18 +396,26 @@ type GetUserPathTasksParams struct {
 }
 
 type GetUserPathTasksRow struct {
-	ID                 int64        `json:"id"`
-	PathID             int64        `json:"path_id"`
-	ConceptID          int64        `json:"concept_id"`
-	Completed          bool         `json:"completed"`
-	CreatedAt          time.Time    `json:"created_at"`
-	UpdatedAt          time.Time    `json:"updated_at"`
-	ConceptName        string       `json:"concept_name"`
-	ConceptDescription string       `json:"concept_description"`
-	ConceptLevel       ConceptLevel `json:"concept_level"`
-	ConceptCategory    string       `json:"concept_category"`
+	ID                   int64        `json:"id"`
+	PathID               int64        `json:"path_id"`
+	ConceptID            int64        `json:"concept_id"`
+	Completed            bool         `json:"completed"`
+	CreatedAt            time.Time    `json:"created_at"`
+	UpdatedAt            time.Time    `json:"updated_at"`
+	TaskID               pgtype.Int8  `json:"task_id"`
+	Sequence             int32        `json:"sequence"`
+	ConceptName          string       `json:"concept_name"`
+	ConceptDescription   string       `json:"concept_description"`
+	ConceptLevel         ConceptLevel `json:"concept_level"`
+	ConceptCategory      string       `json:"concept_category"`
+	TaskTitle            pgtype.Text  `json:"task_title"`
+	TaskType             pgtype.Text  `json:"task_type"`
+	TaskDifficulty       pgtype.Text  `json:"task_difficulty"`
+	TaskEstimatedMinutes pgtype.Int4  `json:"task_estimated_minutes"`
 }
 
+// Task fields are read from concept_tasks, never copied. They are NULL for a
+// row with no task.
 func (q *Queries) GetUserPathTasks(ctx context.Context, arg GetUserPathTasksParams) ([]GetUserPathTasksRow, error) {
 	rows, err := q.db.Query(ctx, getUserPathTasks, arg.PathID, arg.UserID)
 	if err != nil {
@@ -347,10 +432,16 @@ func (q *Queries) GetUserPathTasks(ctx context.Context, arg GetUserPathTasksPara
 			&i.Completed,
 			&i.CreatedAt,
 			&i.UpdatedAt,
+			&i.TaskID,
+			&i.Sequence,
 			&i.ConceptName,
 			&i.ConceptDescription,
 			&i.ConceptLevel,
 			&i.ConceptCategory,
+			&i.TaskTitle,
+			&i.TaskType,
+			&i.TaskDifficulty,
+			&i.TaskEstimatedMinutes,
 		); err != nil {
 			return nil, err
 		}
@@ -494,9 +585,9 @@ WITH updated AS (
     SET completed = $3
     FROM user_path p
     WHERE t.id = $1 AND p.id = t.path_id AND p.user_id = $2
-    RETURNING t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at
+    RETURNING t.id, t.path_id, t.concept_id, t.completed, t.created_at, t.updated_at, t.task_id, t.sequence
 )
-SELECT updated.id, updated.path_id, updated.concept_id, updated.completed, updated.created_at, updated.updated_at, c.name AS concept_name, c.description AS concept_description,
+SELECT updated.id, updated.path_id, updated.concept_id, updated.completed, updated.created_at, updated.updated_at, updated.task_id, updated.sequence, c.name AS concept_name, c.description AS concept_description,
        c.level AS concept_level, c.category AS concept_category
 FROM updated JOIN programming_concepts c ON c.id = updated.concept_id
 `
@@ -514,6 +605,8 @@ type UpdateUserPathTaskRow struct {
 	Completed          bool         `json:"completed"`
 	CreatedAt          time.Time    `json:"created_at"`
 	UpdatedAt          time.Time    `json:"updated_at"`
+	TaskID             pgtype.Int8  `json:"task_id"`
+	Sequence           int32        `json:"sequence"`
 	ConceptName        string       `json:"concept_name"`
 	ConceptDescription string       `json:"concept_description"`
 	ConceptLevel       ConceptLevel `json:"concept_level"`
@@ -530,6 +623,8 @@ func (q *Queries) UpdateUserPathTask(ctx context.Context, arg UpdateUserPathTask
 		&i.Completed,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.TaskID,
+		&i.Sequence,
 		&i.ConceptName,
 		&i.ConceptDescription,
 		&i.ConceptLevel,

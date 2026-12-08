@@ -19,6 +19,16 @@ type plan struct {
 	related    []pairRow
 	conceptTag []pairRow
 	mappings   []mappingRow
+	tasks      []taskRow
+}
+
+// taskRow is one task.json. The JSON columns are already encoded.
+type taskRow struct {
+	code, conceptCode, title, taskType, difficulty string
+	description, question, expectedOutcome         string
+	optional                                       bool
+	position, estimatedMinutes                     int
+	hints, tags, answer, multipleChoice            string
 }
 
 type constructRow struct {
@@ -124,6 +134,13 @@ func buildPlan(src *source) (*plan, error) {
 			return nil, err
 		}
 		p.mappings = append(p.mappings, rows...)
+		if t, ok := src.tasks[c.ID]; ok {
+			row, err := buildTask(c.ID, t)
+			if err != nil {
+				return nil, err
+			}
+			p.tasks = append(p.tasks, row)
+		}
 	}
 
 	p.tags = make([]string, 0, len(tagSet))

@@ -16,14 +16,14 @@ import (
 // RegisterRoutes builds the service and controller on top of the database
 // handle and returns a registrar for the routes, all guarded by
 // middleware.Authenticate(verifier).
-func RegisterRoutes(conn db.DBTX, verifier middleware.TokenVerifier) func(mux *http.ServeMux) {
-	return RegisterRepository(repositories.New(conn), verifier)
+func RegisterRoutes(conn db.DBTX, verifier middleware.TokenVerifier, gap services.GapSource) func(mux *http.ServeMux) {
+	return RegisterRepository(repositories.New(conn), verifier, gap)
 }
 
 // RegisterRepository is like RegisterRoutes but takes a Repository, which
 // lets tests use an in-memory one.
-func RegisterRepository(repo repositories.Repository, verifier middleware.TokenVerifier) func(mux *http.ServeMux) {
-	controller := controllers.New(services.New(repo))
+func RegisterRepository(repo repositories.Repository, verifier middleware.TokenVerifier, gap services.GapSource) func(mux *http.ServeMux) {
+	controller := controllers.New(services.New(repo, gap))
 	return func(mux *http.ServeMux) {
 		learningpathsroutes.Register(mux, controller, middleware.Authenticate(verifier))
 	}
