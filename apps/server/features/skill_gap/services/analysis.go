@@ -123,6 +123,8 @@ func (s *Service) Analyze(ctx context.Context, targetSkillID int64) (Analysis, e
 	rows, err := s.repo.ListConceptCandidates(ctx, repositories.CandidateInput{
 		TargetLanguage: language,
 		Sources:        others,
+		// The concept filter arrives with the optional target.
+		IncludeAll: true,
 	})
 	if err != nil {
 		return Analysis{}, fmt.Errorf("load concept candidates: %w", err)

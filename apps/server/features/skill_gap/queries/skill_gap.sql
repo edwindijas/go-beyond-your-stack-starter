@@ -17,6 +17,7 @@ FROM chain JOIN skills s ON s.id = chain.id
 WHERE s.language_slug IS NOT NULL;
 
 -- name: ListConceptCandidates :many
+-- The rows are unordered; the service orders them.
 -- One row per concept. The best candidate columns are null when none exists.
 -- The best row is picked with DISTINCT ON and joined with a plain LEFT JOIN so
 -- sqlc types the candidate columns as nullable.
@@ -43,8 +44,30 @@ best AS (
     ORDER BY m.skill_id, m.overall_similarity DESC, src.level DESC, src.skill_id ASC
 )
 SELECT c.id, c.name, c.description, c.level, c.category, c.parent_id,
+       c.catalogue, c.supported, c.learning_order,
        best.source_skill_id, best.source_level, best.overall_similarity,
        best.learning_action, best.source_construct_code, best.target_construct_code
 FROM programming_concepts c
 LEFT JOIN best ON best.concept_id = c.id
-ORDER BY c.level, c.category, c.name, c.id;
+WHERE (@include_all::boolean OR c.supported && @applicable_slugs::text[]);
+
+
+-- name: ListConceptPrerequisites :many
+-- Every prerequisite edge. The service keeps the edges inside its result.
+SELECT concept_id, prerequisite_concept_id AS prerequisite_id
+FROM concept_prerequisites;
+
+-- name: ListSkillChain :many
+-- The language slugs of a skill and all its ancestors.
+WITH RECURSIVE chain AS (
+    SELECT s.id, s.parent_id, s.language_slug FROM skills s WHERE s.id = $1
+    UNION
+    SELECT p.id, p.parent_id, p.language_slug
+    FROM chain c JOIN skills p ON p.id = c.parent_id
+)
+SELECT DISTINCT language_slug::text AS language_slug
+FROM chain
+WHERE language_slug IS NOT NULL;
+
+-- name: CountUserSkills :one
+SELECT count(*) FROM user_skills WHERE user_id = $1;

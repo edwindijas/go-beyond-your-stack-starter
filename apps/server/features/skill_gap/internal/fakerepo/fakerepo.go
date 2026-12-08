@@ -45,6 +45,8 @@ type Repo struct {
 	UserSkills []UserSkill
 	Concepts   []repositories.ConceptRow
 	Mappings   []Mapping
+	// Prerequisites are the prerequisite edges between concepts.
+	Prerequisites []repositories.Pair
 	// Err, when set, is returned by every method.
 	Err error
 }
@@ -118,12 +120,64 @@ func (r *Repo) ListConceptCandidates(_ context.Context, in repositories.Candidat
 	return SelectCandidates(r.Concepts, r.Mappings, in), nil
 }
 
+// ListPrerequisitePairs implements repositories.Repository.
+func (r *Repo) ListPrerequisitePairs(_ context.Context) ([]repositories.Pair, error) {
+	if r.Err != nil {
+		return nil, r.Err
+	}
+	return append([]repositories.Pair(nil), r.Prerequisites...), nil
+}
+
+// ListSkillChain implements repositories.Repository. It returns the slugs of
+// the skill and its ancestors, sorted.
+func (r *Repo) ListSkillChain(_ context.Context, skillID int64) ([]string, error) {
+	if r.Err != nil {
+		return nil, r.Err
+	}
+	byID := make(map[int64]Skill, len(r.Skills))
+	for _, s := range r.Skills {
+		byID[s.ID] = s
+	}
+	seen := map[string]bool{}
+	var out []string
+	visited := map[int64]bool{}
+	for id := &skillID; id != nil && !visited[*id]; {
+		visited[*id] = true
+		s, ok := byID[*id]
+		if !ok {
+			break
+		}
+		if s.LanguageSlug != nil && !seen[*s.LanguageSlug] {
+			seen[*s.LanguageSlug] = true
+			out = append(out, *s.LanguageSlug)
+		}
+		id = s.ParentID
+	}
+	sort.Strings(out)
+	return out, nil
+}
+
+// ListUserSkillCount implements repositories.Repository.
+func (r *Repo) ListUserSkillCount(_ context.Context, userID string) (int, error) {
+	if r.Err != nil {
+		return 0, r.Err
+	}
+	n := 0
+	for _, us := range r.UserSkills {
+		if us.UserID == userID {
+			n++
+		}
+	}
+	return n, nil
+}
+
 // SelectCandidates is the reference implementation of the candidate selection.
 // For each concept it keeps the mapping rows whose source language is one of
 // in.Sources with a level at or above the concept level, whose target language
 // is in.TargetLanguage and whose target construct is set. It picks the highest
 // similarity, then the highest source level, then the lowest source skill id.
-// The result has one row per concept, ordered by level, category, name, id.
+// Concepts whose Supported list does not overlap in.ApplicableSlugs are
+// dropped unless in.IncludeAll is set. The result has one row per concept, ordered by level, category, name, id.
 func SelectCandidates(concepts []repositories.ConceptRow, mappings []Mapping, in repositories.CandidateInput) []repositories.ConceptRow {
 	srcByLang := make(map[string]repositories.SourceLanguage, len(in.Sources))
 	for _, s := range in.Sources {
@@ -131,6 +185,9 @@ func SelectCandidates(concepts []repositories.ConceptRow, mappings []Mapping, in
 	}
 	out := make([]repositories.ConceptRow, 0, len(concepts))
 	for _, c := range concepts {
+		if !in.IncludeAll && !overlaps(c.Supported, in.ApplicableSlugs) {
+			continue
+		}
 		c.Candidate = nil
 		var best *repositories.Candidate
 		for _, m := range mappings {
@@ -170,6 +227,18 @@ func SelectCandidates(concepts []repositories.ConceptRow, mappings []Mapping, in
 		return a.ID < b.ID
 	})
 	return out
+}
+
+// overlaps reports whether a and b share an element (the SQL && operator).
+func overlaps(a, b []string) bool {
+	for _, x := range a {
+		for _, y := range b {
+			if x == y {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func better(a, b *repositories.Candidate) bool {

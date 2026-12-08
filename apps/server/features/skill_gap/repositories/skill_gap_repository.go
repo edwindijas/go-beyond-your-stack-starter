@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sort"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -20,6 +21,12 @@ type Repository interface {
 	ListSourceSkills(ctx context.Context, userID string) ([]SourceSkill, error)
 	// ListConceptCandidates returns one row per concept with its best candidate.
 	ListConceptCandidates(ctx context.Context, in CandidateInput) ([]ConceptRow, error)
+	// ListPrerequisitePairs returns every prerequisite edge between concepts.
+	ListPrerequisitePairs(ctx context.Context) ([]Pair, error)
+	// ListSkillChain returns the language slugs of the skill and its ancestors.
+	ListSkillChain(ctx context.Context, skillID int64) ([]string, error)
+	// ListUserSkillCount returns how many skills the user has, slug or not.
+	ListUserSkillCount(ctx context.Context, userID string) (int, error)
 }
 
 type repository struct {
@@ -79,6 +86,11 @@ func (r *repository) ListConceptCandidates(ctx context.Context, in CandidateInpu
 		SourceLanguages: make([]string, 0, len(in.Sources)),
 		SourceLevels:    make([]string, 0, len(in.Sources)),
 		SourceSkillIds:  make([]int64, 0, len(in.Sources)),
+		IncludeAll:      in.IncludeAll,
+		ApplicableSlugs: in.ApplicableSlugs,
+	}
+	if params.ApplicableSlugs == nil {
+		params.ApplicableSlugs = []string{}
 	}
 	for _, s := range in.Sources {
 		params.SourceLanguages = append(params.SourceLanguages, s.Slug)
@@ -97,6 +109,10 @@ func (r *repository) ListConceptCandidates(ctx context.Context, in CandidateInpu
 			Description: row.Description,
 			Level:       Level(row.Level),
 			Category:    row.Category,
+
+			Catalogue:     row.Catalogue,
+			Supported:     row.Supported,
+			LearningOrder: int(row.LearningOrder),
 		}
 		if row.ParentID.Valid {
 			p := row.ParentID.Int64
@@ -119,5 +135,52 @@ func (r *repository) ListConceptCandidates(ctx context.Context, in CandidateInpu
 		}
 		out = append(out, c)
 	}
+	// The query is unordered. Keep the previous order until the service orders
+	// the rows itself.
+	sort.SliceStable(out, func(i, j int) bool {
+		a, b := out[i], out[j]
+		if a.Level.Rank() != b.Level.Rank() {
+			return a.Level.Rank() < b.Level.Rank()
+		}
+		if a.Category != b.Category {
+			return a.Category < b.Category
+		}
+		if a.Name != b.Name {
+			return a.Name < b.Name
+		}
+		return a.ID < b.ID
+	})
 	return out, nil
+}
+
+func (r *repository) ListPrerequisitePairs(ctx context.Context) ([]Pair, error) {
+	rows, err := r.q.ListConceptPrerequisites(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("list concept prerequisites: %w", err)
+	}
+	out := make([]Pair, 0, len(rows))
+	for _, row := range rows {
+		out = append(out, Pair{ConceptID: row.ConceptID, PrerequisiteID: row.PrerequisiteID})
+	}
+	return out, nil
+}
+
+func (r *repository) ListSkillChain(ctx context.Context, skillID int64) ([]string, error) {
+	slugs, err := r.q.ListSkillChain(ctx, skillID)
+	if err != nil {
+		return nil, fmt.Errorf("list skill chain %d: %w", skillID, err)
+	}
+	return slugs, nil
+}
+
+func (r *repository) ListUserSkillCount(ctx context.Context, userID string) (int, error) {
+	var uid pgtype.UUID
+	if err := uid.Scan(userID); err != nil {
+		return 0, fmt.Errorf("parse user id: %w", err)
+	}
+	n, err := r.q.CountUserSkills(ctx, uid)
+	if err != nil {
+		return 0, fmt.Errorf("count user skills: %w", err)
+	}
+	return int(n), nil
 }

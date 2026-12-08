@@ -83,6 +83,17 @@ type CandidateInput struct {
 	TargetLanguage string
 	// Sources has one entry per language; the target language is excluded.
 	Sources []SourceLanguage
+	// IncludeAll returns every concept and ignores ApplicableSlugs.
+	IncludeAll bool
+	// ApplicableSlugs holds the skill slugs (and "*") a concept's supported
+	// list must overlap with when IncludeAll is false.
+	ApplicableSlugs []string
+}
+
+// Pair is a prerequisite edge: ConceptID requires PrerequisiteID.
+type Pair struct {
+	ConceptID      int64
+	PrerequisiteID int64
 }
 
 // ConceptRow is one concept with its best candidate, if any.
@@ -93,6 +104,11 @@ type ConceptRow struct {
 	Level       Level
 	Category    string
 	ParentID    *int64
+	// Catalogue is "programming" or a skill slug.
+	Catalogue string
+	// Supported lists the skill slugs the concept applies to; "*" is universal.
+	Supported     []string
+	LearningOrder int
 	// Candidate is nil when no mapping row qualified.
 	Candidate *Candidate
 }

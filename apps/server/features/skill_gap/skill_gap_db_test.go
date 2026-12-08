@@ -140,6 +140,7 @@ func TestListConceptCandidates_OneRowPerConceptAndNullScan(t *testing.T) {
 	ctx := context.Background()
 	in := repositories.CandidateInput{
 		TargetLanguage: "python",
+		IncludeAll:     true,
 		Sources: []repositories.SourceLanguage{
 			{Slug: "javascript", Level: repositories.LevelIntermediate, SkillID: f.js, SkillName: "JavaScript"},
 		},
@@ -185,7 +186,7 @@ func TestListConceptCandidates_OneRowPerConceptAndNullScan(t *testing.T) {
 
 func TestListConceptCandidates_NoSources(t *testing.T) {
 	f := setup(t)
-	rows, err := f.repo.ListConceptCandidates(context.Background(), repositories.CandidateInput{TargetLanguage: "python"})
+	rows, err := f.repo.ListConceptCandidates(context.Background(), repositories.CandidateInput{TargetLanguage: "python", IncludeAll: true})
 	if err != nil {
 		t.Fatalf("ListConceptCandidates: %v", err)
 	}
@@ -212,5 +213,36 @@ func TestGetSkill(t *testing.T) {
 	}
 	if _, err := f.repo.GetSkill(ctx, 999999); !errors.Is(err, repositories.ErrSkillNotFound) {
 		t.Fatalf("missing skill: want ErrSkillNotFound, got %v", err)
+	}
+}
+
+func TestListPrerequisitePairsSkillChainAndUserSkillCount(t *testing.T) {
+	f := setup(t)
+	ctx := context.Background()
+
+	mustExec(t, f.pool, `INSERT INTO concept_prerequisites (concept_id, prerequisite_concept_id) VALUES ($1, $2)`, f.advanced, f.mapped)
+	pairs, err := f.repo.ListPrerequisitePairs(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := []repositories.Pair{{ConceptID: f.advanced, PrerequisiteID: f.mapped}}; !reflect.DeepEqual(pairs, want) {
+		t.Fatalf("pairs = %+v, want %+v", pairs, want)
+	}
+
+	child := mustScan[int64](t, f.pool, `INSERT INTO skills (name, parent_id) VALUES ('Node', $1) RETURNING id`, f.js)
+	chain, err := f.repo.ListSkillChain(ctx, child)
+	if err != nil || !reflect.DeepEqual(chain, []string{"javascript"}) {
+		t.Fatalf("chain = %v, %v; want [javascript]", chain, err)
+	}
+
+	n, err := f.repo.ListUserSkillCount(ctx, f.owner)
+	if err != nil || n != 0 {
+		t.Fatalf("count = %d, %v; want 0", n, err)
+	}
+	addUserSkill(t, f, f.owner, f.web, "basic", false) // no slug: still counted
+	addUserSkill(t, f, f.other, f.py, "basic", false)
+	n, err = f.repo.ListUserSkillCount(ctx, f.owner)
+	if err != nil || n != 1 {
+		t.Fatalf("count = %d, %v; want 1", n, err)
 	}
 }

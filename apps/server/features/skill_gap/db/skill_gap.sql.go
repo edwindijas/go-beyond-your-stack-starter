@@ -11,6 +11,17 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const countUserSkills = `-- name: CountUserSkills :one
+SELECT count(*) FROM user_skills WHERE user_id = $1
+`
+
+func (q *Queries) CountUserSkills(ctx context.Context, userID pgtype.UUID) (int64, error) {
+	row := q.db.QueryRow(ctx, countUserSkills, userID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const getTargetSkill = `-- name: GetTargetSkill :one
 SELECT id, name, language_slug FROM skills WHERE id = $1
 `
@@ -32,9 +43,9 @@ const listConceptCandidates = `-- name: ListConceptCandidates :many
 WITH src AS (
     SELECT u.language, u.level::concept_level AS level, u.skill_id::bigint AS skill_id
     FROM (
-        SELECT unnest($1::text[]) AS language,
-               unnest($2::text[]) AS level,
-               unnest($3::bigint[]) AS skill_id
+        SELECT unnest($3::text[]) AS language,
+               unnest($4::text[]) AS level,
+               unnest($5::bigint[]) AS skill_id
     ) u
 ),
 best AS (
@@ -48,18 +59,21 @@ best AS (
     JOIN src ON src.language = m.source_language AND src.level >= pc.level
     JOIN constructs tc ON tc.id = m.target_construct_id
     LEFT JOIN constructs sc ON sc.id = m.source_construct_id
-    WHERE m.target_language = $4
+    WHERE m.target_language = $6
     ORDER BY m.skill_id, m.overall_similarity DESC, src.level DESC, src.skill_id ASC
 )
 SELECT c.id, c.name, c.description, c.level, c.category, c.parent_id,
+       c.catalogue, c.supported, c.learning_order,
        best.source_skill_id, best.source_level, best.overall_similarity,
        best.learning_action, best.source_construct_code, best.target_construct_code
 FROM programming_concepts c
 LEFT JOIN best ON best.concept_id = c.id
-ORDER BY c.level, c.category, c.name, c.id
+WHERE ($1::boolean OR c.supported && $2::text[])
 `
 
 type ListConceptCandidatesParams struct {
+	IncludeAll      bool     `json:"include_all"`
+	ApplicableSlugs []string `json:"applicable_slugs"`
 	SourceLanguages []string `json:"source_languages"`
 	SourceLevels    []string `json:"source_levels"`
 	SourceSkillIds  []int64  `json:"source_skill_ids"`
@@ -73,6 +87,9 @@ type ListConceptCandidatesRow struct {
 	Level               ConceptLevel       `json:"level"`
 	Category            string             `json:"category"`
 	ParentID            pgtype.Int8        `json:"parent_id"`
+	Catalogue           string             `json:"catalogue"`
+	Supported           []string           `json:"supported"`
+	LearningOrder       int32              `json:"learning_order"`
 	SourceSkillID       pgtype.Int8        `json:"source_skill_id"`
 	SourceLevel         NullConceptLevel   `json:"source_level"`
 	OverallSimilarity   *float64           `json:"overall_similarity"`
@@ -86,6 +103,8 @@ type ListConceptCandidatesRow struct {
 // sqlc types the candidate columns as nullable.
 func (q *Queries) ListConceptCandidates(ctx context.Context, arg ListConceptCandidatesParams) ([]ListConceptCandidatesRow, error) {
 	rows, err := q.db.Query(ctx, listConceptCandidates,
+		arg.IncludeAll,
+		arg.ApplicableSlugs,
 		arg.SourceLanguages,
 		arg.SourceLevels,
 		arg.SourceSkillIds,
@@ -105,6 +124,9 @@ func (q *Queries) ListConceptCandidates(ctx context.Context, arg ListConceptCand
 			&i.Level,
 			&i.Category,
 			&i.ParentID,
+			&i.Catalogue,
+			&i.Supported,
+			&i.LearningOrder,
 			&i.SourceSkillID,
 			&i.SourceLevel,
 			&i.OverallSimilarity,
@@ -115,6 +137,72 @@ func (q *Queries) ListConceptCandidates(ctx context.Context, arg ListConceptCand
 			return nil, err
 		}
 		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listConceptPrerequisites = `-- name: ListConceptPrerequisites :many
+
+SELECT concept_id, prerequisite_concept_id AS prerequisite_id
+FROM concept_prerequisites
+`
+
+type ListConceptPrerequisitesRow struct {
+	ConceptID      int64 `json:"concept_id"`
+	PrerequisiteID int64 `json:"prerequisite_id"`
+}
+
+// The service orders the rows.
+// Every prerequisite edge. The service keeps the edges inside its result.
+func (q *Queries) ListConceptPrerequisites(ctx context.Context) ([]ListConceptPrerequisitesRow, error) {
+	rows, err := q.db.Query(ctx, listConceptPrerequisites)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListConceptPrerequisitesRow
+	for rows.Next() {
+		var i ListConceptPrerequisitesRow
+		if err := rows.Scan(&i.ConceptID, &i.PrerequisiteID); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listSkillChain = `-- name: ListSkillChain :many
+WITH RECURSIVE chain AS (
+    SELECT s.id, s.parent_id, s.language_slug FROM skills s WHERE s.id = $1
+    UNION
+    SELECT p.id, p.parent_id, p.language_slug
+    FROM chain c JOIN skills p ON p.id = c.parent_id
+)
+SELECT DISTINCT language_slug::text AS language_slug
+FROM chain
+WHERE language_slug IS NOT NULL
+`
+
+// The language slugs of a skill and all its ancestors.
+func (q *Queries) ListSkillChain(ctx context.Context, id int64) ([]string, error) {
+	rows, err := q.db.Query(ctx, listSkillChain, id)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var language_slug string
+		if err := rows.Scan(&language_slug); err != nil {
+			return nil, err
+		}
+		items = append(items, language_slug)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err

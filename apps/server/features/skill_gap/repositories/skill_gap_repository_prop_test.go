@@ -23,6 +23,7 @@ var (
 	}
 	propCategories = []string{"core", "types", "flow"}
 	propNames      = []string{"alpha", "beta", "gamma"}
+	propSupported  = []string{"*", "go", "python", "java"}
 )
 
 const constructsPerLanguage = 3
@@ -31,6 +32,8 @@ type genConcept struct {
 	Name     string
 	Category string
 	Level    repositories.Level
+	// Supported is the concept's supported list.
+	Supported []string
 	// Parent is the index of an earlier concept, or -1.
 	Parent int
 }
@@ -54,10 +57,11 @@ func genConcepts() *rapid.Generator[[]genConcept] {
 		out := make([]genConcept, n)
 		for i := range out {
 			out[i] = genConcept{
-				Name:     rapid.SampledFrom(propNames).Draw(t, "name"),
-				Category: rapid.SampledFrom(propCategories).Draw(t, "category"),
-				Level:    rapid.SampledFrom(propLevels).Draw(t, "level"),
-				Parent:   -1,
+				Name:      rapid.SampledFrom(propNames).Draw(t, "name"),
+				Category:  rapid.SampledFrom(propCategories).Draw(t, "category"),
+				Level:     rapid.SampledFrom(propLevels).Draw(t, "level"),
+				Parent:    -1,
+				Supported: rapid.SliceOfNDistinct(rapid.SampledFrom(propSupported), 1, 3, func(s string) string { return s }).Draw(t, "supported"),
 			}
 			if i > 0 && rapid.Bool().Draw(t, "hasParent") {
 				out[i].Parent = rapid.IntRange(0, i-1).Draw(t, "parent")
@@ -137,14 +141,15 @@ func TestProperty_ListConceptCandidatesMatchesReference(t *testing.T) {
 				parent = &ids[c.Parent]
 			}
 			slug := fmt.Sprintf("c%d", i)
-			err := tx.QueryRow(ctx, `INSERT INTO programming_concepts (code, name, slug, description, level, category, parent_id)
-				VALUES ('prog.' || $1::text || '.' || $2::text, $3, $2, 'desc', $1::concept_level, $4, $5) RETURNING id`,
-				string(c.Level), slug, c.Name, c.Category, parent).Scan(&ids[i])
+			err := tx.QueryRow(ctx, `INSERT INTO programming_concepts (code, name, slug, description, level, category, parent_id, supported, learning_order)
+				VALUES ('prog.' || $1::text || '.' || $2::text, $3, $2, 'desc', $1::concept_level, $4, $5, $6, $7) RETURNING id`,
+				string(c.Level), slug, c.Name, c.Category, parent, c.Supported, i+1).Scan(&ids[i])
 			if err != nil {
 				rt.Fatalf("insert concept: %v", err)
 			}
 			refConcepts[i] = repositories.ConceptRow{
 				ID: ids[i], Name: c.Name, Description: "desc", Level: c.Level, Category: c.Category, ParentID: parent,
+				Catalogue: "programming", Supported: c.Supported, LearningOrder: i + 1,
 			}
 		}
 
@@ -199,7 +204,12 @@ func TestProperty_ListConceptCandidatesMatchesReference(t *testing.T) {
 			})
 		}
 
-		in := repositories.CandidateInput{TargetLanguage: target, Sources: sources}
+		in := repositories.CandidateInput{
+			TargetLanguage:  target,
+			Sources:         sources,
+			IncludeAll:      rapid.Bool().Draw(rt, "includeAll"),
+			ApplicableSlugs: rapid.SliceOfNDistinct(rapid.SampledFrom(propSupported), 0, 4, func(s string) string { return s }).Draw(rt, "applicable"),
+		}
 		got, err := repositories.New(txConn{tx}).ListConceptCandidates(ctx, in)
 		if err != nil {
 			rt.Fatalf("ListConceptCandidates: %v", err)

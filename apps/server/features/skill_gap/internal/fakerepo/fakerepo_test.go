@@ -19,7 +19,7 @@ func TestSelectCandidates_TieBreaks(t *testing.T) {
 		{ConceptID: 1, SourceLanguage: "c", TargetLanguage: "py", Similarity: .5, Action: repositories.ActionNew, TargetConstruct: ptr("py.a")},
 		{ConceptID: 1, SourceLanguage: "rust", TargetLanguage: "py", Similarity: .9, Action: repositories.ActionIgnore}, // no target construct
 	}
-	in := repositories.CandidateInput{TargetLanguage: "py", Sources: []repositories.SourceLanguage{
+	in := repositories.CandidateInput{TargetLanguage: "py", IncludeAll: true, Sources: []repositories.SourceLanguage{
 		{Slug: "go", Level: repositories.LevelIntermediate, SkillID: 5},
 		{Slug: "java", Level: repositories.LevelAdvanced, SkillID: 9},
 		{Slug: "c", Level: repositories.LevelAdvanced, SkillID: 7},
