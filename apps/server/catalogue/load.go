@@ -21,6 +21,13 @@ var requiredKeys = []string{
 	"prerequisites", "learning_objectives", "sub_concepts", "related_concepts", "tags",
 }
 
+// transitionalKeys are accepted without being present. A missing key gets a
+// default and a warning. They move into requiredKeys in a later step.
+var transitionalKeys = []string{"supported", "learning_order"}
+
+// defaultSupported is the value a missing "supported" field takes.
+var defaultSupported = []string{"*"}
+
 // nullableKeys lists the fields that may hold JSON null.
 var nullableKeys = map[string]bool{"parent_id": true}
 
@@ -63,8 +70,8 @@ func Load(root string) ([]Entry, []Issue) {
 			return nil
 		}
 		c, fileIssues := parseConcept(rel, data)
-		if len(fileIssues) > 0 {
-			issues = append(issues, fileIssues...)
+		issues = append(issues, fileIssues...)
+		if hasError(fileIssues) {
 			return nil
 		}
 		entries = append(entries, Entry{Path: rel, Concept: c})
@@ -82,8 +89,18 @@ func Load(root string) ([]Entry, []Issue) {
 	return entries, issues
 }
 
+func hasError(issues []Issue) bool {
+	for _, i := range issues {
+		if i.IsError() {
+			return true
+		}
+	}
+	return false
+}
+
 // parseConcept decodes one file strictly. It returns every problem found; the
-// concept is only meaningful when no issues are returned.
+// concept is only meaningful when no error issues are returned. Warnings
+// (transitional defaults) do not invalidate it.
 func parseConcept(path string, data []byte) (Concept, []Issue) {
 	var c Concept
 	var raw map[string]json.RawMessage
@@ -106,8 +123,11 @@ func parseConcept(path string, data []byte) (Concept, []Issue) {
 			issues = append(issues, Issue{Path: path, Message: fmt.Sprintf("field %q must not be null", k)})
 		}
 	}
-	known := make(map[string]bool, len(requiredKeys))
+	known := make(map[string]bool, len(requiredKeys)+len(transitionalKeys))
 	for _, k := range requiredKeys {
+		known[k] = true
+	}
+	for _, k := range transitionalKeys {
 		known[k] = true
 	}
 	var unknown []string
@@ -139,6 +159,23 @@ func parseConcept(path string, data []byte) (Concept, []Issue) {
 		issues = append(issues, Issue{Path: path, Message: "invalid JSON: unexpected data after top-level object"})
 	}
 
+	// Transitional fields: an absent or null value gets a default and a
+	// warning. Null is accepted because a zero-valued Concept marshals to it.
+	for _, k := range transitionalKeys {
+		v, ok := raw[k]
+		switch {
+		case !ok || bytes.Equal(bytes.TrimSpace(v), []byte("null")):
+			if k == "supported" {
+				c.Supported = append([]string(nil), defaultSupported...)
+				issues = append(issues, Issue{Path: path, Severity: SeverityWarning,
+					Message: `missing field "supported"; defaulting to ["*"]`})
+			} else {
+				issues = append(issues, Issue{Path: path, Severity: SeverityWarning,
+					Message: fmt.Sprintf("missing field %q", k)})
+			}
+		}
+	}
+
 	return c, issues
 }
 
@@ -146,7 +183,8 @@ func parseConcept(path string, data []byte) (Concept, []Issue) {
 // after the first one are also reported.
 func remainingTypeIssues(path string, raw map[string]json.RawMessage, reported string) []Issue {
 	var issues []Issue
-	for _, k := range requiredKeys {
+	keys := append(append([]string(nil), requiredKeys...), transitionalKeys...)
+	for _, k := range keys {
 		if k == reported {
 			continue
 		}
@@ -159,7 +197,10 @@ func remainingTypeIssues(path string, raw map[string]json.RawMessage, reported s
 		case "parent_id":
 			var s *string
 			err = json.Unmarshal(v, &s)
-		case "prerequisites", "learning_objectives", "sub_concepts", "related_concepts", "tags":
+		case "learning_order":
+			var n int
+			err = json.Unmarshal(v, &n)
+		case "prerequisites", "supported", "learning_objectives", "sub_concepts", "related_concepts", "tags":
 			var s []string
 			err = json.Unmarshal(v, &s)
 		default:

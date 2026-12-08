@@ -15,6 +15,10 @@ type Concept struct {
 	SubConcepts        []string `json:"sub_concepts"`
 	RelatedConcepts    []string `json:"related_concepts"`
 	Tags               []string `json:"tags"`
+	// Supported lists skill slugs the concept applies to; "*" means all.
+	Supported []string `json:"supported"`
+	// LearningOrder ranks the concept within its level and catalogue.
+	LearningOrder int `json:"learning_order"`
 }
 
 // Entry is a loaded file: its path (relative to the root, slash-separated)
@@ -22,6 +26,9 @@ type Concept struct {
 type Entry struct {
 	Path    string
 	Concept Concept
+	// Catalogue is "programming" or a skill slug. The caller sets it; Load
+	// does not know which root it reads.
+	Catalogue string
 }
 
 // Severity classifies an Issue. The zero value is treated as an error.

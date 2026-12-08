@@ -244,6 +244,8 @@ func genValidCatalogue(maxN int) *rapid.Generator[[]Entry] {
 			}
 			cs[i].Tags = rapid.SliceOfNDistinct(rapid.SampledFrom(genWords), 1, 4, func(s string) string { return s }).
 				Draw(t, fmt.Sprintf("tags%d", i))
+			cs[i].Supported = []string{"*"}
+			cs[i].LearningOrder = (i + 1) * 10
 		}
 
 		entries := make([]Entry, n)

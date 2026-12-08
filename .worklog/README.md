@@ -342,4 +342,51 @@ Options considered:
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---
+### D26. Skill catalogues use the concept schema, and `supported` holds skill slugs
+
+- **When:** day 5
+- **Area:** Data, Architecture
+- **Context:** React.js and SQL need concepts that do not belong in the language-independent programming catalogue, and the brief asks for consistent structures.
+- **Options considered:** A different schema per skill | a `skill` field holding one slug | the same schema plus `supported` (a list of slugs from `skills.json`, `"*"` for universal) and `learning_order`
+- **Choice:** One schema with two new fields. `supported` uses `language_slug` values and `"*"`. The loader accepts files without the fields during the transition, with defaults and warnings, and `Entry.Catalogue` records the source root.
+- **Why:** The parser, validators and seeder work on both catalogues without branches. An explicit `"*"` cannot be confused with a forgotten value.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D27. The database stays the runtime source, and the seeder loads all catalogue roots
+
+- **When:** day 5
+- **Area:** Architecture, Data
+- **Context:** The skill gap feature already reads concepts from `programming_concepts`. Skill catalogues must reach it.
+- **Options considered:** Read catalogue files in the service | a second table for skill concepts | the same table with a `catalogue` column, filled by a seeder that validates every root first
+- **Choice:** One table with `catalogue`, `supported` and `learning_order` columns. The seeder discovers and validates all roots before it writes anything.
+- **Why:** The service keeps working on database rows, and an invalid catalogue never reaches the database.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D28. Learning order is computed, with `learning_order` as the tie-break
+
+- **When:** day 5
+- **Area:** Architecture
+- **Context:** Concepts from two catalogues need one sequence, and a hand-numbered global order cannot stay correct across both.
+- **Options considered:** One global number per concept | sort by level and name | topological sort over prerequisites and parents, ready concepts picked by `(level, catalogue rank, learning_order, id)`
+- **Choice:** The service computes the order. A dependency cycle returns all concepts by key and logs a warning.
+- **Why:** Dependencies are already in the data, and values in different catalogues need no coordination.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D29. `target_skill_id` is optional, and the concept set follows the target's chain
+
+- **When:** day 5
+- **Area:** API, Architecture
+- **Context:** The brief describes a user-based path with no target. With a target, filtering by the user's skills would hide Go concepts from a Python developer who wants to learn Go.
+- **Options considered:** Keep the target required | filter by the user's skills in every case | optional target, where a target selects its own slug chain and no target uses the user's skills
+- **Choice:** Optional target. A user with no skills gets every concept, and a user whose skills have no slug gets universal concepts only.
+- **Why:** It serves both flows and keeps the mapping-based status when a target is given.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

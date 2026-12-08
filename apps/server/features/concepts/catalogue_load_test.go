@@ -44,8 +44,10 @@ func TestCatalogueLoadsIntoSchema(t *testing.T) {
 		t.Skipf("catalogue data not available: %v", err)
 	}
 	entries, issues := catalogue.Load(catalogueRoot)
-	if len(issues) > 0 {
-		t.Fatalf("catalogue has load issues, first: %+v", issues[0])
+	for _, is := range issues {
+		if is.IsError() { // warnings: transitional defaults until the backfill
+			t.Fatalf("catalogue has load issues, first: %+v", is)
+		}
 	}
 
 	pool := testdb.New(t)
