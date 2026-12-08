@@ -1,0 +1,31 @@
+{
+  "id": "react.concurrent-rendering",
+  "name": "Concurrent Rendering",
+  "slug": "concurrent-rendering",
+  "description": "Rendering that React can pause, resume or discard so that urgent updates such as typing stay responsive while slower updates run in the background.",
+  "level": "advanced",
+  "category": "rendering",
+  "parent_id": null,
+  "prerequisites": [
+    "react.effects",
+    "prog.async.asynchronous-execution"
+  ],
+  "learning_objectives": [
+    "Use useTransition or useDeferredValue to mark a non-urgent update.",
+    "Use Suspense to show a loading fallback.",
+    "Explain why render functions must be pure under concurrent rendering."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "react.memoization"
+  ],
+  "tags": [
+    "transitions",
+    "suspense",
+    "concurrency"
+  ],
+  "supported": [
+    "react"
+  ],
+  "learning_order": 20
+}

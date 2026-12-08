@@ -1,0 +1,28 @@
+{
+  "id": "react.error-boundaries",
+  "name": "Error Boundaries",
+  "slug": "error-boundaries",
+  "description": "Class components that catch errors thrown while rendering their children and show a fallback interface instead of unmounting the whole tree.",
+  "level": "advanced",
+  "category": "error-handling",
+  "parent_id": null,
+  "prerequisites": [
+    "react.components",
+    "prog.error-handling"
+  ],
+  "learning_objectives": [
+    "Explain which errors an error boundary catches and which it does not.",
+    "Design boundary placement so that a failure stays local to part of the page.",
+    "Implement a reset of the boundary when the user retries."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [],
+  "tags": [
+    "error-boundary",
+    "resilience"
+  ],
+  "supported": [
+    "react"
+  ],
+  "learning_order": 30
+}

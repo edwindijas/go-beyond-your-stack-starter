@@ -1,0 +1,32 @@
+{
+  "id": "react.memoization",
+  "name": "Memoization",
+  "slug": "memoization",
+  "description": "Skipping repeated work by reusing a previous result, using React.memo, useMemo and useCallback to avoid unnecessary calculations and renders.",
+  "level": "advanced",
+  "category": "performance",
+  "parent_id": null,
+  "prerequisites": [
+    "react.effects",
+    "prog.performance.caching"
+  ],
+  "learning_objectives": [
+    "Explain when React re-renders a component.",
+    "Apply React.memo, useMemo and useCallback where a measured cost justifies them.",
+    "Describe why unstable object and function identities defeat memoization."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "react.concurrent-rendering"
+  ],
+  "tags": [
+    "memo",
+    "usememo",
+    "usecallback",
+    "performance"
+  ],
+  "supported": [
+    "react"
+  ],
+  "learning_order": 10
+}

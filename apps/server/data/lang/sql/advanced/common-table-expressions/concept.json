@@ -1,0 +1,30 @@
+{
+  "id": "sql.common-table-expressions",
+  "name": "Common Table Expressions",
+  "slug": "common-table-expressions",
+  "description": "Named temporary result sets defined with WITH that make complex queries readable and allow recursive queries over hierarchies.",
+  "level": "advanced",
+  "category": "analytics",
+  "parent_id": null,
+  "prerequisites": [
+    "sql.subqueries"
+  ],
+  "learning_objectives": [
+    "Use WITH to split a query into named steps.",
+    "Write a recursive CTE that walks a tree.",
+    "Explain when a CTE is the same as a subquery and when it is not."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "sql.window-functions"
+  ],
+  "tags": [
+    "cte",
+    "with",
+    "recursive"
+  ],
+  "supported": [
+    "sql"
+  ],
+  "learning_order": 20
+}

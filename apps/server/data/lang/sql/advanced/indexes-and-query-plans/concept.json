@@ -1,0 +1,30 @@
+{
+  "id": "sql.indexes-and-query-plans",
+  "name": "Indexes and Query Plans",
+  "slug": "indexes-and-query-plans",
+  "description": "Reading the plan a database chooses for a query and adding indexes so that it avoids scanning whole tables.",
+  "level": "advanced",
+  "category": "performance",
+  "parent_id": null,
+  "prerequisites": [
+    "sql.joins",
+    "prog.databases.indexes",
+    "prog.performance.query-optimisation"
+  ],
+  "learning_objectives": [
+    "Read an EXPLAIN plan and find a sequential scan.",
+    "Write a single-column and a composite index.",
+    "Explain why an index slows writes."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [],
+  "tags": [
+    "index",
+    "explain",
+    "query-plan"
+  ],
+  "supported": [
+    "sql"
+  ],
+  "learning_order": 30
+}

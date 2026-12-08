@@ -1,0 +1,28 @@
+{
+  "id": "sql.aggregation",
+  "name": "Aggregation and Grouping",
+  "slug": "aggregation",
+  "description": "Summarising many rows into one value with COUNT, SUM, AVG, MIN and MAX, grouped by GROUP BY and filtered with HAVING.",
+  "level": "intermediate",
+  "category": "aggregation",
+  "parent_id": null,
+  "prerequisites": [
+    "sql.filtering"
+  ],
+  "learning_objectives": [
+    "Use GROUP BY to compute an aggregate for each group.",
+    "Compare HAVING, which filters groups, with WHERE, which filters rows.",
+    "Explain how aggregates treat NULL."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [],
+  "tags": [
+    "group-by",
+    "having",
+    "aggregates"
+  ],
+  "supported": [
+    "sql"
+  ],
+  "learning_order": 20
+}

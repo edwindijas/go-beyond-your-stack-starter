@@ -1,0 +1,31 @@
+{
+  "id": "sql.filtering",
+  "name": "Filtering with WHERE",
+  "slug": "filtering",
+  "description": "Restricting the rows a query returns with a WHERE clause built from comparisons, AND, OR, IN, BETWEEN, LIKE and IS NULL.",
+  "level": "basic",
+  "category": "sql",
+  "parent_id": null,
+  "prerequisites": [
+    "prog.control-flow.boolean-operations",
+    "sql.select-queries"
+  ],
+  "learning_objectives": [
+    "Use AND, OR and parentheses to combine conditions.",
+    "Use IS NULL rather than = NULL to test for missing values.",
+    "Explain how NULL affects comparisons."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "sql.select-queries"
+  ],
+  "tags": [
+    "where",
+    "null",
+    "predicates"
+  ],
+  "supported": [
+    "sql"
+  ],
+  "learning_order": 20
+}

@@ -1,0 +1,31 @@
+{
+  "id": "sql.window-functions",
+  "name": "Window Functions",
+  "slug": "window-functions",
+  "description": "Functions that calculate over a set of rows related to the current row, defined with OVER, PARTITION BY and ORDER BY, without collapsing the rows.",
+  "level": "advanced",
+  "category": "analytics",
+  "parent_id": null,
+  "prerequisites": [
+    "sql.aggregation"
+  ],
+  "learning_objectives": [
+    "Use ROW_NUMBER and RANK to rank rows within a partition.",
+    "Write a running total with a window frame.",
+    "Compare a row with its neighbours using LAG and LEAD."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "sql.common-table-expressions"
+  ],
+  "tags": [
+    "window",
+    "over",
+    "partition-by",
+    "ranking"
+  ],
+  "supported": [
+    "sql"
+  ],
+  "learning_order": 10
+}

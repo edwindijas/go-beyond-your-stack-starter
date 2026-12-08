@@ -1,0 +1,31 @@
+{
+  "id": "react.effects",
+  "name": "Effects",
+  "slug": "effects",
+  "description": "Code that synchronises a component with something outside React, such as a network request, a timer or a subscription, run with the useEffect hook.",
+  "level": "intermediate",
+  "category": "hooks",
+  "parent_id": null,
+  "prerequisites": [
+    "react.state",
+    "prog.async.asynchronous-execution"
+  ],
+  "learning_objectives": [
+    "Write an effect with a dependency array and a cleanup function.",
+    "Explain when an effect re-runs.",
+    "Recognise when an effect is not needed because a value can be calculated during rendering."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [
+    "react.custom-hooks"
+  ],
+  "tags": [
+    "useeffect",
+    "hooks",
+    "side-effects"
+  ],
+  "supported": [
+    "react"
+  ],
+  "learning_order": 10
+}

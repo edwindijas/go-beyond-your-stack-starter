@@ -1,0 +1,29 @@
+{
+  "id": "sql.transactions-and-isolation",
+  "name": "Transactions and Isolation",
+  "slug": "transactions-and-isolation",
+  "description": "Grouping statements so that they succeed or fail together, and choosing an isolation level that controls what concurrent transactions can see.",
+  "level": "advanced",
+  "category": "transactions",
+  "parent_id": null,
+  "prerequisites": [
+    "sql.modifying-data",
+    "prog.databases.transactions"
+  ],
+  "learning_objectives": [
+    "Use BEGIN, COMMIT and ROLLBACK.",
+    "Describe dirty reads, non-repeatable reads and phantom reads.",
+    "Choose an isolation level for a given workload."
+  ],
+  "sub_concepts": [],
+  "related_concepts": [],
+  "tags": [
+    "transaction",
+    "acid",
+    "isolation"
+  ],
+  "supported": [
+    "sql"
+  ],
+  "learning_order": 40
+}
