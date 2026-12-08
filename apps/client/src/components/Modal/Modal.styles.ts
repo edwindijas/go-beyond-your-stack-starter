@@ -10,12 +10,12 @@ export const StyledBackdrop = styled.div`
   background: ${({ theme }) => theme.colors.overlay};
 `;
 
-export const StyledDialog = styled.div`
+export const StyledDialog = styled.div<{ $size: 'md' | 'lg' }>`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.md};
   width: 100%;
-  max-width: 480px;
+  max-width: ${({ $size }) => ($size === 'lg' ? '720px' : '480px')};
   max-height: 100%;
   overflow-y: auto;
   padding: ${({ theme }) => theme.spacing.lg};
@@ -23,6 +23,17 @@ export const StyledDialog = styled.div`
   color: ${({ theme }) => theme.colors.text};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.spacing.sm};
+`;
+
+export const StyledHeader = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.xs};
+`;
+
+export const StyledDescription = styled.p`
+  margin: 0;
+  color: ${({ theme }) => theme.colors.mutedText};
 `;
 
 export const StyledTitle = styled.h2`

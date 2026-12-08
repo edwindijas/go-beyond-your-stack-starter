@@ -31,6 +31,13 @@ describe('Modal', () => {
     expect(dialog).toHaveAttribute('aria-modal', 'true');
   });
 
+  it('describes the dialog with the description', () => {
+    renderModal({ description: 'Pick a few things.' });
+    expect(screen.getByRole('dialog', { name: 'Edit thing' })).toHaveAccessibleDescription(
+      'Pick a few things.',
+    );
+  });
+
   it('moves focus into the modal on open', () => {
     renderModal();
     expect(screen.getByLabelText('first')).toHaveFocus();

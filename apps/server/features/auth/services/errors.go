@@ -15,6 +15,8 @@ var (
 	ErrUsernameTaken = errors.New("username already taken")
 	// ErrInvalidCredentials covers unknown email, wrong password and inactive accounts.
 	ErrInvalidCredentials = errors.New("invalid credentials")
+	// ErrIncorrectPassword means the current password given to ChangePassword is wrong.
+	ErrIncorrectPassword = errors.New("current password is incorrect")
 	// ErrInvalidToken means a refresh token is unknown, expired, revoked or reused.
 	ErrInvalidToken = errors.New("invalid token")
 	// ErrInvalidResetToken means a reset token is unknown, expired or used.

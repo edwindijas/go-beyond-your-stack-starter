@@ -36,7 +36,7 @@ const skillsArb = fc
   );
 
 describe('SkillsSection properties', () => {
-  it('Property 12: renders one row per entry, in order, with level label and Locked iff locked, and no ids', () => {
+  it('Property 12: renders one card per entry, in order, with category, level label and Locked iff locked, and no ids', () => {
     fc.assert(
       fc.property(skillsArb, (skills) => {
         const { container, unmount } = render(
@@ -52,8 +52,10 @@ describe('SkillsSection properties', () => {
             const row = rows[index];
             const label = skillLevels.find((level) => level.value === skill.skill_level)?.label;
             expect(within(row).getByText(skill.skill.name)).toBeInTheDocument();
-            expect(within(row).getByText(label as string)).toBeInTheDocument();
-            expect(within(row).queryByText('Locked') !== null).toBe(skill.locked);
+            const meta = ['Language', label as string, skill.locked ? 'Locked' : null]
+              .filter(Boolean)
+              .join(' · ');
+            expect(within(row).getByText(meta)).toBeInTheDocument();
           });
 
           const text = container.textContent ?? '';

@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { authKeys } from '@/features/auth';
 import { profileApi } from '../../api/profileApi';
 import type { Profile, UserSkillEntry } from '../../schemas/profileSchemas';
-import { useAddSkill } from '../useAddSkill';
+import { useAddSkills } from '../useAddSkills';
 import { useAvailableSkills } from '../useAvailableSkills';
 import { useProfile } from '../useProfile';
 import { useRemoveSkill } from '../useRemoveSkill';
@@ -104,14 +104,38 @@ describe('profile mutation hooks', () => {
     expect(keys).toContainEqual([...authKeys.me]);
   });
 
-  it('useAddSkill invalidates profile and available skills', async () => {
+  it('useAddSkills adds each skill at the basic level and invalidates profile and available skills', async () => {
     api.addSkill.mockResolvedValue(entry);
     const { wrapper, spy } = setup();
-    const { result } = renderHook(() => useAddSkill(), { wrapper });
-    await act(() => result.current.mutateAsync({ skill_id: 1, skill_level: 'basic' }));
+    const { result } = renderHook(() => useAddSkills(), { wrapper });
+    const skills = [
+      { id: 1, name: 'Go', type: 'language' },
+      { id: 2, name: 'React', type: 'framework' },
+    ];
+    const outcome = await act(() => result.current.mutateAsync(skills));
+    expect(api.addSkill).toHaveBeenCalledWith({ skill_id: 1, skill_level: 'basic' });
+    expect(api.addSkill).toHaveBeenCalledWith({ skill_id: 2, skill_level: 'basic' });
+    expect(outcome.added).toEqual(skills);
+    expect(outcome.failed).toEqual([]);
     const keys = invalidatedKeys(spy);
     expect(keys).toContainEqual(['profile']);
     expect(keys).toContainEqual(['profile', 'available-skills']);
+  });
+
+  it('useAddSkills reports the skills that failed and still refreshes', async () => {
+    api.addSkill
+      .mockResolvedValueOnce(entry)
+      .mockRejectedValueOnce(new Error('User already has this skill'));
+    const { wrapper, spy } = setup();
+    const { result } = renderHook(() => useAddSkills(), { wrapper });
+    const skills = [
+      { id: 1, name: 'Go', type: 'language' },
+      { id: 2, name: 'React', type: 'framework' },
+    ];
+    const outcome = await act(() => result.current.mutateAsync(skills));
+    expect(outcome.added).toEqual([skills[0]]);
+    expect(outcome.failed).toEqual([{ skill: skills[1], message: 'User already has this skill' }]);
+    expect(invalidatedKeys(spy)).toContainEqual(['profile']);
   });
 
   it('useUpdateSkill sends id and level and invalidates profile only', async () => {

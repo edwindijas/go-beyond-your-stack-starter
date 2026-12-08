@@ -24,6 +24,7 @@ const (
 	msgInvalidBody        = "Invalid request body"
 	msgUnauthorized       = "Unauthorized"
 	msgInvalidCredentials = "Invalid email or password"
+	msgIncorrectPassword  = "Current password is incorrect"
 	msgInvalidResetToken  = "Invalid or expired reset token"
 	msgForgotPassword     = "If the account exists, a reset message has been sent"
 )
@@ -38,6 +39,7 @@ type AuthServicer interface {
 	Me(ctx context.Context, userID string) (repositories.User, error)
 	ForgotPassword(ctx context.Context, email string) error
 	ResetPassword(ctx context.Context, rawToken, newPassword string) error
+	ChangePassword(ctx context.Context, userID, currentPassword, newPassword string) (services.AuthResult, error)
 }
 
 var _ AuthServicer = (*services.AuthService)(nil)
@@ -177,6 +179,30 @@ func (c *AuthController) ResetPassword(w http.ResponseWriter, r *http.Request) {
 	response.Write(w, http.StatusOK, true, "Password updated", nil)
 }
 
+// ChangePassword handles POST /auth/change-password. The user id comes from the
+// authenticated request context, so a caller can only change their own
+// password. On success the other sessions are revoked and a new session is
+// returned, like signin.
+func (c *AuthController) ChangePassword(w http.ResponseWriter, r *http.Request) {
+	userID, ok := middleware.UserIDFromContext(r.Context())
+	if !ok {
+		apperrors.WriteError(w, apperrors.New(http.StatusUnauthorized, msgUnauthorized, nil))
+		return
+	}
+	var req changePasswordRequest
+	if err := decodeBody(w, r, &req); err != nil {
+		apperrors.WriteError(w, err)
+		return
+	}
+	res, err := c.service.ChangePassword(r.Context(), userID, req.CurrentPassword, req.NewPassword)
+	if err != nil {
+		apperrors.WriteError(w, mapError(err))
+		return
+	}
+	setAccessCookie(w, res.AccessToken, c.accessTokenTTL, c.cookieSecure)
+	response.Write(w, http.StatusOK, true, "Password updated", toAuthResource(res))
+}
+
 // decodeBody reads one JSON object into dst, limited to 1 MiB, rejecting
 // unknown fields and trailing data. It returns an *apperrors.AppError.
 func decodeBody(w http.ResponseWriter, r *http.Request, dst any) error {
@@ -216,6 +242,9 @@ func mapError(err error) error {
 		return apperrors.New(http.StatusConflict, "Email already registered", nil)
 	case errors.Is(err, services.ErrUsernameTaken):
 		return apperrors.New(http.StatusConflict, "Username already taken", nil)
+	case errors.Is(err, services.ErrIncorrectPassword):
+		// 422, not 401: the session is valid, and a 401 would make the client refresh and retry.
+		return apperrors.New(http.StatusUnprocessableEntity, msgIncorrectPassword, nil)
 	case errors.Is(err, services.ErrInvalidCredentials):
 		return apperrors.New(http.StatusUnauthorized, msgInvalidCredentials, nil)
 	case errors.Is(err, services.ErrInvalidToken), errors.Is(err, services.ErrUnauthorized):

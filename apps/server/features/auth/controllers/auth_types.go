@@ -47,6 +47,12 @@ type resetPasswordRequest struct {
 	NewPassword string `json:"new_password"`
 }
 
+// changePasswordRequest is the body of POST /auth/change-password.
+type changePasswordRequest struct {
+	CurrentPassword string `json:"current_password"`
+	NewPassword     string `json:"new_password"`
+}
+
 // userResource is the Safe_User_Profile. It has no password hash field.
 type userResource struct {
 	ID              string     `json:"id"`

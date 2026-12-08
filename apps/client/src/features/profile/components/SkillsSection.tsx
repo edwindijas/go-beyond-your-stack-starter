@@ -1,10 +1,13 @@
+import { Button } from '@/components/Button';
+import { PlusIcon } from '@/layout/icons';
 import type { UserSkillEntry } from '../schemas/profileSchemas';
-import { SkillRow } from './SkillRow';
+import { SkillCard } from './SkillCard';
 import {
-  StyledAddButton,
   StyledEmptyState,
-  StyledSkillList,
+  StyledSkillGrid,
+  StyledSkillsDescription,
   StyledSkillsHeader,
+  StyledSkillsHeading,
   StyledSkillsSection,
   StyledSkillsTitle,
 } from './SkillsSection.styles';
@@ -16,23 +19,29 @@ export interface SkillsSectionProps {
 }
 
 export const SkillsSection = ({ skills, onAdd, onEdit }: SkillsSectionProps) => (
-  <StyledSkillsSection aria-labelledby="skills-heading">
+  <StyledSkillsSection id="skills" aria-labelledby="skills-heading">
     <StyledSkillsHeader>
-      <StyledSkillsTitle id="skills-heading">Skills</StyledSkillsTitle>
-      <StyledAddButton type="button" onClick={onAdd}>
+      <StyledSkillsHeading>
+        <StyledSkillsTitle id="skills-heading">My Skills</StyledSkillsTitle>
+        <StyledSkillsDescription>
+          Manage the technologies, programming languages, and skills associated with your profile.
+        </StyledSkillsDescription>
+      </StyledSkillsHeading>
+      <Button variant="primary" onClick={onAdd}>
+        <PlusIcon />
         Add Skill
-      </StyledAddButton>
+      </Button>
     </StyledSkillsHeader>
     {skills.length === 0 ? (
       <StyledEmptyState>
-        You have not added any skills yet. Choose Add Skill to pick a skill and set your level.
+        You have not added any skills yet. Choose Add Skill to search or browse the catalogue.
       </StyledEmptyState>
     ) : (
-      <StyledSkillList>
+      <StyledSkillGrid>
         {skills.map((skill) => (
-          <SkillRow key={skill.id} skill={skill} onEdit={onEdit} />
+          <SkillCard key={skill.id} skill={skill} onEdit={onEdit} />
         ))}
-      </StyledSkillList>
+      </StyledSkillGrid>
     )}
   </StyledSkillsSection>
 );

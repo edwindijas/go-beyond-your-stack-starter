@@ -1,9 +1,17 @@
 export {
   AssessmentsIcon,
+  CheckIcon,
   ChevronIcon,
+  EyeIcon,
+  EyeOffIcon,
+  LockIcon,
   MenuIcon,
   OverviewIcon,
   PathsIcon,
+  PencilIcon,
+  PlusIcon,
   ProgressIcon,
+  SearchIcon,
   SkillsIcon,
+  UserIcon,
 } from './Icons';

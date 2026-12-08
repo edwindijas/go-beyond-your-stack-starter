@@ -124,12 +124,28 @@ const postAuth = async (path: string, body: unknown): Promise<AuthData> => {
   return data;
 };
 
+export interface ChangePasswordBody {
+  current_password: string;
+  new_password: string;
+}
+
 export const authApi = {
   signUp: (body: SignUpBody): Promise<AuthData> => postAuth('/api/v1/auth/signup', body),
   signIn: (body: SignInBody): Promise<AuthData> => postAuth('/api/v1/auth/signin', body),
   refresh: (): Promise<void> => doRefresh(),
   signOut: async (refreshToken: string | null): Promise<void> => {
     await request('/api/v1/auth/signout', jsonInit('POST', { refresh_token: refreshToken ?? '' }));
+  },
+  /**
+   * Changes the signed-in user's password. The server revokes the old
+   * sessions and returns a new one, whose refresh token replaces the stored one.
+   */
+  changePassword: async (body: ChangePasswordBody): Promise<void> => {
+    const data = parseData(
+      authDataSchema,
+      await request('/api/v1/auth/change-password', jsonInit('POST', body)),
+    );
+    sessionStore.set(data.refresh_token);
   },
   getMe: async (): Promise<SafeUser> =>
     parseData(userSchema, await request('/api/v1/auth/me', { method: 'GET' })),

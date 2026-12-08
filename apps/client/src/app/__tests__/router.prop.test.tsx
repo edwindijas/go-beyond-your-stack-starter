@@ -14,7 +14,7 @@ const scaffoldRoutes = [
   { path: '/assessments', title: 'Assessments' },
   { path: '/progress', title: 'Progress' },
   { path: '/settings/profile', title: 'Profile' },
-  { path: '/settings/account', title: 'Account Settings' },
+  { path: '/settings/account', title: 'Change Password' },
 ] as const;
 
 const user = {

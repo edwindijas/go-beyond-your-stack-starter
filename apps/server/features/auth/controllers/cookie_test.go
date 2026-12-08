@@ -35,6 +35,9 @@ func (cookieStubService) Me(context.Context, string) (repositories.User, error) 
 }
 func (cookieStubService) ForgotPassword(context.Context, string) error        { return nil }
 func (cookieStubService) ResetPassword(context.Context, string, string) error { return nil }
+func (cookieStubService) ChangePassword(context.Context, string, string, string) (services.AuthResult, error) {
+	return services.AuthResult{}, nil
+}
 
 type cookieStubVerifier struct{}
 

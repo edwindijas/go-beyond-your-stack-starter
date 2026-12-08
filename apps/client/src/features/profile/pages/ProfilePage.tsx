@@ -1,9 +1,8 @@
-import { useState } from 'react';
-
-import { AddSkillModal } from '../components/AddSkillModal';
-import { EditProfileModal } from '../components/EditProfileModal';
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/Button';
 import { EditSkillModal } from '../components/EditSkillModal';
-import { ProfileDetails } from '../components/ProfileDetails';
+import { PersonalInformation } from '../components/PersonalInformation';
+import { SkillPicker } from '../components/SkillPicker';
 import { SkillsSection } from '../components/SkillsSection';
 import { StatusMessage } from '../components/StatusMessage';
 import { useProfile } from '../hooks/useProfile';
@@ -12,19 +11,27 @@ import {
   StyledDivider,
   StyledErrorBlock,
   StyledLoading,
+  StyledNotice,
   StyledPage,
   StyledPageHeader,
   StyledPageTitle,
-  StyledRetryButton,
   StyledSubtitle,
 } from './ProfilePage.styles';
 
+const NOTICE_MS = 5000;
+
 export const ProfilePage = () => {
   const { data: profile, isPending, isError, error, refetch } = useProfile();
-  const [editingProfile, setEditingProfile] = useState(false);
   const [addingSkill, setAddingSkill] = useState(false);
   const [editingSkill, setEditingSkill] = useState<UserSkillEntry | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
+
+  // The notice is only a confirmation, so it clears itself.
+  useEffect(() => {
+    if (!success) return;
+    const timer = setTimeout(() => setSuccess(null), NOTICE_MS);
+    return () => clearTimeout(timer);
+  }, [success]);
 
   return (
     <StyledPage>
@@ -33,7 +40,11 @@ export const ProfilePage = () => {
         <StyledSubtitle>Manage your personal information and skills.</StyledSubtitle>
       </StyledPageHeader>
 
-      {success ? <StatusMessage variant="success" message={success} /> : null}
+      {success ? (
+        <StyledNotice>
+          <StatusMessage variant="success" message={success} />
+        </StyledNotice>
+      ) : null}
 
       {isPending ? (
         <StyledLoading role="status" aria-busy="true">
@@ -47,28 +58,20 @@ export const ProfilePage = () => {
             variant="error"
             message={error.message || 'Could not load your profile.'}
           />
-          <StyledRetryButton type="button" onClick={() => void refetch()}>
-            Retry
-          </StyledRetryButton>
+          <Button onClick={() => void refetch()}>Retry</Button>
         </StyledErrorBlock>
       ) : null}
 
       {profile ? (
         <>
-          <ProfileDetails profile={profile} onEdit={() => setEditingProfile(true)} />
+          <PersonalInformation profile={profile} onSuccess={setSuccess} />
           <StyledDivider />
           <SkillsSection
             skills={profile.skills}
             onAdd={() => setAddingSkill(true)}
             onEdit={setEditingSkill}
           />
-          <EditProfileModal
-            open={editingProfile}
-            profile={profile}
-            onClose={() => setEditingProfile(false)}
-            onSuccess={setSuccess}
-          />
-          <AddSkillModal
+          <SkillPicker
             open={addingSkill}
             onClose={() => setAddingSkill(false)}
             onSuccess={setSuccess}

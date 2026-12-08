@@ -8,6 +8,7 @@ import { progressRoutes } from '@/features/progress';
 import { settingsRoutes } from '@/features/settings';
 import { skillGapRoutes } from '@/features/skill-gap';
 import { skillsRoutes } from '@/features/skills';
+import { SettingsLayout } from '@/layout/settings';
 import { Shell } from '@/layout/shell';
 import { AuthenticatedLayout } from './AuthenticatedLayout';
 import { NotFoundPage } from './NotFoundPage';
@@ -26,8 +27,7 @@ export const routes: RouteObject[] = [
           ...skillGapRoutes,
           ...assessmentsRoutes,
           ...progressRoutes,
-          ...profileRoutes,
-          ...settingsRoutes,
+          { Component: SettingsLayout, children: [...profileRoutes, ...settingsRoutes] },
         ],
       },
     ],

@@ -546,3 +546,34 @@ func TestRTRateLimit(t *testing.T) {
 		t.Error("still limited after waiting")
 	}
 }
+
+func TestRTChangePassword(t *testing.T) {
+	const newPass = "battery staple"
+	t.Run("changes password and starts new session", func(t *testing.T) {
+		e := newRTEnv(t, false)
+		a := e.signup(t)
+		r := e.call(t, "POST", "change-password", rtJSON("current_password", rtPass, "new_password", newPass), a.Access)
+		e.want(t, r, http.StatusOK)
+		if strings.Contains(string(r.env.Data), "password_hash") {
+			t.Error("response exposes a password hash")
+		}
+		e.want(t, e.call(t, "POST", "refresh", rtJSON("refresh_token", a.Refresh), ""), http.StatusUnauthorized)
+		e.want(t, e.call(t, "POST", "signin", rtJSON("email", "ada@example.com", "password", rtPass), ""), http.StatusUnauthorized)
+		e.want(t, e.call(t, "POST", "signin", rtJSON("email", "ada@example.com", "password", newPass), ""), http.StatusOK)
+	})
+	t.Run("wrong current password is 422", func(t *testing.T) {
+		e := newRTEnv(t, false)
+		a := e.signup(t)
+		e.want(t, e.call(t, "POST", "change-password", rtJSON("current_password", "nope nope nope", "new_password", newPass), a.Access), http.StatusUnprocessableEntity)
+	})
+	t.Run("weak new password is 422", func(t *testing.T) {
+		e := newRTEnv(t, false)
+		a := e.signup(t)
+		e.want(t, e.call(t, "POST", "change-password", rtJSON("current_password", rtPass, "new_password", "short"), a.Access), http.StatusUnprocessableEntity)
+	})
+	t.Run("requires authentication", func(t *testing.T) {
+		e := newRTEnv(t, false)
+		e.signup(t)
+		e.want(t, e.call(t, "POST", "change-password", rtJSON("current_password", rtPass, "new_password", newPass), ""), http.StatusUnauthorized)
+	})
+}

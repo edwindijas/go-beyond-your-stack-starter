@@ -66,8 +66,8 @@ describe('ProfilePage', () => {
   it('shows details then skills, without database ids', async () => {
     vi.mocked(profileApi.getProfile).mockResolvedValue(profile);
     const { container } = renderPage();
-    const details = await screen.findByRole('heading', { name: 'Profile details' });
-    const skills = screen.getByRole('heading', { name: 'Skills' });
+    const details = await screen.findByRole('heading', { name: 'Personal Information' });
+    const skills = screen.getByRole('heading', { name: 'My Skills' });
     expect(details.compareDocumentPosition(skills) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.getByText('Go')).toBeInTheDocument();
     expect(container.textContent).not.toContain(ID);
@@ -79,7 +79,9 @@ describe('ProfilePage', () => {
     renderPage();
     expect(await screen.findByRole('alert')).toHaveTextContent('boom');
     await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
-    expect(await screen.findByRole('heading', { name: 'Profile details' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Personal Information' }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
@@ -88,10 +90,10 @@ describe('ProfilePage', () => {
     vi.mocked(profileApi.updateProfile).mockResolvedValue({ ...profile, first_name: 'Grace' });
     renderPage();
     await userEvent.click(await screen.findByRole('button', { name: 'Edit' }));
-    const input = screen.getByLabelText('First name');
+    const input = screen.getByLabelText('First Name');
     await userEvent.clear(input);
     await userEvent.type(input, 'Grace');
-    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
     expect(await screen.findByText('Profile updated.')).toBeInTheDocument();
     expect(screen.getByText('Profile updated.').closest('[role="status"]')).not.toBeNull();
   });
@@ -101,12 +103,11 @@ describe('ProfilePage', () => {
     vi.mocked(profileApi.listAvailableSkills).mockResolvedValue([]);
     renderPage();
     await userEvent.click(await screen.findByRole('button', { name: 'Add Skill' }));
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Add Skills' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    const row = screen.getByText('Go').closest('li') as HTMLElement;
-    await userEvent.click(row.querySelector('button') as HTMLElement);
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Edit Go' }));
+    expect(screen.getByRole('dialog', { name: 'Edit skill' })).toBeInTheDocument();
   });
 });

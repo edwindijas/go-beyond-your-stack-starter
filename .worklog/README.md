@@ -541,3 +541,23 @@ Optional: known limitations, shortcuts you took because of the five-day window, 
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---
+### D44. Password change is an auth endpoint that rotates the session
+- **When:** day 5
+- **Area:** Security, Architecture
+- **Context:** The settings page needs a change-password form. Auth only had the email reset flow. A wrong current password must not look like an expired session to the client, which refreshes and retries on 401.
+- **Options considered:** Reuse the reset flow with a token | new `PUT /users/me/password` in the profile feature | `POST /api/v1/auth/change-password` in the auth service, which already owns hashing, policy and tokens
+- **Choice:** `POST /api/v1/auth/change-password` takes `current_password` and `new_password` for the authenticated user. One transaction verifies the current password, applies the signup policy, stores a new bcrypt hash, revokes every refresh token and issues a new session, which the client keeps. A wrong current password answers 422, not 401. Passwords are never logged or returned.
+- **Why:** One place owns password rules and hashing, other devices are signed out after a change, and the current device stays signed in. 422 avoids a pointless refresh-and-retry.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+### D45. Skill picker adds several skills through the one-skill endpoint
+- **When:** day 5
+- **Area:** Architecture, UX
+- **Context:** The new picker selects many skills at once. The server only has `POST /users/me/skills` for a single skill, and the spec asks to reuse existing endpoints.
+- **Options considered:** New bulk endpoint with a transaction | one request per skill with the outcome reported per skill
+- **Choice:** The client sends one request per selected skill at the basic level and reports which ones failed. Skills that were saved stay saved, failed ones stay selected with the reason. The popular list only orders skills the server's available-skills endpoint returned.
+- **Why:** The skills are independent rows, so there is no all-or-nothing rule to protect. This avoids a new endpoint and a second catalogue. A bulk endpoint is the next step if partial failures turn out common.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---

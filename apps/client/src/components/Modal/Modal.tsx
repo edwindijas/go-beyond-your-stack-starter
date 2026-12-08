@@ -4,14 +4,20 @@ import { createPortal } from 'react-dom';
 import {
   StyledBackdrop,
   StyledBody,
+  StyledDescription,
   StyledDialog,
   StyledFooter,
+  StyledHeader,
   StyledTitle,
 } from './Modal.styles';
 
 export interface ModalProps {
   open: boolean;
   title: string;
+  /** Short text under the title. Also the dialog's accessible description. */
+  description?: string;
+  /** Dialog width: `md` (480px, default) or `lg` (720px). */
+  size?: 'md' | 'lg';
   onClose: () => void;
   children: ReactNode;
   footer?: ReactNode;
@@ -27,6 +33,8 @@ const FOCUSABLE =
 export const Modal = ({
   open,
   title,
+  description,
+  size = 'md',
   onClose,
   children,
   footer,
@@ -34,6 +42,7 @@ export const Modal = ({
   dismissOnEscape = true,
 }: ModalProps) => {
   const titleId = useId();
+  const descriptionId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
 
   // Move focus in on open and return it to the opener on close.
@@ -88,10 +97,17 @@ export const Modal = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        aria-describedby={description ? descriptionId : undefined}
+        $size={size}
         tabIndex={-1}
         onKeyDown={handleKeyDown}
       >
-        <StyledTitle id={titleId}>{title}</StyledTitle>
+        <StyledHeader>
+          <StyledTitle id={titleId}>{title}</StyledTitle>
+          {description ? (
+            <StyledDescription id={descriptionId}>{description}</StyledDescription>
+          ) : null}
+        </StyledHeader>
         <StyledBody>{children}</StyledBody>
         {footer ? <StyledFooter>{footer}</StyledFooter> : null}
       </StyledDialog>

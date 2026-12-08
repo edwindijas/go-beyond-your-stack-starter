@@ -36,15 +36,18 @@ const usernameField = z
   )
   .optional();
 
+/** The password policy shared by sign-up and password change (matches the server). */
+export const passwordPolicySchema = z
+  .string()
+  .refine((value) => utf8Length(value) >= 8, 'Password must be at least 8 characters')
+  .refine((value) => utf8Length(value) <= 72, 'Password must be at most 72 bytes');
+
 export const signUpSchema = z.object({
   first_name: z.string().trim().min(1, 'First name is required').max(100, 'First name is too long'),
   last_name: z.string().trim().min(1, 'Last name is required').max(100, 'Last name is too long'),
   username: usernameField,
   email: emailField,
-  password: z
-    .string()
-    .refine((value) => utf8Length(value) >= 8, 'Password must be at least 8 characters')
-    .refine((value) => utf8Length(value) <= 72, 'Password must be at most 72 bytes'),
+  password: passwordPolicySchema,
 });
 
 export type SignInInput = z.input<typeof signInSchema>;

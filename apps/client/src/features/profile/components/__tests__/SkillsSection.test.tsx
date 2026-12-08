@@ -25,16 +25,24 @@ const renderSection = (skills: UserSkillEntry[], onAdd = vi.fn(), onEdit = vi.fn
 };
 
 describe('SkillsSection', () => {
-  it('lists rows in order with level labels and a Locked badge only when locked', () => {
+  it('shows the My Skills heading and description', () => {
+    renderSection([]);
+    expect(screen.getByRole('heading', { name: 'My Skills' })).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Manage the technologies, programming languages, and skills associated with your profile.',
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('lists cards in order with category, level and Locked only when locked', () => {
     renderSection([entry('1', 'Go', 'advanced', true), entry('2', 'React', 'basic')]);
-    const rows = screen.getAllByRole('listitem');
-    expect(rows).toHaveLength(2);
-    expect(within(rows[0]).getByText('Go')).toBeInTheDocument();
-    expect(within(rows[0]).getByText('Advanced')).toBeInTheDocument();
-    expect(within(rows[0]).getByText('Locked')).toBeInTheDocument();
-    expect(within(rows[1]).getByText('React')).toBeInTheDocument();
-    expect(within(rows[1]).getByText('Basic')).toBeInTheDocument();
-    expect(within(rows[1]).queryByText('Locked')).not.toBeInTheDocument();
+    const cards = screen.getAllByRole('listitem');
+    expect(cards).toHaveLength(2);
+    expect(within(cards[0]).getByText('Go')).toBeInTheDocument();
+    expect(within(cards[0]).getByText('Language · Advanced · Locked')).toBeInTheDocument();
+    expect(within(cards[1]).getByText('React')).toBeInTheDocument();
+    expect(within(cards[1]).getByText('Language · Basic')).toBeInTheDocument();
   });
 
   it('does not show database ids and contains no inputs', () => {
@@ -55,7 +63,7 @@ describe('SkillsSection', () => {
   it('shows an empty state explaining how to add a skill', () => {
     renderSection([]);
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
-    expect(screen.getByText(/Add Skill to pick a skill/)).toBeInTheDocument();
+    expect(screen.getByText(/You have not added any skills yet/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Add Skill' })).toBeInTheDocument();
   });
 });

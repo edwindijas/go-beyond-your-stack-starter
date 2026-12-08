@@ -1,22 +1,23 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen } from '@testing-library/react';
-import type { ComponentType } from 'react';
 import { ThemeProvider } from 'styled-components';
 import { describe, expect, it } from 'vitest';
 import { theme } from '@/theme';
 import { AccountSettingsPage } from '../AccountSettingsPage';
 
-const cases: ReadonlyArray<[string, ComponentType, string]> = [
-  ['AccountSettingsPage', AccountSettingsPage, 'Account Settings'],
-];
-
-describe.each(cases)('%s', (_name, Page, title) => {
-  it('renders the h1 title and Hello World!', () => {
+describe('AccountSettingsPage', () => {
+  it('shows the Change Password heading, description and form', () => {
     render(
       <ThemeProvider theme={theme}>
-        <Page />
+        <QueryClientProvider client={new QueryClient()}>
+          <AccountSettingsPage />
+        </QueryClientProvider>
       </ThemeProvider>,
     );
-    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-    expect(screen.getByText('Hello World!')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Change Password' })).toBeInTheDocument();
+    expect(
+      screen.getByText('Update your password to keep your account secure.'),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Current Password')).toBeInTheDocument();
   });
 });

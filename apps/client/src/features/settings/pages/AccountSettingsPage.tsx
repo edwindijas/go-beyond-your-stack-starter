@@ -1,13 +1,32 @@
-import { Card } from '@/components/Card';
-import { Text } from '@/components/Text';
+import { useEffect, useState } from 'react';
+import { ChangePasswordForm } from '../components/ChangePasswordForm';
+import {
+  StyledHeader,
+  StyledNotice,
+  StyledPage,
+  StyledSubtitle,
+  StyledTitle,
+} from './AccountSettingsPage.styles';
 
-export function AccountSettingsPage() {
+const NOTICE_MS = 5000;
+
+export const AccountSettingsPage = () => {
+  const [success, setSuccess] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!success) return;
+    const timer = setTimeout(() => setSuccess(null), NOTICE_MS);
+    return () => clearTimeout(timer);
+  }, [success]);
+
   return (
-    <Card>
-      <Text variant="heading" as="h1">
-        Account Settings
-      </Text>
-      <Text as="p">Hello World!</Text>
-    </Card>
+    <StyledPage>
+      <StyledHeader>
+        <StyledTitle>Change Password</StyledTitle>
+        <StyledSubtitle>Update your password to keep your account secure.</StyledSubtitle>
+      </StyledHeader>
+      {success ? <StyledNotice role="status">{success}</StyledNotice> : null}
+      <ChangePasswordForm onSuccess={setSuccess} />
+    </StyledPage>
   );
-}
+};

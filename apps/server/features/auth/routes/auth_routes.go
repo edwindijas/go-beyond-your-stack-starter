@@ -15,13 +15,14 @@ const (
 	refreshPattern        = "/api/v1/auth/refresh"
 	forgotPasswordPattern = "/api/v1/auth/forgot-password"
 	resetPasswordPattern  = "/api/v1/auth/reset-password"
+	changePasswordPattern = "/api/v1/auth/change-password"
 	signOutPattern        = "/api/v1/auth/signout"
 	mePattern             = "/api/v1/auth/me"
 )
 
-// Register maps the seven auth routes to controller methods. The public POST
+// Register maps the eight auth routes to controller methods. The public POST
 // routes (signup, signin, refresh, forgot-password, reset-password) are
-// wrapped with the public middleware; signout (POST) and me (GET) are wrapped
+// wrapped with the public middleware; signout (POST), change-password (POST) and me (GET) are wrapped
 // with the protected middleware. The first middleware in each list is
 // outermost, so it also guards the 405 answers. Any other method gets a 405
 // envelope with an Allow header.
@@ -39,6 +40,7 @@ func Register(mux *http.ServeMux, c *controllers.AuthController, public, protect
 	mux.Handle(forgotPasswordPattern, middleware.Chain(post(c.ForgotPassword), public...))
 	mux.Handle(resetPasswordPattern, middleware.Chain(post(c.ResetPassword), public...))
 	mux.Handle(signOutPattern, middleware.Chain(post(c.SignOut), protected...))
+	mux.Handle(changePasswordPattern, middleware.Chain(post(c.ChangePassword), protected...))
 	mux.Handle(mePattern, middleware.Chain(get(c.Me), protected...))
 }
 
