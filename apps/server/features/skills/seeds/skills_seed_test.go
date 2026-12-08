@@ -156,7 +156,44 @@ func TestSkillsFileLanguageSlugsAreUniqueAndWellFormed(t *testing.T) {
 		}
 		seen[*e.LanguageSlug] = e.Name
 	}
-	if len(seen) != 12 {
-		t.Fatalf("got %d slugs, want 12", len(seen))
+	if len(seen) != 14 {
+		t.Fatalf("got %d slugs, want 14", len(seen))
+	}
+}
+
+func TestSeedingSkillsFileKeepsSlugsAndAddsReactAndSQL(t *testing.T) {
+	path := filepath.Join("..", "..", "..", skillsFilePath)
+	entries, err := loadEntries(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	order, err := orderParentsFirst(entries)
+	if err != nil {
+		t.Fatal(err)
+	}
+	repo := fakerepo.New()
+	// Seed twice: a re-seed must keep every slug from the file.
+	for i := 0; i < 2; i++ {
+		if _, err := apply(context.Background(), repo, entries, order); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, e := range entries {
+		got, err := repo.GetByName(context.Background(), e.Name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		switch {
+		case e.LanguageSlug == nil && got.LanguageSlug != nil:
+			t.Errorf("%s: slug = %q, want nil", e.Name, *got.LanguageSlug)
+		case e.LanguageSlug != nil && (got.LanguageSlug == nil || *got.LanguageSlug != *e.LanguageSlug):
+			t.Errorf("%s: slug = %v, want %q", e.Name, got.LanguageSlug, *e.LanguageSlug)
+		}
+	}
+	for name, want := range map[string]string{"React.js": "react", "SQL": "sql"} {
+		got, _ := repo.GetByName(context.Background(), name)
+		if got.LanguageSlug == nil || *got.LanguageSlug != want {
+			t.Errorf("%s: slug = %v, want %q", name, got.LanguageSlug, want)
+		}
 	}
 }
