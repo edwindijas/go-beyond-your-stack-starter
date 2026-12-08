@@ -5,7 +5,7 @@ import { StyledFrame, StyledHeader, StyledMain } from './Shell.styles';
 export function Shell() {
   return (
     <StyledFrame>
-      <StyledHeader>Go beyond your stack</StyledHeader>
+      <StyledHeader>Deep dive</StyledHeader>
       <StyledMain>
         <Outlet />
       </StyledMain>
