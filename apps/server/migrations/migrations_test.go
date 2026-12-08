@@ -719,3 +719,101 @@ func TestMigration12LevelAndLock(t *testing.T) {
 		t.Errorf("years range check not restored: %v", err)
 	}
 }
+
+// Validates: Requirements 1.1, 1.2, 1.3, 1.5
+func TestMigration15LanguageSlug(t *testing.T) {
+	ctx, c := scratchConn(t)
+	all := loadMigrations(t)
+
+	var upTo14 []migration
+	var m15 migration
+	for _, m := range all {
+		switch {
+		case m.version <= 14:
+			upTo14 = append(upTo14, m)
+		case m.version == 15:
+			m15 = m
+		}
+	}
+	if m15.name == "" {
+		t.Fatal("migration 15 not found")
+	}
+	apply(t, ctx, c, upTo14)
+	if _, err := c.Exec(ctx, `INSERT INTO skills (name) VALUES ('Existing')`); err != nil {
+		t.Fatal(err)
+	}
+	before := skillsSnapshot(t, ctx, c)
+
+	if _, err := c.Exec(ctx, m15.up); err != nil {
+		t.Fatalf("up 15: %v", err)
+	}
+
+	// The column is nullable text, and existing rows have NULL.
+	if got := columns(t, ctx, c, "skills")["language_slug"]; got != (col{"text", "YES"}) {
+		t.Errorf("language_slug = %+v, want text nullable", got)
+	}
+	var n int
+	if err := c.QueryRow(ctx, `SELECT count(*) FROM skills WHERE language_slug IS NOT NULL`).Scan(&n); err != nil || n != 0 {
+		t.Errorf("existing rows with slug = %d (err=%v)", n, err)
+	}
+
+	insert := `INSERT INTO skills (name, language_slug) VALUES ($1, $2)`
+
+	// Valid slugs, including every allowed punctuation character.
+	for i, slug := range []string{"go", "javascript", "c++", "c#", "a_b-c9"} {
+		if _, err := c.Exec(ctx, insert, fmt.Sprintf("valid-%d", i), slug); err != nil {
+			t.Errorf("valid slug %q rejected: %v", slug, err)
+		}
+	}
+
+	// Invalid slugs fail the CHECK constraint.
+	for i, slug := range []string{"Go", "has space", "", "dot.ted", "new\nline", "ünï"} {
+		_, err := c.Exec(ctx, insert, fmt.Sprintf("invalid-%d", i), slug)
+		if sqlState(err) != "23514" {
+			t.Errorf("invalid slug %q: SQLSTATE %q (err=%v), want 23514", slug, sqlState(err), err)
+		}
+	}
+
+	// A duplicate non-null slug fails the unique index.
+	_, err := c.Exec(ctx, insert, "dup", "go")
+	if sqlState(err) != "23505" {
+		t.Errorf("duplicate slug: SQLSTATE %q (err=%v), want 23505", sqlState(err), err)
+	}
+
+	// Two NULL slugs are allowed.
+	for _, name := range []string{"null-1", "null-2"} {
+		if _, err := c.Exec(ctx, `INSERT INTO skills (name) VALUES ($1)`, name); err != nil {
+			t.Errorf("NULL slug for %s rejected: %v", name, err)
+		}
+	}
+
+	// Down removes the column, the constraint and the index.
+	if _, err := c.Exec(ctx, `DELETE FROM skills WHERE name <> 'Existing'`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.Exec(ctx, m15.down); err != nil {
+		t.Fatalf("down 15: %v", err)
+	}
+	if _, ok := columns(t, ctx, c, "skills")["language_slug"]; ok {
+		t.Error("language_slug still present after down")
+	}
+	var leftovers int
+	if err := c.QueryRow(ctx,
+		`SELECT (SELECT count(*) FROM pg_class ic JOIN pg_namespace n ON n.oid = ic.relnamespace
+		          WHERE n.nspname = current_schema() AND ic.relname = 'skills_language_slug_uidx')
+		      + (SELECT count(*) FROM pg_constraint WHERE conname = 'skills_language_slug_format'
+		          AND connamespace = current_schema()::regnamespace)`).Scan(&leftovers); err != nil {
+		t.Fatal(err)
+	}
+	if leftovers != 0 {
+		t.Errorf("%d index/constraint objects left after down", leftovers)
+	}
+	if !equalSnap(before, skillsSnapshot(t, ctx, c)) {
+		t.Error("skills changed after up/down round trip")
+	}
+
+	// Re-apply works after the rollback.
+	if _, err := c.Exec(ctx, m15.up); err != nil {
+		t.Fatalf("re-apply up 15: %v", err)
+	}
+}

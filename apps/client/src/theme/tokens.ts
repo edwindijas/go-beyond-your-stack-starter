@@ -10,6 +10,13 @@ export const colors = {
   overlay: 'rgba(0, 0, 0, 0.5)',
 } as const;
 
+/** Foreground and background colours for the skill gap learning statuses. */
+export const status = {
+  new: { text: '#b91c1c', background: '#fef2f2' },
+  adapt: { text: '#a16207', background: '#fefce8' },
+  ignore: { text: '#15803d', background: '#f0fdf4' },
+} as const;
+
 /** Spacing scale in pixels, in steps of 4px. */
 export const spacing = {
   xs: '4px',

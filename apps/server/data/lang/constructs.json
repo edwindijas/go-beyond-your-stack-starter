@@ -2,602 +2,721 @@
   "bash": [
     {
       "id": "bash.variables",
+      "order": 1,
       "name": "Variables",
       "description": "Named string values assigned with name=value and read with $name or ${name}."
     },
     {
-      "id": "bash.arrays",
-      "name": "Indexed arrays",
-      "description": "Ordered lists of strings declared with name=(a b c) and accessed by numeric index."
-    },
-    {
-      "id": "bash.associative-arrays",
-      "name": "Associative arrays",
-      "description": "Key-value maps declared with declare -A, available in Bash 4 and later."
-    },
-    {
-      "id": "bash.parameter-expansion",
-      "name": "Parameter expansion",
-      "description": "The ${var...} forms that supply defaults, trim, replace or measure variable values."
-    },
-    {
       "id": "bash.quoting",
+      "order": 2,
       "name": "Quoting",
       "description": "Single quotes, double quotes and backslashes control word splitting and expansion."
     },
     {
+      "id": "bash.positional-parameters",
+      "order": 3,
+      "name": "Positional parameters",
+      "description": "The variables $1, $2, $@ and $# that hold arguments given to a script or function."
+    },
+    {
+      "id": "bash.environment-variables",
+      "order": 4,
+      "name": "Environment variables",
+      "description": "Exported variables passed to child processes with export."
+    },
+    {
+      "id": "bash.parameter-expansion",
+      "order": 5,
+      "name": "Parameter expansion",
+      "description": "The ${var...} forms that supply defaults, trim, replace or measure variable values."
+    },
+    {
       "id": "bash.command-substitution",
+      "order": 6,
       "name": "Command substitution",
       "description": "The $(command) form that replaces itself with the standard output of a command."
     },
     {
       "id": "bash.arithmetic-expansion",
+      "order": 7,
       "name": "Arithmetic expansion",
       "description": "Integer arithmetic evaluated with $(( expression )) or (( expression ))."
     },
     {
-      "id": "bash.conditionals",
-      "name": "if and case conditionals",
-      "description": "if/elif/else and case statements branch on test results or pattern matches."
+      "id": "bash.exit-status",
+      "order": 8,
+      "name": "Exit status",
+      "description": "Every command returns a number from 0 to 255 held in $?, where 0 means success."
     },
     {
       "id": "bash.test-expressions",
+      "order": 9,
       "name": "Test expressions",
       "description": "The [ ], [[ ]] and test forms that check strings, numbers and file attributes."
     },
     {
+      "id": "bash.conditionals",
+      "order": 10,
+      "name": "if and case conditionals",
+      "description": "if/elif/else and case statements branch on test results or pattern matches."
+    },
+    {
       "id": "bash.loops",
+      "order": 11,
       "name": "Loops",
       "description": "for, while and until loops repeat commands over lists, ranges or conditions."
     },
     {
       "id": "bash.functions",
+      "order": 12,
       "name": "Functions",
       "description": "Named command groups that take positional parameters and return an exit status."
     },
     {
-      "id": "bash.exit-status",
-      "name": "Exit status",
-      "description": "Every command returns a number from 0 to 255 held in $?, where 0 means success."
+      "id": "bash.arrays",
+      "order": 13,
+      "name": "Indexed arrays",
+      "description": "Ordered lists of strings declared with name=(a b c) and accessed by numeric index."
     },
     {
-      "id": "bash.positional-parameters",
-      "name": "Positional parameters",
-      "description": "The variables $1, $2, $@ and $# that hold arguments given to a script or function."
+      "id": "bash.associative-arrays",
+      "order": 14,
+      "name": "Associative arrays",
+      "description": "Key-value maps declared with declare -A, available in Bash 4 and later."
     },
     {
-      "id": "bash.pipelines",
-      "name": "Pipelines",
-      "description": "The | operator connects one command's standard output to the next command's input."
+      "id": "bash.read-builtin",
+      "order": 15,
+      "name": "read builtin",
+      "description": "Reads a line of standard input into one or more variables."
     },
     {
       "id": "bash.redirection",
+      "order": 16,
       "name": "Redirection",
       "description": "Operators such as >, >>, < and 2>&1 send streams to files or other descriptors."
     },
     {
+      "id": "bash.pipelines",
+      "order": 17,
+      "name": "Pipelines",
+      "description": "The | operator connects one command's standard output to the next command's input."
+    },
+    {
       "id": "bash.here-documents",
+      "order": 18,
       "name": "Here documents",
       "description": "The << form feeds a block of inline text to a command as standard input."
     },
     {
       "id": "bash.globbing",
+      "order": 19,
       "name": "Globbing",
       "description": "Wildcard patterns such as * and ? that the shell expands to matching file names."
     },
     {
+      "id": "bash.regex-matching",
+      "order": 20,
+      "name": "Regex matching",
+      "description": "The =~ operator inside [[ ]] matches a string against an extended regular expression."
+    },
+    {
       "id": "bash.process-substitution",
+      "order": 21,
       "name": "Process substitution",
       "description": "The <(cmd) form presents command output as a temporary file name."
     },
     {
       "id": "bash.subshells",
+      "order": 22,
       "name": "Subshells",
       "description": "Parenthesised command groups that run in a child shell with their own variable scope."
     },
     {
+      "id": "bash.sourcing",
+      "order": 23,
+      "name": "Sourcing files",
+      "description": "The source or . builtin runs another file's commands in the current shell."
+    },
+    {
       "id": "bash.background-jobs",
+      "order": 24,
       "name": "Background jobs",
       "description": "The & operator, wait and jobs run commands concurrently and manage them."
     },
     {
       "id": "bash.traps",
+      "order": 25,
       "name": "Signal traps",
       "description": "The trap builtin runs a handler when the shell receives a signal or exits."
     },
     {
       "id": "bash.error-handling-options",
+      "order": 26,
       "name": "Strict mode options",
       "description": "set -e, -u and -o pipefail make a script stop on errors and unset variables."
-    },
-    {
-      "id": "bash.sourcing",
-      "name": "Sourcing files",
-      "description": "The source or . builtin runs another file's commands in the current shell."
-    },
-    {
-      "id": "bash.environment-variables",
-      "name": "Environment variables",
-      "description": "Exported variables passed to child processes with export."
-    },
-    {
-      "id": "bash.read-builtin",
-      "name": "read builtin",
-      "description": "Reads a line of standard input into one or more variables."
-    },
-    {
-      "id": "bash.regex-matching",
-      "name": "Regex matching",
-      "description": "The =~ operator inside [[ ]] matches a string against an extended regular expression."
     }
   ],
   "cpp": [
     {
       "id": "cpp.fundamental-types",
+      "order": 1,
       "name": "Fundamental types",
       "description": "Built-in types such as int, double, char and bool with implementation-defined sizes."
     },
     {
-      "id": "cpp.references",
-      "name": "References",
-      "description": "Aliases to existing objects declared with & that cannot be null or reseated."
-    },
-    {
-      "id": "cpp.pointers",
-      "name": "Pointers",
-      "description": "Variables that hold memory addresses and support arithmetic and dereferencing."
-    },
-    {
-      "id": "cpp.const-correctness",
-      "name": "const and constexpr",
-      "description": "Qualifiers that mark values immutable or computable at compile time."
-    },
-    {
       "id": "cpp.auto-type-deduction",
+      "order": 2,
       "name": "Type deduction with auto",
       "description": "The auto keyword lets the compiler infer a variable's type from its initialiser."
     },
     {
+      "id": "cpp.const-correctness",
+      "order": 3,
+      "name": "const and constexpr",
+      "description": "Qualifiers that mark values immutable or computable at compile time."
+    },
+    {
+      "id": "cpp.control-flow",
+      "order": 4,
+      "name": "Control flow",
+      "description": "if, switch, for, range-based for and while statements."
+    },
+    {
+      "id": "cpp.functions",
+      "order": 5,
+      "name": "Functions",
+      "description": "Callable units with typed parameters, overloading and default arguments."
+    },
+    {
+      "id": "cpp.headers-includes",
+      "order": 6,
+      "name": "Headers and #include",
+      "description": "Textual inclusion of declarations from header files through the preprocessor."
+    },
+    {
+      "id": "cpp.namespaces",
+      "order": 7,
+      "name": "Namespaces",
+      "description": "Named scopes that prevent name collisions across code."
+    },
+    {
       "id": "cpp.arrays",
+      "order": 8,
       "name": "Built-in and std arrays",
       "description": "Fixed-size contiguous sequences, as C-style arrays or std::array."
     },
     {
-      "id": "cpp.vector",
-      "name": "std::vector",
-      "description": "A dynamically sized contiguous container that grows as elements are added."
-    },
-    {
-      "id": "cpp.associative-containers",
-      "name": "Associative containers",
-      "description": "std::map, std::set and their unordered forms store keys in trees or hash tables."
-    },
-    {
       "id": "cpp.string",
+      "order": 9,
       "name": "std::string",
       "description": "An owning, mutable sequence of characters with a rich member interface."
     },
     {
       "id": "cpp.string-view",
+      "order": 10,
       "name": "std::string_view",
       "description": "A non-owning read-only view of a character sequence."
     },
     {
-      "id": "cpp.functions",
-      "name": "Functions",
-      "description": "Callable units with typed parameters, overloading and default arguments."
+      "id": "cpp.vector",
+      "order": 11,
+      "name": "std::vector",
+      "description": "A dynamically sized contiguous container that grows as elements are added."
     },
     {
-      "id": "cpp.lambdas",
-      "name": "Lambda expressions",
-      "description": "Anonymous function objects that can capture variables from the enclosing scope."
+      "id": "cpp.associative-containers",
+      "order": 12,
+      "name": "Associative containers",
+      "description": "std::map, std::set and their unordered forms store keys in trees or hash tables."
+    },
+    {
+      "id": "cpp.enums",
+      "order": 13,
+      "name": "Enumerations",
+      "description": "enum and enum class define named integer constants, with class forms being scoped."
+    },
+    {
+      "id": "cpp.pointers",
+      "order": 14,
+      "name": "Pointers",
+      "description": "Variables that hold memory addresses and support arithmetic and dereferencing."
+    },
+    {
+      "id": "cpp.references",
+      "order": 15,
+      "name": "References",
+      "description": "Aliases to existing objects declared with & that cannot be null or reseated."
+    },
+    {
+      "id": "cpp.dynamic-allocation",
+      "order": 16,
+      "name": "new and delete",
+      "description": "Operators that allocate and free objects on the heap manually."
     },
     {
       "id": "cpp.classes",
+      "order": 17,
       "name": "Classes and structs",
       "description": "User-defined types that bundle data members and member functions."
     },
     {
       "id": "cpp.constructors-destructors",
+      "order": 18,
       "name": "Constructors and destructors",
       "description": "Special member functions that run when an object is created and destroyed."
     },
     {
       "id": "cpp.inheritance",
+      "order": 19,
       "name": "Inheritance and virtual functions",
       "description": "Derived classes reuse base classes, and virtual functions enable runtime polymorphism."
     },
     {
       "id": "cpp.operator-overloading",
+      "order": 20,
       "name": "Operator overloading",
       "description": "User-defined meanings for operators on custom types."
     },
     {
+      "id": "cpp.lambdas",
+      "order": 21,
+      "name": "Lambda expressions",
+      "description": "Anonymous function objects that can capture variables from the enclosing scope."
+    },
+    {
       "id": "cpp.templates",
+      "order": 22,
       "name": "Templates",
       "description": "Compile-time generic code parameterised by types or values."
     },
     {
       "id": "cpp.concepts",
+      "order": 23,
       "name": "Concepts",
       "description": "Named constraints on template parameters, introduced in C++20."
     },
     {
-      "id": "cpp.namespaces",
-      "name": "Namespaces",
-      "description": "Named scopes that prevent name collisions across code."
+      "id": "cpp.iterators",
+      "order": 24,
+      "name": "Iterators",
+      "description": "Objects that traverse container elements through a pointer-like interface."
     },
     {
-      "id": "cpp.control-flow",
-      "name": "Control flow",
-      "description": "if, switch, for, range-based for and while statements."
+      "id": "cpp.stl-algorithms",
+      "order": 25,
+      "name": "STL algorithms",
+      "description": "Generic functions such as std::sort and std::find that operate on iterator ranges."
     },
     {
       "id": "cpp.exceptions",
+      "order": 26,
       "name": "Exceptions",
       "description": "throw, try and catch transfer control up the stack when an error occurs."
     },
     {
       "id": "cpp.raii",
+      "order": 27,
       "name": "RAII",
       "description": "Resources are acquired in constructors and released in destructors, tying lifetime to scope."
     },
     {
       "id": "cpp.smart-pointers",
+      "order": 28,
       "name": "Smart pointers",
       "description": "std::unique_ptr, std::shared_ptr and std::weak_ptr manage heap objects automatically."
     },
     {
-      "id": "cpp.dynamic-allocation",
-      "name": "new and delete",
-      "description": "Operators that allocate and free objects on the heap manually."
-    },
-    {
       "id": "cpp.move-semantics",
+      "order": 29,
       "name": "Move semantics",
       "description": "Rvalue references let objects transfer resources instead of copying them."
     },
     {
-      "id": "cpp.stl-algorithms",
-      "name": "STL algorithms",
-      "description": "Generic functions such as std::sort and std::find that operate on iterator ranges."
+      "id": "cpp.optional-variant",
+      "order": 30,
+      "name": "optional and variant",
+      "description": "std::optional and std::variant model absent values and type-safe unions."
     },
     {
-      "id": "cpp.iterators",
-      "name": "Iterators",
-      "description": "Objects that traverse container elements through a pointer-like interface."
+      "id": "cpp.streams",
+      "order": 31,
+      "name": "Stream I/O",
+      "description": "iostream and fstream classes read and write formatted text."
+    },
+    {
+      "id": "cpp.modules",
+      "order": 32,
+      "name": "Modules",
+      "description": "The import mechanism introduced in C++20 as an alternative to headers."
     },
     {
       "id": "cpp.threads",
+      "order": 33,
       "name": "std::thread",
       "description": "The standard way to start and join operating-system threads."
     },
     {
       "id": "cpp.mutexes",
+      "order": 34,
       "name": "Mutexes and locks",
       "description": "std::mutex and std::lock_guard protect shared data from concurrent access."
     },
     {
       "id": "cpp.atomics",
+      "order": 35,
       "name": "Atomic operations",
       "description": "std::atomic types give lock-free, data-race-free access to shared values."
     },
     {
       "id": "cpp.futures-async",
+      "order": 36,
       "name": "Futures and std::async",
       "description": "std::future and std::async run work asynchronously and return results later."
-    },
-    {
-      "id": "cpp.streams",
-      "name": "Stream I/O",
-      "description": "iostream and fstream classes read and write formatted text."
-    },
-    {
-      "id": "cpp.headers-includes",
-      "name": "Headers and #include",
-      "description": "Textual inclusion of declarations from header files through the preprocessor."
-    },
-    {
-      "id": "cpp.modules",
-      "name": "Modules",
-      "description": "The import mechanism introduced in C++20 as an alternative to headers."
-    },
-    {
-      "id": "cpp.optional-variant",
-      "name": "optional and variant",
-      "description": "std::optional and std::variant model absent values and type-safe unions."
-    },
-    {
-      "id": "cpp.enums",
-      "name": "Enumerations",
-      "description": "enum and enum class define named integer constants, with class forms being scoped."
     }
   ],
   "csharp": [
     {
       "id": "csharp.value-types",
+      "order": 1,
       "name": "Value types",
       "description": "Structs and primitives such as int and bool that are copied on assignment."
     },
     {
       "id": "csharp.reference-types",
+      "order": 2,
       "name": "Reference types",
       "description": "Classes whose variables hold references to heap-allocated objects."
     },
     {
-      "id": "csharp.nullable-types",
-      "name": "Nullable types",
-      "description": "T? marks value or reference types that may hold null."
-    },
-    {
       "id": "csharp.var-inference",
+      "order": 3,
       "name": "var type inference",
       "description": "The var keyword lets the compiler infer a local variable's type."
     },
     {
+      "id": "csharp.nullable-types",
+      "order": 4,
+      "name": "Nullable types",
+      "description": "T? marks value or reference types that may hold null."
+    },
+    {
       "id": "csharp.strings",
+      "order": 5,
       "name": "Strings",
       "description": "Immutable Unicode text with interpolation, formatting and a large method set."
     },
     {
+      "id": "csharp.control-flow",
+      "order": 6,
+      "name": "Control flow",
+      "description": "if, switch, for, foreach and while statements."
+    },
+    {
       "id": "csharp.arrays",
+      "order": 7,
       "name": "Arrays",
       "description": "Fixed-size, zero-indexed sequences of one type."
     },
     {
       "id": "csharp.list",
+      "order": 8,
       "name": "List<T>",
       "description": "A resizable generic list backed by an array."
     },
     {
       "id": "csharp.dictionary",
+      "order": 9,
       "name": "Dictionary<TKey,TValue>",
       "description": "A generic hash-based key-value collection."
     },
     {
       "id": "csharp.tuples-records",
+      "order": 10,
       "name": "Tuples and records",
       "description": "Lightweight value groupings and immutable data types with value equality."
     },
     {
       "id": "csharp.methods",
+      "order": 11,
       "name": "Methods",
       "description": "Named members with typed parameters, optional arguments and overloads."
     },
     {
-      "id": "csharp.lambdas",
-      "name": "Lambda expressions",
-      "description": "Anonymous functions written with => that convert to delegates."
-    },
-    {
-      "id": "csharp.delegates-events",
-      "name": "Delegates and events",
-      "description": "Type-safe function references and the publish-subscribe mechanism built on them."
+      "id": "csharp.enums",
+      "order": 12,
+      "name": "Enumerations",
+      "description": "Named sets of integral constants declared with enum."
     },
     {
       "id": "csharp.classes",
+      "order": 13,
       "name": "Classes",
       "description": "Reference types that hold fields, properties and methods."
     },
     {
       "id": "csharp.properties",
+      "order": 14,
       "name": "Properties",
       "description": "Members with get and set accessors that expose controlled access to data."
     },
     {
       "id": "csharp.interfaces",
+      "order": 15,
       "name": "Interfaces",
       "description": "Contracts of members that a class or struct must implement."
     },
     {
       "id": "csharp.inheritance",
+      "order": 16,
       "name": "Inheritance and polymorphism",
       "description": "Derived classes extend base classes, with virtual and override members."
     },
     {
+      "id": "csharp.extension-methods",
+      "order": 17,
+      "name": "Extension methods",
+      "description": "Static methods that appear as instance methods on an existing type."
+    },
+    {
       "id": "csharp.generics",
+      "order": 18,
       "name": "Generics",
       "description": "Type parameters that make classes and methods reusable across types."
     },
     {
+      "id": "csharp.lambdas",
+      "order": 19,
+      "name": "Lambda expressions",
+      "description": "Anonymous functions written with => that convert to delegates."
+    },
+    {
+      "id": "csharp.delegates-events",
+      "order": 20,
+      "name": "Delegates and events",
+      "description": "Type-safe function references and the publish-subscribe mechanism built on them."
+    },
+    {
       "id": "csharp.pattern-matching",
+      "order": 21,
       "name": "Pattern matching",
       "description": "switch expressions and is patterns test a value's type and shape."
     },
     {
-      "id": "csharp.control-flow",
-      "name": "Control flow",
-      "description": "if, switch, for, foreach and while statements."
-    },
-    {
       "id": "csharp.linq",
+      "order": 22,
       "name": "LINQ",
       "description": "Query syntax and methods for filtering, projecting and aggregating collections."
     },
     {
       "id": "csharp.exceptions",
+      "order": 23,
       "name": "Exceptions",
       "description": "try, catch, finally and throw handle runtime errors."
     },
     {
       "id": "csharp.using-dispose",
+      "order": 24,
       "name": "using and IDisposable",
       "description": "Deterministic release of resources at the end of a scope."
     },
     {
       "id": "csharp.garbage-collection",
+      "order": 25,
       "name": "Garbage collection",
       "description": "The runtime reclaims unreachable managed objects automatically."
     },
     {
-      "id": "csharp.span-memory",
-      "name": "Span<T>",
-      "description": "A stack-only view over contiguous memory that avoids copying."
-    },
-    {
-      "id": "csharp.async-await",
-      "name": "async and await",
-      "description": "Keywords that write asynchronous code that reads like sequential code."
-    },
-    {
-      "id": "csharp.tasks",
-      "name": "Task and Task<T>",
-      "description": "Objects that represent asynchronous operations and their results."
-    },
-    {
-      "id": "csharp.threads",
-      "name": "Threads",
-      "description": "System.Threading.Thread starts and manages operating-system threads."
-    },
-    {
-      "id": "csharp.locks",
-      "name": "lock statement",
-      "description": "Gives a thread exclusive access to a block guarded by an object."
-    },
-    {
       "id": "csharp.namespaces",
+      "order": 26,
       "name": "Namespaces",
       "description": "Named scopes that group types and avoid name collisions."
     },
     {
       "id": "csharp.assemblies",
+      "order": 27,
       "name": "Assemblies and NuGet",
       "description": "Compiled units of deployment and the package manager that distributes them."
     },
     {
       "id": "csharp.file-io",
+      "order": 28,
       "name": "File and stream I/O",
       "description": "System.IO classes read and write files and streams."
     },
     {
       "id": "csharp.attributes",
+      "order": 29,
       "name": "Attributes",
       "description": "Declarative metadata attached to code elements and read through reflection."
     },
     {
-      "id": "csharp.extension-methods",
-      "name": "Extension methods",
-      "description": "Static methods that appear as instance methods on an existing type."
+      "id": "csharp.span-memory",
+      "order": 30,
+      "name": "Span<T>",
+      "description": "A stack-only view over contiguous memory that avoids copying."
     },
     {
-      "id": "csharp.enums",
-      "name": "Enumerations",
-      "description": "Named sets of integral constants declared with enum."
+      "id": "csharp.async-await",
+      "order": 31,
+      "name": "async and await",
+      "description": "Keywords that write asynchronous code that reads like sequential code."
+    },
+    {
+      "id": "csharp.tasks",
+      "order": 32,
+      "name": "Task and Task<T>",
+      "description": "Objects that represent asynchronous operations and their results."
+    },
+    {
+      "id": "csharp.threads",
+      "order": 33,
+      "name": "Threads",
+      "description": "System.Threading.Thread starts and manages operating-system threads."
+    },
+    {
+      "id": "csharp.locks",
+      "order": 34,
+      "name": "lock statement",
+      "description": "Gives a thread exclusive access to a block guarded by an object."
     }
   ],
   "css": [
     {
       "id": "css.selectors",
+      "order": 1,
       "name": "Selectors",
       "description": "Patterns that choose which elements a rule applies to."
     },
     {
-      "id": "css.specificity",
-      "name": "Specificity",
-      "description": "The weighting that decides which competing declaration wins."
-    },
-    {
       "id": "css.cascade",
+      "order": 2,
       "name": "Cascade and inheritance",
       "description": "Rules for combining origins, order and inherited values."
     },
     {
-      "id": "css.box-model",
-      "name": "Box model",
-      "description": "Content, padding, border and margin that define each element's size."
-    },
-    {
-      "id": "css.display",
-      "name": "Display and layout modes",
-      "description": "The display property sets whether an element is block, inline, flex, grid or hidden."
-    },
-    {
-      "id": "css.flexbox",
-      "name": "Flexbox",
-      "description": "One-dimensional layout that distributes space along a row or column."
-    },
-    {
-      "id": "css.grid",
-      "name": "Grid",
-      "description": "Two-dimensional layout using rows and columns."
-    },
-    {
-      "id": "css.positioning",
-      "name": "Positioning",
-      "description": "static, relative, absolute, fixed and sticky control where elements are placed."
-    },
-    {
-      "id": "css.custom-properties",
-      "name": "Custom properties",
-      "description": "Variables declared with --name and read with var()."
+      "id": "css.specificity",
+      "order": 3,
+      "name": "Specificity",
+      "description": "The weighting that decides which competing declaration wins."
     },
     {
       "id": "css.units",
+      "order": 4,
       "name": "Length units",
       "description": "Absolute and relative units such as px, rem, em, vw and %."
     },
     {
       "id": "css.colors",
+      "order": 5,
       "name": "Colors",
       "description": "Named colors, hex, rgb(), hsl() and newer color functions."
     },
     {
       "id": "css.typography",
+      "order": 6,
       "name": "Typography",
       "description": "Properties for fonts, size, weight, line height and text style."
     },
     {
-      "id": "css.media-queries",
-      "name": "Media queries",
-      "description": "@media rules that apply styles based on viewport or device features."
+      "id": "css.box-model",
+      "order": 7,
+      "name": "Box model",
+      "description": "Content, padding, border and margin that define each element's size."
     },
     {
-      "id": "css.container-queries",
-      "name": "Container queries",
-      "description": "@container rules that style elements by the size of an ancestor container."
+      "id": "css.display",
+      "order": 8,
+      "name": "Display and layout modes",
+      "description": "The display property sets whether an element is block, inline, flex, grid or hidden."
+    },
+    {
+      "id": "css.positioning",
+      "order": 9,
+      "name": "Positioning",
+      "description": "static, relative, absolute, fixed and sticky control where elements are placed."
+    },
+    {
+      "id": "css.flexbox",
+      "order": 10,
+      "name": "Flexbox",
+      "description": "One-dimensional layout that distributes space along a row or column."
+    },
+    {
+      "id": "css.grid",
+      "order": 11,
+      "name": "Grid",
+      "description": "Two-dimensional layout using rows and columns."
     },
     {
       "id": "css.pseudo-classes",
+      "order": 12,
       "name": "Pseudo-classes",
       "description": "Selectors such as :hover and :nth-child that match an element's state or position."
     },
     {
       "id": "css.pseudo-elements",
+      "order": 13,
       "name": "Pseudo-elements",
       "description": "Selectors such as ::before and ::after that style parts of an element."
     },
     {
-      "id": "css.transitions",
-      "name": "Transitions",
-      "description": "Animate a property smoothly between two values."
-    },
-    {
-      "id": "css.animations",
-      "name": "Keyframe animations",
-      "description": "@keyframes rules describe multi-step animations applied with the animation property."
-    },
-    {
-      "id": "css.transforms",
-      "name": "Transforms",
-      "description": "Translate, rotate, scale and skew elements without changing layout flow."
+      "id": "css.custom-properties",
+      "order": 14,
+      "name": "Custom properties",
+      "description": "Variables declared with --name and read with var()."
     },
     {
       "id": "css.calc",
+      "order": 15,
       "name": "calc() and math functions",
       "description": "Functions such as calc(), min(), max() and clamp() compute values."
     },
     {
+      "id": "css.transitions",
+      "order": 16,
+      "name": "Transitions",
+      "description": "Animate a property smoothly between two values."
+    },
+    {
+      "id": "css.transforms",
+      "order": 17,
+      "name": "Transforms",
+      "description": "Translate, rotate, scale and skew elements without changing layout flow."
+    },
+    {
+      "id": "css.animations",
+      "order": 18,
+      "name": "Keyframe animations",
+      "description": "@keyframes rules describe multi-step animations applied with the animation property."
+    },
+    {
+      "id": "css.media-queries",
+      "order": 19,
+      "name": "Media queries",
+      "description": "@media rules that apply styles based on viewport or device features."
+    },
+    {
+      "id": "css.container-queries",
+      "order": 20,
+      "name": "Container queries",
+      "description": "@container rules that style elements by the size of an ancestor container."
+    },
+    {
       "id": "css.nesting",
+      "order": 21,
       "name": "Nesting",
       "description": "Rules written inside other rules to scope selectors."
     },
     {
       "id": "css.cascade-layers",
+      "order": 22,
       "name": "Cascade layers",
       "description": "@layer groups rules to control precedence independently of specificity."
     },
     {
       "id": "css.imports",
+      "order": 23,
       "name": "@import",
       "description": "Loads another stylesheet into the current one."
     }
@@ -605,146 +724,175 @@
   "dart": [
     {
       "id": "dart.variables-types",
+      "order": 1,
       "name": "Variables and types",
       "description": "Statically typed variables with inference through var, final and const."
     },
     {
-      "id": "dart.null-safety",
-      "name": "Null safety",
-      "description": "Types are non-nullable by default and ? marks nullable types."
-    },
-    {
       "id": "dart.numbers",
+      "order": 2,
       "name": "Numbers",
       "description": "int and double types plus the num supertype."
     },
     {
       "id": "dart.strings",
+      "order": 3,
       "name": "Strings",
       "description": "UTF-16 text with interpolation using $ and ${}."
     },
     {
+      "id": "dart.null-safety",
+      "order": 4,
+      "name": "Null safety",
+      "description": "Types are non-nullable by default and ? marks nullable types."
+    },
+    {
+      "id": "dart.control-flow",
+      "order": 5,
+      "name": "Control flow",
+      "description": "if, switch, for and while statements and expressions."
+    },
+    {
+      "id": "dart.functions",
+      "order": 6,
+      "name": "Functions",
+      "description": "First-class functions with positional, named and optional parameters."
+    },
+    {
       "id": "dart.lists",
+      "order": 7,
       "name": "Lists",
       "description": "Ordered, growable or fixed-length collections."
     },
     {
       "id": "dart.sets",
+      "order": 8,
       "name": "Sets",
       "description": "Unordered collections of unique elements."
     },
     {
       "id": "dart.maps",
+      "order": 9,
       "name": "Maps",
       "description": "Key-value collections."
     },
     {
       "id": "dart.records",
+      "order": 10,
       "name": "Records",
       "description": "Anonymous immutable aggregate values with positional and named fields."
     },
     {
-      "id": "dart.functions",
-      "name": "Functions",
-      "description": "First-class functions with positional, named and optional parameters."
-    },
-    {
       "id": "dart.closures",
+      "order": 11,
       "name": "Closures",
       "description": "Functions that capture variables from their surrounding scope."
     },
     {
-      "id": "dart.control-flow",
-      "name": "Control flow",
-      "description": "if, switch, for and while statements and expressions."
-    },
-    {
-      "id": "dart.pattern-matching",
-      "name": "Patterns",
-      "description": "Destructuring and matching on values in switch and variable declarations."
+      "id": "dart.enums",
+      "order": 12,
+      "name": "Enhanced enums",
+      "description": "Enumerations that can hold fields, methods and implement interfaces."
     },
     {
       "id": "dart.classes",
+      "order": 13,
       "name": "Classes",
       "description": "Types with fields, constructors and methods."
     },
     {
       "id": "dart.constructors",
+      "order": 14,
       "name": "Constructors",
       "description": "Generative, named, factory and const constructors create instances."
     },
     {
       "id": "dart.inheritance",
+      "order": 15,
       "name": "Inheritance",
       "description": "Classes extend one superclass and can override its members."
     },
     {
-      "id": "dart.mixins",
-      "name": "Mixins",
-      "description": "Reusable bundles of members applied to a class with with."
-    },
-    {
-      "id": "dart.interfaces",
-      "name": "Implicit interfaces",
-      "description": "Every class defines an interface that other classes can implement."
-    },
-    {
       "id": "dart.abstract-classes",
+      "order": 16,
       "name": "Abstract classes",
       "description": "Classes that cannot be instantiated and declare members for subclasses."
     },
     {
+      "id": "dart.interfaces",
+      "order": 17,
+      "name": "Implicit interfaces",
+      "description": "Every class defines an interface that other classes can implement."
+    },
+    {
+      "id": "dart.mixins",
+      "order": 18,
+      "name": "Mixins",
+      "description": "Reusable bundles of members applied to a class with with."
+    },
+    {
       "id": "dart.extension-methods",
+      "order": 19,
       "name": "Extension methods",
       "description": "Add members to an existing type without changing it."
     },
     {
-      "id": "dart.enums",
-      "name": "Enhanced enums",
-      "description": "Enumerations that can hold fields, methods and implement interfaces."
-    },
-    {
       "id": "dart.generics",
+      "order": 20,
       "name": "Generics",
       "description": "Type parameters for classes and functions."
     },
     {
+      "id": "dart.pattern-matching",
+      "order": 21,
+      "name": "Patterns",
+      "description": "Destructuring and matching on values in switch and variable declarations."
+    },
+    {
       "id": "dart.exceptions",
+      "order": 22,
       "name": "Exceptions",
       "description": "throw, try, on, catch and finally handle errors."
     },
     {
+      "id": "dart.libraries-imports",
+      "order": 23,
+      "name": "Libraries and imports",
+      "description": "Files and packages are organised into libraries loaded with import."
+    },
+    {
       "id": "dart.futures",
+      "order": 24,
       "name": "Futures",
       "description": "Objects that represent a value available later."
     },
     {
       "id": "dart.async-await",
+      "order": 25,
       "name": "async and await",
       "description": "Keywords for writing asynchronous code in a sequential style."
     },
     {
       "id": "dart.streams",
+      "order": 26,
       "name": "Streams",
       "description": "Sequences of asynchronous events."
     },
     {
       "id": "dart.isolates",
+      "order": 27,
       "name": "Isolates",
       "description": "Independent workers with their own memory that communicate by messages."
     },
     {
-      "id": "dart.libraries-imports",
-      "name": "Libraries and imports",
-      "description": "Files and packages are organised into libraries loaded with import."
-    },
-    {
       "id": "dart.garbage-collection",
+      "order": 28,
       "name": "Garbage collection",
       "description": "The runtime reclaims unreachable objects automatically."
     },
     {
       "id": "dart.file-io",
+      "order": 29,
       "name": "File I/O",
       "description": "dart:io classes read and write files and standard streams."
     }
@@ -752,1474 +900,1765 @@
   "go": [
     {
       "id": "go.basic-types",
+      "order": 1,
       "name": "Basic types",
       "description": "Built-in types such as int, float64, string, bool and byte."
     },
     {
       "id": "go.zero-values",
+      "order": 2,
       "name": "Zero values",
       "description": "Every variable without an initialiser gets a defined default value."
     },
     {
       "id": "go.variables-constants",
+      "order": 3,
       "name": "Variables and constants",
       "description": "var, short declaration := and const introduce named values."
     },
     {
+      "id": "go.control-flow",
+      "order": 4,
+      "name": "Control flow",
+      "description": "if, for, switch and select, where for is the only loop keyword."
+    },
+    {
+      "id": "go.functions",
+      "order": 5,
+      "name": "Functions",
+      "description": "First-class functions with multiple return values."
+    },
+    {
+      "id": "go.variadic-functions",
+      "order": 6,
+      "name": "Variadic functions",
+      "description": "Functions that accept any number of trailing arguments."
+    },
+    {
       "id": "go.arrays",
+      "order": 7,
       "name": "Arrays",
       "description": "Fixed-length sequences whose length is part of the type."
     },
     {
       "id": "go.slices",
+      "order": 8,
       "name": "Slices",
       "description": "Dynamically sized views over an underlying array."
     },
     {
       "id": "go.maps",
+      "order": 9,
       "name": "Maps",
       "description": "Built-in hash tables from keys to values."
     },
     {
       "id": "go.strings-runes",
+      "order": 10,
       "name": "Strings and runes",
       "description": "Immutable UTF-8 byte sequences, with runes as Unicode code points."
     },
     {
+      "id": "go.pointers",
+      "order": 11,
+      "name": "Pointers",
+      "description": "Variables that hold addresses, without pointer arithmetic."
+    },
+    {
       "id": "go.structs",
+      "order": 12,
       "name": "Structs",
       "description": "Composite types that group named fields."
     },
     {
       "id": "go.methods",
+      "order": 13,
       "name": "Methods",
       "description": "Functions with a receiver, attached to a named type."
     },
     {
       "id": "go.interfaces",
+      "order": 14,
       "name": "Interfaces",
       "description": "Sets of method signatures that types satisfy implicitly."
     },
     {
       "id": "go.embedding",
+      "order": 15,
       "name": "Embedding",
       "description": "A struct includes another type to promote its fields and methods."
     },
     {
-      "id": "go.functions",
-      "name": "Functions",
-      "description": "First-class functions with multiple return values."
-    },
-    {
       "id": "go.closures",
+      "order": 16,
       "name": "Closures",
       "description": "Function literals that capture variables from the enclosing scope."
     },
     {
-      "id": "go.variadic-functions",
-      "name": "Variadic functions",
-      "description": "Functions that accept any number of trailing arguments."
-    },
-    {
-      "id": "go.generics",
-      "name": "Generics",
-      "description": "Type parameters on functions and types, added in Go 1.18."
-    },
-    {
-      "id": "go.control-flow",
-      "name": "Control flow",
-      "description": "if, for, switch and select, where for is the only loop keyword."
-    },
-    {
       "id": "go.defer",
+      "order": 17,
       "name": "defer",
       "description": "Schedules a call to run when the surrounding function returns."
     },
     {
       "id": "go.error-values",
+      "order": 18,
       "name": "Error values",
       "description": "Functions return an error value that callers check explicitly."
     },
     {
       "id": "go.panic-recover",
+      "order": 19,
       "name": "panic and recover",
       "description": "Mechanism for unrecoverable errors, with recover catching a panic inside defer."
     },
     {
-      "id": "go.pointers",
-      "name": "Pointers",
-      "description": "Variables that hold addresses, without pointer arithmetic."
-    },
-    {
-      "id": "go.garbage-collection",
-      "name": "Garbage collection",
-      "description": "A concurrent collector frees unreachable memory."
-    },
-    {
-      "id": "go.goroutines",
-      "name": "Goroutines",
-      "description": "Lightweight functions that run concurrently, started with go."
-    },
-    {
-      "id": "go.channels",
-      "name": "Channels",
-      "description": "Typed conduits that goroutines use to send and receive values."
-    },
-    {
-      "id": "go.select",
-      "name": "select statement",
-      "description": "Waits on several channel operations and runs the one that is ready."
-    },
-    {
-      "id": "go.sync-primitives",
-      "name": "sync package",
-      "description": "Mutex, WaitGroup, Once and related tools coordinate goroutines."
-    },
-    {
-      "id": "go.context",
-      "name": "context package",
-      "description": "Carries deadlines, cancellation signals and request-scoped values across calls."
+      "id": "go.generics",
+      "order": 20,
+      "name": "Generics",
+      "description": "Type parameters on functions and types, added in Go 1.18."
     },
     {
       "id": "go.packages",
+      "order": 21,
       "name": "Packages",
       "description": "The unit of code organisation and visibility, based on capitalised names."
     },
     {
       "id": "go.modules",
+      "order": 22,
       "name": "Modules",
       "description": "Versioned collections of packages defined by go.mod."
     },
     {
-      "id": "go.io-interfaces",
-      "name": "io.Reader and io.Writer",
-      "description": "Small interfaces that unify streams of bytes."
-    },
-    {
-      "id": "go.file-io",
-      "name": "File I/O",
-      "description": "The os and bufio packages open, read and write files."
-    },
-    {
       "id": "go.testing",
+      "order": 23,
       "name": "Testing package",
       "description": "Built-in support for writing and running tests with go test."
     },
     {
       "id": "go.struct-tags",
+      "order": 24,
       "name": "Struct tags",
       "description": "String metadata on struct fields read by libraries such as encoding/json."
+    },
+    {
+      "id": "go.io-interfaces",
+      "order": 25,
+      "name": "io.Reader and io.Writer",
+      "description": "Small interfaces that unify streams of bytes."
+    },
+    {
+      "id": "go.file-io",
+      "order": 26,
+      "name": "File I/O",
+      "description": "The os and bufio packages open, read and write files."
+    },
+    {
+      "id": "go.goroutines",
+      "order": 27,
+      "name": "Goroutines",
+      "description": "Lightweight functions that run concurrently, started with go."
+    },
+    {
+      "id": "go.channels",
+      "order": 28,
+      "name": "Channels",
+      "description": "Typed conduits that goroutines use to send and receive values."
+    },
+    {
+      "id": "go.select",
+      "order": 29,
+      "name": "select statement",
+      "description": "Waits on several channel operations and runs the one that is ready."
+    },
+    {
+      "id": "go.sync-primitives",
+      "order": 30,
+      "name": "sync package",
+      "description": "Mutex, WaitGroup, Once and related tools coordinate goroutines."
+    },
+    {
+      "id": "go.context",
+      "order": 31,
+      "name": "context package",
+      "description": "Carries deadlines, cancellation signals and request-scoped values across calls."
+    },
+    {
+      "id": "go.garbage-collection",
+      "order": 32,
+      "name": "Garbage collection",
+      "description": "A concurrent collector frees unreachable memory."
     }
   ],
   "html": [
     {
       "id": "html.document-structure",
+      "order": 1,
       "name": "Document structure",
       "description": "The doctype, html, head and body elements that frame a page."
     },
     {
       "id": "html.elements-attributes",
+      "order": 2,
       "name": "Elements and attributes",
       "description": "Tags that mark up content and attributes that configure them."
     },
     {
+      "id": "html.global-attributes",
+      "order": 3,
+      "name": "Global attributes",
+      "description": "id, class, hidden and similar attributes valid on every element."
+    },
+    {
       "id": "html.headings-paragraphs",
+      "order": 4,
       "name": "Headings and paragraphs",
       "description": "h1 to h6 and p elements structure text content."
     },
     {
+      "id": "html.entities",
+      "order": 5,
+      "name": "Character references",
+      "description": "Entities such as &amp; and &lt; represent reserved or special characters."
+    },
+    {
       "id": "html.links",
+      "order": 6,
       "name": "Links",
       "description": "The a element connects pages and resources through href."
     },
     {
       "id": "html.images",
+      "order": 7,
       "name": "Images",
       "description": "The img element embeds images with alternative text."
     },
     {
       "id": "html.lists",
+      "order": 8,
       "name": "Lists",
       "description": "ul, ol and dl group related items."
     },
     {
       "id": "html.tables",
+      "order": 9,
       "name": "Tables",
       "description": "table, tr, th and td present tabular data."
     },
     {
       "id": "html.forms",
+      "order": 10,
       "name": "Forms",
       "description": "The form element groups controls and submits data to a server."
     },
     {
       "id": "html.inputs",
+      "order": 11,
       "name": "Form inputs",
       "description": "input, select and textarea collect user data with typed controls."
     },
     {
       "id": "html.semantic-elements",
+      "order": 12,
       "name": "Semantic elements",
       "description": "header, nav, main, article, section and footer describe page meaning."
     },
     {
       "id": "html.media-elements",
+      "order": 13,
       "name": "Audio and video",
       "description": "The audio and video elements embed media with built-in controls."
     },
     {
       "id": "html.meta-tags",
+      "order": 14,
       "name": "Meta tags",
       "description": "meta elements declare metadata such as character set and viewport."
     },
     {
       "id": "html.script-style",
+      "order": 15,
       "name": "Scripts and stylesheets",
       "description": "script and link elements load JavaScript and CSS."
     },
     {
-      "id": "html.iframes",
-      "name": "Inline frames",
-      "description": "The iframe element embeds another document within a page."
-    },
-    {
-      "id": "html.accessibility-attributes",
-      "name": "Accessibility attributes",
-      "description": "alt text, labels and ARIA attributes expose meaning to assistive technology."
-    },
-    {
       "id": "html.data-attributes",
+      "order": 16,
       "name": "Data attributes",
       "description": "Custom data-* attributes store extra information on elements."
     },
     {
-      "id": "html.canvas-svg",
-      "name": "Canvas and SVG",
-      "description": "Elements for scripted bitmap drawing and inline vector graphics."
+      "id": "html.accessibility-attributes",
+      "order": 17,
+      "name": "Accessibility attributes",
+      "description": "alt text, labels and ARIA attributes expose meaning to assistive technology."
+    },
+    {
+      "id": "html.iframes",
+      "order": 18,
+      "name": "Inline frames",
+      "description": "The iframe element embeds another document within a page."
     },
     {
       "id": "html.templates-slots",
+      "order": 19,
       "name": "Template and slot",
       "description": "Inert markup fragments and web component placeholders."
     },
     {
-      "id": "html.entities",
-      "name": "Character references",
-      "description": "Entities such as &amp; and &lt; represent reserved or special characters."
-    },
-    {
-      "id": "html.global-attributes",
-      "name": "Global attributes",
-      "description": "id, class, hidden and similar attributes valid on every element."
+      "id": "html.canvas-svg",
+      "order": 20,
+      "name": "Canvas and SVG",
+      "description": "Elements for scripted bitmap drawing and inline vector graphics."
     }
   ],
   "java": [
     {
       "id": "java.primitive-types",
+      "order": 1,
       "name": "Primitive types",
       "description": "Built-in value types such as int, double, boolean and char."
     },
     {
       "id": "java.reference-types",
+      "order": 2,
       "name": "Reference types",
       "description": "Objects accessed through references, including classes, arrays and interfaces."
     },
     {
       "id": "java.var-inference",
+      "order": 3,
       "name": "var type inference",
       "description": "The var keyword infers the type of a local variable."
     },
     {
       "id": "java.strings",
+      "order": 4,
       "name": "Strings",
       "description": "Immutable text objects with a large API."
     },
     {
-      "id": "java.arrays",
-      "name": "Arrays",
-      "description": "Fixed-size, zero-indexed object sequences of one type."
-    },
-    {
-      "id": "java.list",
-      "name": "List and ArrayList",
-      "description": "Ordered, resizable collections from the Collections Framework."
-    },
-    {
-      "id": "java.map",
-      "name": "Map and HashMap",
-      "description": "Key-value collections backed by hash tables or trees."
-    },
-    {
-      "id": "java.set",
-      "name": "Set and HashSet",
-      "description": "Collections of unique elements."
-    },
-    {
-      "id": "java.methods",
-      "name": "Methods",
-      "description": "Named members with typed parameters, overloading and return types."
-    },
-    {
-      "id": "java.lambdas",
-      "name": "Lambda expressions",
-      "description": "Anonymous functions that implement functional interfaces."
-    },
-    {
-      "id": "java.classes",
-      "name": "Classes",
-      "description": "Types that hold fields, constructors and methods."
-    },
-    {
-      "id": "java.interfaces",
-      "name": "Interfaces",
-      "description": "Contracts that classes implement, which may include default methods."
-    },
-    {
-      "id": "java.inheritance",
-      "name": "Inheritance and polymorphism",
-      "description": "A subclass extends one class and overrides its methods."
-    },
-    {
-      "id": "java.abstract-classes",
-      "name": "Abstract classes",
-      "description": "Classes that cannot be instantiated and may declare abstract methods."
-    },
-    {
-      "id": "java.records",
-      "name": "Records",
-      "description": "Concise immutable data classes with generated accessors and equality."
-    },
-    {
-      "id": "java.enums",
-      "name": "Enums",
-      "description": "Types that define a fixed set of named instances."
-    },
-    {
-      "id": "java.generics",
-      "name": "Generics",
-      "description": "Type parameters with compile-time checking and erasure at runtime."
-    },
-    {
       "id": "java.control-flow",
+      "order": 5,
       "name": "Control flow",
       "description": "if, switch, for, enhanced for and while statements."
     },
     {
       "id": "java.switch-expressions",
+      "order": 6,
       "name": "Switch expressions and patterns",
       "description": "Switch forms that return values and match on types."
     },
     {
-      "id": "java.streams",
-      "name": "Streams API",
-      "description": "Declarative pipelines for filtering, mapping and reducing collections."
+      "id": "java.arrays",
+      "order": 7,
+      "name": "Arrays",
+      "description": "Fixed-size, zero-indexed object sequences of one type."
+    },
+    {
+      "id": "java.methods",
+      "order": 8,
+      "name": "Methods",
+      "description": "Named members with typed parameters, overloading and return types."
+    },
+    {
+      "id": "java.classes",
+      "order": 9,
+      "name": "Classes",
+      "description": "Types that hold fields, constructors and methods."
+    },
+    {
+      "id": "java.packages",
+      "order": 10,
+      "name": "Packages",
+      "description": "Namespaces that organise classes and control access."
+    },
+    {
+      "id": "java.interfaces",
+      "order": 11,
+      "name": "Interfaces",
+      "description": "Contracts that classes implement, which may include default methods."
+    },
+    {
+      "id": "java.inheritance",
+      "order": 12,
+      "name": "Inheritance and polymorphism",
+      "description": "A subclass extends one class and overrides its methods."
+    },
+    {
+      "id": "java.abstract-classes",
+      "order": 13,
+      "name": "Abstract classes",
+      "description": "Classes that cannot be instantiated and may declare abstract methods."
+    },
+    {
+      "id": "java.enums",
+      "order": 14,
+      "name": "Enums",
+      "description": "Types that define a fixed set of named instances."
+    },
+    {
+      "id": "java.records",
+      "order": 15,
+      "name": "Records",
+      "description": "Concise immutable data classes with generated accessors and equality."
+    },
+    {
+      "id": "java.list",
+      "order": 16,
+      "name": "List and ArrayList",
+      "description": "Ordered, resizable collections from the Collections Framework."
+    },
+    {
+      "id": "java.set",
+      "order": 17,
+      "name": "Set and HashSet",
+      "description": "Collections of unique elements."
+    },
+    {
+      "id": "java.map",
+      "order": 18,
+      "name": "Map and HashMap",
+      "description": "Key-value collections backed by hash tables or trees."
+    },
+    {
+      "id": "java.generics",
+      "order": 19,
+      "name": "Generics",
+      "description": "Type parameters with compile-time checking and erasure at runtime."
+    },
+    {
+      "id": "java.lambdas",
+      "order": 20,
+      "name": "Lambda expressions",
+      "description": "Anonymous functions that implement functional interfaces."
     },
     {
       "id": "java.optional",
+      "order": 21,
       "name": "Optional",
       "description": "A container that represents a possibly absent value."
     },
     {
+      "id": "java.streams",
+      "order": 22,
+      "name": "Streams API",
+      "description": "Declarative pipelines for filtering, mapping and reducing collections."
+    },
+    {
+      "id": "java.annotations",
+      "order": 23,
+      "name": "Annotations",
+      "description": "Metadata attached to code and processed by tools or reflection."
+    },
+    {
       "id": "java.exceptions",
+      "order": 24,
       "name": "Exceptions",
       "description": "Checked and unchecked exceptions handled with try, catch and finally."
     },
     {
       "id": "java.try-with-resources",
+      "order": 25,
       "name": "try-with-resources",
       "description": "Automatically closes resources that implement AutoCloseable."
     },
     {
+      "id": "java.file-io",
+      "order": 26,
+      "name": "File I/O",
+      "description": "java.io and java.nio.file read and write files and streams."
+    },
+    {
       "id": "java.garbage-collection",
+      "order": 27,
       "name": "Garbage collection",
       "description": "The JVM reclaims unreachable objects automatically."
     },
     {
+      "id": "java.modules",
+      "order": 28,
+      "name": "Modules",
+      "description": "Java Platform Module System units declared with module-info.java."
+    },
+    {
       "id": "java.threads",
+      "order": 29,
       "name": "Threads",
       "description": "The Thread class and Runnable run code concurrently."
     },
     {
-      "id": "java.executors",
-      "name": "Executor framework",
-      "description": "Thread pools and task submission through ExecutorService."
-    },
-    {
       "id": "java.synchronized",
+      "order": 30,
       "name": "synchronized",
       "description": "A keyword that guards a block or method with an object's monitor."
     },
     {
+      "id": "java.executors",
+      "order": 31,
+      "name": "Executor framework",
+      "description": "Thread pools and task submission through ExecutorService."
+    },
+    {
       "id": "java.concurrent-collections",
+      "order": 32,
       "name": "Concurrent utilities",
       "description": "java.util.concurrent offers locks, atomics and thread-safe collections."
     },
     {
       "id": "java.virtual-threads",
+      "order": 33,
       "name": "Virtual threads",
       "description": "Lightweight threads managed by the JVM, available since Java 21."
-    },
-    {
-      "id": "java.packages",
-      "name": "Packages",
-      "description": "Namespaces that organise classes and control access."
-    },
-    {
-      "id": "java.modules",
-      "name": "Modules",
-      "description": "Java Platform Module System units declared with module-info.java."
-    },
-    {
-      "id": "java.file-io",
-      "name": "File I/O",
-      "description": "java.io and java.nio.file read and write files and streams."
-    },
-    {
-      "id": "java.annotations",
-      "name": "Annotations",
-      "description": "Metadata attached to code and processed by tools or reflection."
     }
   ],
   "javascript": [
     {
       "id": "javascript.primitive-types",
+      "order": 1,
       "name": "Primitive types",
       "description": "Immutable values: number, string, boolean, null, undefined, symbol and bigint."
     },
     {
       "id": "javascript.variables",
+      "order": 2,
       "name": "let, const and var",
       "description": "Declarations with block scope for let and const, and function scope for var."
     },
     {
       "id": "javascript.type-coercion",
+      "order": 3,
       "name": "Type coercion",
       "description": "Implicit conversion between types during operations and comparisons."
     },
     {
       "id": "javascript.strings",
+      "order": 4,
       "name": "Strings",
       "description": "Immutable UTF-16 text with template literals."
     },
     {
+      "id": "javascript.control-flow",
+      "order": 5,
+      "name": "Control flow",
+      "description": "if, switch, for, for...of, for...in and while statements."
+    },
+    {
       "id": "javascript.arrays",
+      "order": 6,
       "name": "Arrays",
       "description": "Ordered, resizable lists with methods such as map and filter."
     },
     {
       "id": "javascript.objects",
+      "order": 7,
       "name": "Objects",
       "description": "Collections of properties accessed by key."
     },
     {
-      "id": "javascript.map-set",
-      "name": "Map and Set",
-      "description": "Collections for key-value pairs and unique values with any key type."
+      "id": "javascript.functions",
+      "order": 8,
+      "name": "Functions",
+      "description": "First-class functions declared with function or arrow syntax."
     },
     {
       "id": "javascript.destructuring",
+      "order": 9,
       "name": "Destructuring",
       "description": "Syntax that unpacks array elements and object properties into variables."
     },
     {
       "id": "javascript.spread-rest",
+      "order": 10,
       "name": "Spread and rest",
       "description": "The ... operator expands iterables or gathers arguments."
     },
     {
-      "id": "javascript.functions",
-      "name": "Functions",
-      "description": "First-class functions declared with function or arrow syntax."
+      "id": "javascript.optional-chaining",
+      "order": 11,
+      "name": "Optional chaining and nullish coalescing",
+      "description": "The ?. and ?? operators handle null and undefined safely."
+    },
+    {
+      "id": "javascript.map-set",
+      "order": 12,
+      "name": "Map and Set",
+      "description": "Collections for key-value pairs and unique values with any key type."
     },
     {
       "id": "javascript.closures",
+      "order": 13,
       "name": "Closures",
       "description": "Functions that retain access to variables from their defining scope."
     },
     {
       "id": "javascript.this-binding",
+      "order": 14,
       "name": "this binding",
       "description": "A keyword whose value depends on how a function is called."
     },
     {
       "id": "javascript.prototypes",
+      "order": 15,
       "name": "Prototypes",
       "description": "Objects inherit properties from other objects through a prototype chain."
     },
     {
       "id": "javascript.classes",
+      "order": 16,
       "name": "Classes",
       "description": "Syntax for constructors, methods and inheritance built on prototypes."
     },
     {
-      "id": "javascript.control-flow",
-      "name": "Control flow",
-      "description": "if, switch, for, for...of, for...in and while statements."
+      "id": "javascript.symbols",
+      "order": 17,
+      "name": "Symbols",
+      "description": "Unique primitive values used as property keys."
     },
     {
       "id": "javascript.iterators-generators",
+      "order": 18,
       "name": "Iterators and generators",
       "description": "Protocols and function* syntax for producing sequences lazily."
     },
     {
       "id": "javascript.exceptions",
+      "order": 19,
       "name": "Exceptions",
       "description": "try, catch, finally and throw handle runtime errors."
     },
     {
-      "id": "javascript.callbacks",
-      "name": "Callbacks",
-      "description": "Functions passed to other functions to run later."
-    },
-    {
-      "id": "javascript.promises",
-      "name": "Promises",
-      "description": "Objects that represent the eventual result of an asynchronous operation."
-    },
-    {
-      "id": "javascript.async-await",
-      "name": "async and await",
-      "description": "Syntax that writes promise-based code in a sequential style."
-    },
-    {
-      "id": "javascript.event-loop",
-      "name": "Event loop",
-      "description": "A single-threaded model that runs tasks and callbacks from a queue."
-    },
-    {
-      "id": "javascript.modules",
-      "name": "ES modules",
-      "description": "import and export statements share code between files."
-    },
-    {
-      "id": "javascript.garbage-collection",
-      "name": "Garbage collection",
-      "description": "The engine reclaims unreachable objects automatically."
-    },
-    {
-      "id": "javascript.web-workers",
-      "name": "Web Workers",
-      "description": "Background threads that communicate with the main thread by messages."
-    },
-    {
       "id": "javascript.json",
+      "order": 20,
       "name": "JSON",
       "description": "Built-in functions that parse and serialise JSON text."
     },
     {
       "id": "javascript.regular-expressions",
+      "order": 21,
       "name": "Regular expressions",
       "description": "Pattern objects for matching and replacing text."
     },
     {
-      "id": "javascript.dom",
-      "name": "DOM API",
-      "description": "Browser interfaces that read and change the page's document tree."
+      "id": "javascript.modules",
+      "order": 22,
+      "name": "ES modules",
+      "description": "import and export statements share code between files."
+    },
+    {
+      "id": "javascript.callbacks",
+      "order": 23,
+      "name": "Callbacks",
+      "description": "Functions passed to other functions to run later."
+    },
+    {
+      "id": "javascript.promises",
+      "order": 24,
+      "name": "Promises",
+      "description": "Objects that represent the eventual result of an asynchronous operation."
+    },
+    {
+      "id": "javascript.async-await",
+      "order": 25,
+      "name": "async and await",
+      "description": "Syntax that writes promise-based code in a sequential style."
+    },
+    {
+      "id": "javascript.event-loop",
+      "order": 26,
+      "name": "Event loop",
+      "description": "A single-threaded model that runs tasks and callbacks from a queue."
     },
     {
       "id": "javascript.fetch",
+      "order": 27,
       "name": "Fetch API",
       "description": "Promise-based interface for making HTTP requests in browsers."
     },
     {
-      "id": "javascript.symbols",
-      "name": "Symbols",
-      "description": "Unique primitive values used as property keys."
+      "id": "javascript.dom",
+      "order": 28,
+      "name": "DOM API",
+      "description": "Browser interfaces that read and change the page's document tree."
     },
     {
-      "id": "javascript.optional-chaining",
-      "name": "Optional chaining and nullish coalescing",
-      "description": "The ?. and ?? operators handle null and undefined safely."
+      "id": "javascript.web-workers",
+      "order": 29,
+      "name": "Web Workers",
+      "description": "Background threads that communicate with the main thread by messages."
+    },
+    {
+      "id": "javascript.garbage-collection",
+      "order": 30,
+      "name": "Garbage collection",
+      "description": "The engine reclaims unreachable objects automatically."
     }
   ],
   "kotlin": [
     {
       "id": "kotlin.val-var",
+      "order": 1,
       "name": "val and var",
       "description": "Read-only and mutable variable declarations with type inference."
     },
     {
       "id": "kotlin.basic-types",
+      "order": 2,
       "name": "Basic types",
       "description": "Int, Double, Boolean, String and other types that are all objects in the source language."
     },
     {
+      "id": "kotlin.strings",
+      "order": 3,
+      "name": "String templates",
+      "description": "Strings with embedded expressions using $ and ${}."
+    },
+    {
       "id": "kotlin.null-safety",
+      "order": 4,
       "name": "Null safety",
       "description": "Types are non-null by default, and ? marks nullable types."
     },
     {
       "id": "kotlin.safe-calls-elvis",
+      "order": 5,
       "name": "Safe calls and Elvis operator",
       "description": "The ?. and ?: operators handle nullable values concisely."
     },
     {
-      "id": "kotlin.strings",
-      "name": "String templates",
-      "description": "Strings with embedded expressions using $ and ${}."
-    },
-    {
-      "id": "kotlin.arrays",
-      "name": "Arrays",
-      "description": "Fixed-size Array<T> and specialised primitive arrays."
-    },
-    {
-      "id": "kotlin.lists",
-      "name": "Lists",
-      "description": "Read-only List and MutableList collections."
-    },
-    {
-      "id": "kotlin.sets",
-      "name": "Sets",
-      "description": "Collections of unique elements, read-only or mutable."
-    },
-    {
-      "id": "kotlin.maps",
-      "name": "Maps",
-      "description": "Key-value collections, read-only or mutable."
-    },
-    {
-      "id": "kotlin.collection-operations",
-      "name": "Collection operations",
-      "description": "Functions such as map, filter and fold applied to collections."
+      "id": "kotlin.control-flow",
+      "order": 6,
+      "name": "Control flow",
+      "description": "if and when as expressions, plus for and while loops."
     },
     {
       "id": "kotlin.functions",
+      "order": 7,
       "name": "Functions",
       "description": "Functions with default and named arguments and expression bodies."
     },
     {
       "id": "kotlin.lambdas",
+      "order": 8,
       "name": "Lambdas and higher-order functions",
       "description": "Function literals and functions that take or return functions."
     },
     {
-      "id": "kotlin.extension-functions",
-      "name": "Extension functions",
-      "description": "Add functions to an existing type without inheritance."
+      "id": "kotlin.arrays",
+      "order": 9,
+      "name": "Arrays",
+      "description": "Fixed-size Array<T> and specialised primitive arrays."
+    },
+    {
+      "id": "kotlin.lists",
+      "order": 10,
+      "name": "Lists",
+      "description": "Read-only List and MutableList collections."
+    },
+    {
+      "id": "kotlin.sets",
+      "order": 11,
+      "name": "Sets",
+      "description": "Collections of unique elements, read-only or mutable."
+    },
+    {
+      "id": "kotlin.maps",
+      "order": 12,
+      "name": "Maps",
+      "description": "Key-value collections, read-only or mutable."
+    },
+    {
+      "id": "kotlin.collection-operations",
+      "order": 13,
+      "name": "Collection operations",
+      "description": "Functions such as map, filter and fold applied to collections."
+    },
+    {
+      "id": "kotlin.destructuring",
+      "order": 14,
+      "name": "Destructuring declarations",
+      "description": "Unpack an object's components into several variables."
     },
     {
       "id": "kotlin.classes",
+      "order": 15,
       "name": "Classes",
       "description": "Types with primary constructors, properties and methods."
     },
     {
       "id": "kotlin.data-classes",
+      "order": 16,
       "name": "Data classes",
       "description": "Classes that generate equals, hashCode, toString and copy."
     },
     {
       "id": "kotlin.objects",
+      "order": 17,
       "name": "Objects and companions",
       "description": "Singleton declarations and class-level members."
     },
     {
       "id": "kotlin.interfaces",
+      "order": 18,
       "name": "Interfaces",
       "description": "Contracts that may include default method bodies."
     },
     {
       "id": "kotlin.inheritance",
+      "order": 19,
       "name": "Inheritance",
       "description": "Classes are final by default and must be marked open to extend."
     },
     {
+      "id": "kotlin.extension-functions",
+      "order": 20,
+      "name": "Extension functions",
+      "description": "Add functions to an existing type without inheritance."
+    },
+    {
       "id": "kotlin.sealed-classes",
+      "order": 21,
       "name": "Sealed classes",
       "description": "Restricted hierarchies that enable exhaustive when expressions."
     },
     {
       "id": "kotlin.enums",
+      "order": 22,
       "name": "Enum classes",
       "description": "Fixed sets of named constants that can carry properties."
     },
     {
       "id": "kotlin.generics",
+      "order": 23,
       "name": "Generics",
       "description": "Type parameters with declaration-site variance."
     },
     {
-      "id": "kotlin.control-flow",
-      "name": "Control flow",
-      "description": "if and when as expressions, plus for and while loops."
-    },
-    {
-      "id": "kotlin.destructuring",
-      "name": "Destructuring declarations",
-      "description": "Unpack an object's components into several variables."
+      "id": "kotlin.delegation",
+      "order": 24,
+      "name": "Delegation",
+      "description": "The by keyword hands interface implementation or property logic to another object."
     },
     {
       "id": "kotlin.exceptions",
+      "order": 25,
       "name": "Exceptions",
       "description": "try, catch and throw, with no checked exceptions."
     },
     {
+      "id": "kotlin.packages-imports",
+      "order": 26,
+      "name": "Packages and imports",
+      "description": "Source files declare packages and import declarations."
+    },
+    {
+      "id": "kotlin.file-io",
+      "order": 27,
+      "name": "File I/O",
+      "description": "Kotlin extensions on java.io.File read and write files."
+    },
+    {
       "id": "kotlin.coroutines",
+      "order": 28,
       "name": "Coroutines",
       "description": "Lightweight concurrent tasks with suspend functions."
     },
     {
       "id": "kotlin.flow",
+      "order": 29,
       "name": "Flow",
       "description": "Cold asynchronous streams of values built on coroutines."
     },
     {
-      "id": "kotlin.delegation",
-      "name": "Delegation",
-      "description": "The by keyword hands interface implementation or property logic to another object."
-    },
-    {
-      "id": "kotlin.packages-imports",
-      "name": "Packages and imports",
-      "description": "Source files declare packages and import declarations."
-    },
-    {
       "id": "kotlin.garbage-collection",
+      "order": 30,
       "name": "Garbage collection",
       "description": "The JVM, or the native runtime, reclaims unreachable objects."
-    },
-    {
-      "id": "kotlin.file-io",
-      "name": "File I/O",
-      "description": "Kotlin extensions on java.io.File read and write files."
     }
   ],
   "nodejs": [
     {
       "id": "nodejs.modules-commonjs",
+      "order": 1,
       "name": "CommonJS modules",
       "description": "require and module.exports load and share code in the original Node.js module system."
     },
     {
       "id": "nodejs.modules-esm",
+      "order": 2,
       "name": "ES modules",
       "description": "import and export syntax supported natively in Node.js."
     },
     {
       "id": "nodejs.npm-packages",
+      "order": 3,
       "name": "npm packages",
       "description": "The package manager and package.json manifest that handle dependencies."
     },
     {
-      "id": "nodejs.event-loop",
-      "name": "Event loop",
-      "description": "The libuv-based loop that runs callbacks for non-blocking I/O."
-    },
-    {
-      "id": "nodejs.callbacks",
-      "name": "Error-first callbacks",
-      "description": "The convention of passing an error as the first callback argument."
-    },
-    {
-      "id": "nodejs.promises",
-      "name": "Promises",
-      "description": "Objects representing the eventual result of an asynchronous operation."
-    },
-    {
-      "id": "nodejs.async-await",
-      "name": "async and await",
-      "description": "Syntax for writing promise-based code in a sequential style."
-    },
-    {
-      "id": "nodejs.event-emitter",
-      "name": "EventEmitter",
-      "description": "A class that registers listeners and emits named events."
-    },
-    {
-      "id": "nodejs.fs-module",
-      "name": "fs module",
-      "description": "APIs for reading and writing files in callback, promise and sync forms."
-    },
-    {
-      "id": "nodejs.path-module",
-      "name": "path module",
-      "description": "Utilities for working with file and directory paths."
-    },
-    {
-      "id": "nodejs.streams",
-      "name": "Streams",
-      "description": "Interfaces for reading and writing data in chunks."
-    },
-    {
-      "id": "nodejs.buffers",
-      "name": "Buffers",
-      "description": "Fixed-size binary data containers."
-    },
-    {
-      "id": "nodejs.http-module",
-      "name": "http module",
-      "description": "Built-in server and client APIs for HTTP."
+      "id": "nodejs.globals",
+      "order": 4,
+      "name": "Global objects",
+      "description": "Names such as global, __dirname and globalThis available without import."
     },
     {
       "id": "nodejs.process-object",
+      "order": 5,
       "name": "process object",
       "description": "A global that exposes arguments, environment variables and exit control."
     },
     {
       "id": "nodejs.environment-variables",
+      "order": 6,
       "name": "Environment variables",
       "description": "Configuration values read from process.env."
     },
     {
-      "id": "nodejs.child-processes",
-      "name": "Child processes",
-      "description": "The child_process module runs external programs and scripts."
+      "id": "nodejs.cli-arguments",
+      "order": 7,
+      "name": "Command-line arguments",
+      "description": "process.argv and parseArgs read arguments given at launch."
     },
     {
-      "id": "nodejs.worker-threads",
-      "name": "Worker threads",
-      "description": "The worker_threads module runs JavaScript in parallel threads."
+      "id": "nodejs.path-module",
+      "order": 8,
+      "name": "path module",
+      "description": "Utilities for working with file and directory paths."
     },
     {
-      "id": "nodejs.cluster",
-      "name": "Cluster",
-      "description": "Starts several Node.js processes that share a server port."
+      "id": "nodejs.fs-module",
+      "order": 9,
+      "name": "fs module",
+      "description": "APIs for reading and writing files in callback, promise and sync forms."
     },
     {
-      "id": "nodejs.timers",
-      "name": "Timers",
-      "description": "setTimeout, setInterval and setImmediate schedule callbacks."
+      "id": "nodejs.buffers",
+      "order": 10,
+      "name": "Buffers",
+      "description": "Fixed-size binary data containers."
+    },
+    {
+      "id": "nodejs.streams",
+      "order": 11,
+      "name": "Streams",
+      "description": "Interfaces for reading and writing data in chunks."
     },
     {
       "id": "nodejs.error-handling",
+      "order": 12,
       "name": "Error handling",
       "description": "try/catch, rejected promises and error events deal with failures."
     },
     {
       "id": "nodejs.uncaught-exceptions",
+      "order": 13,
       "name": "Uncaught exception events",
       "description": "process events that fire on unhandled errors and rejections."
     },
     {
-      "id": "nodejs.globals",
-      "name": "Global objects",
-      "description": "Names such as global, __dirname and globalThis available without import."
+      "id": "nodejs.timers",
+      "order": 14,
+      "name": "Timers",
+      "description": "setTimeout, setInterval and setImmediate schedule callbacks."
+    },
+    {
+      "id": "nodejs.callbacks",
+      "order": 15,
+      "name": "Error-first callbacks",
+      "description": "The convention of passing an error as the first callback argument."
+    },
+    {
+      "id": "nodejs.promises",
+      "order": 16,
+      "name": "Promises",
+      "description": "Objects representing the eventual result of an asynchronous operation."
     },
     {
       "id": "nodejs.util-promisify",
+      "order": 17,
       "name": "util.promisify",
       "description": "Converts callback-based functions to promise-returning ones."
     },
     {
+      "id": "nodejs.async-await",
+      "order": 18,
+      "name": "async and await",
+      "description": "Syntax for writing promise-based code in a sequential style."
+    },
+    {
+      "id": "nodejs.event-loop",
+      "order": 19,
+      "name": "Event loop",
+      "description": "The libuv-based loop that runs callbacks for non-blocking I/O."
+    },
+    {
+      "id": "nodejs.event-emitter",
+      "order": 20,
+      "name": "EventEmitter",
+      "description": "A class that registers listeners and emits named events."
+    },
+    {
+      "id": "nodejs.http-module",
+      "order": 21,
+      "name": "http module",
+      "description": "Built-in server and client APIs for HTTP."
+    },
+    {
       "id": "nodejs.crypto-module",
+      "order": 22,
       "name": "crypto module",
       "description": "Built-in hashing, encryption and random byte functions."
     },
     {
+      "id": "nodejs.child-processes",
+      "order": 23,
+      "name": "Child processes",
+      "description": "The child_process module runs external programs and scripts."
+    },
+    {
+      "id": "nodejs.worker-threads",
+      "order": 24,
+      "name": "Worker threads",
+      "description": "The worker_threads module runs JavaScript in parallel threads."
+    },
+    {
+      "id": "nodejs.cluster",
+      "order": 25,
+      "name": "Cluster",
+      "description": "Starts several Node.js processes that share a server port."
+    },
+    {
       "id": "nodejs.test-runner",
+      "order": 26,
       "name": "Built-in test runner",
       "description": "The node:test module runs tests without external tools."
     },
     {
       "id": "nodejs.memory-garbage-collection",
+      "order": 27,
       "name": "Garbage collection",
       "description": "The V8 engine reclaims unreachable objects, with heap limits adjustable by flags."
-    },
-    {
-      "id": "nodejs.cli-arguments",
-      "name": "Command-line arguments",
-      "description": "process.argv and parseArgs read arguments given at launch."
     }
   ],
   "php": [
     {
       "id": "php.variables",
+      "order": 1,
       "name": "Variables",
       "description": "Names starting with $ that hold values of any type."
     },
     {
       "id": "php.scalar-types",
+      "order": 2,
       "name": "Scalar types",
       "description": "int, float, string and bool values."
     },
     {
       "id": "php.type-declarations",
+      "order": 3,
       "name": "Type declarations",
       "description": "Optional parameter, return and property types, including strict_types."
     },
     {
       "id": "php.null-handling",
+      "order": 4,
       "name": "Null handling",
       "description": "The ?? and ?-> operators and nullable types deal with null."
     },
     {
       "id": "php.strings",
+      "order": 5,
       "name": "Strings",
       "description": "Single- and double-quoted text with interpolation and heredocs."
     },
     {
       "id": "php.arrays",
+      "order": 6,
       "name": "Arrays",
       "description": "Ordered maps that serve as both lists and dictionaries."
     },
     {
       "id": "php.array-functions",
+      "order": 7,
       "name": "Array functions",
       "description": "Built-in functions such as array_map and array_filter."
     },
     {
+      "id": "php.control-flow",
+      "order": 8,
+      "name": "Control flow",
+      "description": "if, switch, for, foreach and while statements."
+    },
+    {
+      "id": "php.match-expression",
+      "order": 9,
+      "name": "match expression",
+      "description": "A strict-comparison expression that returns a value."
+    },
+    {
       "id": "php.functions",
+      "order": 10,
       "name": "Functions",
       "description": "Named functions with default, variadic and named arguments."
     },
     {
       "id": "php.closures",
+      "order": 11,
       "name": "Closures and arrow functions",
       "description": "Anonymous functions, with fn syntax for short forms."
     },
     {
       "id": "php.classes",
+      "order": 12,
       "name": "Classes",
       "description": "Types with properties, methods and constructors."
     },
     {
       "id": "php.constructor-promotion",
+      "order": 13,
       "name": "Constructor promotion",
       "description": "Declares and assigns properties in the constructor signature."
     },
     {
       "id": "php.interfaces",
+      "order": 14,
       "name": "Interfaces",
       "description": "Contracts of method signatures that classes implement."
     },
     {
       "id": "php.traits",
+      "order": 15,
       "name": "Traits",
       "description": "Reusable method groups inserted into classes."
     },
     {
       "id": "php.inheritance",
+      "order": 16,
       "name": "Inheritance",
       "description": "A class extends one parent and may override its members."
     },
     {
       "id": "php.enums",
+      "order": 17,
       "name": "Enums",
       "description": "Types with a fixed set of cases, available since PHP 8.1."
     },
     {
-      "id": "php.match-expression",
-      "name": "match expression",
-      "description": "A strict-comparison expression that returns a value."
-    },
-    {
-      "id": "php.control-flow",
-      "name": "Control flow",
-      "description": "if, switch, for, foreach and while statements."
+      "id": "php.magic-methods",
+      "order": 18,
+      "name": "Magic methods",
+      "description": "Special methods such as __construct and __get that hook into object behaviour."
     },
     {
       "id": "php.exceptions",
+      "order": 19,
       "name": "Exceptions",
       "description": "try, catch, finally and throw handle errors."
     },
     {
       "id": "php.error-handling",
+      "order": 20,
       "name": "Errors and warnings",
       "description": "Engine errors and warnings reported through configurable handlers."
     },
     {
+      "id": "php.generators",
+      "order": 21,
+      "name": "Generators",
+      "description": "Functions that use yield to produce values lazily."
+    },
+    {
       "id": "php.namespaces",
+      "order": 22,
       "name": "Namespaces",
       "description": "Named scopes that organise classes and functions."
     },
     {
       "id": "php.autoloading",
+      "order": 23,
       "name": "Autoloading",
       "description": "Loads class files on demand, usually through Composer."
     },
     {
       "id": "php.include-require",
+      "order": 24,
       "name": "include and require",
       "description": "Statements that run another PHP file in place."
     },
     {
       "id": "php.composer",
+      "order": 25,
       "name": "Composer",
       "description": "The dependency manager for PHP packages."
     },
     {
       "id": "php.superglobals",
+      "order": 26,
       "name": "Superglobals",
       "description": "Built-in arrays such as $_GET, $_POST and $_SERVER available everywhere."
     },
     {
-      "id": "php.sessions",
-      "name": "Sessions",
-      "description": "Server-side per-user state tracked by a session id."
-    },
-    {
-      "id": "php.file-io",
-      "name": "File I/O",
-      "description": "Functions such as fopen and file_get_contents read and write files."
-    },
-    {
-      "id": "php.json",
-      "name": "JSON functions",
-      "description": "json_encode and json_decode convert between PHP values and JSON."
-    },
-    {
       "id": "php.request-lifecycle",
+      "order": 27,
       "name": "Request-scoped execution",
       "description": "Each request typically starts a fresh process state that ends after the response."
     },
     {
+      "id": "php.sessions",
+      "order": 28,
+      "name": "Sessions",
+      "description": "Server-side per-user state tracked by a session id."
+    },
+    {
+      "id": "php.json",
+      "order": 29,
+      "name": "JSON functions",
+      "description": "json_encode and json_decode convert between PHP values and JSON."
+    },
+    {
+      "id": "php.file-io",
+      "order": 30,
+      "name": "File I/O",
+      "description": "Functions such as fopen and file_get_contents read and write files."
+    },
+    {
       "id": "php.garbage-collection",
+      "order": 31,
       "name": "Reference counting",
       "description": "Memory is freed by reference counting, with a cycle collector."
-    },
-    {
-      "id": "php.generators",
-      "name": "Generators",
-      "description": "Functions that use yield to produce values lazily."
-    },
-    {
-      "id": "php.magic-methods",
-      "name": "Magic methods",
-      "description": "Special methods such as __construct and __get that hook into object behaviour."
     }
   ],
   "python": [
     {
       "id": "python.dynamic-typing",
+      "order": 1,
       "name": "Dynamic typing",
       "description": "Names refer to objects, and types are checked at runtime."
     },
     {
       "id": "python.numbers",
+      "order": 2,
       "name": "Numbers",
       "description": "int with unlimited precision, float and complex."
     },
     {
       "id": "python.strings",
+      "order": 3,
       "name": "Strings",
       "description": "Immutable Unicode text with formatting through f-strings."
     },
     {
       "id": "python.lists",
+      "order": 4,
       "name": "Lists",
       "description": "Ordered, mutable sequences of any objects."
     },
     {
       "id": "python.tuples",
+      "order": 5,
       "name": "Tuples",
       "description": "Ordered, immutable sequences."
     },
     {
       "id": "python.dictionaries",
+      "order": 6,
       "name": "Dictionaries",
       "description": "Hash-based mappings that keep insertion order."
     },
     {
       "id": "python.sets",
+      "order": 7,
       "name": "Sets",
       "description": "Unordered collections of unique hashable elements."
     },
     {
+      "id": "python.control-flow",
+      "order": 8,
+      "name": "Control flow",
+      "description": "if, for, while, break, continue and for-else statements."
+    },
+    {
       "id": "python.comprehensions",
+      "order": 9,
       "name": "Comprehensions",
       "description": "Compact expressions that build lists, sets and dicts from iterables."
     },
     {
       "id": "python.functions",
+      "order": 10,
       "name": "Functions",
       "description": "Functions with default, keyword, *args and **kwargs parameters."
     },
     {
       "id": "python.lambdas",
+      "order": 11,
       "name": "Lambda expressions",
       "description": "Small anonymous functions limited to one expression."
     },
     {
       "id": "python.closures",
+      "order": 12,
       "name": "Closures",
       "description": "Nested functions that retain variables from the enclosing scope."
     },
     {
       "id": "python.decorators",
+      "order": 13,
       "name": "Decorators",
       "description": "Callables that wrap functions or classes using @ syntax."
     },
     {
       "id": "python.classes",
+      "order": 14,
       "name": "Classes",
       "description": "Types with attributes and methods defined by class."
     },
     {
       "id": "python.inheritance",
+      "order": 15,
       "name": "Inheritance",
       "description": "Classes extend one or more base classes and resolve methods by MRO."
     },
     {
       "id": "python.dunder-methods",
+      "order": 16,
       "name": "Special methods",
       "description": "Methods such as __init__ and __len__ that hook into language behaviour."
     },
     {
       "id": "python.dataclasses",
+      "order": 17,
       "name": "Dataclasses",
       "description": "A decorator that generates boilerplate methods for data holders."
     },
     {
       "id": "python.type-hints",
+      "order": 18,
       "name": "Type hints",
       "description": "Optional annotations checked by external tools."
     },
     {
-      "id": "python.control-flow",
-      "name": "Control flow",
-      "description": "if, for, while, break, continue and for-else statements."
-    },
-    {
       "id": "python.match-statement",
+      "order": 19,
       "name": "match statement",
       "description": "Structural pattern matching introduced in Python 3.10."
     },
     {
       "id": "python.iterators-generators",
+      "order": 20,
       "name": "Iterators and generators",
       "description": "Objects and yield-based functions that produce values lazily."
     },
     {
       "id": "python.exceptions",
+      "order": 21,
       "name": "Exceptions",
       "description": "try, except, else, finally and raise handle errors."
     },
     {
       "id": "python.context-managers",
+      "order": 22,
       "name": "Context managers",
       "description": "The with statement sets up and tears down resources."
     },
     {
+      "id": "python.file-io",
+      "order": 23,
+      "name": "File I/O",
+      "description": "open() reads and writes text and binary files."
+    },
+    {
       "id": "python.modules-imports",
+      "order": 24,
       "name": "Modules and imports",
       "description": "Files that organise code and load with import."
     },
     {
       "id": "python.packages-pip",
+      "order": 25,
       "name": "Packages and pip",
       "description": "Directories of modules, installed from PyPI with pip."
     },
     {
       "id": "python.virtual-environments",
+      "order": 26,
       "name": "Virtual environments",
       "description": "Isolated directories with their own packages and interpreter."
     },
     {
+      "id": "python.stdlib-collections",
+      "order": 27,
+      "name": "collections module",
+      "description": "Specialised containers such as deque, Counter and defaultdict."
+    },
+    {
       "id": "python.garbage-collection",
+      "order": 28,
       "name": "Reference counting and GC",
       "description": "Objects are freed by reference counting plus a cycle collector."
     },
     {
       "id": "python.threading",
+      "order": 29,
       "name": "Threading",
       "description": "The threading module runs threads that share one interpreter lock."
     },
     {
       "id": "python.multiprocessing",
+      "order": 30,
       "name": "Multiprocessing",
       "description": "Separate processes run in parallel to avoid the global interpreter lock."
     },
     {
       "id": "python.asyncio",
+      "order": 31,
       "name": "asyncio",
       "description": "A library for single-threaded concurrency using async and await."
-    },
-    {
-      "id": "python.file-io",
-      "name": "File I/O",
-      "description": "open() reads and writes text and binary files."
-    },
-    {
-      "id": "python.stdlib-collections",
-      "name": "collections module",
-      "description": "Specialised containers such as deque, Counter and defaultdict."
     }
   ],
   "sql": [
     {
+      "id": "sql.data-types",
+      "order": 1,
+      "name": "Data types",
+      "description": "Column types such as INTEGER, VARCHAR, DATE and BOOLEAN."
+    },
+    {
       "id": "sql.select",
+      "order": 2,
       "name": "SELECT queries",
       "description": "Retrieve rows and columns from one or more tables."
     },
     {
       "id": "sql.where",
+      "order": 3,
       "name": "WHERE filtering",
       "description": "Restricts rows with conditions and predicates."
     },
     {
-      "id": "sql.joins",
-      "name": "Joins",
-      "description": "Combine rows from tables with INNER, LEFT, RIGHT and FULL joins."
+      "id": "sql.order-by",
+      "order": 4,
+      "name": "ORDER BY and LIMIT",
+      "description": "Sort result rows and restrict how many return."
+    },
+    {
+      "id": "sql.null-handling",
+      "order": 5,
+      "name": "NULL handling",
+      "description": "Three-valued logic and functions such as COALESCE deal with missing values."
+    },
+    {
+      "id": "sql.string-functions",
+      "order": 6,
+      "name": "String and date functions",
+      "description": "Built-in functions for manipulating text and dates."
+    },
+    {
+      "id": "sql.case-expressions",
+      "order": 7,
+      "name": "CASE expressions",
+      "description": "Conditional logic inside a query."
     },
     {
       "id": "sql.group-by",
+      "order": 8,
       "name": "GROUP BY and aggregates",
       "description": "Group rows and compute COUNT, SUM, AVG, MIN and MAX."
     },
     {
       "id": "sql.having",
+      "order": 9,
       "name": "HAVING",
       "description": "Filters groups after aggregation."
     },
     {
-      "id": "sql.order-by",
-      "name": "ORDER BY and LIMIT",
-      "description": "Sort result rows and restrict how many return."
+      "id": "sql.joins",
+      "order": 10,
+      "name": "Joins",
+      "description": "Combine rows from tables with INNER, LEFT, RIGHT and FULL joins."
     },
     {
       "id": "sql.subqueries",
+      "order": 11,
       "name": "Subqueries",
       "description": "Queries nested inside other statements."
     },
     {
+      "id": "sql.set-operations",
+      "order": 12,
+      "name": "Set operations",
+      "description": "UNION, INTERSECT and EXCEPT combine query results."
+    },
+    {
       "id": "sql.ctes",
+      "order": 13,
       "name": "Common table expressions",
       "description": "Named temporary result sets defined with WITH, including recursive ones."
     },
     {
       "id": "sql.window-functions",
+      "order": 14,
       "name": "Window functions",
       "description": "Calculations across related rows using OVER, without collapsing them."
     },
     {
-      "id": "sql.set-operations",
-      "name": "Set operations",
-      "description": "UNION, INTERSECT and EXCEPT combine query results."
+      "id": "sql.create-table",
+      "order": 15,
+      "name": "CREATE TABLE",
+      "description": "Defines a table with its columns and constraints."
     },
     {
-      "id": "sql.null-handling",
-      "name": "NULL handling",
-      "description": "Three-valued logic and functions such as COALESCE deal with missing values."
-    },
-    {
-      "id": "sql.data-types",
-      "name": "Data types",
-      "description": "Column types such as INTEGER, VARCHAR, DATE and BOOLEAN."
+      "id": "sql.constraints",
+      "order": 16,
+      "name": "Constraints",
+      "description": "PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL and CHECK rules enforce integrity."
     },
     {
       "id": "sql.insert",
+      "order": 17,
       "name": "INSERT",
       "description": "Adds new rows to a table."
     },
     {
       "id": "sql.update",
+      "order": 18,
       "name": "UPDATE",
       "description": "Changes values in existing rows."
     },
     {
       "id": "sql.delete",
+      "order": 19,
       "name": "DELETE",
       "description": "Removes rows from a table."
     },
     {
-      "id": "sql.create-table",
-      "name": "CREATE TABLE",
-      "description": "Defines a table with its columns and constraints."
-    },
-    {
       "id": "sql.alter-table",
+      "order": 20,
       "name": "ALTER TABLE",
       "description": "Changes the structure of an existing table."
     },
     {
-      "id": "sql.constraints",
-      "name": "Constraints",
-      "description": "PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL and CHECK rules enforce integrity."
-    },
-    {
       "id": "sql.indexes",
+      "order": 21,
       "name": "Indexes",
       "description": "Structures that speed up lookups on selected columns."
     },
     {
       "id": "sql.views",
+      "order": 22,
       "name": "Views",
       "description": "Stored queries that behave like virtual tables."
     },
     {
       "id": "sql.transactions",
+      "order": 23,
       "name": "Transactions",
       "description": "BEGIN, COMMIT and ROLLBACK group statements into atomic units."
     },
     {
       "id": "sql.isolation-levels",
+      "order": 24,
       "name": "Isolation levels",
       "description": "Settings that control how concurrent transactions see each other's changes."
     },
     {
       "id": "sql.stored-procedures",
+      "order": 25,
       "name": "Stored routines",
       "description": "Functions and procedures stored and run inside the database."
     },
     {
       "id": "sql.triggers",
+      "order": 26,
       "name": "Triggers",
       "description": "Code that runs automatically when rows change."
-    },
-    {
-      "id": "sql.case-expressions",
-      "name": "CASE expressions",
-      "description": "Conditional logic inside a query."
-    },
-    {
-      "id": "sql.string-functions",
-      "name": "String and date functions",
-      "description": "Built-in functions for manipulating text and dates."
     }
   ],
   "typescript": [
     {
       "id": "typescript.type-annotations",
+      "order": 1,
       "name": "Type annotations",
       "description": "Syntax that declares the types of variables, parameters and returns."
     },
     {
       "id": "typescript.type-inference",
+      "order": 2,
       "name": "Type inference",
       "description": "The compiler deduces types when annotations are omitted."
     },
     {
       "id": "typescript.primitive-types",
+      "order": 3,
       "name": "Primitive types",
       "description": "string, number, boolean, bigint, symbol, null and undefined."
     },
     {
       "id": "typescript.any-unknown",
+      "order": 4,
       "name": "any and unknown",
       "description": "Escape-hatch types, where unknown requires narrowing before use."
     },
     {
       "id": "typescript.never-void",
+      "order": 5,
       "name": "never and void",
       "description": "Types for functions that return nothing or never return."
     },
     {
       "id": "typescript.arrays-tuples",
+      "order": 6,
       "name": "Arrays and tuples",
       "description": "Typed lists and fixed-length arrays with per-position types."
     },
     {
       "id": "typescript.objects-types",
+      "order": 7,
       "name": "Object types",
       "description": "Structural types that describe the shape of objects."
     },
     {
       "id": "typescript.interfaces",
+      "order": 8,
       "name": "Interfaces",
       "description": "Named object shapes that can be extended and merged."
     },
     {
       "id": "typescript.type-aliases",
+      "order": 9,
       "name": "Type aliases",
       "description": "Names for any type, including unions and intersections."
     },
     {
       "id": "typescript.union-intersection",
+      "order": 10,
       "name": "Union and intersection types",
       "description": "Combine types with | and &."
     },
     {
       "id": "typescript.literal-types",
+      "order": 11,
       "name": "Literal types",
       "description": "Types that accept only specific values."
     },
     {
+      "id": "typescript.enums",
+      "order": 12,
+      "name": "Enums",
+      "description": "Named sets of constants."
+    },
+    {
+      "id": "typescript.optional-nullish",
+      "order": 13,
+      "name": "Optional properties and nullish handling",
+      "description": "The ? marker and strictNullChecks treat missing values explicitly."
+    },
+    {
       "id": "typescript.type-narrowing",
+      "order": 14,
       "name": "Type narrowing",
       "description": "Control flow analysis that refines a type inside conditionals."
     },
     {
       "id": "typescript.type-guards",
+      "order": 15,
       "name": "Type guards",
       "description": "Functions and operators that tell the compiler a value's type."
     },
     {
       "id": "typescript.discriminated-unions",
+      "order": 16,
       "name": "Discriminated unions",
       "description": "Unions with a shared tag property that enables exhaustive checks."
     },
     {
+      "id": "typescript.type-assertions",
+      "order": 17,
+      "name": "Type assertions",
+      "description": "The as keyword tells the compiler to treat a value as a given type."
+    },
+    {
       "id": "typescript.generics",
+      "order": 18,
       "name": "Generics",
       "description": "Type parameters for reusable functions and types."
     },
     {
       "id": "typescript.generic-constraints",
+      "order": 19,
       "name": "Generic constraints",
       "description": "The extends keyword limits what a type parameter may be."
     },
     {
+      "id": "typescript.utility-types",
+      "order": 20,
+      "name": "Utility types",
+      "description": "Built-ins such as Partial, Pick and Record."
+    },
+    {
       "id": "typescript.mapped-types",
+      "order": 21,
       "name": "Mapped types",
       "description": "Types that transform each property of another type."
     },
     {
       "id": "typescript.conditional-types",
+      "order": 22,
       "name": "Conditional types",
       "description": "Types chosen by a condition on another type."
     },
     {
-      "id": "typescript.utility-types",
-      "name": "Utility types",
-      "description": "Built-ins such as Partial, Pick and Record."
-    },
-    {
-      "id": "typescript.enums",
-      "name": "Enums",
-      "description": "Named sets of constants."
+      "id": "typescript.satisfies",
+      "order": 23,
+      "name": "satisfies operator",
+      "description": "Checks a value against a type without widening its inferred type."
     },
     {
       "id": "typescript.classes",
+      "order": 24,
       "name": "Classes",
       "description": "Classes with typed members and access modifiers."
     },
     {
       "id": "typescript.abstract-classes",
+      "order": 25,
       "name": "Abstract classes",
       "description": "Classes that cannot be instantiated and declare abstract members."
     },
     {
       "id": "typescript.access-modifiers",
+      "order": 26,
       "name": "Access modifiers",
       "description": "public, private, protected and readonly control member visibility."
     },
     {
       "id": "typescript.decorators",
+      "order": 27,
       "name": "Decorators",
       "description": "Annotations that modify classes and members."
     },
     {
-      "id": "typescript.optional-nullish",
-      "name": "Optional properties and nullish handling",
-      "description": "The ? marker and strictNullChecks treat missing values explicitly."
-    },
-    {
-      "id": "typescript.type-assertions",
-      "name": "Type assertions",
-      "description": "The as keyword tells the compiler to treat a value as a given type."
-    },
-    {
-      "id": "typescript.satisfies",
-      "name": "satisfies operator",
-      "description": "Checks a value against a type without widening its inferred type."
-    },
-    {
       "id": "typescript.modules",
+      "order": 28,
       "name": "ES modules",
       "description": "import and export, including type-only imports."
     },
     {
       "id": "typescript.declaration-files",
+      "order": 29,
       "name": "Declaration files",
       "description": ".d.ts files describe the types of JavaScript code."
     },
     {
       "id": "typescript.tsconfig",
+      "order": 30,
       "name": "tsconfig.json",
       "description": "The compiler configuration file that sets strictness and targets."
     },
     {
       "id": "typescript.async-types",
+      "order": 31,
       "name": "Promise and async types",
       "description": "Typed promises and async functions."
     }

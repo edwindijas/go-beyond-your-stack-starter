@@ -307,4 +307,39 @@ Options considered:
 - **Agent's role:** Spec | Coding
 - **Looking back:**
 ---
+### D23. Nullable `skills.language_slug` links a skill to the mapping data
+
+- **When:** day 5
+- **Area:** Data
+- **Context:** The similarity mapping table names languages as text (`javascript`, `python`). Nothing connected a `skills` row to that text, so the gap analysis could not tell which skill is "JavaScript".
+- **Options considered:** Match on `skills.name` | a separate lookup table | a nullable column on `skills`
+- **Choice:** Migration 000015 adds `language_slug TEXT NULL` with a format CHECK (`^[a-z0-9+#_-]+$`) and a partial unique index, so two skills never share a slug and many skills may have none. The seed file carries the slug, and a re-seed updates existing rows. Only the 12 languages in the mapping data get a slug.
+- **Why:** Names can change or collide with display text, while a slug is a stable key. A column avoids a join table for a one-to-one fact, and a skill without a slug is simply not a language.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D24. Skill gap analysis as its own `skill_gap` feature
+
+- **When:** day 5
+- **Area:** Architecture
+- **Context:** The analysis reads skills, user skills, concepts and mappings and writes nothing. `learning_paths` already owns path execution and its tables.
+- **Options considered:** Extend `features/learning_paths` | one shared analysis package | a new read-only feature with its own sqlc entry and one route
+- **Choice:** `features/skill_gap` with `GET /api/v1/learning-paths/gap-analysis`, its own queries in `queries/skill_gap.sql`, and a matching client feature `skill-gap`. A test fails if its SQL contains `INSERT`, `UPDATE`, `DELETE`, `user_path` or `user_path_tasks`. The result is computed per request and not stored.
+- **Why:** Features may not import each other, so a separate feature cannot grow ties to path code. A computed result cannot go stale when the user edits skills. The URL stays under `learning-paths` because the analysis feeds a learning path.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
+
+### D25. Candidate selection in SQL, own target skill decided in Go
+
+- **When:** day 5
+- **Area:** Architecture, Data
+- **Context:** For each of about 340 concepts, the best mapping row must be chosen among the user's source languages. The mapping table holds up to 87,000 rows. A language has no mapping row to itself, so a user who already knows the target language has no row to match.
+- **Options considered:** Load all mapping rows and choose in Go | one query per concept | one query with `LEFT JOIN LATERAL ... ORDER BY ... LIMIT 1` per concept
+- **Choice:** One query returns one row per concept with its best candidate or none. The candidate is the highest `overall_similarity`, then the highest source level, then the lowest source skill id, restricted to sources whose level is at or above the concept level and to rows with a target construct. Source resolution (highest level per language) and classification stay in Go. Before using a mapping row, the service checks the user's own target skill: if its level is at or above the concept level, the concept is `ignore` with the own skill as source.
+- **Why:** The database returns about 340 rows instead of tens of thousands, and the ordering rule sits in one query that a property test compares with a Go reference. Precedence of the own skill is a rule about the user, not about a mapping row, so it belongs in the service where it is easy to test.
+- **Agent's role:** Spec | Coding
+- **Looking back:**
+---
 Optional: known limitations, shortcuts you took because of the five-day window, or what you'd build next.

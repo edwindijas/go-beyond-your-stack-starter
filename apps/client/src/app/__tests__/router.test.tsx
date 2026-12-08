@@ -12,6 +12,7 @@ const protectedPaths = [
   '/dashboard',
   '/skills',
   '/learning-paths',
+  '/skill-gap',
   '/assessments',
   '/progress',
   '/settings/profile',

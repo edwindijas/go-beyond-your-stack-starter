@@ -34,6 +34,8 @@ type seedEntry struct {
 	Parent   *string `json:"parent"`
 	Type     string  `json:"type"`
 	CanTutor bool    `json:"can_tutor"`
+	// LanguageSlug links the skill to a language in data/lang/constructs.json.
+	LanguageSlug *string `json:"language_slug,omitempty"`
 }
 
 // Result reports how many skills were inserted and how many already existed.
@@ -44,7 +46,7 @@ type Result struct {
 
 // Run seeds the skills table from data/lang/skills.json. It is safe to run
 // repeatedly: skills whose name already exists are counted as skipped, but their
-// type and can_tutor are refreshed from the file. All inserts happen in one
+// type, can_tutor and language_slug are refreshed from the file. All inserts happen in one
 // transaction, so an error leaves the table unchanged.
 func Run(ctx context.Context, conn DB) error {
 	entries, err := loadEntries(skillsFilePath)
@@ -152,7 +154,7 @@ func apply(ctx context.Context, repo repositories.SkillsRepository, entries []se
 			parentID = &parent.ID
 		}
 		_, created, err := repo.Seed(ctx, repositories.SeedSkill{
-			Name: e.Name, ParentID: parentID, Type: e.Type, CanTutor: e.CanTutor,
+			Name: e.Name, ParentID: parentID, Type: e.Type, CanTutor: e.CanTutor, LanguageSlug: e.LanguageSlug,
 		})
 		if err != nil {
 			return Result{}, fmt.Errorf("seed skill %q: %w", e.Name, err)

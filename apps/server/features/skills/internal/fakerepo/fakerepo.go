@@ -153,7 +153,7 @@ func (r *Repo) Seed(_ context.Context, in repositories.SeedSkill) (repositories.
 	}
 	for id, s := range r.skills {
 		if s.Name == in.Name {
-			s.Type, s.CanTutor = in.Type, in.CanTutor
+			s.Type, s.CanTutor, s.LanguageSlug = in.Type, in.CanTutor, copyStr(in.LanguageSlug)
 			r.skills[id] = s
 			return clone(s), false, nil
 		}
@@ -162,7 +162,7 @@ func (r *Repo) Seed(_ context.Context, in repositories.SeedSkill) (repositories.
 		return repositories.Skill{}, false, err
 	}
 	now := time.Now().UTC()
-	s := repositories.Skill{ID: r.nextID, Name: in.Name, ParentID: copyID(in.ParentID), CreatedAt: now, UpdatedAt: now, Type: in.Type, CanTutor: in.CanTutor}
+	s := repositories.Skill{ID: r.nextID, Name: in.Name, ParentID: copyID(in.ParentID), CreatedAt: now, UpdatedAt: now, Type: in.Type, CanTutor: in.CanTutor, LanguageSlug: copyStr(in.LanguageSlug)}
 	r.nextID++
 	r.skills[s.ID] = s
 	return clone(s), true, nil
@@ -294,4 +294,12 @@ func copyID(p *int64) *int64 {
 func clone(s repositories.Skill) repositories.Skill {
 	s.ParentID = copyID(s.ParentID)
 	return s
+}
+
+func copyStr(p *string) *string {
+	if p == nil {
+		return nil
+	}
+	v := *p
+	return &v
 }

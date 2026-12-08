@@ -22,6 +22,8 @@ type Skill struct {
 	UpdatedAt time.Time
 	Type      string
 	CanTutor  bool
+	// LanguageSlug is the catalogue language this skill stands for, or nil.
+	LanguageSlug *string
 }
 
 // SeedSkill is the data the seeder writes for one skill.
@@ -30,6 +32,8 @@ type SeedSkill struct {
 	ParentID *int64
 	Type     string
 	CanTutor bool
+	// LanguageSlug is optional; nil stores NULL.
+	LanguageSlug *string
 }
 
 var (
@@ -49,7 +53,7 @@ type SkillsRepository interface {
 	// Skill is the existing row with that name.
 	CreateIfNotExists(ctx context.Context, name string, parentID *int64) (skill Skill, created bool, err error)
 	// Seed inserts a skill with its type and can_tutor flag. When the name
-	// already exists, type and can_tutor are updated and created is false; the
+	// already exists, type, can_tutor and language_slug are updated and created is false; the
 	// parent is left unchanged.
 	Seed(ctx context.Context, in SeedSkill) (skill Skill, created bool, err error)
 	GetByID(ctx context.Context, id int64) (Skill, error)
@@ -110,7 +114,7 @@ func (r *skillsRepository) CreateIfNotExists(ctx context.Context, name string, p
 func (r *skillsRepository) Seed(ctx context.Context, in SeedSkill) (Skill, bool, error) {
 	typ := skillsdb.SkillType(in.Type)
 	row, err := r.q.SeedSkillIfNotExists(ctx, skillsdb.SeedSkillIfNotExistsParams{
-		Name: in.Name, ParentID: toPgInt8(in.ParentID), Type: typ, CanTutor: in.CanTutor,
+		Name: in.Name, ParentID: toPgInt8(in.ParentID), Type: typ, CanTutor: in.CanTutor, LanguageSlug: toPgText(in.LanguageSlug),
 	})
 	if err == nil {
 		return toSkill(row), true, nil
@@ -120,7 +124,7 @@ func (r *skillsRepository) Seed(ctx context.Context, in SeedSkill) (Skill, bool,
 	}
 	// ON CONFLICT DO NOTHING returned no row: refresh the seeded attributes.
 	existing, err := r.q.UpdateSkillAttributesByName(ctx, skillsdb.UpdateSkillAttributesByNameParams{
-		Name: in.Name, Type: typ, CanTutor: in.CanTutor,
+		Name: in.Name, Type: typ, CanTutor: in.CanTutor, LanguageSlug: toPgText(in.LanguageSlug),
 	})
 	if err != nil {
 		return Skill{}, false, mapError(opSeed, err)
@@ -257,12 +261,28 @@ func toSkill(s skillsdb.Skill) Skill {
 		parent = &v
 	}
 	return Skill{
-		ID:        s.ID,
-		Name:      s.Name,
-		ParentID:  parent,
-		CreatedAt: s.CreatedAt,
-		UpdatedAt: s.UpdatedAt,
+		ID:           s.ID,
+		Name:         s.Name,
+		ParentID:     parent,
+		CreatedAt:    s.CreatedAt,
+		UpdatedAt:    s.UpdatedAt,
+		LanguageSlug: fromPgText(s.LanguageSlug),
 	}
+}
+
+func toPgText(v *string) pgtype.Text {
+	if v == nil {
+		return pgtype.Text{}
+	}
+	return pgtype.Text{String: *v, Valid: true}
+}
+
+func fromPgText(v pgtype.Text) *string {
+	if !v.Valid {
+		return nil
+	}
+	s := v.String
+	return &s
 }
 
 func toSkills(rows []skillsdb.Skill) []Skill {

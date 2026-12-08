@@ -2,11 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { navEntries } from '../navigation';
 
 describe('navEntries', () => {
-  it('lists the five entries in order with their routes', () => {
+  it('lists the six entries in order with their routes', () => {
     expect(navEntries.map(({ label, to }) => ({ label, to }))).toEqual([
       { label: 'Overview', to: '/dashboard' },
       { label: 'My Skills', to: '/skills' },
       { label: 'Learning Paths', to: '/learning-paths' },
+      { label: 'Skill Gap', to: '/skill-gap' },
       { label: 'Assessments', to: '/assessments' },
       { label: 'Progress', to: '/progress' },
     ]);

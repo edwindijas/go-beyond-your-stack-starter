@@ -111,6 +111,35 @@ Notes and limitations:
 - **Password reset email:** the default `LogMailer` does not send email. It logs only the user id, so reset tokens are not delivered. Plug a real `Mailer` in to deliver them.
 - **Deleting a skill:** `DELETE /api/skills/{id}` returns `409` while any user holds that skill.
 
+## Skill gap analysis API
+
+`GET /api/v1/learning-paths/gap-analysis?target_skill_id=<id>` tells the signed-in user, for each programming concept, whether the Target_Skill is already covered, needs adapting, or is new. It is read-only, needs authentication, and the result is computed on every request. The user comes from the token.
+
+| Parameter | Rule |
+|-----------|------|
+| `target_skill_id` | Required positive integer. The skill must have a `language_slug`. |
+
+| Status | Meaning |
+|--------|---------|
+| `200` | Envelope with `data` below, message `Skill gap analysis retrieved` |
+| `401` | No valid token |
+| `404` | Skill not found |
+| `405` | Method other than `GET` (`Allow: GET`) |
+| `422` | `target_skill_id` missing, not a positive integer, or the skill has no `language_slug` |
+| `500` | Unexpected error (details hidden) |
+
+`data` holds `target_skill` (`id`, `name`, `language`), `summary` (`total`, `new`, `adapt_and_fill_gaps`, `ignore`), `levels` (the same counts for `basic`, `intermediate`, `advanced`) and `concepts`, sorted by level, category, name. Each concept has `id`, `name`, `description`, `level`, `category`, `parent_id`, `learning_status`, `explanation` and `source`. `source` is `null` when no Source_Skill applies. For a concept covered by the user's own target skill, `source.skill` is set and `similarity`, `source_construct` and `target_construct` are `null`.
+
+Classification rules:
+
+1. **Sources.** The user's skills plus their ancestors (through `skills.parent_id`) that have a `language_slug`. Each language keeps the user's highest level, ties go to the lowest skill id.
+2. **Own target skill first.** If the user holds the target language at or above the concept's level, the concept is `ignore`. No mapping row is used.
+3. **Candidate.** Otherwise, among mapping rows from a source language to the target language with a target construct, and only from sources whose level is at or above the concept's level, the best row is the highest `overall_similarity`, then the highest source level, then the lowest source skill id.
+4. **Status from the row's `learning_action`:** `ignore` gives `ignore`. `adapt` and `adapt_and_fill_gaps` give `adapt_and_fill_gaps`. `review` and `new` give `new`. No candidate gives `new`.
+5. **Hierarchy.** `parent_id` is returned unchanged. Every concept is classified on its own.
+
+Explanations are fixed Go templates, so there is no LLM call and no failure mode. Skills need `skills.language_slug` (migration 000015, set by `make seed` from `data/lang/skills.json`).
+
 ## Concepts seeder
 
 `make seed` also loads the programming concepts catalogue into PostgreSQL, after the skills seed. Run `make migrate-up` first.

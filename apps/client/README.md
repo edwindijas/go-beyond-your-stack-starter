@@ -35,4 +35,16 @@ src/
   theme/        Tokens, theme, global style
 ```
 
+## Skill Gap page
+
+Route `/skill-gap` (sidebar item "Skill Gap", signed-in users only). The feature is `src/features/skill-gap`.
+
+- Pick a target skill in the selector. The choice is stored in the URL as `?target=<skill id>`, so a link or reload keeps it. Without a target, the page asks you to choose one.
+- It calls `GET /api/v1/learning-paths/gap-analysis?target_skill_id=<id>` and validates the response with Zod. The query always refetches on mount, so changes made on the skills pages show up.
+- Summary cards show the total and the New, Adapt and fill gaps and Applicable knowledge counts, plus the New count per level.
+- Concepts are grouped in Basic, Intermediate and Advanced sections. Each section is a button that expands and collapses on its own. Only the first level that has something to learn or adapt starts open.
+- Inside a section, concepts that are not Applicable knowledge come first. The server order is kept inside each group.
+- Each concept shows its name, description, a status badge (label and glyph, not colour alone), the explanation, the source skill with its similarity, and the parent concept's name.
+- The page has loading, error (with retry), empty and no-target states.
+
 Import rules (checked by `npm run lint`): features import `components`, `layout` and `theme`, never `app` or other features. `components` and `layout` import only `theme`. Use the `@/` alias across folders and relative paths inside a folder.

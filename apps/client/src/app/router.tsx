@@ -6,6 +6,7 @@ import { learningPathsRoutes } from '@/features/learning-paths';
 import { profileRoutes } from '@/features/profile';
 import { progressRoutes } from '@/features/progress';
 import { settingsRoutes } from '@/features/settings';
+import { skillGapRoutes } from '@/features/skill-gap';
 import { skillsRoutes } from '@/features/skills';
 import { Shell } from '@/layout/shell';
 import { AuthenticatedLayout } from './AuthenticatedLayout';
@@ -22,6 +23,7 @@ export const routes: RouteObject[] = [
           ...dashboardRoutes,
           ...skillsRoutes,
           ...learningPathsRoutes,
+          ...skillGapRoutes,
           ...assessmentsRoutes,
           ...progressRoutes,
           ...profileRoutes,

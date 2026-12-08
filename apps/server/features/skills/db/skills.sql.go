@@ -12,7 +12,7 @@ import (
 )
 
 const createSkill = `-- name: CreateSkill :one
-INSERT INTO skills (name, parent_id) VALUES ($1, $2) RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
+INSERT INTO skills (name, parent_id) VALUES ($1, $2) RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug
 `
 
 type CreateSkillParams struct {
@@ -31,6 +31,7 @@ func (q *Queries) CreateSkill(ctx context.Context, arg CreateSkillParams) (Skill
 		&i.UpdatedAt,
 		&i.Type,
 		&i.CanTutor,
+		&i.LanguageSlug,
 	)
 	return i, err
 }
@@ -38,7 +39,7 @@ func (q *Queries) CreateSkill(ctx context.Context, arg CreateSkillParams) (Skill
 const createSkillIfNotExists = `-- name: CreateSkillIfNotExists :one
 INSERT INTO skills (name, parent_id) VALUES ($1, $2)
 ON CONFLICT (name) DO NOTHING
-RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
+RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug
 `
 
 type CreateSkillIfNotExistsParams struct {
@@ -57,6 +58,7 @@ func (q *Queries) CreateSkillIfNotExists(ctx context.Context, arg CreateSkillIfN
 		&i.UpdatedAt,
 		&i.Type,
 		&i.CanTutor,
+		&i.LanguageSlug,
 	)
 	return i, err
 }
@@ -74,7 +76,7 @@ func (q *Queries) DeleteSkill(ctx context.Context, id int64) (int64, error) {
 }
 
 const getSkill = `-- name: GetSkill :one
-SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills WHERE id = $1
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug FROM skills WHERE id = $1
 `
 
 func (q *Queries) GetSkill(ctx context.Context, id int64) (Skill, error) {
@@ -88,12 +90,13 @@ func (q *Queries) GetSkill(ctx context.Context, id int64) (Skill, error) {
 		&i.UpdatedAt,
 		&i.Type,
 		&i.CanTutor,
+		&i.LanguageSlug,
 	)
 	return i, err
 }
 
 const getSkillByName = `-- name: GetSkillByName :one
-SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills WHERE name = $1
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug FROM skills WHERE name = $1
 `
 
 func (q *Queries) GetSkillByName(ctx context.Context, name string) (Skill, error) {
@@ -107,12 +110,13 @@ func (q *Queries) GetSkillByName(ctx context.Context, name string) (Skill, error
 		&i.UpdatedAt,
 		&i.Type,
 		&i.CanTutor,
+		&i.LanguageSlug,
 	)
 	return i, err
 }
 
 const listAllSkills = `-- name: ListAllSkills :many
-SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills ORDER BY name, id
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug FROM skills ORDER BY name, id
 `
 
 func (q *Queries) ListAllSkills(ctx context.Context) ([]Skill, error) {
@@ -132,6 +136,7 @@ func (q *Queries) ListAllSkills(ctx context.Context) ([]Skill, error) {
 			&i.UpdatedAt,
 			&i.Type,
 			&i.CanTutor,
+			&i.LanguageSlug,
 		); err != nil {
 			return nil, err
 		}
@@ -144,7 +149,7 @@ func (q *Queries) ListAllSkills(ctx context.Context) ([]Skill, error) {
 }
 
 const listChildSkills = `-- name: ListChildSkills :many
-SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills WHERE parent_id = $1 ORDER BY name
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug FROM skills WHERE parent_id = $1 ORDER BY name
 `
 
 func (q *Queries) ListChildSkills(ctx context.Context, parentID pgtype.Int8) ([]Skill, error) {
@@ -164,6 +169,7 @@ func (q *Queries) ListChildSkills(ctx context.Context, parentID pgtype.Int8) ([]
 			&i.UpdatedAt,
 			&i.Type,
 			&i.CanTutor,
+			&i.LanguageSlug,
 		); err != nil {
 			return nil, err
 		}
@@ -176,7 +182,7 @@ func (q *Queries) ListChildSkills(ctx context.Context, parentID pgtype.Int8) ([]
 }
 
 const listRootSkills = `-- name: ListRootSkills :many
-SELECT id, name, parent_id, created_at, updated_at, type, can_tutor FROM skills WHERE parent_id IS NULL ORDER BY name
+SELECT id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug FROM skills WHERE parent_id IS NULL ORDER BY name
 `
 
 func (q *Queries) ListRootSkills(ctx context.Context) ([]Skill, error) {
@@ -196,6 +202,7 @@ func (q *Queries) ListRootSkills(ctx context.Context) ([]Skill, error) {
 			&i.UpdatedAt,
 			&i.Type,
 			&i.CanTutor,
+			&i.LanguageSlug,
 		); err != nil {
 			return nil, err
 		}
@@ -208,16 +215,17 @@ func (q *Queries) ListRootSkills(ctx context.Context) ([]Skill, error) {
 }
 
 const seedSkillIfNotExists = `-- name: SeedSkillIfNotExists :one
-INSERT INTO skills (name, parent_id, type, can_tutor) VALUES ($1, $2, $3, $4)
+INSERT INTO skills (name, parent_id, type, can_tutor, language_slug) VALUES ($1, $2, $3, $4, $5)
 ON CONFLICT (name) DO NOTHING
-RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
+RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug
 `
 
 type SeedSkillIfNotExistsParams struct {
-	Name     string      `json:"name"`
-	ParentID pgtype.Int8 `json:"parent_id"`
-	Type     SkillType   `json:"type"`
-	CanTutor bool        `json:"can_tutor"`
+	Name         string      `json:"name"`
+	ParentID     pgtype.Int8 `json:"parent_id"`
+	Type         SkillType   `json:"type"`
+	CanTutor     bool        `json:"can_tutor"`
+	LanguageSlug pgtype.Text `json:"language_slug"`
 }
 
 func (q *Queries) SeedSkillIfNotExists(ctx context.Context, arg SeedSkillIfNotExistsParams) (Skill, error) {
@@ -226,6 +234,7 @@ func (q *Queries) SeedSkillIfNotExists(ctx context.Context, arg SeedSkillIfNotEx
 		arg.ParentID,
 		arg.Type,
 		arg.CanTutor,
+		arg.LanguageSlug,
 	)
 	var i Skill
 	err := row.Scan(
@@ -236,12 +245,13 @@ func (q *Queries) SeedSkillIfNotExists(ctx context.Context, arg SeedSkillIfNotEx
 		&i.UpdatedAt,
 		&i.Type,
 		&i.CanTutor,
+		&i.LanguageSlug,
 	)
 	return i, err
 }
 
 const updateSkill = `-- name: UpdateSkill :one
-UPDATE skills SET name = $2, parent_id = $3 WHERE id = $1 RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
+UPDATE skills SET name = $2, parent_id = $3 WHERE id = $1 RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug
 `
 
 type UpdateSkillParams struct {
@@ -261,22 +271,29 @@ func (q *Queries) UpdateSkill(ctx context.Context, arg UpdateSkillParams) (Skill
 		&i.UpdatedAt,
 		&i.Type,
 		&i.CanTutor,
+		&i.LanguageSlug,
 	)
 	return i, err
 }
 
 const updateSkillAttributesByName = `-- name: UpdateSkillAttributesByName :one
-UPDATE skills SET type = $2, can_tutor = $3 WHERE name = $1 RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor
+UPDATE skills SET type = $2, can_tutor = $3, language_slug = $4 WHERE name = $1 RETURNING id, name, parent_id, created_at, updated_at, type, can_tutor, language_slug
 `
 
 type UpdateSkillAttributesByNameParams struct {
-	Name     string    `json:"name"`
-	Type     SkillType `json:"type"`
-	CanTutor bool      `json:"can_tutor"`
+	Name         string      `json:"name"`
+	Type         SkillType   `json:"type"`
+	CanTutor     bool        `json:"can_tutor"`
+	LanguageSlug pgtype.Text `json:"language_slug"`
 }
 
 func (q *Queries) UpdateSkillAttributesByName(ctx context.Context, arg UpdateSkillAttributesByNameParams) (Skill, error) {
-	row := q.db.QueryRow(ctx, updateSkillAttributesByName, arg.Name, arg.Type, arg.CanTutor)
+	row := q.db.QueryRow(ctx, updateSkillAttributesByName,
+		arg.Name,
+		arg.Type,
+		arg.CanTutor,
+		arg.LanguageSlug,
+	)
 	var i Skill
 	err := row.Scan(
 		&i.ID,
@@ -286,6 +303,7 @@ func (q *Queries) UpdateSkillAttributesByName(ctx context.Context, arg UpdateSki
 		&i.UpdatedAt,
 		&i.Type,
 		&i.CanTutor,
+		&i.LanguageSlug,
 	)
 	return i, err
 }

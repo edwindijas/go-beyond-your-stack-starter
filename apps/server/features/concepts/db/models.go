@@ -263,13 +263,14 @@ type RefreshToken struct {
 }
 
 type Skill struct {
-	ID        int64       `json:"id"`
-	Name      string      `json:"name"`
-	ParentID  pgtype.Int8 `json:"parent_id"`
-	CreatedAt time.Time   `json:"created_at"`
-	UpdatedAt time.Time   `json:"updated_at"`
-	Type      SkillType   `json:"type"`
-	CanTutor  bool        `json:"can_tutor"`
+	ID           int64       `json:"id"`
+	Name         string      `json:"name"`
+	ParentID     pgtype.Int8 `json:"parent_id"`
+	CreatedAt    time.Time   `json:"created_at"`
+	UpdatedAt    time.Time   `json:"updated_at"`
+	Type         SkillType   `json:"type"`
+	CanTutor     bool        `json:"can_tutor"`
+	LanguageSlug pgtype.Text `json:"language_slug"`
 }
 
 type SkillSimilarityMapping struct {

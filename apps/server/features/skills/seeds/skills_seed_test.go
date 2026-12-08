@@ -116,3 +116,47 @@ func TestOrderRejectsBadData(t *testing.T) {
 		})
 	}
 }
+
+func TestSeedWritesLanguageSlugAndRefreshesChangedSlug(t *testing.T) {
+	repo := fakerepo.New()
+	const first = `[{"name":"Golang","parent":null,"type":"language","can_tutor":true,"language_slug":"go"},{"name":"SQL","parent":null,"type":"language","can_tutor":true}]`
+	const second = `[{"name":"Golang","parent":null,"type":"language","can_tutor":true,"language_slug":"golang"},{"name":"SQL","parent":null,"type":"language","can_tutor":true}]`
+	if _, err := seedFile(t, repo, first); err != nil {
+		t.Fatal(err)
+	}
+	g, _ := repo.GetByName(context.Background(), "Golang")
+	sql, _ := repo.GetByName(context.Background(), "SQL")
+	if g.LanguageSlug == nil || *g.LanguageSlug != "go" {
+		t.Fatalf("slug after insert = %v, want go", g.LanguageSlug)
+	}
+	if sql.LanguageSlug != nil {
+		t.Fatalf("SQL slug = %v, want nil", *sql.LanguageSlug)
+	}
+	if _, err := seedFile(t, repo, second); err != nil {
+		t.Fatal(err)
+	}
+	g, _ = repo.GetByName(context.Background(), "Golang")
+	if g.LanguageSlug == nil || *g.LanguageSlug != "golang" {
+		t.Fatalf("slug after re-seed = %v, want golang", g.LanguageSlug)
+	}
+}
+
+func TestSkillsFileLanguageSlugsAreUniqueAndWellFormed(t *testing.T) {
+	entries, err := loadEntries(filepath.Join("..", "..", "..", skillsFilePath))
+	if err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]string{}
+	for _, e := range entries {
+		if e.LanguageSlug == nil {
+			continue
+		}
+		if prev, dup := seen[*e.LanguageSlug]; dup {
+			t.Fatalf("slug %q on both %q and %q", *e.LanguageSlug, prev, e.Name)
+		}
+		seen[*e.LanguageSlug] = e.Name
+	}
+	if len(seen) != 12 {
+		t.Fatalf("got %d slugs, want 12", len(seen))
+	}
+}

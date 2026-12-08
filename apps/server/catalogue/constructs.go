@@ -20,7 +20,10 @@ var constructIDPattern = regexp.MustCompile(`^[a-z0-9]+\.[a-z0-9]+(-[a-z0-9]+)*$
 
 // Construct is one language feature listed in the construct registry.
 type Construct struct {
-	ID          string `json:"id"`
+	ID string `json:"id"`
+	// Order is the 1-based position in which a learner should meet the
+	// construct within its language (variables before functions, and so on).
+	Order       int    `json:"order"`
 	Name        string `json:"name"`
 	Description string `json:"description"`
 }
@@ -100,6 +103,7 @@ func CheckRegistry(path string, reg Registry, langs []Language) []Issue {
 
 	seen := map[string]string{} // id -> language key where first seen
 	for _, k := range keys {
+		orders := make(map[int]string, len(reg[k]))
 		for i, c := range reg[k] {
 			where := fmt.Sprintf("%s[%d]", k, i)
 			if strings.TrimSpace(c.ID) == "" {
@@ -115,6 +119,13 @@ func CheckRegistry(path string, reg Registry, langs []Language) []Issue {
 				} else {
 					seen[c.ID] = where
 				}
+			}
+			if c.Order < 1 || c.Order > len(reg[k]) {
+				add("%s: order %d of %q must be between 1 and %d", where, c.Order, c.ID, len(reg[k]))
+			} else if first, dup := orders[c.Order]; dup {
+				add("%s: duplicate order %d for %q (also %q)", where, c.Order, c.ID, first)
+			} else {
+				orders[c.Order] = c.ID
 			}
 			if strings.TrimSpace(c.Name) == "" {
 				add("%s: missing field \"name\"", where)

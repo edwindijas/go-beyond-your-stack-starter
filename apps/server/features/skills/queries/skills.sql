@@ -28,9 +28,9 @@ ON CONFLICT (name) DO NOTHING
 RETURNING *;
 
 -- name: SeedSkillIfNotExists :one
-INSERT INTO skills (name, parent_id, type, can_tutor) VALUES ($1, $2, $3, $4)
+INSERT INTO skills (name, parent_id, type, can_tutor, language_slug) VALUES ($1, $2, $3, $4, $5)
 ON CONFLICT (name) DO NOTHING
 RETURNING *;
 
 -- name: UpdateSkillAttributesByName :one
-UPDATE skills SET type = $2, can_tutor = $3 WHERE name = $1 RETURNING *;
+UPDATE skills SET type = $2, can_tutor = $3, language_slug = $4 WHERE name = $1 RETURNING *;
