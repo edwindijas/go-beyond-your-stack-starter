@@ -1,0 +1,16 @@
+{
+  "concepts": [
+    {"id": "prog.b.child", "name": "A child", "level": "basic", "category": "b", "parent_id": "prog.b.root", "prerequisites": []},
+    {"id": "prog.b.root", "name": "Z root", "level": "basic", "category": "b", "parent_id": null, "prerequisites": []},
+    {"id": "prog.a.two", "name": "Two", "level": "basic", "category": "a", "parent_id": null, "prerequisites": ["prog.b.root"]},
+    {"id": "prog.a.one", "name": "One", "level": "basic", "category": "a", "parent_id": null, "prerequisites": []},
+    {"id": "prog.a.mid", "name": "Mid", "level": "intermediate", "category": "a", "parent_id": null, "prerequisites": ["prog.a.one"]}
+  ],
+  "expected": {
+    "prog.a.one": 10,
+    "prog.b.root": 20,
+    "prog.a.two": 30,
+    "prog.b.child": 40,
+    "prog.a.mid": 10
+  }
+}
